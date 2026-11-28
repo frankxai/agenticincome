@@ -1,8 +1,10 @@
 'use client'
 
+import { useLocationFragment } from '@/lib/use-location-fragment'
+
 import Link from 'next/link'
 import { TrackedLink } from '@/components/TrackedLink'
-import { useRef, useState, useSyncExternalStore, type ChangeEvent, type FormEvent } from 'react'
+import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import {
   buildOfferBrief, offerBriefInputFromArtifact, offerBriefMarkdown, OFFER_CURRENCIES, OFFER_TEXT_LIMITS, OFFER_UNIT_LIMIT,
   type OfferBrief, type OfferBriefInput,
@@ -44,13 +46,8 @@ function MoneyView({ brief }: {brief: OfferBrief}) {
   )
 }
 
-function subscribeToFragment(refresh: () => void) {
-  window.addEventListener('hashchange', refresh)
-  return () => window.removeEventListener('hashchange', refresh)
-}
-
 export function OfferBriefWorkbench() {
-  const fragment = useSyncExternalStore(subscribeToFragment, () => window.location.hash, () => '')
+  const fragment = useLocationFragment()
   const scenario = pilotInputFromFragment(fragment) ?? scenarioFromFragment(fragment)
   return <OfferBriefEditor key={scenario ? fragment : 'default'} initial={scenario ?? example} />
 }

@@ -25,7 +25,6 @@
     "acceptance": "Check availability before collecting an address. On closure offer the existing /delivery/starter-kit route.",
     "test": "tests/intake-availability.test.mjs"
   },
-
   "offer_evidence_brief": {
     "date": "2026-11-19",
     "route": "/workbench/offer-brief",
@@ -611,9 +610,16 @@
   "mcp_tool_reference": {
     "date": "2026-11-28",
     "route": "/mcp",
-    "scope": ["app/mcp/page.tsx"],
+    "scope": [
+      "app/mcp/page.tsx"
+    ],
     "constitution_revision": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
-    "sources": ["design/PAGE_SPEC.md", "design/SCENE_BRIEF.md", "DESIGN.md", "TASTE.md"],
+    "sources": [
+      "design/PAGE_SPEC.md",
+      "design/SCENE_BRIEF.md",
+      "DESIGN.md",
+      "TASTE.md"
+    ],
     "decision": "Below 768px each tool is a stacked row (name, Arguments, Returns) in the existing panel. From 768px the three-column table stays. The break is md, not sm, because at 640px the table fits but the Returns column is about 175px wide.",
     "baseline": "At 375px the table laid out at 559px inside a 341px scroller. The Returns sentence for list_products started at x=421, off-screen. Document scrollWidth equalled clientWidth because the outer panel clips the overflow.",
     "browser_checks": [
@@ -624,5 +630,21 @@
     ],
     "verification": "pnpm run merge:gate passed on the layout commit: eslint, 307 tests, type-check, static links, public-surface verification and the production build. /mcp stayed a static route. No new client JavaScript, images, fonts or motion.",
     "limits": "Chromium only. The dev overlay badge is not part of the production page."
+  },
+  "product_first_homepage": {
+    "route": "/",
+    "baseline_revision": "490410b0d004d884c2d9df7ab285921179af2fee",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline": "Live browser inspection showed a priced-offer headline paired with an unrelated fit_check terminal, followed by repository implementation scenes and closed intake.",
+    "candidate": "Live pricing controls backed by lib/pilot-decision.ts. Both the full quote-review model and the editable OfferBrief.v1 carry the selected fee and review hours. Research and implementation follow. The reference workflow moves to /proof.",
+    "provenance": "Existing typography and interface primitives, new styles and factual text. No character or identity assets added.",
+    "browser_checks": [
+      "Chromium 1440px, 768px, 390px and 320px: keyboard controls and reflow",
+      "390px and 320px: reduced motion",
+      "1440px and 390px: editable brief and real JSON download",
+      "No JavaScript: stable base case and full model link"
+    ],
+    "limits": "Separate design review and authorized preview validation are outstanding. No customer demand, realized economic outcome or performance benchmark was measured.",
+    "rollback": "Revert the candidate commit."
   }
 }

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { buildOfferBrief, offerBriefInputFromArtifact } from '../lib/offer-brief.ts'
 import { pilot, quoteReviewBrief } from '../lib/quote-review-case.ts'
-import { feeControl, hoursControl, pilotBriefHref, pilotDecision, pilotDecisionInput, pilotInputFromFragment } from '../lib/pilot-decision.ts'
+import { feeControl, hoursControl, pilotBriefHref, pilotControlsFromFragment, pilotModelHref, pilotDecision, pilotDecisionInput, pilotInputFromFragment } from '../lib/pilot-decision.ts'
 
 test('the live desk opens on the published quote-review economics', () => {
   const model = pilotDecision(pilot.price, pilot.reviewHours)
@@ -38,6 +38,10 @@ test('every fee and review-time pair carries identical assumptions into the edit
     for (let hours = hoursControl.min; hours <= hoursControl.max; hours += hoursControl.step) {
       const href = new URL(pilotBriefHref(price, hours), 'https://example.org')
       assert.equal(href.pathname, '/workbench/offer-brief')
+      const model = new URL(pilotModelHref(price, hours), 'https://example.org')
+      assert.equal(model.pathname, '/workbench/quote-review')
+      assert.equal(model.hash, href.hash)
+      assert.deepEqual(pilotControlsFromFragment(model.hash), { price, hours })
       const editor = pilotInputFromFragment(href.hash)
       const artifact = buildOfferBrief(pilotDecisionInput(price, hours), pilot.date)
       assert.deepEqual(editor, offerBriefInputFromArtifact(JSON.parse(JSON.stringify(artifact))))

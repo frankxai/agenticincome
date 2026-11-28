@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { useId, useState, type CSSProperties } from 'react'
 import { buildOfferBrief } from '@/lib/offer-brief'
 import { monthlyBuyerValue, pilot } from '@/lib/quote-review-case'
-import { feeControl, hoursControl, pilotBriefHref, pilotDecision, pilotDecisionInput, pilotScenarioHref } from '@/lib/pilot-decision'
+import { feeControl, hoursControl, pilotBriefHref, pilotControlsFromFragment, pilotDecision, pilotDecisionInput, pilotScenarioHref } from '@/lib/pilot-decision'
+import { useLocationFragment } from '@/lib/use-location-fragment'
 import { PilotDecisionMemo } from './PilotDecisionMemo'
 import './PilotDecisionDesk.css'
 
@@ -71,9 +72,18 @@ function downloadBrief(price: number, hours: number) {
   window.setTimeout(() => URL.revokeObjectURL(href), 1000)
 }
 
-export function PilotDecisionDesk({ headingLevel: Heading = 'h2' }: { headingLevel?: 'h1' | 'h2' }) {
-  const [price, setPrice] = useState(pilot.price)
-  const [hours, setHours] = useState(pilot.reviewHours)
+export function PilotDecisionDesk({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2' }) {
+  const fragment = useLocationFragment()
+  const controls = pilotControlsFromFragment(fragment)
+  return <PilotScenario key={controls ? fragment : 'default'} headingLevel={headingLevel}
+    initialPrice={controls?.price ?? pilot.price} initialHours={controls?.hours ?? pilot.reviewHours} />
+}
+
+function PilotScenario({ headingLevel: Heading, initialPrice, initialHours }: {
+  headingLevel: 'h1' | 'h2'; initialPrice: number; initialHours: number
+}) {
+  const [price, setPrice] = useState(initialPrice)
+  const [hours, setHours] = useState(initialHours)
   const headingId = useId()
   const Subheading = Heading === 'h1' ? 'h2' : 'h3'
   const model = pilotDecision(price, hours)

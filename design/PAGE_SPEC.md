@@ -239,3 +239,9 @@ Build → reference desk → create a browser-local brief → inspect and copy a
 planning prompt. The prompt requests a node plan, approval boundary, recovery path
 and synthetic acceptance cases. The public reference contract and n8n documentation
 appear beside the artifact. Sales and delivery commitments remain with the reviewer.
+
+## Partner economics bars, 28 November 2026
+
+Surface: the partner table on `/` (`app/page.tsx`). Protected surface `homepage`, kind `evolve`; the Surface change brief is in PR #176.
+
+Each row keeps its printed commission and cookie window and gains one thin track per figure: the commission percentage in the Commission cell, the attribution window in days in the Cookie cell. The commission track draws only when the rate is verified (`commissionVerifiedAt`) and is a single plain percentage. Flat, seller-set, platform-default, tiered and "up to N%" rates draw a hollow rule instead, because none of them is one firm rate. A window past 120 days is capped and marked with an end tick. The tracks are `aria-hidden`; every number stays printed. The table keeps its 820px minimum and its scroll region, so the phone layout is unchanged.

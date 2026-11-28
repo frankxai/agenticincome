@@ -1,4 +1,4 @@
-{
+﻿{
   "app_builder_cost": {
     "date": "2026-11-29",
     "route": "/workbench/app-builder-cost",
@@ -185,7 +185,7 @@
       "Internal operating language",
       "Decorative 3D or generated hero filler"
     ],
-    "signature": "A coded four-stage implementation model—Audit, Architect, Implement, Verify—backed by links to real public systems.",
+    "signature": "A coded four-stage implementation modelâ€”Audit, Architect, Implement, Verifyâ€”backed by links to real public systems.",
     "system": [
       "Tier C coded product proof as the primary hero asset",
       "Obsidian, emerald, cyan, and amber FrankX tokens",
@@ -562,23 +562,23 @@
     "baseline": "Production returned 404 for the standalone calculator. The article published a fixed model. The general workbench opened a generic offer brief.",
     "screenshots_directory": "design/evidence/2026-11-28-quote-review",
     "frames": {
-      "before-quote-review-pilot-1440.webp": "Published research article at 1440 × 900 before integration.",
-      "before-workbench-390.webp": "Published general workbench at 390 × 844 before integration.",
-      "desk-desktop.webp": "1440 × 900. Default inputs and seller contribution.",
-      "desk-tablet.webp": "768 × 1024, prefers-reduced-motion. Paired inputs, result, break-even, buyer payback and handoff.",
-      "desk-mobile.webp": "390 × 844. Both native sliders and the euro contribution fit in the first viewport.",
-      "pricing-window-tablet.webp": "Expanded negotiating targets on a 768 × 1024 reduced-motion viewport. The €1,625 seller floor and €1,500 buyer ceiling leave a €125 gap.",
-      "desk-rework.webp": "14 review hours on desktop. €200 contribution and a €100 loss under four further hours of rework."
+      "before-quote-review-pilot-1440.webp": "Published research article at 1440 Ã— 900 before integration.",
+      "before-workbench-390.webp": "Published general workbench at 390 Ã— 844 before integration.",
+      "desk-desktop.webp": "1440 Ã— 900. Default inputs and seller contribution.",
+      "desk-tablet.webp": "768 Ã— 1024, prefers-reduced-motion. Paired inputs, result, break-even, buyer payback and handoff.",
+      "desk-mobile.webp": "390 Ã— 844. Both native sliders and the euro contribution fit in the first viewport.",
+      "pricing-window-tablet.webp": "Expanded negotiating targets on a 768 Ã— 1024 reduced-motion viewport. The â‚¬1,625 seller floor and â‚¬1,500 buyer ceiling leave a â‚¬125 gap.",
+      "desk-rework.webp": "14 review hours on desktop. â‚¬200 contribution and a â‚¬100 loss under four further hours of rework."
     },
     "browser_checks": [
       "Chromium at all three viewport sizes. No horizontal overflow or page exceptions.",
-      "From the case and workbench links, focus the native review slider and move it eight half-hour steps to 14 hours. Verify €200 contribution, 8 pilots to cover overhead and −€100 after a further four-hour overrun.",
-      "Export JSON, open the editor through its scenario fragment, and compare €1,500 fee and €1,300 delivery cost. Open the print memo and check ordinary print cleanup.",
+      "From the case and workbench links, focus the native review slider and move it eight half-hour steps to 14 hours. Verify â‚¬200 contribution, 8 pilots to cover overhead and âˆ’â‚¬100 after a further four-hour overrun.",
+      "Export JSON, open the editor through its scenario fragment, and compare â‚¬1,500 fee and â‚¬1,300 delivery cost. Open the print memo and check ordinary print cleanup.",
       "With JavaScript disabled, verify both base JSON and Markdown download links render."
     ],
     "verification": "The production build, lint, type checks, public surface checks, static links, 306 tests and 41 governance tests passed locally. The selected-scenario API response matched the browser export at 14 review hours. An invalid fee returned HTTP 400.",
-    "pricing_check": "Desktop, tablet and phone displayed the same default fee floor, buyer ceiling, €100 cost reduction, 80 review minutes and €31.25 monthly buyer-value gap. At 14 hours the API, brief and print memo used a €2,000 fee floor. The production build passed with the full merge gate.",
-    "independent_check": "A separate browser review of the shared scenario-to-editor path confirmed €200 contribution, 13.3% margin, €1,300 variable cost and a Markdown export on desktop and mobile.",
+    "pricing_check": "Desktop, tablet and phone displayed the same default fee floor, buyer ceiling, â‚¬100 cost reduction, 80 review minutes and â‚¬31.25 monthly buyer-value gap. At 14 hours the API, brief and print memo used a â‚¬2,000 fee floor. The production build passed with the full merge gate.",
+    "independent_check": "A separate browser review of the shared scenario-to-editor path confirmed â‚¬200 contribution, 13.3% margin, â‚¬1,300 variable cost and a Markdown export on desktop and mobile.",
     "limits": "Headless Chromium. Buyer acceptance and the value of reclaimed time remain unobserved."
   },
   "pricing_ai_work_field_note": {
@@ -601,9 +601,9 @@
     "intent": "A sales lead and finance owner identify the billable unit and evaluate a fee that must satisfy seller margin and buyer payback.",
     "provenance": "The JSON records the four named offers, six official source URLs and the observation date. The separate EUR inputs are illustrative. No paid enrollment, customer savings or market-wide pricing is inferred.",
     "frames": {
-      "design/evidence/2026-11-28-pricing-ai-work/390.webp": "390 × 844, JavaScript disabled.",
-      "design/evidence/2026-11-28-pricing-ai-work/768.webp": "768 × 1024, reduced motion.",
-      "design/evidence/2026-11-28-pricing-ai-work/1440.webp": "1440 × 900, normal motion."
+      "design/evidence/2026-11-28-pricing-ai-work/390.webp": "390 Ã— 844, JavaScript disabled.",
+      "design/evidence/2026-11-28-pricing-ai-work/768.webp": "768 Ã— 1024, reduced motion.",
+      "design/evidence/2026-11-28-pricing-ai-work/1440.webp": "1440 Ã— 900, normal motion."
     },
     "browser_checks": [
       "All three Chromium viewports rendered the cost ledger without horizontal overflow.",
@@ -611,7 +611,7 @@
       "GET requests checked the published route shape, four-row JSON, HTML research index, sitemap and LLM index in the local production build."
     ],
     "independent_review": "Three-width visual review confirmed the ledger groups labels, formulas and results on a 390px screen. The reviewer recomputed both thresholds and identified the Intercom channel qualifier. Scope that observation to Intercom chat and email and describe the research subscription without assuming a cadence.",
-    "arithmetic": "An independent calculation reproduced €1,300 cost, €1,625 minimum fee, €1,500 ceiling, 80 delivery minutes and €31.25 in monthly capacity.",
+    "arithmetic": "An independent calculation reproduced â‚¬1,300 cost, â‚¬1,625 minimum fee, â‚¬1,500 ceiling, 80 delivery minutes and â‚¬31.25 in monthly capacity.",
     "verification": "The integrated local merge gate passed lint, 307 tests, type checking, static links, public-surface verification and the production Next build. The web guidelines check reported no mechanical violations.",
     "limits": "Browser evidence is from Chromium. Buyer demand and actual capacity savings remain unmeasured.",
     "rollback": "Revert the research article, registry entry, JSON and LLM index additions together."
@@ -667,5 +667,26 @@
       "author": "Codex (maker): PR-body verification record and the original entry.",
       "recorder": "opencode (GLM), 2026-11-29: independent route/capture verification and this recording, made during cross-harness review of PR 193."
     }
+  },
+  "partner_economics_bars": {
+    "verified": "2026-11-28",
+    "route": "/",
+    "surface": "protected: homepage (evolve)",
+    "source": "components/economics/PartnerBars.tsx",
+    "review": "Claude CLI, different provider: PASS with findings; seller-set/default rejection, duration-vs-rate up-to, and the design contract files are addressed in this commit.",
+    "checks": [
+      {
+        "name": "measurement",
+        "result": "Served HTML, tags stripped: 1251 -> 1279 words, 7 -> 35 svg elements, 179 -> 37 words per visual."
+      },
+      {
+        "name": "responsive",
+        "result": "Local build at 1440, 768 and 375; no horizontal overflow at any width. The table keeps its 820px minimum and scroll region."
+      },
+      {
+        "name": "honesty",
+        "result": "A commission track draws only for a verified single plain percentage. Flat, seller-set, platform-default, tiered and up-to rates stay hollow. Cookie windows past 120 days are capped and marked."
+      }
+    ]
   }
 }

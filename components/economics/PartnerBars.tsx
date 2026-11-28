@@ -23,7 +23,11 @@ const TRACK = 4;
 function plainPercent(text: string): number | null {
   const matches = [...text.matchAll(/(\d+(?:\.\d+)?)\s*%/g)];
   if (matches.length !== 1) return null;
-  if (/\bup to\b/i.test(text)) return null;
+  // "up to 30%" caps the rate; "up to 12 months" caps the duration and is fine.
+  if (/\bup to\s+\d+(?:\.\d+)?\s*%/i.test(text)) return null;
+  // A seller-set or platform-default rate is not this product's commission.
+  if (/seller[\s-]?set/i.test(text)) return null;
+  if (/\bdefault\b/i.test(text)) return null;
   if (/\d\s*[-–]\s*\d/.test(text)) return null;
   const value = Number.parseFloat(matches[0][1]);
   return Number.isFinite(value) ? value : null;

@@ -1,64 +1,87 @@
 import styles from "./PartnerBars.module.css";
 
 /**
- * Two tracks drawn from one partner row's own published terms:
- * the commission percentage, and the cookie window in days.
+ * One track per figure, drawn from the row's own published terms.
  *
- * Nothing here is inferred. If a program publishes a flat or seller-set
- * commission there is no percentage to draw, so the commission track stays
- * hollow; if it publishes no cookie window, that track stays hollow too. The
- * numbers themselves are already printed beside the bars, so the bars are
- * aria-hidden and add no claim.
+ * - commission: the first plain percentage in `commission`, capped at 100. A row
+ *   that publishes a flat, seller-set, tiered or "up to" rate has no single firm
+ *   percentage, so the track stays hollow. An unverified rate (`commissionVerifiedAt`
+ *   missing) also stays hollow: a bar makes a number look more settled than it is.
+ * - cookie: the published attribution window in days, capped at 120, with an end
+ *   tick when the cap is reached so a 365-day window does not look like 120.
+ *
+ * The figure itself is printed beside the bar, so the graphic is aria-hidden.
  */
 
 const COMMISSION_MAX = 100;
 const COOKIE_MAX = 120;
 
-const W = 132;
-const H = 26;
-const TRACK_H = 4;
+const W = 120;
+const H = 10;
+const TRACK = 4;
 
-function firstPercent(text: string): number | null {
-  const match = text.match(/(\d+(?:\.\d+)?)\s*%/);
-  if (!match) return null;
-  const value = Number.parseFloat(match[1]);
-  return Number.isFinite(value) ? Math.min(value, COMMISSION_MAX) : null;
+function plainPercent(text: string): number | null {
+  const matches = [...text.matchAll(/(\d+(?:\.\d+)?)\s*%/g)];
+  if (matches.length !== 1) return null;
+  if (/\bup to\b/i.test(text)) return null;
+  if (/\d\s*[-–]\s*\d/.test(text)) return null;
+  const value = Number.parseFloat(matches[0][1]);
+  return Number.isFinite(value) ? value : null;
 }
 
-function barWidth(value: number | null, max: number): number {
+function widthFor(value: number | null, max: number): number {
   if (value === null || value <= 0) return 0;
-  return Math.max(2, Math.round((Math.min(value, max) / max) * W));
+  return Math.max(3, Math.round((Math.min(value, max) / max) * W));
 }
 
 export function PartnerBars({
+  metric,
   commission,
   cookieDays,
+  verified = true,
 }: {
-  commission: string;
+  metric: "commission" | "cookie";
+  commission?: string;
   cookieDays?: number | null;
+  verified?: boolean;
 }) {
-  const commissionValue = firstPercent(commission);
-  const cookieValue = typeof cookieDays === "number" ? cookieDays : null;
-  const commissionW = barWidth(commissionValue, COMMISSION_MAX);
-  const cookieW = barWidth(cookieValue, COOKIE_MAX);
+  const isCommission = metric === "commission";
+  const raw = isCommission
+    ? verified
+      ? plainPercent(commission ?? "")
+      : null
+    : typeof cookieDays === "number"
+      ? cookieDays
+      : null;
+  const max = isCommission ? COMMISSION_MAX : COOKIE_MAX;
+  const width = widthFor(raw, max);
+  const capped = raw !== null && raw > max;
 
   return (
-    <span className={styles.bars} aria-hidden="true">
+    <span className={styles.wrap} aria-hidden="true">
+      <span className={styles.mono}>{isCommission ? "sale %" : "days"}</span>
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} focusable="false">
-        {/* commission of a sale, 0-100% */}
-        <rect x="0" y="4" width={W} height={TRACK_H} rx="2" className={styles.track} />
-        {commissionW > 0 ? (
-          <rect x="0" y="4" width={commissionW} height={TRACK_H} rx="2" className={styles.fill} />
+        <rect x="0" y={H / 2 - TRACK / 2} width={W} height={TRACK} rx="2" className={styles.track} />
+        {width > 0 ? (
+          <rect
+            x="0"
+            y={H / 2 - TRACK / 2}
+            width={width}
+            height={TRACK}
+            rx="2"
+            className={isCommission ? styles.fill : styles.fillSoft}
+          />
         ) : (
-          <rect x="0.5" y="4.5" width={W - 1} height={TRACK_H - 1} rx="2" className={styles.hollow} />
+          <rect
+            x="0.5"
+            y={H / 2 - TRACK / 2 + 0.5}
+            width={W - 1}
+            height={TRACK - 1}
+            rx="2"
+            className={styles.hollow}
+          />
         )}
-        {/* attribution window, 0-120 days */}
-        <rect x="0" y="16" width={W} height={TRACK_H} rx="2" className={styles.track} />
-        {cookieW > 0 ? (
-          <rect x="0" y="16" width={cookieW} height={TRACK_H} rx="2" className={styles.fillSoft} />
-        ) : (
-          <rect x="0.5" y="16.5" width={W - 1} height={TRACK_H - 1} rx="2" className={styles.hollow} />
-        )}
+        {capped ? <path d={`M${W - 1} ${H / 2 - 4}v8`} className={styles.cap} /> : null}
       </svg>
     </span>
   );

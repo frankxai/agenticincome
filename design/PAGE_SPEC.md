@@ -222,6 +222,12 @@ A sales lead and a finance owner use `/blog/pricing-ai-work` to identify the bil
 
 The route reuses the existing research article layout and type styles. Four offer descriptions cite five provider guides plus one database description, with USD amounts scoped to the named products. A separate EUR ledger shows the formula and result on each row. Datelines, source URLs and machine-readable units travel with the observations. The blog registry, sitemap and LLM index point to the edition. Both reading and export work without signing in.
 
+## MCP tool reference, 28 November 2026
+
+Surface: the tool reference on `/mcp` (`app/mcp/page.tsx`). Not a protected surface. Copy, hrefs, checkout, and prices stay as they are.
+
+A reader checking a tool on a phone has to read the Returns sentence, including the availability line that checkout is not live, without scrolling sideways. Below the `md` breakpoint (768px) each tool is one stacked row in the existing bordered panel: the tool name, Arguments, then Returns. From 768px up the three-column table stays. The stack starts at `md` rather than `sm` because at 640px the table fits the page but the Returns column shrinks to about 175px. Tool names and argument strings are identifiers. The `#tool-reference` heading clears the sticky nav.
+
 ## Product-first homepage · 2026-11-28
 
 The opening audience is a founder or operating lead deciding whether one AI
@@ -235,3 +241,5 @@ The homepage omits repo filenames, fake terminal activity, chapter marks and
 closed intake. The executable affiliate audit now has a home on /proof. The
 commercial and developer routes remain available. Review the visible example,
 negative contribution, keyboard controls, reflow and the edited brief handoff.
+
+Both calculator exits must carry the chosen fee and review time. Opening the full model or its JSON export must reproduce the values selected on the home page.

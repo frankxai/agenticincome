@@ -194,6 +194,10 @@ The opening poses a concrete decision at a €1,500 buyer ceiling. Each of the f
 
 The reading surface inherits the journal’s static typography and has no bespoke motion, character or commissioned asset. Screenshots from the local production build cover the new ledger at phone, tablet and desktop widths. On the phone the article and dataset work with JavaScript disabled.
 
+## MCP tool reference, 28 November 2026
+
+Same obsidian panel, border, and type. No new motion, image, or brand. Below 768px each tool reads as a stacked name, Arguments, and Returns list so the honesty sentence wraps inside the viewport. From 768px the existing three-column table is the frame. The list and the table are static, so reduced motion changes nothing. The heading anchor sits below the sticky nav.
+
 ## Product-first homepage · 2026-11-28
 
 Replace the opening film with one composition: an ivory editorial headline
@@ -203,3 +207,5 @@ A static starting case and downstream study remain available without scripting.
 Research and scoped implementation follow as two short editorial rows. No
 identity imagery is introduced. Constitution:
 e25fab4c5a0dac2ea8c7b91e9397972f5af4b454.
+
+Follow the calculator’s full-model link after changing both controls. Keep the chosen numbers visible in the desk and its export.

@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { feeControl, hoursControl, pilotBriefHref, pilotDecision } from '@/lib/pilot-decision'
+import { feeControl, hoursControl, pilotBriefHref, pilotDecision, pilotModelHref } from '@/lib/pilot-decision'
 import { pilot } from '@/lib/quote-review-case'
 
 const money = new Intl.NumberFormat('en-IE', {
@@ -63,7 +63,7 @@ export function HomePilotCalculator() {
       </div>
       <footer className="product-calculator-actions">
         <Link href={pilotBriefHref(fee, hours)} className="product-action">Open editable brief</Link>
-        <Link href="/workbench/quote-review">See the full model</Link>
+        <Link href={pilotModelHref(fee, hours)}>See the full model</Link>
       </footer>
     </section>
   )

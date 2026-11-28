@@ -52,8 +52,16 @@ export function pilotDecisionInput(price: number, hours: number): OfferBriefInpu
   }
 }
 
+function pilotFragment(price: number, hours: number) {
+  return '#quote-review/' + price + '/' + hours
+}
+
 export function pilotBriefHref(price: number, hours: number) {
-  return '/workbench/offer-brief#quote-review/' + price + '/' + hours
+  return '/workbench/offer-brief' + pilotFragment(price, hours)
+}
+
+export function pilotModelHref(price: number, hours: number) {
+  return '/workbench/quote-review' + pilotFragment(price, hours)
 }
 
 export function pilotScenarioHref(price: number, hours: number) {
@@ -68,10 +76,15 @@ export function parsePilotControl(raw: string, control: typeof feeControl): numb
     ? value : null
 }
 
-export function pilotInputFromFragment(fragment: string): OfferBriefInput | null {
+export function pilotControlsFromFragment(fragment: string) {
   const match = /^#quote-review\/([^/]+)\/([^/]+)$/.exec(fragment)
   if (!match) return null
   const price = parsePilotControl(match[1], feeControl)
   const hours = parsePilotControl(match[2], hoursControl)
-  return price === null || hours === null ? null : pilotDecisionInput(price, hours)
+  return price === null || hours === null ? null : { price, hours }
+}
+
+export function pilotInputFromFragment(fragment: string): OfferBriefInput | null {
+  const controls = pilotControlsFromFragment(fragment)
+  return controls ? pilotDecisionInput(controls.price, controls.hours) : null
 }

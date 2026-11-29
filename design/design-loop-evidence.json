@@ -667,5 +667,14 @@
       "author": "Codex (maker): PR-body verification record and the original entry.",
       "recorder": "opencode (GLM), 2026-11-29: independent route/capture verification and this recording, made during cross-harness review of PR 193."
     }
+  },
+  "founding_window": {
+    "date": "2026-11-29",
+    "route": "/founding",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline": "No /founding route existed. Nearest sibling: /offers/blueprint at origin/main 4553c11, a stack of card grids with the reservation at the foot of the page.",
+    "candidate": "Local production build. Type-check and lint pass. Screenshot set and width inspection are recorded in queen/reports/craft/agenticincome-founding-window-2026-11-29.md; any state that could not be rendered on this machine is named there rather than claimed.",
+    "provenance": "No generated imagery, illustration or commissioned asset. The only visual data is read from products/blueprint/MANIFEST.json (file names, byte sizes, SHA-256 digests, version) and products/catalog.json (price). The closing date comes from configuration and publishes nothing when unset.",
+    "verification": "Truth checks: unset date renders no date; a past date closes the page and removes the reservation; checkout gated renders the demand capture instead of a purchase button; the list failing closed shows no form. Mobile predicates checked: viewportFit cover, per-scheme theme colour justified by a dark-only surface, manifest icons resolve, no bare 100vh, tap and text-size baseline, no safe-area declarations, hover gated to pointer devices, no user-scalable=no, reduced-motion parity."
   }
 }

@@ -1,5 +1,5 @@
-import type { Metadata } from 'next'
-import { Geist, Geist_Mono, Bricolage_Grotesque } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Geist, Geist_Mono, Bricolage_Grotesque, Newsreader } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { DatadogRum } from '@/components/DatadogRum'
@@ -28,6 +28,29 @@ const bricolage = Bricolage_Grotesque({
   weight: ['600', '700', '800'],
   display: 'swap',
 })
+
+// The estate's premium signal: one editorial serif, used for a single accent
+// line rather than for body or UI. Only /founding asks for it so far.
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  variable: '--font-serif',
+  style: ['normal', 'italic'],
+  display: 'swap',
+})
+
+/**
+ * viewportFit: 'cover' is what makes every env(safe-area-inset-*) resolve to a
+ * real value instead of zero. One theme colour because this surface is
+ * dark-only (`:root { color-scheme: dark }`), so there is no second scheme to
+ * mismatch.
+ */
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+  themeColor: '#05060a',
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -97,7 +120,7 @@ const siteJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} ${newsreader.variable}`}>
       <body>
         <script
           type="application/ld+json"

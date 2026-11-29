@@ -7,12 +7,29 @@ import { CheckoutLink } from '@/components/CheckoutLink'
 import { EmailCapture } from '@/components/EmailCapture'
 import { PackInspector } from '@/components/PackInspector'
 import { PolarCheckoutButton } from '@/components/PolarCheckoutButton'
+import { BlueprintOffer } from '@/components/BlueprintOffer'
+import type { AccessState } from '@/components/BlueprintAccess'
 import { checkoutPath, checkoutUrl, getOffer, offers } from '@/lib/offers'
 import { PACK_MANIFESTS } from '@/lib/pack-manifests'
-import { isCheckoutLive } from '@/lib/polar'
+import { checkoutReadiness, isCheckoutLive } from '@/lib/polar'
 
 type OfferPageProps = {
   params: Promise<{ slug: string }>
+}
+
+/**
+ * The blueprint page renders its own composition from `BlueprintOffer`, so it
+ * needs the same server-side checkout truth that the generic template uses,
+ * expressed as the four states the access band can speak about.
+ */
+function accessStateFor(slug: string): AccessState {
+  const { state } = checkoutReadiness(slug)
+  if (state === 'live') return 'live'
+  if (state === 'checkout_unreleased') return 'unreleased'
+  if (state === 'checkout_gated' || state === 'free_product' || state === 'unknown_product') {
+    return 'gated'
+  }
+  return 'unconfigured'
 }
 
 export function generateStaticParams() {
@@ -45,6 +62,13 @@ export default async function OfferDetail({ params }: OfferPageProps) {
   const offer = getOffer(slug)
 
   if (!offer) notFound()
+
+  // The Blueprint sells a sealed seven-file package, so it gets a composition
+  // built around the manifest rather than the generic ladder template. Every
+  // other offer keeps the existing page.
+  if (offer.slug === 'blueprint') {
+    return <BlueprintOffer offer={offer} accessState={accessStateFor(offer.slug)} />
+  }
 
   const manifest = PACK_MANIFESTS[offer.slug]
   const liveCheckout = checkoutUrl(offer)

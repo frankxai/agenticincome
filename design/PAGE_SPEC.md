@@ -239,3 +239,65 @@ Build → reference desk → create a browser-local brief → inspect and copy a
 planning prompt. The prompt requests a node plan, approval boundary, recovery path
 and synthetic acceptance cases. The public reference contract and n8n documentation
 appear beside the artifact. Sales and delivery commitments remain with the reviewer.
+
+## Blueprint offer page, opencode, 29 November 2026
+
+Author: opencode (DeepSeek V4.1 Flash 1017). Branch `agent/designer/offer-page-uplevel`,
+base `origin/main` `4553c111218a5c5fdb48daba382374af809f8cb1`. Scope: `/offers` and the
+`blueprint` branch of `/offers/[slug]`, plus the root viewport, the global CSS baseline
+and a Playwright project. Checkout, prices, catalog status, env and the other seven
+offer pages are unchanged.
+
+### The commercial state this page is built around
+
+`POST /api/checkout` answers `503 checkout_unconfigured` for `blueprint` today. The
+catalog permits the sale; the Polar token, the product id, the success URL and the
+release switch are unset. The demand-capture waitlist is also closed: no KV pair is
+configured and `waitlist.ownerConfirmed` is false. So this page may sell nothing and
+may promise nothing about when it will. It is a product page with an honest access
+section, not a checkout.
+
+### Audience
+
+An independent builder or technical founder who has tested a few coding tools
+firsthand and wants a git-ready desk for turning that testing into dated comparisons
+and a self-serve offer. They read the file list before they read the pitch, and they
+will check a hash if one is printed.
+
+### Jobs, in order
+
+1. Name the product and its price in the first viewport, and state that checkout is
+   not connected, without dressing it up.
+2. Show the six deliverables as the product: filename, job, size, line count and
+   SHA-256 digest, with the verbatim opening lines of each on request.
+3. State the commercial boundary exactly: $67 USD one-time, Polar as merchant of
+   record, 30-day refund, personal commercial licence, no resale.
+4. Give something that works today (the free Starter Kit) before asking for an address.
+5. Ask for the demand signal — role, expected price, reason — only after the gift, and
+   only through the shared `lib/demand-capture` form. When the store cannot record an
+   address, say so and show no form.
+
+### Content authority
+
+Every number and every claim maps to `products/blueprint/MANIFEST.json` or
+`products/catalog.json`, both read at build time. File sizes, line counts, digests,
+price, currency, merchant of record, refund wording, licence wording and the companion
+repository are imported, never typed. `lib/pack-manifests.ts` supplies only the
+generated excerpt, badge and package totals. The "Good fit if / Skip this if" pair is
+the existing generated copy and is carried across unchanged.
+
+### Routes and anchors
+
+- `/offers` — the ladder, led by the one finished product.
+- `/offers/blueprint` — the new composition.
+- `/offers/blueprint#files` — the desk sheet.
+- `/offers/blueprint#request-access` — kept by name because `/api/checkout` GET
+  redirects here with that hash when no checkout URL resolves.
+- The other seven `/offers/[slug]` pages keep their existing composition.
+
+### States
+
+Checking, open, closed, error and confirmed for the access block; collapsed and
+expanded for each desk row. Every state is readable without JavaScript: the desk rows
+are native `details`, and the access block ships a `noscript` line pointing at the
+Starter Kit.

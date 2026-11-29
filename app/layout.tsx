@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Bricolage_Grotesque } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
@@ -62,6 +62,26 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+}
+
+/**
+ * Mobile-platform baseline. `viewportFit: 'cover'` is what makes every
+ * `env(safe-area-inset-*)` in globals.css resolve to a real value instead of 0;
+ * without it the safe-area padding is dead code. `maximumScale` stays above 1 so
+ * zoom remains an accessibility right, and the inputs are 16px so iOS never
+ * needs to zoom on focus anyway.
+ *
+ * The surface declares a single colour scheme (`color-scheme: dark` in
+ * globals.css), so `themeColor` is one value rather than a per-scheme array:
+ * the status bar and the page are the same colour in both OS appearances.
+ */
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+  themeColor: '#05060a',
+  colorScheme: 'dark',
 }
 
 const siteJsonLd = {

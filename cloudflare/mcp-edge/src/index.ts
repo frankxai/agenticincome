@@ -100,7 +100,7 @@ function errorResponse(
  *
  * Returns null when the body is over the cap.
  */
-async function readCappedBody(request: Request): Promise<Uint8Array | null> {
+async function readCappedBody(request: Request): Promise<Uint8Array<ArrayBuffer> | null> {
   const reader = request.body?.getReader()
   if (!reader) return new Uint8Array(0)
 
@@ -160,7 +160,7 @@ const mcpEdge = {
       return errorResponse(500, 'edge_misconfigured', 'ORIGIN must be an https URL.', requestId)
     }
 
-    let body: Uint8Array | undefined
+    let body: Uint8Array<ArrayBuffer> | undefined
     if (method === 'POST') {
       const declared = Number(request.headers.get('content-length') ?? '')
       if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {

@@ -118,6 +118,12 @@ export default function BuildPage() {
             >
               Inspect the open reference contract
             </a>
+            <Link
+              href="/build/request-to-quote#n8n-workflow-prompt"
+              className="mt-3 block text-sm font-semibold text-accent underline underline-offset-4"
+            >
+              Customize the n8n workflow planning prompt
+            </Link>
           </div>
           <dl className="grid gap-3">
             {outcomePack.map(([term, description]) => (

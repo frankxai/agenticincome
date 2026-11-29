@@ -231,3 +231,11 @@ A reader checking a tool on a phone has to read the Returns sentence, including 
 ## AI app builder cost calculator · 29 November 2026
 
 The founder compares one accepted application across five builders using the same currency, acceptance criteria, hosting window and hourly rate. Show separate allocations for prepaid credits, other charges, hosting and hands-on time. Empty receipts have no price or recommendation. The downloadable five-receipt record and existing offer brief are the handoff. This is a founder worksheet with user-entered data.
+
+
+## Request-to-Quote n8n planning prompt
+
+Build → reference desk → create a browser-local brief → inspect and copy a versioned
+planning prompt. The prompt requests a node plan, approval boundary, recovery path
+and synthetic acceptance cases. The public reference contract and n8n documentation
+appear beside the artifact. Sales and delivery commitments remain with the reviewer.

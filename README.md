@@ -9,7 +9,7 @@
 **[agenticincome.ai](https://agenticincome.ai)** · the hub of the trinity:
 [**EARN**](https://agenticincome.ai) → [**AUTOMATE**](https://agenticpassiveincome.com) → [**COMPOUND**](https://disruptivepassiveincome.com)
 
-[![CI](https://github.com/frankxai/agenticincome/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/frankxai/agenticincome/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/frankxai/agenticincome/ci.yml?branch=main&label=CI)](.github/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![MCP: 17 tools](https://img.shields.io/badge/MCP-17_tools-2f6f6b)](https://www.agenticincome.ai/mcp)
 [![Live](https://img.shields.io/badge/live-agenticincome.ai-black)](https://agenticincome.ai)

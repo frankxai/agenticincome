@@ -85,6 +85,42 @@ test('caps the request body at 256 KB', async () => {
   }
 })
 
+test('stops reading a chunked body the moment it passes the cap', async () => {
+  const origin = mockOrigin(() => new Response('nope'))
+  try {
+    let cancelled = false
+    let pulled = 0
+    const chunk = new Uint8Array(64 * 1024)
+    const stream = new ReadableStream({
+      pull(controller) {
+        pulled += 1
+        if (pulled > 8) return controller.close()
+        controller.enqueue(chunk)
+        return undefined
+      },
+      cancel() {
+        cancelled = true
+      },
+    })
+
+    const request = new Request(EDGE, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: stream,
+      duplex: 'half',
+    })
+
+    const res = await worker.fetch(request, ENV)
+    assert.equal(res.status, 413)
+    assert.equal((await res.json()).error, 'payload_too_large')
+    assert.equal(cancelled, true, 'the reader must be cancelled, not drained')
+    assert.ok(pulled < 8, `expected the cap to stop the stream early, pulled ${pulled} chunks`)
+    assert.equal(origin.calls.length, 0)
+  } finally {
+    origin.restore()
+  }
+})
+
 test('proxies /api/mcp to the origin and preserves the SSE response', async () => {
   const origin = mockOrigin(
     () =>

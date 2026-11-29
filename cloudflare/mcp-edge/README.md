@@ -112,34 +112,48 @@ depends on this Worker.
 ### Step 3 - putting `mcp-edge.agenticincome.ai` on it
 
 `agenticincome.ai` is currently delegated to Vercel DNS
-(`ns1.vercel-dns.com`, `ns2.vercel-dns.com`). Two honest options, in order of
-risk:
+(`ns1.vercel-dns.com`, `ns2.vercel-dns.com`). Three options, in order of risk:
 
 1. **Do nothing.** Use the `workers.dev` hostname. Zero DNS risk, and the edge
    still absorbs abuse. This is the recommended state until there is a reason
    to publish a second hostname.
-2. **Attach a Worker custom domain.** Cloudflare only issues the certificate for
-   `mcp-edge.agenticincome.ai` when the zone is active in Cloudflare. That means
-   moving the nameservers for `agenticincome.ai` from Vercel to Cloudflare - a
-   **separate, human-gated DNS decision** that changes who answers for the apex.
-   Do not do this as part of a code change.
+2. **Worker custom domain (what `wrangler.toml` is set up for).** Cloudflare
+   issues the certificate and provisions the DNS record itself, but only when the
+   zone is active in Cloudflare. That means moving the nameservers for
+   `agenticincome.ai` from Vercel to Cloudflare - a **separate, human-gated DNS
+   decision** that changes who answers for the apex. Do not do this as part of a
+   code change.
 
-   If and when the zone is on Cloudflare, uncomment `[[routes]]` in
-   `wrangler.toml`, redeploy, and confirm the record Cloudflare creates:
+   Once the zone is on Cloudflare, uncomment the route block in `wrangler.toml`:
+
+   ```toml
+   [[routes]]
+   pattern = "mcp-edge.agenticincome.ai"
+   custom_domain = true
+   ```
+
+   The pattern is a hostname with **no path**, and `custom_domain = true` is what
+   makes Cloudflare create the record. Deploy, then confirm Cloudflare added:
 
    ```text
-   Type    Name        Target                              Proxy
+   Type    Name        Target                        Proxy
    CNAME   mcp-edge    agentic-income-mcp-edge.<acct>.workers.dev   Proxied (orange cloud)
    ```
 
    The apex (`agenticincome.ai`) and `www` must keep resolving to Vercel. A
    half-migrated zone - nameservers at Cloudflare, apex record broken - takes the
    whole site down for a feature that is optional.
+3. **Regular route with a hand-made record.** If you use `pattern =
+   "mcp-edge.agenticincome.ai/*"` with `zone_name` instead, Cloudflare does *not*
+   create DNS. You must add the proxied CNAME above by hand first, and the route
+   only matches once it exists. This is the variant to pick when the record is
+   managed elsewhere; it is more work for the same result, so prefer option 2.
 
-3. **CNAME only, zone still on Vercel.** This does *not* work: Vercel's DNS would
-   hand out a certificate for a hostname it does not serve, and the
-   `workers.dev` certificate does not cover `mcp-edge.agenticincome.ai`. It is
-   listed here so nobody re-derives the same dead end.
+A CNAME to the `workers.dev` hostname while the zone is still on Vercel does
+**not** work: Vercel would hand out a certificate for a hostname it does not
+serve, and the `workers.dev` certificate does not cover
+`mcp-edge.agenticincome.ai`. It is listed here so nobody re-derives the same dead
+end.
 
 ## WAF and rate limiting
 

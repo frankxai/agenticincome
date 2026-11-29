@@ -17,8 +17,10 @@ ORIGIN = "https://www.agenticincome.ai"
 # QUOTA_PER_MINUTE = "120"
 
 # Route for the edge hostname. The agenticincome.ai zone is still delegated to
-# Vercel DNS, so attaching this route requires the zone to move to Cloudflare
-# first. That is a separate, human-gated DNS decision - see README.md.
+# Vercel DNS, so `custom_domain = true` only works after the zone moves to
+# Cloudflare. That is a separate, human-gated DNS decision - see README.md.
+# A regular route (pattern with /*  + zone_name) needs a proxied DNS record to
+# exist first and does not create one.
 # [[routes]]
-# pattern = "mcp-edge.agenticincome.ai/*"
-# zone_name = "agenticincome.ai"
+# pattern = "mcp-edge.agenticincome.ai"
+# custom_domain = true

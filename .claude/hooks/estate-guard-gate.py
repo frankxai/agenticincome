@@ -29,16 +29,19 @@ like a literal one) AND the command does not itself assign TMPDIR anywhere
 exactly as $TMPDIR/... or "$TMPDIR/..." (single quotes, a backslash, $'...',
 $"..." or quotes inside the name pass a literal path, so they ask; the unquoted
 form also asks when the hook's TMPDIR contains whitespace or glob characters,
-since bash would split or glob the expansion). A command that
-names the delete tool any other way than the bare unquoted word `rm` (/bin/rm,
-./rm, "rm", \\rm, X=rm, a quoted bash -c script) or uses find -delete/-exec/-ok
-gets no exception. Each simple command is split on unquoted `;`, `&&`, `||`,
-`|`, newlines and subshell parentheses, then tokenized with redirections
-separated from words (the same operator boundaries `shlex` punctuation_chars
-would expose; quotes stay intact so a quoted path is still a literal). A
-redirection glued to rm (`rm</dev/null`, `rm>file`, `rm>>file`, `rm<<<word`)
-or an fd redirection (`rm 2>file`) is still that rm, and the redirect target
-is not a delete operand. The scratch exception applies only when EVERY rm
+since bash would split or glob the expansion, and when the command assigns IFS,
+whose characters are the delimiters bash splits on, so `IFS=/; rm -rf
+$TMPDIR/project` passes an empty word and the relative path `tmp/project`). A
+command that names the delete tool any other way than the bare unquoted word
+`rm` (/bin/rm, ./rm, "rm", \\rm, X=rm, a quoted bash -c script) or uses find
+-delete/-exec/-ok gets no exception. Each simple command is split on unquoted
+`;`, `&&`, `||`, `|`, newlines and subshell parentheses, then tokenized with
+redirections separated from words (the same operator boundaries `shlex`
+punctuation_chars would expose; quotes stay intact so a quoted path is still a
+literal). A redirection glued to rm (`rm</dev/null`, `rm>file`, `rm>>file`,
+`rm<<<word`) or an fd redirection (`rm 2>file`) is still that rm, and the
+redirect target is not a delete operand. The scratch exception applies only
+when EVERY rm
 invocation's operands are scratch paths. A here-document (`rm<<EOF`), an
 `&`/`|` redirect (`&>`, `>&`, `<&`, `>|`), a process substitution, or any
 other redirection that does not separate cleanly fails closed (ask). An rm's
@@ -48,10 +51,12 @@ arguments end only at an unquoted separator. A command that also runs
 The root/home DENY runs first and is unchanged; every other ASK rule still fires
 even when the command also contains a scratch rm. Leading VAR=value prefixes
 and sudo/doas/env/command/exec/nohup/nice/time wrappers (with their options)
-are looked through; xargs, find -exec, bash -c, aliases and functions are not
-(a bare `rm` after xargs is vetted like any other and has no scratch target).
-Agents: delete scratch with an
-absolute /tmp path. This is an accident gate, not an adversarial sandbox.
+are looked through; xargs, find -exec, bash -c, aliases and functions are not.
+An xargs invocation that names a recursive delete is an ASK in its own right
+and removes the scratch exception: xargs runs that command with the operands
+written here plus more read from its input, so the delete set is larger than
+the words this hook can vet. Agents: delete scratch with an absolute /tmp path.
+This is an accident gate, not an adversarial sandbox.
 
 Anything else passes untouched. Malformed input passes (fail-open): this is a
 deny-list gate, not an allow-list, and a hook that blocks every Bash call on a
@@ -93,6 +98,10 @@ ASK = [
     (r"git\s+clean\s+-[a-zA-Z]*f", "deleting untracked files"),
     (r"git\s+branch\s+-D\b|git\s+push\b[^|;&]*--delete\b", "deleting a branch"),
     (CMD + r"rm\s+-[a-zA-Z]*r", "recursive delete"),
+    # xargs appends the words it reads from its input to the command it runs, so
+    # a recursive delete reached through it deletes more than the operands
+    # written here. The scratch exception cannot cover that (see rm_only_scratch).
+    (r"\bxargs\b[^|;&]*\brm\s+-[a-zA-Z]*r", "recursive delete"),
     (r"\b(?:npx|pnpm\s+dlx|bunx)\s+(?:-y\s+)?[^\s]+@latest\b|\b(?:npx|bunx)\s+-y\s+[^\s@]+(?:\s|$)|\buvx\s+[^\s@]+(?:\s|$)|\bpipx\s+run\b", "executing an unpinned remote package"),
     (r"\bvercel\b[^|;&]*(?:--prod\b|\bpromote\b|\brollback\b|\benv\s+(?:rm|add)\b)", "production deploy or environment change"),
     (r"\bsupabase\s+(?:db\s+push|db\s+reset|migration\s+up)\b", "database migration against a project"),
@@ -181,6 +190,13 @@ LINKERS = re.compile(r"(?:^|[^\w-])(?:ln|mount|bindfs)\s", re.I)
 # as a reassignment: inline prefix (TMPDIR=x rm), export/declare/typeset/local/
 # readonly/env/set TMPDIR=x, TMPDIR+=x, unset TMPDIR, read TMPDIR, for TMPDIR in.
 TMPDIR_WRITE = re.compile(r"(?<![$\w{])TMPDIR(?!\w)")
+# A command that assigns IFS changes what an unquoted expansion splits on: bash
+# treats every character of $IFS as a delimiter, so with IFS=/ the target
+# $TMPDIR/project becomes an empty word plus the relative `tmp/project`. Any IFS
+# assignment or unset/read/export context counts as a write (fail closed).
+IFS_WRITE = re.compile(
+    r"(?<![\w${}/.'\"-])IFS\s*\+?=|\b(?:unset|read|export|declare|local|readonly|typeset)\b[^;&|\n]*\bIFS\b"
+)
 # Characters in the hook's TMPDIR that make an UNQUOTED $TMPDIR expansion split
 # into several words (default IFS) or glob-expand into other paths.
 UNSAFE_UNQUOTED_TMPDIR = re.compile(r"[\s*?\[]")
@@ -228,7 +244,9 @@ def _env_scratch_root() -> str | None:
     return None
 
 
-def is_scratch_target(target: str, tmpdir_reassigned: bool = False, raw: str | None = None) -> bool:
+def is_scratch_target(
+    target: str, tmpdir_reassigned: bool = False, raw: str | None = None, ifs_modified: bool = False
+) -> bool:
     """target is the word after quote removal; raw is the word as typed (default: target)."""
     if raw is None:
         raw = target
@@ -273,6 +291,13 @@ def is_scratch_target(target: str, tmpdir_reassigned: bool = False, raw: str | N
     # `b/cache`. Grant the exception for an unquoted expansion only when the
     # hook's TMPDIR has no whitespace or glob characters (fail closed).
     if raw == target and UNSAFE_UNQUOTED_TMPDIR.search(os.environ.get("TMPDIR", "")):
+        return False
+    # A command that assigns IFS sets its own delimiters, so the default
+    # whitespace-and-glob assumption above does not hold. `IFS=/; rm -rf
+    # $TMPDIR/project` passes an empty word and the relative `tmp/project`.
+    # Only the double-quoted form, which no splitting reaches, keeps the
+    # exception.
+    if raw == target and ifs_modified:
         return False
     env_root = _env_scratch_root()
     if env_root is None:
@@ -582,6 +607,28 @@ def _normalized_command(cmd: str) -> str | None:
     return ";".join(cleaned)
 
 
+def _xargs_driven_delete(normalized: str) -> bool:
+    """True if a simple command runs xargs on a delete tool.
+
+    xargs appends the words it reads from its input to the command it runs, so
+    the operands written in the command are only INITIAL-ARGS: the delete set is
+    larger than anything this hook can vet. `printf '%s\\n' ./project | xargs rm
+    -rf /tmp/scratch` deletes ./project although every written operand is
+    scratch. Any such invocation removes the exception (fail closed).
+    """
+    for segment in normalized.split(";"):
+        words = _words(_strip_wrappers(segment).strip())
+        if not words:
+            continue
+        command = words[0][1]
+        if command.rsplit("/", 1)[-1].lower() != "xargs":
+            continue
+        names = [piece.lower() for _raw, value in words for piece in WORD_PIECE.split(value)]
+        if "rm" in names or any(action in names for action in FIND_ACTIONS):
+            return True
+    return False
+
+
 def rm_only_scratch(cmd: str) -> bool:
     """True only if every rm invocation in cmd deletes nothing but scratch targets."""
     if "`" in cmd or "$(" in cmd or LINKERS.search(cmd) or AMP_PIPE_REDIRECT.search(cmd):
@@ -590,9 +637,10 @@ def rm_only_scratch(cmd: str) -> bool:
     if normalized is None:
         return False
     all_words = _words(cmd)
-    if all_words is None or _unvetted_delete(all_words):
+    if all_words is None or _unvetted_delete(all_words) or _xargs_driven_delete(normalized):
         return False
     tmpdir_reassigned = bool(TMPDIR_WRITE.search(cmd))
+    ifs_modified = bool(IFS_WRITE.search(cmd))
     found = False
     for m in RM_AT.finditer(normalized):
         found = True
@@ -610,7 +658,9 @@ def rm_only_scratch(cmd: str) -> bool:
                 continue
             else:
                 targets.append((tok_raw, tok))
-        if not targets or not all(is_scratch_target(t, tmpdir_reassigned, r) for r, t in targets):
+        if not targets or not all(
+            is_scratch_target(t, tmpdir_reassigned, r, ifs_modified) for r, t in targets
+        ):
             return False
     return found
 

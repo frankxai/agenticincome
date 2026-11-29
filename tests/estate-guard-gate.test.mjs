@@ -162,6 +162,72 @@ test('unquoted TMPDIR expansion is still scratch when TMPDIR has no whitespace o
   assert.equal(decide(`${RM}\${TMPDIR}/cache`, { TMPDIR: '/tmp/estate-guard' }), 'allow');
 });
 
+// Thread 4: xargs runs its command with the operands written here plus every
+// word it reads from its input (INITIAL-ARGS and more). The words this hook can
+// vet are therefore not the whole delete set, so an xargs-driven delete gets no
+// scratch exception even when every written operand is scratch.
+const XARGS_FED = [
+  `${RM}/tmp/scratch; printf '%s\\n' ./project | xargs ${RD} -rf /tmp/scratch`,
+  `printf '%s\\n' ./project | xargs ${RD} -rf /tmp/scratch`,
+  `echo ./project | xargs ${RD} -rf /tmp/scratch`,
+  `${RM}/tmp/scratch; ls | xargs -n 1 ${RD} -rf /tmp/scratch`,
+  `${RM}/tmp/scratch; ls | /usr/bin/xargs ${RD} -rf /tmp/scratch`,
+  `${RM}/tmp/scratch; ls | "xargs" ${RD} -rf /tmp/scratch`,
+  `${RM}/tmp/scratch; ls | env xargs ${RD} -rf /tmp/scratch`,
+  `${RM}/tmp/scratch; ls | xargs -I{} ${RD} -rf /tmp/{}`,
+];
+
+for (const command of XARGS_FED) {
+  test(`xargs-fed delete is not covered by the scratch exception: ${command.replaceAll(RM, '<rd> ').replaceAll(RD, '<rm>')}`, () => {
+    assert.ok(['ask', 'deny'].includes(decide(command)), 'expected ask or deny');
+  });
+}
+
+test('xargs that runs no delete tool keeps the scratch exception', () => {
+  assert.equal(decide(`${RM}/tmp/scratch; printf '%s\\n' x | xargs echo`), 'allow');
+});
+
+// Thread 5: bash splits an unquoted expansion on every character of $IFS, not
+// just whitespace. A command that assigns IFS can therefore turn
+// `$TMPDIR/project` into an empty word plus the relative `tmp/project`, which
+// deletes a directory beneath the working directory. Refuse the exception for
+// an unquoted expansion when the command modifies IFS; double quotes stop
+// splitting, so that form stays scratch.
+const IFS_MUTATIONS = [
+  'IFS=/; ',
+  'IFS=/ ',
+  'IFS=:; ',
+  'IFS=$IFS/; ',
+  'IFS+=/; ',
+  'export IFS=/; ',
+  'declare IFS=/; ',
+  'unset IFS; ',
+  'env IFS=/ true; ',
+];
+
+for (const prefix of IFS_MUTATIONS) {
+  test(`unquoted TMPDIR expansion asks when the command modifies IFS: ${prefix}`, () => {
+    assert.ok(['ask', 'deny'].includes(decide(`${prefix}${RM}$TMPDIR/project`, { TMPDIR: '/tmp' })), 'expected ask or deny');
+    assert.ok(
+      ['ask', 'deny'].includes(decide(`${prefix}${RM}\${TMPDIR}/project`, { TMPDIR: '/tmp' })),
+      'expected ask or deny',
+    );
+  });
+}
+
+test('double-quoted TMPDIR expansion is still scratch when the command modifies IFS', () => {
+  assert.equal(decide(`IFS=/; ${RM}"$TMPDIR/project"`, { TMPDIR: '/tmp' }), 'allow');
+  assert.equal(decide(`IFS=/; ${RM}"\${TMPDIR}/project"`, { TMPDIR: '/tmp' }), 'allow');
+});
+
+test('an IFS change does not affect literal scratch targets or an untouched IFS', () => {
+  assert.equal(decide(`IFS=/; ${RM}/tmp/estate-guard-test`), 'allow');
+  assert.equal(decide(`${RM}$TMPDIR/project`, { TMPDIR: '/tmp' }), 'allow');
+  assert.equal(decide(`echo done; ${RM}\${TMPDIR}/project`, { TMPDIR: '/tmp' }), 'allow');
+  // Quoted text is not an assignment: `echo "IFS=/"` leaves the shell's IFS alone.
+  assert.equal(decide(`${RM}$TMPDIR/project; echo "IFS=/"`, { TMPDIR: '/tmp' }), 'allow');
+});
+
 // Redirections are not whitespace, but bash still starts an rm at `rm<` / `rm>` /
 // `rm 2>` / `rm<<`. The scratch exception applies only when every rm's operands
 // are scratch paths. A here-document does not separate cleanly, so it asks.

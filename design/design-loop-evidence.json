@@ -25,7 +25,6 @@
     "acceptance": "Check availability before collecting an address. On closure offer the existing /delivery/starter-kit route.",
     "test": "tests/intake-availability.test.mjs"
   },
-
   "offer_evidence_brief": {
     "date": "2026-11-19",
     "route": "/workbench/offer-brief",
@@ -611,9 +610,16 @@
   "mcp_tool_reference": {
     "date": "2026-11-28",
     "route": "/mcp",
-    "scope": ["app/mcp/page.tsx"],
+    "scope": [
+      "app/mcp/page.tsx"
+    ],
     "constitution_revision": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
-    "sources": ["design/PAGE_SPEC.md", "design/SCENE_BRIEF.md", "DESIGN.md", "TASTE.md"],
+    "sources": [
+      "design/PAGE_SPEC.md",
+      "design/SCENE_BRIEF.md",
+      "DESIGN.md",
+      "TASTE.md"
+    ],
     "decision": "Below 768px each tool is a stacked row (name, Arguments, Returns) in the existing panel. From 768px the three-column table stays. The break is md, not sm, because at 640px the table fits but the Returns column is about 175px wide.",
     "baseline": "At 375px the table laid out at 559px inside a 341px scroller. The Returns sentence for list_products started at x=421, off-screen. Document scrollWidth equalled clientWidth because the outer panel clips the overflow.",
     "browser_checks": [
@@ -624,5 +630,41 @@
     ],
     "verification": "pnpm run merge:gate passed on the layout commit: eslint, 307 tests, type-check, static links, public-surface verification and the production build. /mcp stayed a static route. No new client JavaScript, images, fonts or motion.",
     "limits": "Chromium only. The dev overlay badge is not part of the production page."
+  },
+  "copilot_dock": {
+    "author": "OpenCode (GLM-5.3)",
+    "created_at": "2026-11-30",
+    "source_revision": "c314042-family, see PR 191",
+    "route": "site-wide floating dock + /api/copilot",
+    "decision": "One floating question dock on every page: launcher bottom-right above safe-area, native dialog panel, glass over surface-2, 16px input, GSAP state-only motion (panel open, reply arrival) with reduced-motion instant paths. Fail-closed route: 503 without operator env, 429 rate limit per IP, upstream errors never echoed.",
+    "references": [
+      "DESIGN.md",
+      "TASTE.md",
+      "MOTION.md",
+      "https://github.com/frankxai/agenticincome/pull/191"
+    ],
+    "coverage": [
+      "Phone-first at 360px, safe-area insets",
+      "Hover affordances only inside (hover:hover) and (pointer:fine)",
+      "aria-live output announces replies, failures, thinking",
+      "Bounded 12-turn outgoing history; unconfigured placeholder never resent"
+    ],
+    "checks": [
+      {
+        "name": "route-and-unit",
+        "status": "pass",
+        "evidence": "node --test tests/copilot-route.test.mjs 8 pass 0 fail (fail-closed, malformed bodies, real REST choices shape mapping, binding-shape fallback, upstream-leak guard, null-root 400, rate-limit 429 on 11th request, GET 405). pnpm type-check, links:check:static, lint and build all exit 0 in the PR worktree."
+      },
+      {
+        "name": "visual",
+        "status": "pending",
+        "evidence": "Screenshot pass at 375/768/1440 with reduced-motion comparison has NOT run; machine gate held browser work. Required before draft-to-ready."
+      },
+      {
+        "name": "independent-review",
+        "status": "pending",
+        "evidence": "Codex review rounds 1 and 2 answered at the exact heads; re-review at the current head pending."
+      }
+    ]
   }
 }

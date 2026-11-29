@@ -58,11 +58,20 @@ test('copilot route maps a good request to the reply payload', async () => {
   const originalFetch = globalThis.fetch
   let calledUrl = ''
   let calledBody = null
+  // Shape measured live 2026-11-29 against the account:
+  // { success, result: { choices: [{ message: { content } }], ... } }
   globalThis.fetch = async (url, init) => {
     calledUrl = String(url)
     calledBody = JSON.parse(init.body)
     return new Response(
-      JSON.stringify({ success: true, result: { response: 'A direct, honest answer.' } }),
+      JSON.stringify({
+        success: true,
+        result: {
+          id: 'x',
+          object: 'chat.completion',
+          choices: [{ message: { role: 'assistant', content: 'A direct, honest answer.' }, finish_reason: 'stop' }],
+        },
+      }),
       { status: 200, headers: { 'content-type': 'application/json' } },
     )
   }
@@ -74,7 +83,7 @@ test('copilot route maps a good request to the reply payload', async () => {
           { role: 'assistant', content: 'Earlier turn.' },
           { role: 'user', content: 'And /start?' },
         ],
-      })
+      }, '198.51.100.2')
       assert.equal(response.status, 200)
       const body = await response.json()
       assert.equal(body.reply, 'A direct, honest answer.')
@@ -82,6 +91,23 @@ test('copilot route maps a good request to the reply payload', async () => {
       assert.equal(calledBody.messages[0].role, 'system')
       assert.equal(calledBody.messages.length, 4)
       assert.equal(calledBody.max_tokens, 700)
+    })
+  } finally {
+    globalThis.fetch = originalFetch
+  }
+})
+
+test('the legacy result.response shape still maps (AI-binding fallback)', async () => {
+  const originalFetch = globalThis.fetch
+  globalThis.fetch = async () => new Response(
+    JSON.stringify({ success: true, result: { response: 'Binding-shaped answer.' } }),
+    { status: 200, headers: { 'content-type': 'application/json' } },
+  )
+  try {
+    await withEnv('synthetic-token', 'synthetic-account', async () => {
+      const response = await post({ messages: [{ role: 'user', content: 'hello' }] }, '198.51.100.7')
+      assert.equal(response.status, 200)
+      assert.equal((await response.json()).reply, 'Binding-shaped answer.')
     })
   } finally {
     globalThis.fetch = originalFetch
@@ -117,17 +143,28 @@ test('rejects a JSON null root with 400, not a 500', async () => {
 })
 
 test('admission control: the eleventh request inside the window is refused', async () => {
-  await withEnv('synthetic-token', 'synthetic-account', async () => {
-    const good = { messages: [{ role: 'user', content: 'hello' }] }
-    const ip = '198.51.100.5'
-    for (let i = 0; i < 10; i++) {
-      const response = await post(good, ip)
-      assert.ok([200, 502, 503].includes(response.status), `request ${i} admitted`)
-    }
-    const eleventh = await post(good, ip)
-    assert.equal(eleventh.status, 429)
-    assert.equal((await eleventh.json()).error, 'rate_limited')
-  })
+  // Fetch is stubbed for the whole test: the ten admitted requests must never
+  // leave the process (codex round 2).
+  const originalFetch = globalThis.fetch
+  globalThis.fetch = async () => new Response(
+    JSON.stringify({ success: true, result: { choices: [{ message: { content: 'ok' } }] } }),
+    { status: 200, headers: { 'content-type': 'application/json' } },
+  )
+  try {
+    await withEnv('synthetic-token', 'synthetic-account', async () => {
+      const good = { messages: [{ role: 'user', content: 'hello' }] }
+      const ip = '198.51.100.5'
+      for (let i = 0; i < 10; i++) {
+        const response = await post(good, ip)
+        assert.ok([200, 502, 503].includes(response.status), `request ${i} admitted`)
+      }
+      const eleventh = await post(good, ip)
+      assert.equal(eleventh.status, 429)
+      assert.equal((await eleventh.json()).error, 'rate_limited')
+    })
+  } finally {
+    globalThis.fetch = originalFetch
+  }
 })
 
 test('GET states post-only', async () => {

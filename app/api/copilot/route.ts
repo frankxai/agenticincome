@@ -142,12 +142,21 @@ export async function POST(request: Request): Promise<Response> {
 
   let reply: string | null = null
   try {
+    // The REST shape, measured live 2026-11-29 against this account:
+    // result.choices[0].message.content (GLM-4.7-flash also carries
+    // reasoning/reasoning_content beside it). The AI-binding shape
+    // (result.response) is kept as a fallback so the parser survives either.
     const parsed = (await upstream.json()) as {
       success?: boolean
-      result?: { response?: unknown }
+      result?: { response?: unknown; choices?: Array<{ message?: { content?: unknown } }> }
     }
-    if (parsed?.success && typeof parsed.result?.response === 'string') {
-      reply = parsed.result.response
+    if (parsed?.success) {
+      const choiceContent = parsed.result?.choices?.[0]?.message?.content
+      if (typeof choiceContent === 'string' && choiceContent.length > 0) {
+        reply = choiceContent
+      } else if (typeof parsed.result?.response === 'string') {
+        reply = parsed.result.response
+      }
     }
   } catch {
     reply = null

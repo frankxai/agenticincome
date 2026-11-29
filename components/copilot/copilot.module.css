@@ -62,6 +62,9 @@
   z-index: 60;
   width: min(22.5rem, calc(100vw - 2.5rem));
   max-height: min(28rem, calc(100dvh - 8rem));
+  /* Native dialogs keep the UA's inset-inline-start: 0, which pins the panel
+     to the left edge; only the right edge is wanted (codex round 2). */
+  left: auto;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -76,6 +79,13 @@
   color: var(--color-ink);
   opacity: 0;
   visibility: hidden;
+}
+
+/* A class-level display beats the dialog UA's closed-state display:none, so
+   the closed state is restated (codex round 2: the panel stayed interactive
+   after close). */
+.panel:not([open]) {
+  display: none;
 }
 
 .introTitle {

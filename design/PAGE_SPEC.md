@@ -239,3 +239,20 @@ Build → reference desk → create a browser-local brief → inspect and copy a
 planning prompt. The prompt requests a node plan, approval boundary, recovery path
 and synthetic acceptance cases. The public reference contract and n8n documentation
 appear beside the artifact. Sales and delivery commitments remain with the reviewer.
+
+## Offer pages, the eight-part skeleton, 29 November 2026
+
+Surface: `/offers`, the seven offer pages under `/offers/[slug]`, and `/delivery/starter-kit`. Prices, catalog status, checkout wiring and the Polar release gate stay exactly as they are. No page gains a purchase affordance it did not already have.
+
+The buyer is an independent builder who has tested tools on their own projects and has nothing to show for it. The first fifty words of every page are their day, not the product: the comparison written from memory, the commission rate checked months ago, the ladder rebuilt each time they ship. The product name arrives after that, in a single line with its price and its measured file figures.
+
+The page is a desk sheet, not a marketing page. Eight parts in a fixed order: situation, the one action, deliverables, proof, boundaries, economics, refund and support, cross-sell. The action is derived from the catalog at render time, so a gated product asks for access in its own honest words and a live one shows the buy control. Nothing is typed per page.
+
+Every deliverable row is either read from a file on disk through the generated manifest, with its measured size and line count, or labelled in the row itself as named in a specification and not yet packaged. A page may not list a file the buyer would not receive.
+
+On a 375px screen the first viewport holds one message and one action: the state line, the headline, the situation, the product line, and the button. The manifest panel follows below it. Section headings are sentence case in the existing display face; the uppercase kicker is not used on these pages. One accent colour, one type scale, one grid, extending the tokens already in `app/globals.css`.
+
+The starter kit delivery page is a tool rather than a page of instructions: five stages with fields, a progress bar, a summary that can be copied, and an honest storage state when the browser refuses to save. It reads the same five stages as the Markdown file.
+
+Motion explains state only. The progress bar transitions under `prefers-reduced-motion: no-preference`; row hover is gated behind a fine pointer; nothing on the page animates on scroll.
+

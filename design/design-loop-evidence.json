@@ -34,7 +34,6 @@
     "acceptance": "Check availability before collecting an address. On closure offer the existing /delivery/starter-kit route.",
     "test": "tests/intake-availability.test.mjs"
   },
-
   "offer_evidence_brief": {
     "date": "2026-11-19",
     "route": "/workbench/offer-brief",
@@ -620,9 +619,16 @@
   "mcp_tool_reference": {
     "date": "2026-11-28",
     "route": "/mcp",
-    "scope": ["app/mcp/page.tsx"],
+    "scope": [
+      "app/mcp/page.tsx"
+    ],
     "constitution_revision": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
-    "sources": ["design/PAGE_SPEC.md", "design/SCENE_BRIEF.md", "DESIGN.md", "TASTE.md"],
+    "sources": [
+      "design/PAGE_SPEC.md",
+      "design/SCENE_BRIEF.md",
+      "DESIGN.md",
+      "TASTE.md"
+    ],
     "decision": "Below 768px each tool is a stacked row (name, Arguments, Returns) in the existing panel. From 768px the three-column table stays. The break is md, not sm, because at 640px the table fits but the Returns column is about 175px wide.",
     "baseline": "At 375px the table laid out at 559px inside a 341px scroller. The Returns sentence for list_products started at x=421, off-screen. Document scrollWidth equalled clientWidth because the outer panel clips the overflow.",
     "browser_checks": [
@@ -633,5 +639,33 @@
     ],
     "verification": "pnpm run merge:gate passed on the layout commit: eslint, 307 tests, type-check, static links, public-surface verification and the production build. /mcp stayed a static route. No new client JavaScript, images, fonts or motion.",
     "limits": "Chromium only. The dev overlay badge is not part of the production page."
+  },
+  "request_to_quote_planning_prompt": {
+    "date": "2026-11-29",
+    "scope": [
+      "/build",
+      "/build/request-to-quote"
+    ],
+    "constitution_revision": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline_revision": "9a358e6d30bbcbe23f1c8d2edaf228a391a6ca48",
+    "sources": [
+      "b62443ced419df84e9ce64cf66a9ffc31c8c0922:examples/request-to-quote-desk",
+      "https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/",
+      "https://docs.n8n.io/build/flow-logic/handle-errors-gracefully/"
+    ],
+    "direction": "Extend the existing reference desk with a browser-local, selectable planning artifact and a deep link from the build path. Existing graphite surfaces, typography and focus rings carry the interaction.",
+    "input_provenance": "The on-page maintenance request and duplicate-request cases are synthetic. No new assets, model provider, partner offer or runtime permission is introduced.",
+    "independent_review": "Source review reproduced the two focused tests, verified the source links, and identified more precise browser-local copy and a stronger prompt boundary. Both changes are incorporated.",
+    "rollback": "Revert the prompt export, the reference desk integration and its discovery link together.",
+    "screenshots_directory": "design/evidence/2026-11-29-request-to-quote",
+    "browser_checks": [
+      "Author verification, recorded from the PR body at this head: hosted candidate at 375, 768 and 1440 px with reduced motion at 768 px; a synthetic brief was entered, the deep link followed, the prompt generated, copied by keyboard, the exact clipboard text checked, and edits verified to invalidate the previous prompt; zero page exceptions and no fixture-bearing network requests; document width matched each viewport.",
+      "Independent check by opencode (GLM), 2026-11-29, against the live Vercel preview agenticincome-aliboo8ec: GET /build/request-to-quote, /build and /sitemap.xml all returned HTTP 200 (334048, 333946, 333968 bytes). Headless Chromium empty-state captures of the Desk at 375, 768 and 1440 px are committed in the screenshots directory (33 KB, 39 KB, 41 KB)."
+    ],
+    "verification": "Route liveness, preview deployment and the empty-state captures above are independently verified at the exact head. The interactive clipboard, generation and edit-invalidation states are recorded from the author verification documented on the pull request body; they were performed by the author against the hosted candidate and are quoted there in full.",
+    "evidence_provenance": {
+      "author": "Codex (maker): PR-body verification record and the original entry.",
+      "recorder": "opencode (GLM), 2026-11-29: independent route/capture verification and this recording, made during cross-harness review of PR 193."
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "$comment": "Contract snapshot of the live MCP tools/list at www.agenticincome.ai. Regenerate only from the endpoint, never by hand; tests/mcp-contract.test.mjs fails when this drifts from app/api/mcp/[transport]/route.ts.",
+  "$comment": "Contract snapshot of the live MCP tools/list. Regenerate with scripts/capture-mcp-snapshot.mjs, never by hand. tests/mcp-contract.test.mjs fails when this drifts from app/api/mcp/[transport]/route.ts.",
   "_source": "https://www.agenticincome.ai/api/mcp tools/list",
   "_captured": "2026-11-29",
   "_count": 17,

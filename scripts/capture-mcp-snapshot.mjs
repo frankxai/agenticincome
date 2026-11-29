@@ -26,10 +26,25 @@ async function rpc(body) {
   })
   if (!response.ok) throw new Error(`tools/list failed: HTTP ${response.status}`)
 
-  const text = await response.text()
-  const frame = text.split(/\r?\n/).find((line) => line.startsWith('data: '))
-  if (!frame) throw new Error(`no SSE data frame in response: ${text.slice(0, 200)}`)
-  return JSON.parse(frame.slice(6))
+  const contentType = response.headers.get('content-type') ?? ''
+  if (!contentType.includes('text/event-stream')) return response.json()
+
+  // MCP answers over SSE and keeps the stream open, so read up to the first
+  // complete data frame and cancel. Awaiting the whole body would wait for EOF.
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  let buffered = ''
+  try {
+    for (;;) {
+      const { value, done } = await reader.read()
+      if (done) throw new Error(`stream ended without a data frame: ${buffered.slice(0, 200)}`)
+      buffered += decoder.decode(value, { stream: true })
+      const frame = buffered.split(/\r?\n/).slice(0, -1).find((line) => line.startsWith('data:'))
+      if (frame) return JSON.parse(frame.slice(5))
+    }
+  } finally {
+    await reader.cancel()
+  }
 }
 
 await rpc({

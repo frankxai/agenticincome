@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the README and the MCP page first
+    url: https://agenticincome.ai/mcp
+    about: The MCP server exposes 17 tools over Streamable HTTP. Start here before filing a bug.
+  - name: Report a security vulnerability privately
+    url: https://github.com/frankxai/agenticincome/security/advisories/new
+    about: Do not open a public issue for a vulnerability. See SECURITY.md for the private channels.
+  - name: Contributing, setup, and the quality gates
+    url: https://github.com/frankxai/agenticincome/blob/main/CONTRIBUTING.md
+    about: Node.js 24 and pnpm 11.5.0, the merge:gate command, and the draft-first review flow.

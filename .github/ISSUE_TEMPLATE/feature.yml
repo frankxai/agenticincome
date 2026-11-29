@@ -1,0 +1,59 @@
+name: Feature request
+description: Propose a capability, route, workflow, or pack. Describe the job to be done and the evidence it would produce.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        AgenticIncome publishes machinery and honest costs. A proposal is strongest when it names the
+        job, the proof it would produce, and the boundary it respects. Requests that promise income or
+        engagement outcomes cannot be accepted as written.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Website or public route
+        - MCP server tool or contract
+        - IncomeGraph or OfferBrief format
+        - Public skill, pack, or scaffold
+        - Knowledge library
+        - Documentation and contributor experience
+    validations:
+      required: true
+  - type: textarea
+    id: job
+    attributes:
+      label: The job to be done
+      description: Who has this problem, and what are they trying to finish? Describe the situation, not a prescribed implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+      description: The smallest version that would be useful.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How we would know it works
+      description: The check, measurement, or artifact that proves it. Mechanism beats assertion.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Boundaries it must respect
+      description: For example the 17-tool MCP contract, the protected surfaces, human-gated checkout, or no unverified income claims.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This proposal does not ask for a revenue, ranking, or traffic guarantee.
+          required: true

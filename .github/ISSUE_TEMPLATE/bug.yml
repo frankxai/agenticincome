@@ -1,0 +1,67 @@
+name: Bug report
+description: Something in the site, the MCP server, or the public tooling is broken or wrong. Public reproduction only - no secrets, no customer data.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for a defect you can reproduce without private credentials. For a factual error in
+        the research library, use the fact correction form instead. For a vulnerability, read
+        [SECURITY.md](../blob/main/SECURITY.md) and report privately.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did it happen
+      options:
+        - Website page
+        - MCP server (/api/mcp)
+        - Public skill or scaffold
+        - Build, CI, or repository tooling
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Exact location
+      placeholder: "https://agenticincome.ai/workbench, or the tool name returned by the MCP server"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead
+      description: Include the error message, status code, or tool return. Paste text rather than a screenshot where you can.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Client and version, OS, browser, and Node.js version if relevant"
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This report contains no secrets, tokens, or third-party personal data.
+          required: true

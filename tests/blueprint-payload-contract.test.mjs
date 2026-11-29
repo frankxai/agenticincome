@@ -163,6 +163,7 @@ test('recurring-payer-catalog.csv enforces primary sources, verification dates, 
     'verified_at',
     'primary_source_url',
     'drift_risk_note',
+    'actionability',
   ])
 
   for (let i = 1; i < lines.length; i += 1) {
@@ -182,6 +183,21 @@ test('recurring-payer-catalog.csv enforces primary sources, verification dates, 
         `row ${i} (${row.slug}) column "${col}" starts with a spreadsheet formula-injection prefix`,
       )
     }
+  }
+
+  // Typed columns: cookie_days is an integer or the explicit unknown convention,
+  // actionability is a closed enum derived only from the other cells in its own row.
+  for (let i = 1; i < lines.length; i += 1) {
+    const row = Object.fromEntries(header.map((col, idx) => [col, parseCsvLine(lines[i])[idx]]))
+    assert.match(row.cookie_days, /^(\d+|unknown)$/, `row ${i} (${row.slug}) cookie_days must be integer days or "unknown"`)
+    assert.match(row.actionability, /^(enroll|watch|skip)$/, `row ${i} (${row.slug}) actionability must be enroll, watch, or skip`)
+
+    const expected = row.program_status === 'closed-to-new'
+      ? 'skip'
+      : row.recurring_window === 'one-time' || row.cookie_days === 'unknown'
+        ? 'watch'
+        : 'enroll'
+    assert.equal(row.actionability, expected, `row ${i} (${row.slug}) actionability must follow the documented derivation`)
   }
 })
 

@@ -25,10 +25,12 @@ your-property-repo/
 ├── ops/
 │   ├── cadence-log.md             # Weekly 60-minute Friday review receipts
 │   └── kill-criteria.md           # Signed 30-day and 90-day stop rules
-└── tests/
-    ├── claims-and-dates.test.mjs  # Rejects undated prices, dead links, and hype multiples
-    └── catalog-contract.test.mjs  # Verifies every promised deliverable exists on disk
+└── tests/                         # Your repo's own claims and catalog tests
+    ├── <your> claims/dates test   # e.g. rejects undated prices, dead links, hype multiples
+    └── <your> catalog test        # e.g. asserts every promised deliverable exists on disk
 ```
+
+The two `tests/` entries are placeholders for checks you write, not files this package ships: this archive contains Markdown, CSV, and JSON only. If your repository has no test runner, the same checks work as a pre-commit script that greps your `content/comparisons/` and `products/catalog.json` for a missing `verifiedAt`, a dead URL, or a `$` figure with no source.
 
 ### Core architecture invariants
 
@@ -49,7 +51,7 @@ Every comparison page on the desk connects five concrete stages:
 | `02 · Honest comparison` | Hands-on benchmark runs, official pricing docs, failure notes | Dated comparison page with scored table and failure boundaries | Names a credible non-affiliate or open-source alternative first-class |
 | `03 · Payer routing` | `recurring-payer-catalog.csv` verified rows | Disclosed partner link (when best-fit matches) or plain direct link | Inline FTC/EU disclosure placed immediately above the first compensated link |
 | `04 · Owned capture` | The checklist or config file you used during testing | Free on-site download + optional release-updates signup | Delivers immediate utility even if the reader never enters an email |
-| `05 · Product bridge` | Repeated reader bottlenecks across 3+ comparison pages | Scoped `$24-$99` digital pack or blueprint on `/offers` | Inspectable file tree and 30-day refund policy visible before checkout |
+| `05 · Product bridge` | Repeated reader bottlenecks across 3+ comparison pages | Scoped `$24-$129` digital pack or blueprint on `/offers` | Inspectable file tree and 30-day refund policy visible before checkout |
 
 ### Decision tree when partner incentives conflict with tool quality
 
@@ -59,7 +61,7 @@ Does Tool A win the hands-on benchmark for this reader profile?
 │   ├── YES -> Recommend Tool A first, disclose commission inline, and name the best
 │   │          non-affiliate/open-source alternative right beside it.
 │   └── NO  -> Recommend Tool A first with a plain direct link. Monetize the page
-│              through your own workflow capture ($0) and digital pack ladder ($24-$99).
+│              through your own workflow capture ($0) and digital pack ladder ($24-$129).
 └── NO:  Never elevate Tool A to #1 for its payout. List Tool A honestly in the
          table only if it fits a narrower secondary use case, with clear caveats.
 ```
@@ -115,7 +117,7 @@ Copy this block into `ops/cadence-log.md` every Friday:
 ### Named assumptions used in the arithmetic table
 
 - **Surface:** 10 maintained comparison pages in one technical category, paired with one free starter download and one `$67` self-serve digital product sold via Polar.sh.
-- **Merchant-of-record fee:** `5% + $0.50` per transaction (Polar.sh Starter tier for organizations created on or after May 27, 2026, verified September 2026 at `polar.sh/docs/merchant-of-record/fees`; add `+1.5%` for non-US cards where applicable).
+- **Merchant-of-record fee:** `5% + $0.50` per transaction (Polar.sh Starter tier for organizations created on or after May 27, 2026; verified `2026-09-28` at https://polar.sh/docs/merchant-of-record/fees; add `+1.5%` for non-US cards where applicable).
 - **Refund reserve:** `5%` set aside against the 30-day no-questions refund policy.
 - **Tooling overhead:** `$20 to $40/month` (one coding-agent subscription plus domain/hosting; taxes and business insurance excluded).
 

@@ -21,6 +21,9 @@ const STARTERS: readonly string[] = [
   'What does /start set up?',
 ]
 
+/** Mirrors the route's MAX_MESSAGES so the client never sends more than it accepts. */
+const MAX_OUTGOING_TURNS = 12
+
 const CLOSED_LABEL = 'Ask Agentic Income'
 const OPEN_LABEL = 'Close the copilot'
 const RISE_MESSAGE_PX = 6
@@ -104,8 +107,14 @@ export function CopilotDock() {
   async function ask(text: string) {
     const content = text.trim()
     if (!content || busy) return
-    const history: Turn[] = [...turns, { role: 'user', content }]
-    setTurns(history)
+    // Only real turns travel: the unconfigured placeholder is dropped, and the
+    // window is bounded to what the route accepts.
+    const realTurns = turns.filter((t) => t.content.length > 0)
+    const window = realTurns.length >= MAX_OUTGOING_TURNS ? realTurns.slice(realTurns.length - (MAX_OUTGOING_TURNS - 1)) : realTurns
+    const history: Turn[] = [...window, { role: 'user', content }]
+    // Display keeps the full local transcript; only the request window is bounded.
+    const displayTurns: Turn[] = [...turns, { role: 'user', content }]
+    setTurns(displayTurns)
     setDraft('')
     setBusy(true)
     setNotice(null)
@@ -119,10 +128,10 @@ export function CopilotDock() {
       })
       const body = (await response.json()) as { reply?: string; error?: string }
       if (response.ok && typeof body.reply === 'string') {
-        setTurns([...history, { role: 'assistant', content: body.reply }])
+        setTurns([...displayTurns, { role: 'assistant', content: body.reply }])
       } else if (body.error === 'copilot_unconfigured') {
         setNotice('The copilot is not configured on this deployment yet. The route refuses to answer without its key.')
-        setTurns([...history, { role: 'assistant', content: '' }])
+        setTurns([...displayTurns, { role: 'assistant', content: '' }])
       } else {
         setNotice('The copilot could not reach its model. Try again in a moment.')
       }
@@ -136,7 +145,9 @@ export function CopilotDock() {
   const lastReplyIndex = turns.reduce((acc, t, i) => (t.role === 'assistant' && t.content ? i : acc), -1)
 
   return (
-    <>
+    // One wrapper so any global `body > *` rule meets one inert element
+    // instead of restyling the launcher and panel.
+    <div className={styles.dock}>
       <button
         type="button"
         className={styles.launcher}
@@ -206,7 +217,14 @@ export function CopilotDock() {
             Ask
           </button>
         </form>
+
+        {/* Screen readers hear replies, failures and the thinking state without
+            hunting for DOM changes. <output> carries the status role natively.
+            Never rendered visually. */}
+        <output className={styles.srStatus} aria-live="polite">
+          {notice ?? (busy ? 'Thinking' : (lastReplyIndex >= 0 ? turns[lastReplyIndex].content : ''))}
+        </output>
       </dialog>
-    </>
+    </div>
   )
 }

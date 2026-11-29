@@ -3,10 +3,10 @@ import assert from 'node:assert/strict'
 
 const { POST, GET } = await import('../app/api/copilot/route.ts')
 
-function post(body) {
+function post(body, ip = '203.0.113.7') {
   return POST(new Request('https://agenticincome.ai/api/copilot', {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', 'x-forwarded-for': ip },
     body: JSON.stringify(body),
   }))
 }
@@ -102,6 +102,32 @@ test('upstream failures never echo upstream bodies', async () => {
   } finally {
     globalThis.fetch = originalFetch
   }
+})
+
+test('rejects a JSON null root with 400, not a 500', async () => {
+  await withEnv('synthetic-token', 'synthetic-account', async () => {
+    const response = await POST(new Request('https://agenticincome.ai/api/copilot', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-forwarded-for': '198.51.100.4' },
+      body: 'null',
+    }))
+    assert.equal(response.status, 400)
+    assert.equal((await response.json()).error, 'invalid_json')
+  })
+})
+
+test('admission control: the eleventh request inside the window is refused', async () => {
+  await withEnv('synthetic-token', 'synthetic-account', async () => {
+    const good = { messages: [{ role: 'user', content: 'hello' }] }
+    const ip = '198.51.100.5'
+    for (let i = 0; i < 10; i++) {
+      const response = await post(good, ip)
+      assert.ok([200, 502, 503].includes(response.status), `request ${i} admitted`)
+    }
+    const eleventh = await post(good, ip)
+    assert.equal(eleventh.status, 429)
+    assert.equal((await eleventh.json()).error, 'rate_limited')
+  })
 })
 
 test('GET states post-only', async () => {

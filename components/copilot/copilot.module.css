@@ -2,6 +2,24 @@
    tokens from globals.css @theme. GSAP owns the reveal; CSS holds the panel
    hidden until the first frame. */
 
+.dock {
+  /* The wrapper only exists so global `body > *` rules meet one inert element;
+     it renders nothing, lays out nothing. */
+  display: contents;
+}
+
+.srStatus {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
 .launcher {
   position: fixed;
   right: max(1.25rem, env(safe-area-inset-right));
@@ -24,6 +42,17 @@
 .launcher:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+/* Hover affordances only where a fine pointer exists. */
+@media (hover: hover) and (pointer: fine) {
+  .launcher:hover {
+    border-color: var(--color-accent);
+  }
+  .starter:hover {
+    color: var(--color-ink);
+    border-color: var(--color-accent);
+  }
 }
 
 .panel {

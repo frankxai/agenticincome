@@ -4,7 +4,7 @@ import { LogoMark } from '@/components/LogoMark'
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 glass">
+    <header className="sticky top-0 z-50 border-b border-border/60 glass pt-[env(safe-area-inset-top)]">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
         <Link href="/" className="flex min-w-0 items-center gap-2 font-bold text-ink">
           <LogoMark />

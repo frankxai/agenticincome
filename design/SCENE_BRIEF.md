@@ -210,3 +210,56 @@ planning prompt once a brief exists. The page gives a synthetic missing-address
 and duplicate-request example before the reader enters data. No visual assets or
 animation are required. Inspect the filled, empty and copy states at phone, tablet
 and desktop widths.
+
+## Blueprint offer page, opencode, 29 November 2026
+
+### Creative thesis
+
+The product is a sealed file set, so the page is a manifest readout, not a brochure.
+Where a normal offer page shows a hero image and three benefit cards, this one shows
+seven rows with real digests and lets the buyer read the first lines of each file
+before deciding anything. The restraint is the pitch: a page that prints its own
+hashes is making a claim it can be held to.
+
+### Static frame
+
+Obsidian canvas, one hairline-ruled column at `max-w-6xl`, no nested cards. The hero
+is type only: a 12px mono kicker, the product name in Geist Sans at 600, one lede
+sentence, one action, one mono status line. Below it a single bordered sheet holds
+the seven rows; the sixth deliverable and the manifest carry a distinguishing tint
+and the label "Seal". The sheet's header is a mono receipt line: archive name, file
+count, total size, licence. Each row expands in place to a two-column panel — metadata
+and full digest on the left, verbatim opening lines with line numbers on the right.
+Terms are a definition list, not cards. The access band is one column: the honest
+checkout state, the free Starter Kit, then the demand questions behind a rule.
+
+Gold carries the price because gold is the commercial-boundary signal. Emerald appears
+on the primary action, on the sealed-state dot and on focus rings only. Cyan is not
+used. The plate SVG is deliberately absent: its labels name files slightly differently
+from the manifest, and a page that prints digests cannot afford a second, looser
+drawing of the same inventory.
+
+### Signature behaviour
+
+Row disclosure. A closed row shows what the buyer is deciding about; an open row shows
+the evidence. `details` carries an exclusive `name` so only one file is open at a time
+on the reading line, and the chevron rotates 120ms to say which way it went. Nothing
+else moves.
+
+### Reduced motion
+
+The document is identical. The chevron rotation is removed; every row, digest, excerpt
+and link is present and at full strength. The desk sheet is server-rendered, so the
+no-JavaScript document is the same document.
+
+### Phone
+
+One message and one action above the fold. The sheet's header line is the first thing
+below it, so the buyer sees the product before scrolling past a pitch. Rows stack to
+filename, job, then size; the expanded panel stacks metadata over excerpt, and the code
+block is capped at 60svh so one long file cannot take the page.
+
+### Assets
+
+None new. No image, no WebGL, no dependency beyond the Playwright test runner added to
+`devDependencies`.

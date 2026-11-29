@@ -62,6 +62,38 @@ body {
 
 body * { min-width: 0; }
 
+/* ---------------------------------------------------------------------------
+   Mobile-platform baseline. These four declarations are what separate a page
+   that behaves like an installed app from one that behaves like a document:
+   no grey tap flash, no text inflation when the phone rotates, no 300ms tap
+   delay on controls, and no focus-zoom on iOS inputs. `viewportFit: 'cover'`
+   in app/layout.tsx is what makes the safe-area padding below resolve.
+   --------------------------------------------------------------------------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+[role='button'],
+summary {
+  touch-action: manipulation;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+/* Safe-area insets only apply where the viewport opts into `cover`. */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
 img,
 svg,
 video {
@@ -111,9 +143,9 @@ body::before {
 
 /* Premium utilities — use glass + explicit for v4 compatibility */
 .cta { display: inline-flex; min-height: 2.9rem; align-items: center; justify-content: center; border-radius: 9999px; background: var(--color-accent); padding: 0.875rem 1.75rem; font-weight: 700; color: var(--color-bg); box-shadow: 0 20px 70px rgba(110,168,254,0.24); }
-.cta:hover { opacity: .95; }
 .cta-secondary { display: inline-flex; min-height: 2.9rem; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid var(--color-border); background: rgba(255,255,255,0.03); padding: 0.875rem 1.75rem; font-weight: 700; color: var(--color-ink); }
-.cta-secondary:hover { border-color: var(--color-accent); }
+/* Hover styling lives in one gated block near the end of this file, so a touch
+   device never keeps a hover state after a tap. */
 
 .card {
   box-sizing: border-box;
@@ -2183,19 +2215,24 @@ body::before {
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.cta:hover {
-  opacity: 1;
-  transform: translateY(-2px);
-  box-shadow: 0 18px 64px rgba(16, 185, 129, 0.42);
-}
-
 .cta-secondary {
   transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.cta-secondary:hover {
-  transform: translateY(-2px);
-  background: rgba(16, 185, 129, 0.06);
+/* Hover responses only exist on a device that can hover with a precise pointer.
+   Everything inside this block is invisible to touch, so nothing sticks after a tap. */
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 64px rgba(16, 185, 129, 0.42);
+  }
+
+  .cta-secondary:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-accent);
+    background: rgba(16, 185, 129, 0.06);
+  }
 }
 
 .stat-value em { text-shadow: 0 0 34px rgba(6, 182, 212, 0.5); }
@@ -2216,7 +2253,6 @@ body::before {
 .wl-input::placeholder { color: var(--color-muted); }
 .wl-input:focus-visible, .wl-btn:focus-visible, .wl-chip:focus-visible, .wl-link:focus-visible, .wl-check:focus-visible { outline: 2px solid #10b981; outline-offset: 2px; }
 .wl-btn { min-height: 2.75rem; border-radius: 9999px; border: 0; background: var(--color-accent); padding: 0.6rem 1.5rem; font: inherit; font-weight: 700; color: var(--color-bg); cursor: pointer; white-space: nowrap; transition: opacity 120ms ease; }
-.wl-btn:hover { opacity: 0.92; }
 .wl-btn:disabled { opacity: 0.55; cursor: progress; }
 .wl-btn-quiet { background: transparent; border: 1px solid var(--color-border); color: var(--color-ink); }
 .wl-note { font-size: 0.85rem; line-height: 1.5; color: var(--color-muted); }
@@ -2224,7 +2260,6 @@ body::before {
 .wl-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--color-ink); }
 .wl-error { border: 1px solid color-mix(in oklab, var(--color-gold) 55%, var(--color-border)); border-radius: 0.5rem; padding: 0.6rem 0.8rem; font-size: 0.9rem; color: var(--color-ink); background: color-mix(in oklab, var(--color-gold) 8%, var(--color-surface)); }
 .wl-chip { min-height: 2.75rem; border-radius: 9999px; border: 1px solid var(--color-border); background: transparent; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.85rem; color: var(--color-muted); cursor: pointer; }
-.wl-chip:hover { border-color: var(--color-accent); color: var(--color-ink); }
 .wl-chip-active { border-color: var(--color-accent); color: var(--color-ink); background: color-mix(in oklab, var(--color-accent) 14%, transparent); }
 .wl-panel { border: 1px solid var(--color-border); border-radius: 0.75rem; background: var(--color-surface-2); padding: 1rem 1.1rem; }
 .wl-panel-title { margin: 0; font-weight: 600; color: var(--color-ink); }
@@ -2233,3 +2268,783 @@ body::before {
 .wl-next { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--color-border); }
 .wl-next .wl-label { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); }
 @media (prefers-reduced-motion: reduce) { .wl-btn { transition: none; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .wl-btn:hover { opacity: 0.92; }
+  .wl-chip:hover { border-color: var(--color-accent); color: var(--color-ink); }
+}
+
+/* ===========================================================================
+   Blueprint offer surface — /offers and /offers/blueprint
+   Added 2026-11-29. One column, hairline rules, no nested cards. The product
+   is a sealed file set, so the composition is a manifest readout: rows with
+   real digests that open to the verbatim top of each file.
+   =========================================================================== */
+
+/* --- shared page frame --- */
+.bp-page { padding-bottom: 1rem; }
+
+.bp-hero {
+  padding: clamp(2.25rem, 6vw, 4.5rem) 0 clamp(1.75rem, 4vw, 2.75rem);
+}
+
+/* One column on a phone, in reading order: product, price, job, action, state.
+   On a wide screen the price moves to its own column behind a hairline, so the
+   first screen is composed rather than a single left-aligned stack. */
+.bp-hero-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.bp-hero h1 {
+  margin-top: 0.85rem;
+  max-width: 20ch;
+  color: var(--color-ink);
+  font-size: clamp(2.35rem, 6vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.bp-hero-side {
+  display: grid;
+  gap: 0.2rem;
+  justify-items: start;
+}
+
+.bp-hero-price {
+  font-family: var(--font-mono);
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-gold);
+}
+
+.bp-hero-price-note {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+/* The grid gap owns the rhythm inside the hero; the standalone margins above
+   are for the offers index, which does not use this grid. */
+.bp-hero-grid > .bp-hero-title,
+.bp-hero-grid > .bp-hero-lede,
+.bp-hero-grid > .bp-hero-actions,
+.bp-hero-grid > .bp-hero-status {
+  margin-top: 0;
+}
+
+@media (min-width: 900px) {
+  .bp-hero-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'kick side'
+      'title side'
+      'lede side'
+      'actions side'
+      'status side';
+    column-gap: 3rem;
+    align-items: start;
+  }
+
+  .bp-hero-kicker { grid-area: kick; }
+  .bp-hero-title { grid-area: title; }
+  .bp-hero-lede { grid-area: lede; }
+  .bp-hero-actions { grid-area: actions; }
+  .bp-hero-status { grid-area: status; }
+
+  .bp-hero-side {
+    grid-area: side;
+    margin-top: 0.6rem;
+    border-left: 1px solid var(--color-border);
+    padding-left: 1.9rem;
+    justify-items: end;
+    text-align: right;
+  }
+}
+
+.bp-lede {
+  margin-top: 1.05rem;
+  max-width: 48ch;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  line-height: 1.62;
+}
+
+.bp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.65rem;
+}
+
+/* The one line that keeps the page honest: a gold square, because gold is the
+   commercial-boundary signal everywhere else on this site. */
+.bp-status {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: 1.05rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.bp-status::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--color-gold);
+  transform: translateY(-0.1em);
+}
+
+.bp-band {
+  border-top: 1px solid var(--color-border);
+  padding: clamp(2rem, 4.5vw, 3.25rem) 0;
+}
+
+.bp-band-head {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 1.6rem;
+}
+
+.bp-band-head h2 {
+  color: var(--color-ink);
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.bp-band-head p {
+  max-width: 54ch;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* --- the desk sheet --- */
+.bp-sheet {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background: color-mix(in oklab, var(--color-surface) 90%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.bp-sheet-head {
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(5, 6, 10, 0.5);
+  padding: 0.9rem 1rem;
+}
+
+.bp-sheet-id {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.bp-sheet-id::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.bp-sheet-meta {
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+/* Each row is a native details element: keyboard operable, openable without
+   JavaScript, and exclusive through the `name` attribute where supported. */
+.bp-file { border-top: 1px solid var(--color-border); }
+.bp-file:first-of-type { border-top: 0; }
+
+.bp-file > summary {
+  display: grid;
+  grid-template-columns: 2.1rem minmax(0, 1fr) 1rem;
+  gap: 0.15rem 0.75rem;
+  align-items: start;
+  min-height: 3.4rem;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.bp-file > summary::-webkit-details-marker { display: none; }
+.bp-file > summary::marker { content: ''; }
+.bp-sheet :focus-visible { outline-offset: -2px; }
+
+.bp-n {
+  grid-column: 1;
+  grid-row: 1;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: rgba(138, 144, 168, 0.7);
+}
+
+.bp-file-main {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.bp-file-name {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.bp-file-role {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.bp-file-size {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: rgba(138, 144, 168, 0.8);
+}
+
+.bp-chev {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+  justify-self: end;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid var(--color-muted);
+  border-bottom: 1.5px solid var(--color-muted);
+  transform: rotate(45deg) translate(-1px, -1px);
+  transition: transform 120ms ease;
+}
+
+.bp-file[open] > summary .bp-chev { transform: rotate(225deg) translate(-1px, -1px); }
+
+.bp-file[open] > summary { background: rgba(255, 255, 255, 0.03); }
+.bp-file[open] > summary .bp-file-name { color: #ffffff; }
+
+.bp-tag {
+  display: inline-block;
+  margin-left: 0.45rem;
+  border: 1px solid color-mix(in oklab, var(--color-accent) 42%, var(--color-border));
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-green);
+  vertical-align: 0.1rem;
+}
+
+.bp-file[data-seal='true'] { background: color-mix(in oklab, var(--color-accent) 5%, transparent); }
+.bp-file[data-seal='true'] > summary .bp-file-name { color: var(--color-green); }
+
+.bp-file-body {
+  display: grid;
+  gap: 1rem;
+  border-top: 1px dashed color-mix(in oklab, var(--color-border) 78%, white 8%);
+  background: rgba(5, 6, 10, 0.45);
+  padding: 1rem;
+}
+
+.bp-meta {
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+  margin: 0;
+}
+
+.bp-meta > div { display: grid; gap: 0.12rem; }
+
+.bp-meta dt {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(138, 144, 168, 0.85);
+}
+
+.bp-meta dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.bp-code {
+  margin: 0;
+  max-height: min(60svh, 26rem);
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 0.6rem;
+  background: #07090f;
+  padding: 0.85rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.75;
+  color: color-mix(in oklab, var(--color-ink) 92%, var(--color-muted));
+}
+
+.bp-code-line {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  gap: 0.7rem;
+}
+
+.bp-code-n {
+  text-align: right;
+  color: rgba(138, 144, 168, 0.5);
+  user-select: none;
+}
+
+.bp-code-text { white-space: pre-wrap; overflow-wrap: break-word; }
+
+.bp-code-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  margin-top: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: rgba(138, 144, 168, 0.9);
+}
+
+@media (min-width: 760px) {
+  .bp-file > summary {
+    grid-template-columns: 2.4rem minmax(0, 1fr) 9.5rem 1rem;
+    align-items: center;
+  }
+
+  .bp-file-size {
+    grid-column: 3;
+    grid-row: 1;
+    margin-top: 0;
+    text-align: right;
+  }
+
+  .bp-chev { grid-column: 4; }
+}
+
+@media (min-width: 900px) {
+  .bp-file-body {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.1rem 1rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bp-file > summary:hover { background: rgba(255, 255, 255, 0.026); }
+  .bp-file > summary:hover .bp-file-name { color: #ffffff; }
+}
+
+/* --- terms --- */
+.bp-terms {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+}
+
+.bp-term {
+  display: grid;
+  gap: 0.18rem;
+  align-content: start;
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.65rem;
+}
+
+.bp-term dt {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(138, 144, 168, 0.85);
+}
+
+.bp-term dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+.bp-term dd a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bp-term.is-price dd {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+@media (min-width: 720px) {
+  .bp-terms { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+  .bp-term.is-wide { grid-column: 1 / -1; }
+}
+
+/* --- fit and skip --- */
+.bp-fit {
+  display: grid;
+  gap: 1.4rem;
+  margin-top: 2rem;
+}
+
+.bp-fit h3 {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bp-fit .is-buy h3 { color: var(--color-accent); }
+.bp-fit .is-skip h3 { color: var(--color-gold); }
+
+.bp-fit p {
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+@media (min-width: 760px) {
+  .bp-fit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+}
+
+/* --- access band --- */
+.bp-access {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.bp-access h2 {
+  color: var(--color-ink);
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.bp-access-copy p {
+  margin-top: 0.7rem;
+  max-width: 46ch;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.bp-gift {
+  margin-top: 1.4rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.1rem;
+}
+
+.bp-gift h3 {
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.bp-gift p {
+  margin-top: 0.4rem;
+  max-width: 44ch;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.bp-gift .cta-secondary { margin-top: 0.9rem; }
+
+.bp-form {
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background: color-mix(in oklab, var(--color-surface) 92%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  padding: 1.15rem;
+}
+
+.bp-form h3 {
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.bp-form .bp-form-note {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+.bp-form-body { margin-top: 1rem; }
+
+@media (min-width: 900px) {
+  .bp-access {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+    gap: 3rem;
+    align-items: start;
+  }
+}
+
+/* --- offers index: one finished product, then the ladder --- */
+.bp-feature {
+  display: grid;
+  gap: 1.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 46%),
+    color-mix(in oklab, var(--color-surface) 92%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.bp-feature-media {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 0.7rem;
+  background: var(--color-bg);
+}
+
+.bp-feature h2,
+.bp-feature-title {
+  margin-top: 0.5rem;
+  color: var(--color-ink);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.bp-feature-price {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+.bp-feature-copy {
+  margin-top: 0.7rem;
+  max-width: 52ch;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+.bp-filelist {
+  display: grid;
+  gap: 0.28rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.bp-filelist li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.bp-filelist li > span:first-child { color: rgba(138, 144, 168, 0.5); }
+
+.bp-feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.4rem;
+}
+
+@media (min-width: 900px) {
+  .bp-feature { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); gap: 2rem; align-items: start; }
+}
+
+.bp-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.22rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  line-height: 1.4;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.bp-state::before {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.bp-state[data-tone='ready'],
+.bp-state[data-tone='free'],
+.bp-state[data-tone='live'] {
+  border-color: color-mix(in oklab, var(--color-accent) 42%, var(--color-border));
+  color: var(--color-green);
+}
+
+.bp-state[data-tone='scoped'] { color: var(--color-accent-2); }
+
+.bp-rows { margin: 1.5rem 0 0; padding: 0; list-style: none; }
+
+.bp-rows > li { border-top: 1px solid var(--color-border); }
+.bp-rows > li:last-child { border-bottom: 1px solid var(--color-border); }
+
+.bp-row {
+  display: grid;
+  grid-template-columns: 2.1rem minmax(0, 1fr);
+  gap: 0.15rem 0.75rem;
+  align-items: baseline;
+  margin-inline: -0.75rem;
+  padding: 0.95rem 0.75rem;
+  border-radius: 0.6rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bp-row-n {
+  grid-column: 1;
+  grid-row: 1;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(138, 144, 168, 0.7);
+}
+
+.bp-row-name {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.bp-row-price {
+  grid-column: 2;
+  grid-row: 2;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-gold);
+  white-space: nowrap;
+}
+
+.bp-row-copy {
+  grid-column: 2;
+  grid-row: 3;
+  max-width: 62ch;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bp-row-meta {
+  grid-column: 2;
+  grid-row: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.35rem;
+}
+
+/* A long price ("Scoped proposal") cannot share a row with the product name on
+   a phone, so it moves under the name until there is room for its own column. */
+@media (min-width: 760px) {
+  .bp-row { grid-template-columns: 2.4rem minmax(0, 1fr) auto; }
+
+  .bp-row-price {
+    grid-column: 3;
+    grid-row: 1;
+    font-size: 0.85rem;
+    text-align: right;
+  }
+
+  .bp-row-copy { grid-column: 2 / -1; grid-row: 2; }
+  .bp-row-meta { grid-column: 2 / -1; grid-row: 3; }
+}
+
+.bp-row-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.bp-row-link::after { content: '→'; }
+
+.bp-close {
+  max-width: 56ch;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.bp-close a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bp-row:hover { background: rgba(255, 255, 255, 0.026); }
+  .bp-row:hover .bp-row-name { color: #ffffff; }
+  .bp-row:hover .bp-row-link { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-chev { transition: none; }
+}

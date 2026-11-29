@@ -1,5 +1,5 @@
 {
-  "_comment": "Polar-ready product catalog for agenticincome.ai. Source of truth for product metadata; ops/POLAR-SETUP.md is the runbook that turns these entries into live Polar products. Prices in cents. interval: null = one-time purchase.",
+  "_comment": "Polar-ready product catalog for agenticincome.ai. Source of truth for product metadata; ops/POLAR-SETUP.md is the runbook that turns these entries into live Polar products. Prices in cents. interval: null = one-time purchase. currency: optional lowercase ISO code for price_cents ('usd' | 'eur'); a row without the field is USD. price_cents stays the only price number — never hardcode a converted amount.",
   "_note": "Paid payloads must move to private delivery (Polar file delivery or a private repo granted via license key) before this repo goes public. Until then, products/blueprint/*.md and products/private-intel/*.md are the paid content sitting in a private repo — do NOT open-source this repo with them in it.",
   "_checkoutGate": "`status` is the machine-readable sale gate read by lib/polar.ts. A product may be sold ONLY when its status starts with 'for sale' (case-insensitive); every other value refuses checkout, so an unrecognized or misspelled status fails closed instead of opening a sale. Setting the POLAR_* env vars alone does not open checkout — the status here must be flipped too. Activation checklist: ops/POLAR-SETUP.md.",
   "updatedAt": "2026-11-03",
@@ -41,6 +41,24 @@
         ]
       },
       "license": "Personal license — purchased copies are for the buyer's own business. Not for resale or redistribution."
+    },
+    {
+      "id": "founding-cohort",
+      "name": "Founding Cohort",
+      "price_cents": 14900,
+      "currency": "eur",
+      "interval": null,
+      "status": "staged — awaiting Frank's publication yes",
+      "description": "The founding cohort: the Income Architecture Blueprint (the complete 7-file operating desk) plus every operating pack that clears verification before launch, at the founding price of EUR 149 locked for life. The founding window closes at launch and does not reopen; after that the price rises for new buyers and stays where it is for founding members. No income promises — every financial table is a labelled scenario.",
+      "delivery": {
+        "type": "polar-files",
+        "path": "/delivery/founding-cohort",
+        "files": [
+          "products/blueprint/ (all 7 Blueprint files — see the blueprint row's delivery.files)",
+          "each operating pack's verified zip as it clears verification before launch (a pack that does not verify is not included and not promised)"
+        ]
+      },
+      "license": "Personal license — purchased copies are for the buyer's own business. Not for resale or redistribution. The founding price is locked for the life of the product."
     },
     {
       "id": "agent-team-pro",

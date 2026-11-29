@@ -197,7 +197,7 @@ test('blueprint deliverables, offer copy, and catalog reject banned claims and p
   const starter = catalog.products.find((p) => p.id === 'starter-kit')
   assert.equal(starter.price_cents, 0)
 
-  for (const gatedId of ['agent-team-pro', 'private-intel', 'claims-guard-pack', 'abos-pack-bundle', 'vibe-os-pack']) {
+  for (const gatedId of ['agent-team-pro', 'private-intel', 'claims-guard-pack', 'abos-pack-bundle', 'vibe-os-pack', 'founding-cohort']) {
     const gated = catalog.products.find((p) => p.id === gatedId)
     assert.ok(gated, `missing catalog product ${gatedId}`)
     assert.equal(

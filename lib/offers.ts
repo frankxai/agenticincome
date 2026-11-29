@@ -211,6 +211,52 @@ export const offers: Offer[] = [
     },
   },
   {
+    slug: 'founding-cohort',
+    tier: 'Founding window',
+    ladderStage: 'system',
+    title: 'Founding Cohort',
+    shortTitle: 'Founding Cohort',
+    price: '€149',
+    summary: 'The Income Architecture Blueprint plus every operating pack that clears verification before launch, at a founding price locked for life. The window closes at launch and does not reopen.',
+    promise: 'One founding price for the complete operating system (the Blueprint desk and every verified pack), locked for as long as the product exists.',
+    cta: 'Take the founding seat',
+    audience: 'Builders who want the full operating system at the founding price, and want the price they pay now to be the price they keep.',
+    firstWin: 'Install the 7-file Blueprint operating desk, then receive each pack the moment it clears verification before launch.',
+    deliverables: [
+      'Income Architecture Blueprint: the complete 7-file operating desk (workspace and cadence, comparison matrix, recurring-payer CSV, offer ladder, fulfillment checklist, SHA-256 MANIFEST)',
+      'Every operating pack that clears verification before launch (a pack that does not verify is not included and not promised)',
+      'Founding price locked for life: the price paid now is the price kept, for as long as the product exists',
+      'A working licence delivered through Polar: receipt, EU VAT handled, and a 30-day no-questions refund',
+      // PENDING FRANK'S RULING (do not publish until ruled; an unhonoured
+      // published benefit is a P0 under the estate contract §5c.6):
+      // - founder roadmap vote ("you name the next pack; founding members vote")
+      // - named credit ("your name in the credits of the next pack, if you want it")
+      // Add each here once ruled, and mirror it in the catalog description.
+    ],
+    outcomes: [
+      'One price, locked: founding members keep the founding price while new buyers pay more after the window closes',
+      'The full operating desk plus every verified pack, delivered as files through Polar',
+      'No income promises: every financial table is a labelled scenario, and the kill criteria say when to stop',
+    ],
+    proof: [
+      'Every Blueprint deliverable maps 1:1 to a verified file in products/catalog.json and its SHA-256 MANIFEST.json.',
+      'The founding price is the first price: there was no higher price to cut, and no markdown is offered.',
+      'Packs enter the cohort only as each clears verification before launch; nothing unverified is promised.',
+    ],
+    support: 'Template-level documentation across the Blueprint and each included pack. No done-for-you setup at this tier.',
+    upgradePath: 'Prefer to start smaller? The Blueprint alone stays available at $67.',
+    deliveryPath: '/offers/founding-cohort#request-access',
+    checkoutOutcome: 'Checkout stays closed while the founding window is staged. Submitting the form logs your access request; nothing is charged.',
+    refundPolicy: 'When checkout opens: 30-day no-questions refund via Polar.sh, our merchant of record.',
+    receiptInstruction: 'No payment is taken while staged. Once live, Polar issues the receipt with EU VAT handled and delivers the files.',
+    checkout: {
+      provider: 'external',
+      envKey: 'AGENTIC_INCOME_FOUNDING_COHORT_CHECKOUT_URL',
+      fallback: 'request-access',
+      buyLabel: 'Take the founding seat',
+    },
+  },
+  {
     slug: 'abos-pack-bundle',
     tier: 'System bundle',
     ladderStage: 'system',

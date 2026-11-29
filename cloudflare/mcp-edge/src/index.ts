@@ -93,7 +93,7 @@ function errorResponse(
  *   }
  */
 
-export default {
+const mcpEdge = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const requestId = resolveRequestId(request)
     const url = new URL(request.url)
@@ -175,3 +175,5 @@ export default {
     })
   },
 }
+
+export default mcpEdge

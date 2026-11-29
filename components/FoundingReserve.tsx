@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
 import { PolarCheckoutButton } from '@/components/PolarCheckoutButton'
 import { WaitlistForm, type WaitlistCopy } from '@/lib/demand-capture/WaitlistForm'
 import type { WaitlistState } from '@/lib/demand-capture/types'
@@ -15,9 +14,9 @@ const PRODUCT_ID = 'agentic-income'
  * Blueprint is live the button opens a real Polar session (POST /api/checkout,
  * catalog gated in lib/polar.ts). When it is not, this renders the estate's
  * standard demand capture (lib/demand-capture, a DemandSignal row through
- * /api/waitlist) instead of a purchase affordance. If the list cannot take an
- * address either, it says so and shows no form, because a form that records
- * nothing is worse than none.
+ * /api/waitlist) instead of a purchase affordance. The waitlist state arrives
+ * from the server component, so the first paint is already the truth: no
+ * checking state, no layout shift where the action sits.
  *
  * Nothing here counts, estimates, or times anything.
  */
@@ -37,47 +36,16 @@ const COPY: Partial<WaitlistCopy> = {
   closed: 'Reservations are not connected yet, so nothing can be recorded here.',
 }
 
-/** The landing page's campaign parameters ride along, as they do on the homepage capture. */
-function waitlistEndpoint() {
-  const utm = new URLSearchParams()
-  for (const [key, value] of new URLSearchParams(window.location.search)) {
-    if (key.startsWith('utm_') && utm.size < 8) utm.set(key, value.slice(0, 100))
-  }
-  const query = utm.toString()
-  return query ? `/api/waitlist?${query}` : '/api/waitlist'
-}
-
-type Status =
-  | { kind: 'checking' }
-  | { kind: 'open'; state: WaitlistState; endpoint: string }
-  | { kind: 'closed' }
-
 export function FoundingReserve({
   checkoutLive,
   priceLabel,
+  waitlist,
 }: {
   checkoutLive: boolean
   priceLabel: string
+  /** Server-read state. null means the list could not be read, which is treated as closed. */
+  waitlist: WaitlistState | null
 }) {
-  const [status, setStatus] = useState<Status>({ kind: 'checking' })
-
-  useEffect(() => {
-    if (checkoutLive) return
-    const controller = new AbortController()
-    fetch(`/api/waitlist?productId=${PRODUCT_ID}`, { signal: controller.signal, cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
-      .then((data: WaitlistState & { open?: boolean }) => {
-        setStatus(
-          data.open === true ? { kind: 'open', state: data, endpoint: waitlistEndpoint() } : { kind: 'closed' },
-        )
-      })
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === 'AbortError') return
-        setStatus({ kind: 'closed' })
-      })
-    return () => controller.abort()
-  }, [checkoutLive])
-
   if (checkoutLive) {
     return (
       <div className="fw-reserve-body">
@@ -96,46 +64,39 @@ export function FoundingReserve({
     )
   }
 
-  return (
-    <div className="fw-reserve-body" aria-live="polite">
-      {status.kind === 'checking' ? (
-        <p className="fw-reserve-note" role="status">
-          Checking whether reservations are open.
+  if (waitlist) {
+    return (
+      <div className="fw-reserve-body">
+        <WaitlistForm
+          productId={PRODUCT_ID}
+          productName="the Income Architecture Blueprint"
+          foundingBenefit="A founding place: the price held for life, your name in the charter list, and the window closes once."
+          initialState={waitlist}
+          placeholder="you@example.com"
+          copy={COPY}
+        />
+        <p className="fw-reserve-note">
+          Reservations are open and checkout is not. No payment is taken on this page. The first email you get is the
+          one that opens checkout.
         </p>
-      ) : null}
+      </div>
+    )
+  }
 
-      {status.kind === 'open' ? (
-        <>
-          <WaitlistForm
-            productId={PRODUCT_ID}
-            productName="the Income Architecture Blueprint"
-            foundingBenefit="A founding place: the $67 price held for life, your name in the charter list, and the window closes once."
-            initialState={status.state}
-            endpoint={status.endpoint}
-            placeholder="you@example.com"
-            copy={COPY}
-          />
-          <p className="fw-reserve-note">
-            Reservations are open and checkout is not. No payment is taken on this page. The first email you get is the
-            one that opens checkout.
-          </p>
-        </>
-      ) : null}
-
-      {status.kind === 'closed' ? (
-        <div className="wl-panel" role="status">
-          <p className="wl-panel-title">Reservations are not connected yet.</p>
-          <p className="wl-panel-text">
-            The list cannot take an address right now, so there is no form here and nothing you type would be saved. No
-            payment is taken on this page either.
-          </p>
-          <p className="wl-panel-text">
-            <Link href="/offers/blueprint" className="fw-inline-link">
-              Read the full Blueprint offer
-            </Link>
-          </p>
-        </div>
-      ) : null}
+  return (
+    <div className="fw-reserve-body">
+      <div className="wl-panel" role="status">
+        <p className="wl-panel-title">Reservations are not connected yet.</p>
+        <p className="wl-panel-text">
+          The list cannot take an address right now, so there is no form here and nothing you type would be saved. No
+          payment is taken on this page either.
+        </p>
+        <p className="wl-panel-text">
+          <Link href="/offers/blueprint" className="fw-inline-link">
+            Read the full Blueprint offer
+          </Link>
+        </p>
+      </div>
     </div>
   )
 }

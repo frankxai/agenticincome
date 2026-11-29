@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import blueprintManifest from '@/products/blueprint/MANIFEST.json' with { type: 'json' }
+import waitlistRegistry from '@/data/waitlist-products.json'
 import { FoundingReserve } from '@/components/FoundingReserve'
+import { handleState, type ProductConfig } from '@/lib/demand-capture/handler'
+import type { WaitlistState } from '@/lib/demand-capture/types'
 import { formatClose, foundingWindow } from '@/lib/founding-window'
 import { baseOpenGraph } from '@/lib/open-graph'
 import { findCatalogProduct, isCheckoutLive } from '@/lib/polar'
@@ -77,13 +80,32 @@ const AFTER = [
   ['Reservation', 'Open until the closing date', 'Closed, and it does not reopen'],
 ] as const
 
-export default function FoundingWindowPage() {
+/**
+ * The reservation list, read on the server so the first paint is already true.
+ * A read that fails is treated as closed: a form that takes an address nobody
+ * stored is worse than no form.
+ */
+async function readWaitlist(): Promise<WaitlistState | null> {
+  const product = (waitlistRegistry.products as ProductConfig[]).find((row) => row.id === 'agentic-income')
+  if (!product) return null
+  try {
+    const { body } = await handleState(product)
+    return body.open ? (body as WaitlistState) : null
+  } catch (error) {
+    console.error('founding: waitlist state read failed', error instanceof Error ? error.message : 'unknown')
+    return null
+  }
+}
+
+export default async function FoundingWindowPage() {
   const founding = foundingWindow()
   const catalogProduct = findCatalogProduct('blueprint')
   const priceLabel = money(catalogProduct?.price_cents ?? blueprintManifest.priceCents)
   const checkoutLive = isCheckoutLive('blueprint')
   const closed = founding.state === 'closed'
   const files = blueprintManifest.files
+  // Only read the list when it is the door that will actually be shown.
+  const waitlist = !closed && !checkoutLive ? await readWaitlist() : null
 
   return (
     <div className="fw">
@@ -132,7 +154,7 @@ export default function FoundingWindowPage() {
             <h2 id="fw-reserve-title" className="sr-only">
               Reserve a founding place
             </h2>
-            <FoundingReserve checkoutLive={checkoutLive} priceLabel={priceLabel} />
+            <FoundingReserve checkoutLive={checkoutLive} priceLabel={priceLabel} waitlist={waitlist} />
           </section>
         )}
       </header>
@@ -197,6 +219,7 @@ export default function FoundingWindowPage() {
           and a later one.
         </p>
         <table className="fw-table fw-table-split">
+          <caption className="fw-caption">How each term reads while the window is open, and after it closes.</caption>
           <thead>
             <tr>
               <th scope="col" className="fw-split-rowhead">

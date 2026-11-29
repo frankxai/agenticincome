@@ -197,3 +197,7 @@ The reading surface inherits the journal’s static typography and has no bespok
 ## MCP tool reference, 28 November 2026
 
 Same obsidian panel, border, and type. No new motion, image, or brand. Below 768px each tool reads as a stacked name, Arguments, and Returns list so the honesty sentence wraps inside the viewport. From 768px the existing three-column table is the frame. The list and the table are static, so reduced motion changes nothing. The heading anchor sits below the sticky nav.
+
+## Build receipt and comparison · 29 November 2026
+
+Reuse the offer brief's typography, worksheet inputs, paper surface and existing brand tokens. On desktop keep the editable receipt beside the comparison. On phones stack the two sections and provide a direct jump to the comparison. Validation preserves all entries. Explicitly confirmed zero is a valid amount. Each builder retains its own entry while switching, and equal costs share the recommendation. The customer controls the JSON download. No new identity assets or motion.

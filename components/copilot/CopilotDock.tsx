@@ -44,20 +44,9 @@ export function CopilotDock() {
   const replyRef = useRef<HTMLParagraphElement | null>(null)
   const inputRef = useRef<HTMLInputElement | null>(null)
 
-  useEffect(() => {
-    if (!open) return
-    inputRef.current?.focus()
-  }, [open])
-
-  useEffect(() => {
-    if (open && panelRef.current) {
-      panelRef.current.scrollTop = panelRef.current.scrollHeight
-    }
-  }, [turns, open])
-
-  // Panel opening: the one motion that explains a state change. Closing is an
-  // instant display:none from the dialog element; CSS holds the panel hidden
-  // until the first frame so the dynamic gsap import never flashes.
+  // Focus lands with the reveal, not before it: the panel is visibility:hidden
+  // until GSAP's first frame (or the reduced-motion branch makes it visible),
+  // and browsers refuse to focus a hidden input (codex review, gencreator #402).
   useEffect(() => {
     const panel = panelRef.current
     if (!panel || !open) return
@@ -67,6 +56,7 @@ export function CopilotDock() {
       if (reducedMotion()) {
         panel.style.opacity = '1'
         panel.style.visibility = 'visible'
+        inputRef.current?.focus()
         return
       }
       const { gsap } = await import('gsap')
@@ -74,7 +64,13 @@ export function CopilotDock() {
       tween = gsap.fromTo(
         panel,
         { y: RISE_PANEL_PX, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: STATE_SECONDS, ease: 'power3.out' },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: STATE_SECONDS,
+          ease: 'power3.out',
+          onStart: () => inputRef.current?.focus(),
+        },
       )
     })()
     return () => {
@@ -82,6 +78,13 @@ export function CopilotDock() {
       tween?.kill()
     }
   }, [open])
+
+  // Keep the newest turn in view whenever the transcript grows.
+  useEffect(() => {
+    if (open && panelRef.current) {
+      panelRef.current.scrollTop = panelRef.current.scrollHeight
+    }
+  }, [turns, open])
 
   // A reply arriving: six pixels of motion, never more.
   useEffect(() => {

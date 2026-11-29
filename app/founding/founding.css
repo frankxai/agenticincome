@@ -21,6 +21,8 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--fw-rule);
+  padding-bottom: 0.9rem;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   letter-spacing: 0.13em;
@@ -120,6 +122,7 @@
 .fw-reserve {
   max-width: 42rem;
   margin-top: 2.4rem;
+  scroll-margin-top: 6rem;
 }
 
 .fw-reserve-closed {
@@ -167,10 +170,10 @@
 .fw-date {
   margin: 0.7rem 0 0;
   font-family: var(--font-mono);
-  font-size: clamp(1.55rem, 4.2vw, 2.6rem);
+  font-size: clamp(1.15rem, 4.2vw, 2.6rem);
   font-weight: 600;
   letter-spacing: -0.015em;
-  line-height: 1.15;
+  line-height: 1.2;
   color: var(--color-gold);
 }
 

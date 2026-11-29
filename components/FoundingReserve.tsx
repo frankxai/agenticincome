@@ -90,8 +90,7 @@ export function FoundingReserve({
           className="cta fw-cta"
         />
         <p className="fw-reserve-note">
-          Checkout is open. Polar is the merchant of record: it issues the receipt, handles tax, and delivers the files
-          on the same order.
+          Checkout is open. Polar is the merchant of record: receipt, tax, and the files on one order.
         </p>
       </div>
     )

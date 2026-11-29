@@ -46,16 +46,15 @@ function kilobytes(bytes: number): string {
 }
 
 const TERMS = [
-  ['Price', 'Locked for life.'],
   ['Credit', 'Your name in the charter list inside the files.'],
-  ['Window', 'Closes once, on the date below.'],
+  ['Window', 'Closes once, and does not reopen.'],
 ] as const
 
 const CLAUSES = [
   {
     n: '01',
     title: 'Your price stays.',
-    body: 'You pay once. When the line grows and a later edition costs more, the price on your receipt is the price you keep. There is no upgrade to buy, no renewal, and no second invoice.',
+    body: 'You pay once. When the line grows and a later edition costs more, the price on your receipt is the price you keep. There is no upgrade to buy and no renewal.',
     fact: 'Held by: the order receipt from the merchant of record.',
   },
   {
@@ -67,8 +66,8 @@ const CLAUSES = [
   {
     n: '03',
     title: 'The window closes once.',
-    body: 'On the closing date the founding terms end: the price lock, the charter list, and the reservation. There is no second round and no extension. The Blueprint stays on sale at whatever the page says then.',
-    fact: 'Set once by the founder, published here, never reset.',
+    body: 'When the window closes, the three terms end. There is no second round and no extension. The Blueprint stays on sale at the price on its own page.',
+    fact: 'Set once by the founder, published here, never moved.',
   },
 ] as const
 
@@ -102,25 +101,28 @@ export default function FoundingWindowPage() {
         </h1>
 
         <p className="fw-deck fw-rise">
-          The Income Architecture Blueprint is {priceLabel} once. A founding place adds three terms, and they do not
-          come back.
+          {closed
+            ? `The window closed on ${formatClose(founding.closesAt)}. The Blueprint is still on sale at ${priceLabel}.`
+            : `The Income Architecture Blueprint is ${priceLabel} once. A founding place adds three terms, and they do not come back.`}
         </p>
 
-        <dl className="fw-terms fw-rise">
-          {TERMS.map(([term, value]) => (
-            <div key={term} className="fw-term">
-              <dt>{term}</dt>
-              <dd>{term === 'Price' ? `${priceLabel}, locked for life.` : value}</dd>
+        {closed ? null : (
+          <dl className="fw-terms fw-rise">
+            <div className="fw-term">
+              <dt>Price</dt>
+              <dd>{priceLabel}, locked for life.</dd>
             </div>
-          ))}
-        </dl>
+            {TERMS.map(([term, value]) => (
+              <div key={term} className="fw-term">
+                <dt>{term}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
 
         {closed ? (
-          <div className="fw-reserve fw-reserve-closed" role="status">
-            <p className="fw-reserve-note">
-              The founding terms ended with the window. The Blueprint is still on sale, at the price shown on its own
-              page.
-            </p>
+          <div className="fw-reserve fw-reserve-closed">
             <Link href="/offers/blueprint" className="cta-secondary fw-cta">
               Read the Blueprint offer
             </Link>
@@ -142,16 +144,12 @@ export default function FoundingWindowPage() {
         {founding.state === 'open' ? (
           <>
             <p className="fw-date">{formatClose(founding.closesAt)}</p>
-            <p className="fw-band-text">
-              The window closes then and does not reopen. The date is set once, published here, and never moved.
-            </p>
+            <p className="fw-band-text">It closes then and does not reopen. The date is set once and never moved.</p>
           </>
         ) : founding.state === 'closed' ? (
           <>
             <p className="fw-date fw-date-closed">{formatClose(founding.closesAt)}</p>
-            <p className="fw-band-text">
-              The founding window closed on that date. It does not reopen, and there is no second round.
-            </p>
+            <p className="fw-band-text">The window closed on that date. It does not reopen, and there is no second round.</p>
           </>
         ) : (
           <>
@@ -159,8 +157,7 @@ export default function FoundingWindowPage() {
               The window closes when the first cohort completes. The date is announced at launch, and it does not reopen.
             </p>
             <p className="fw-band-text">
-              No date is published yet. When the founder sets it, it appears here, and this page never shows a
-              placeholder in its place.
+              No date is published yet. When it is set, it appears here, and never a placeholder before that.
             </p>
           </>
         )}
@@ -191,13 +188,50 @@ export default function FoundingWindowPage() {
         </ol>
       </section>
 
+      <section className="fw-after" aria-labelledby="fw-after-title">
+        <h2 className="fw-h2" id="fw-after-title">
+          Inside the window, and after.
+        </h2>
+        <p className="fw-lead">
+          The three terms are the whole difference. Everything else about the Blueprint is the same for a founding buyer
+          and a later one.
+        </p>
+        <table className="fw-table fw-table-split">
+          <thead>
+            <tr>
+              <th scope="col" className="fw-split-rowhead">
+                <span className="sr-only">Term</span>
+              </th>
+              <th scope="col">Inside the window</th>
+              <th scope="col">After it closes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {AFTER.map(([term, inside, after]) => (
+              <tr key={term}>
+                <th scope="row">{term}</th>
+                <td>
+                  <span className="fw-split-label">Inside the window</span>
+                  {inside}
+                </td>
+                <td className="fw-after-cell">
+                  <span className="fw-split-label">After it closes</span>
+                  {after}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
       <section className="fw-manifest" aria-labelledby="fw-manifest-title">
         <h2 className="fw-h2" id="fw-manifest-title">
           The files are the product.
         </h2>
         <p className="fw-lead">
-          Every buyer gets the same seven files. Nothing is held back from founding buyers, and nothing here is
-          exclusive to them except the three terms above.
+          A git-ready operating desk: a build cadence with stop rules, a dated comparison matrix, a verified
+          recurring-payer ledger, a four-stage offer ladder, and a fail-closed fulfillment checklist. Every buyer gets
+          the same seven files, and nothing is held back from founding buyers.
         </p>
 
         <table className="fw-table">
@@ -227,38 +261,6 @@ export default function FoundingWindowPage() {
                 <td className="fw-num">{kilobytes(file.bytes)}</td>
                 <td className="fw-digest-col">
                   <code title={file.sha256}>{file.sha256.slice(0, 12)}</code>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-
-      <section className="fw-after" aria-labelledby="fw-after-title">
-        <h2 className="fw-h2" id="fw-after-title">
-          Inside the window, and after.
-        </h2>
-        <table className="fw-table fw-table-split">
-          <thead>
-            <tr>
-              <th scope="col" className="fw-split-rowhead">
-                <span className="sr-only">Term</span>
-              </th>
-              <th scope="col">Inside the window</th>
-              <th scope="col">After it closes</th>
-            </tr>
-          </thead>
-          <tbody>
-            {AFTER.map(([term, inside, after]) => (
-              <tr key={term}>
-                <th scope="row">{term}</th>
-                <td>
-                  <span className="fw-split-label">Inside the window</span>
-                  {inside}
-                </td>
-                <td className="fw-after-cell">
-                  <span className="fw-split-label">After it closes</span>
-                  {after}
                 </td>
               </tr>
             ))}

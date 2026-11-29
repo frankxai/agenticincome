@@ -31,6 +31,8 @@ const MAX_OUTPUT_TOKENS = 700
 const UPSTREAM_TIMEOUT_MS = 25_000
 const RATE_LIMIT_REQUESTS = 10
 const RATE_LIMIT_WINDOW_MS = 60_000
+/** Cross-caller ceiling: rotating x-forwarded-for cannot bypass this one. */
+const GLOBAL_RATE_LIMIT_REQUESTS = 120
 
 const SYSTEM_PROMPT = [
   'You are the Agentic Income site copilot. Agentic Income builds trustworthy AI revenue engines:',
@@ -72,8 +74,21 @@ function json(payload: Record<string, unknown>, status: number) {
  * forwarded IP string, which is never logged or echoed.
  */
 const rateBuckets = new Map<string, number[]>()
+const globalHits: number[] = []
 
 function rateLimited(ip: string, now = Date.now()): boolean {
+  // Panel review P1 2026-11-30: x-forwarded-for is client-suppliable in the
+  // general case, so the per-IP window alone is bypassable by header rotation,
+  // and header-less callers share the 'unknown' bucket collectively. The
+  // global window below bounds spend no matter what the header says; on Vercel
+  // the platform overwrites x-forwarded-for, so the per-IP window still does
+  // its job for ordinary traffic.
+  const g = globalHits.filter((t) => now - t < RATE_LIMIT_WINDOW_MS)
+  if (g.length >= GLOBAL_RATE_LIMIT_REQUESTS) {
+    globalHits.length = 0
+    globalHits.push(...g)
+    return true
+  }
   const hits = rateBuckets.get(ip)?.filter((t) => now - t < RATE_LIMIT_WINDOW_MS) ?? []
   if (hits.length >= RATE_LIMIT_REQUESTS) {
     rateBuckets.set(ip, hits)
@@ -81,6 +96,9 @@ function rateLimited(ip: string, now = Date.now()): boolean {
   }
   hits.push(now)
   rateBuckets.set(ip, hits)
+  g.push(now)
+  globalHits.length = 0
+  globalHits.push(...g)
   if (rateBuckets.size > 10_000) {
     const oldest = rateBuckets.keys().next().value
     if (oldest !== undefined) rateBuckets.delete(oldest)

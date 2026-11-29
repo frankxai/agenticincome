@@ -29,6 +29,8 @@ export default function Tools() {
         <p className="mt-4 text-lg leading-8 text-muted">Only tools with real affiliate programs. The Recurring column shows whether each payout recurs, pays once, mixes both, or is not yet confirmed (n/c). The catalog is the shared source of truth for every monetized route in the network.</p>
       </div>
 
+      <Link href="/workbench/app-builder-cost" className="cta-secondary mt-6">Calculate your app builder costs</Link>
+
       <section className="mt-12">
         <h2 className="display-h2">Partner economics</h2>
         <p className="mt-3 max-w-prose text-sm leading-6 text-muted">

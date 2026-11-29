@@ -2296,6 +2296,14 @@ body::before {
   color: var(--color-muted);
 }
 
+.sheet-gate {
+  margin-top: 0.9rem;
+  max-width: 52ch;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
 .sheet-product {
   display: flex;
   flex-wrap: wrap;

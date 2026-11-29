@@ -167,17 +167,17 @@ export default async function OfferDetail({ params }: OfferPageProps) {
               </a>
             )}
           </div>
-          <p className="sheet-meta">
-            <span>{state.detail}</span>
-          </p>
+          <p className="sheet-gate">{state.detail}</p>
         </div>
 
         <aside className="sheet-panel" aria-label={`${offer.title} package`}>
           <span className="sheet-label">{manifest ? 'The package' : 'What this is'}</span>
           {figure ? <div className="sheet-meta"><span>{figure}</span></div> : null}
-          <Ledger rows={page.deliverables.rows} />
+          <Ledger rows={page.deliverables.rows.slice(0, 3)} />
           <a href="#deliverables" className="sheet-panel-link">
-            Read the full list
+            {page.deliverables.rows.length > 3
+              ? `All ${page.deliverables.rows.length} rows, with sizes`
+              : 'Read the full list'}
           </a>
         </aside>
       </header>
@@ -206,7 +206,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
         <span className="sheet-label">Deliverables</span>
         <h2 className="sheet-h2">
           {page.deliverables.rows.every((row) => row.state === 'delivered')
-            ? 'Seven files, in the order you install them.'
+            ? `${page.deliverables.rows.length} files, in the order you install them.`
             : 'What exists today.'}
         </h2>
         <p className="sheet-intro">{page.deliverables.intro}</p>

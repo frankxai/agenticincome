@@ -227,3 +227,7 @@ The route reuses the existing research article layout and type styles. Four offe
 Surface: the tool reference on `/mcp` (`app/mcp/page.tsx`). Not a protected surface. Copy, hrefs, checkout, and prices stay as they are.
 
 A reader checking a tool on a phone has to read the Returns sentence, including the availability line that checkout is not live, without scrolling sideways. Below the `md` breakpoint (768px) each tool is one stacked row in the existing bordered panel: the tool name, Arguments, then Returns. From 768px up the three-column table stays. The stack starts at `md` rather than `sm` because at 640px the table fits the page but the Returns column shrinks to about 175px. Tool names and argument strings are identifiers. The `#tool-reference` heading clears the sticky nav.
+
+## AI app builder cost calculator · 29 November 2026
+
+The founder compares one accepted application across five builders using the same currency, acceptance criteria, hosting window and hourly rate. Show separate allocations for prepaid credits, other charges, hosting and hands-on time. Empty receipts have no price or recommendation. The downloadable five-receipt record and existing offer brief are the handoff. This is a founder worksheet with user-entered data.

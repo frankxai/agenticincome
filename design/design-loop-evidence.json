@@ -633,5 +633,23 @@
     ],
     "verification": "pnpm run merge:gate passed on the layout commit: eslint, 307 tests, type-check, static links, public-surface verification and the production build. /mcp stayed a static route. No new client JavaScript, images, fonts or motion.",
     "limits": "Chromium only. The dev overlay badge is not part of the production page."
+  },
+  "request_to_quote_planning_prompt": {
+    "date": "2026-11-29",
+    "scope": [
+      "/build",
+      "/build/request-to-quote"
+    ],
+    "constitution_revision": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline_revision": "9a358e6d30bbcbe23f1c8d2edaf228a391a6ca48",
+    "sources": [
+      "b62443ced419df84e9ce64cf66a9ffc31c8c0922:examples/request-to-quote-desk",
+      "https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/",
+      "https://docs.n8n.io/build/flow-logic/handle-errors-gracefully/"
+    ],
+    "direction": "Extend the existing reference desk with a browser-local, selectable planning artifact and a deep link from the build path. Existing graphite surfaces, typography and focus rings carry the interaction.",
+    "input_provenance": "The on-page maintenance request and duplicate-request cases are synthetic. No new assets, model provider, partner offer or runtime permission is introduced.",
+    "independent_review": "Source review reproduced the two focused tests, verified the source links, and identified more precise browser-local copy and a stronger prompt boundary. Both changes are incorporated.",
+    "rollback": "Revert the prompt export, the reference desk integration and its discovery link together."
   }
 }

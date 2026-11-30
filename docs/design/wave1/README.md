@@ -22,9 +22,9 @@ The rule the code follows, so nothing is illustratively invented:
 
 | | before | after |
 |---|---|---|
-| homepage word count | 1251 | 1251 |
-| `<svg>` elements | 7 | 21 |
-| words per visual | 179 | 60 |
+| homepage word count | 1251 | 1279 |
+| `<svg>` elements | 7 | 35 |
+| words per visual | 179 | 37 |
 
 ## Why not glass
 

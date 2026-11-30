@@ -67,16 +67,18 @@ export function PartnerBars({
     <span className={styles.wrap} aria-hidden="true">
       <span className={styles.mono}>{isCommission ? "sale %" : "days"}</span>
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} focusable="false">
-        <rect x="0" y={H / 2 - TRACK / 2} width={W} height={TRACK} rx="2" className={styles.track} />
         {width > 0 ? (
-          <rect
-            x="0"
-            y={H / 2 - TRACK / 2}
-            width={width}
-            height={TRACK}
-            rx="2"
-            className={isCommission ? styles.fill : styles.fillSoft}
-          />
+          <>
+            <rect x="0" y={H / 2 - TRACK / 2} width={W} height={TRACK} rx="2" className={styles.track} />
+            <rect
+              x="0"
+              y={H / 2 - TRACK / 2}
+              width={width}
+              height={TRACK}
+              rx="2"
+              className={isCommission ? styles.fill : styles.fillSoft}
+            />
+          </>
         ) : (
           <rect
             x="0.5"

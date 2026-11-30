@@ -239,3 +239,41 @@ Build → reference desk → create a browser-local brief → inspect and copy a
 planning prompt. The prompt requests a node plan, approval boundary, recovery path
 and synthetic acceptance cases. The public reference contract and n8n documentation
 appear beside the artifact. Sales and delivery commitments remain with the reviewer.
+
+
+﻿## Founding window, 29 November 2026
+
+Surface: `/founding` (`app/founding/page.tsx`, `app/founding/founding.css`,
+`components/FoundingReserve.tsx`, `lib/founding-window.ts`). This is a first-time
+publication, so it ships as a draft pull request and Frank publishes it.
+
+Buyer: an independent builder or technical founder who already ships with a coding
+agent, and who is deciding whether the 67 dollar Income Architecture Blueprint is
+worth an hour tonight.
+
+Conversion: one action, reserve a founding place. When checkout for `blueprint` is
+live on the server, that action opens a Polar session through `POST /api/checkout`.
+When it is not, the same block renders the estate standard demand capture
+(`lib/demand-capture` through `/api/waitlist`, the `agentic-income` row). When the
+list cannot record an address either, it says so and shows no form. No second call
+to action appears: the closing band links back to the same block.
+
+Content order: status line, headline, one-line offer, three founding terms, the
+reservation, the closing-date band, three numbered clauses, the seven-file manifest
+read from `products/blueprint/MANIFEST.json`, the inside/after table, then the close
+with the skip note and the fine print.
+
+Truth constraints:
+
+- The closing date is configuration (`AGENTIC_INCOME_FOUNDING_WINDOW_CLOSES`). Unset
+  or unreadable publishes no date at all. A past date closes the page and removes
+  the reservation.
+- The price is read from `products/catalog.json`, never typed into copy.
+- The charter list is stated as a promise with a mechanism and an empty state,
+  because no founding buyer exists yet.
+- No counts, seats, testimonials, timers or placeholders anywhere on the surface.
+- `revalidate = 60` so the window closes on its own and a checkout activation
+  appears without waiting for a new deployment.
+- The registry row also lists early access to each new loop and the loop ledger as
+  founding benefits. Neither is claimed here: no delivery mechanism exists for
+  either yet.

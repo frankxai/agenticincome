@@ -116,9 +116,8 @@ export const offers: Offer[] = [
     refundPolicy: 'When checkout opens: 30-day no-questions refund via Polar.sh, our merchant of record.',
     receiptInstruction: 'No payment is taken while gated. Once live, Polar issues VAT-compliant receipts and direct zip downloads.',
     checkout: {
-      provider: 'external',
-      envKey: 'AGENTIC_INCOME_VIBE_OS_PACK_CHECKOUT_URL',
-      fallback: 'request-access',
+      provider: 'internal',
+      fallback: 'delivery',
       buyLabel: 'Get Vibe OS Pack',
     },
   },

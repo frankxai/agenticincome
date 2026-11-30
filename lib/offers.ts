@@ -1,4 +1,4 @@
-import { catalogRefusal, checkoutRelease, findCatalogProduct } from './polar.ts'
+import { catalogRefusal, checkoutRelease, findCatalogProduct } from './polar'
 
 export type OfferStage = 'entry' | 'pack' | 'system' | 'continuity'
 

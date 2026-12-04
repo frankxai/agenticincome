@@ -3,8 +3,8 @@
   "productId": "blueprint",
   "archiveName": "agentic-income-operating-desk-v3",
   "title": "Agentic Income Operating Desk Blueprint",
-  "version": "3.0.0",
-  "releasedAt": "2026-11-03",
+  "version": "3.0.1",
+  "releasedAt": "2026-11-29",
   "priceCents": 6700,
   "currency": "USD",
   "merchantOfRecord": "polar.sh",
@@ -17,55 +17,55 @@
       "path": "products/blueprint/00-README.md",
       "filename": "00-README.md",
       "format": "markdown",
-      "role": "60-minute install sequence, SHA-256 verification snippet, and license boundaries",
-      "bytes": 5602,
-      "lines": 75,
-      "sha256": "a6997ccadb94d49c92b7244e5f2ecd186617a0cefcaa4ca6cf7f94034e02b60f"
+      "role": "60-minute install sequence, SHA-256 verification snippet, partner ledger data dictionary, and license boundaries",
+      "bytes": 9168,
+      "lines": 107,
+      "sha256": "85c3ab866585653e92a4788cdefddf8cb95ed37802d53e6cbc4b114da9bd9a09"
     },
     {
       "path": "products/blueprint/operating-desk-architecture.md",
       "filename": "operating-desk-architecture.md",
       "format": "markdown",
       "role": "Repository workspace layout, daily/weekly cadence, labeled scenario math, and 30-day / 90-day kill criteria",
-      "bytes": 11938,
-      "lines": 177,
-      "sha256": "fd88b26356cef53d284b0c6db6c3f022838010030225b59a6390feb9d6673082"
+      "bytes": 12385,
+      "lines": 179,
+      "sha256": "466c38e95d78eb1d203fdd577067a85c7a9360f52ef0ee312c5cb1492f50bd98"
     },
     {
       "path": "products/blueprint/coding-tool-comparison-matrix.md",
       "filename": "coding-tool-comparison-matrix.md",
       "format": "markdown",
-      "role": "Primary-sourced matrix across Claude Code, OpenAI Codex, Gemini CLI, and Cursor plus reusable comparison template",
-      "bytes": 11739,
-      "lines": 143,
-      "sha256": "571edb28ea04638c6463d350db0b31ec70acffb07bb2236e25a5e9fe465974c7"
+      "role": "Dated vendor-pricing and capability comparison (as of 2026-09-28, no benchmark runs shipped) plus reusable comparison page template and disclosure snippets",
+      "bytes": 12989,
+      "lines": 149,
+      "sha256": "cb77a1c22adbd5b4ed30e6661bc8dfff5646da5af0a0e469ec9a0c7115f4e9b0"
     },
     {
       "path": "products/blueprint/recurring-payer-catalog.csv",
       "filename": "recurring-payer-catalog.csv",
       "format": "csv",
-      "role": "12-row verified partner ledger with commission terms, cookie windows, primary source URLs, and non-affiliate alternatives",
-      "bytes": 4073,
+      "role": "12-row dated partner ledger with typed columns, explicit unknowns, an actionability flag, primary source URLs, and non-affiliate alternatives",
+      "bytes": 4126,
       "lines": 13,
-      "sha256": "7f43b4ae863ae78eac768217dd49786456a5256fca407b7a1546cdc07c4e0882"
+      "sha256": "777e62c4f9f0e63c9cf02a2737ac9169fbf3f579adaa7c3807e15015cbd78c3d"
     },
     {
       "path": "products/blueprint/offer-and-waitlist-ladder.md",
       "filename": "offer-and-waitlist-ladder.md",
       "format": "markdown",
-      "role": "4-stage offer and waitlist ladder from $0 starter to $19-$149 self-serve packs with TypeScript/JSON schema",
-      "bytes": 7017,
-      "lines": 108,
-      "sha256": "543ef325ca6863ebc1f45996055f65aa27deed5408426ed68e1b91eb83f77aa9"
+      "role": "4-stage offer and waitlist ladder ($0 entry, $24-$129 self-serve, $19/mo continuity) with one offer schema, one decision table, and one price band",
+      "bytes": 11237,
+      "lines": 158,
+      "sha256": "a1888548b516b9dd59713ba6a6430a1d028a392a65fe2812c6fab3cd412f92ba"
     },
     {
       "path": "products/blueprint/polar-fulfillment-checklist.md",
       "filename": "polar-fulfillment-checklist.md",
       "format": "markdown",
-      "role": "Self-serve Polar.sh merchant-of-record setup, 3-gate fail-closed checkout pattern, and 12-point live card rehearsal",
-      "bytes": 8388,
-      "lines": 87,
-      "sha256": "4b17faba412be000ca97923d3438ad267cb65c2ffa0551ecdcec075b6c1ea860"
+      "role": "Reusable Polar.sh merchant-of-record template: 3-gate fail-closed checkout, sandbox-first ordering, 12-check rehearsal, and one worked example",
+      "bytes": 16951,
+      "lines": 218,
+      "sha256": "875acc49dc9fa04dbcd0935bd7ce7215dae5cb96722171ec8b137c28577ad833"
     }
   ]
 }

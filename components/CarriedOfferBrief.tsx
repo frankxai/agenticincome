@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import Link from 'next/link'
 
 export const CARRIED_BRIEF_KEY = 'ai_carried_offer_brief_v1'
+const CARRIED_BRIEF_EVENT = 'ai-carried-brief-change'
 
 export type CarriedBriefPayload = {
   offer: string
@@ -18,21 +19,54 @@ export type CarriedBriefPayload = {
   savedAt: string
 }
 
-export function CarriedOfferBrief() {
-  const [brief, setBrief] = useState<CarriedBriefPayload | null>(null)
+let cachedRaw: string | null = null
+let cachedParsed: CarriedBriefPayload | null = null
 
-  useEffect(() => {
-    try {
-      const raw = window.sessionStorage.getItem(CARRIED_BRIEF_KEY)
-      if (!raw) return
-      const parsed = JSON.parse(raw) as Partial<CarriedBriefPayload>
-      if (typeof parsed.offer === 'string' && parsed.offer.trim() && typeof parsed.buyer === 'string') {
-        setBrief(parsed as CarriedBriefPayload)
-      }
-    } catch {
-      // Ignore malformed session data cleanly.
+function subscribeCarriedBrief(callback: () => void) {
+  if (typeof window === 'undefined') return () => {}
+  const handler = () => callback()
+  window.addEventListener('storage', handler)
+  window.addEventListener(CARRIED_BRIEF_EVENT, handler)
+  return () => {
+    window.removeEventListener('storage', handler)
+    window.removeEventListener(CARRIED_BRIEF_EVENT, handler)
+  }
+}
+
+function getCarriedBriefSnapshot(): CarriedBriefPayload | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = window.sessionStorage.getItem(CARRIED_BRIEF_KEY)
+    if (raw === cachedRaw) return cachedParsed
+    cachedRaw = raw
+    if (!raw) {
+      cachedParsed = null
+      return null
     }
-  }, [])
+    const parsed = JSON.parse(raw) as Partial<CarriedBriefPayload>
+    if (typeof parsed.offer === 'string' && parsed.offer.trim() && typeof parsed.buyer === 'string') {
+      cachedParsed = parsed as CarriedBriefPayload
+      return cachedParsed
+    }
+    cachedParsed = null
+    return null
+  } catch {
+    cachedRaw = null
+    cachedParsed = null
+    return null
+  }
+}
+
+function getServerBriefSnapshot(): CarriedBriefPayload | null {
+  return null
+}
+
+export function CarriedOfferBrief() {
+  const brief = useSyncExternalStore(
+    subscribeCarriedBrief,
+    getCarriedBriefSnapshot,
+    getServerBriefSnapshot
+  )
 
   if (!brief) return null
 
@@ -44,12 +78,14 @@ export function CarriedOfferBrief() {
   })
 
   function dismiss() {
+    cachedRaw = null
+    cachedParsed = null
     try {
       window.sessionStorage.removeItem(CARRIED_BRIEF_KEY)
+      window.dispatchEvent(new Event(CARRIED_BRIEF_EVENT))
     } catch {
       // Ignore storage failures.
     }
-    setBrief(null)
   }
 
   return (

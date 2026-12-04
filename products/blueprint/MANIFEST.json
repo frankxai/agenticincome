@@ -18,9 +18,9 @@
       "filename": "00-README.md",
       "format": "markdown",
       "role": "60-minute install sequence, SHA-256 verification snippet, partner ledger data dictionary, and license boundaries",
-      "bytes": 9098,
+      "bytes": 9168,
       "lines": 107,
-      "sha256": "4affa44dfe8ed66c8e76f4215760c608aaf72c45697a66a1cfe8bb4c389b6460"
+      "sha256": "85c3ab866585653e92a4788cdefddf8cb95ed37802d53e6cbc4b114da9bd9a09"
     },
     {
       "path": "products/blueprint/operating-desk-architecture.md",
@@ -63,9 +63,9 @@
       "filename": "polar-fulfillment-checklist.md",
       "format": "markdown",
       "role": "Reusable Polar.sh merchant-of-record template: 3-gate fail-closed checkout, sandbox-first ordering, 12-check rehearsal, and one worked example",
-      "bytes": 14665,
-      "lines": 185,
-      "sha256": "8d0945bbe1fe285c25c51a1932318e8ef9a34aecc3298e7bbdc1f873b3b473f6"
+      "bytes": 16595,
+      "lines": 217,
+      "sha256": "b62b4aa5296782375cbedb18641a47fb1a45be2587638f2aeb99a33e3cbc5b51"
     }
   ]
 }

@@ -39,13 +39,17 @@ Section 6 works one real product through the whole checklist, clearly marked, so
 
 Never let a missing environment variable, a merge conflict, or a half-assembled product open a live payment button. Enforce **three independent server-side gates** that must all evaluate true before a checkout session can exist:
 
-1. **Gate 1 · Catalog status prefix (`[YOUR-CATALOG-FILE]`):** The product's `status` string must begin with `"for sale"` (case-insensitive). Every other string (`"checkout gated: ..."`, `"draft"`, `"free..."`) refuses checkout with `checkout_gated` or `free_product`.
+1. **Gate 1 · Catalog status prefix (`[YOUR-CATALOG-FILE]`):** The product's `status` string must begin with `"for sale"` (case-insensitive). Every other string (`"checkout gated: ..."`, `"draft"`, `"free..."`) refuses checkout with `checkout_gated` or `free_product`. The handler reads this record from the catalog on the server by `id`; a caller sends only the id and never supplies `status` or `price_cents`.
 2. **Gate 2 · Explicit SKU-to-env allowlist (`PRODUCT_ENV_MAP`):** Each paid catalog `id` maps explicitly to its own environment variable (`[YOUR-PRODUCT-ID]` maps to `[YOUR-ENV-KEY]`). Unmapped IDs fail closed rather than falling back to a default SKU.
 3. **Gate 3 · Runtime credentials and a valid session:** Both `POLAR_ACCESS_TOKEN` (server-only, never `NEXT_PUBLIC_`) and that SKU's `[YOUR-ENV-KEY]` must be non-empty, and the upstream Polar response must return a valid `https:` checkout URL within the request timeout.
+
+**The release switch sits in front of all three.** `CHECKOUT_RELEASE` must name the Polar server in use: `sandbox` while `POLAR_SERVER=sandbox`, `live` against production. Unset, misspelled, or mismatched means closed, whatever else is configured. The reference code below enforces it before any gate is read, and Section 4 gives the order to open it in.
 
 ### Reference server check (TypeScript)
 
 ```typescript
+import catalog from '[YOUR-CATALOG-FILE]'
+
 const PURCHASABLE_PREFIX = 'for sale'
 
 // One entry per paid product. Unmapped ids fail closed.
@@ -53,7 +57,28 @@ const PRODUCT_ENV_MAP: Record<string, string> = {
   '[YOUR-PRODUCT-ID]': '[YOUR-ENV-KEY]',
 }
 
-export function canCreateCheckout(product: { id: string; price_cents: number; status: string }): boolean {
+type CatalogProduct = { id: string; price_cents: number; status: string }
+
+// The only source of price and status. Nothing a caller sends can change this record.
+export function findCatalogProduct(productId: unknown): CatalogProduct | undefined {
+  if (typeof productId !== 'string') return undefined
+  return (catalog.products as CatalogProduct[]).find((item) => item.id === productId.trim())
+}
+
+function polarServer(): 'sandbox' | 'production' {
+  return process.env.POLAR_SERVER?.trim().toLowerCase() === 'sandbox' ? 'sandbox' : 'production'
+}
+
+// Closed unless CHECKOUT_RELEASE names the Polar server in use.
+export function checkoutRelease(): 'closed' | 'sandbox' | 'live' {
+  const release = process.env.CHECKOUT_RELEASE?.trim().toLowerCase()
+  if (release === 'sandbox' && polarServer() === 'sandbox') return 'sandbox'
+  if (release === 'live' && polarServer() === 'production') return 'live'
+  return 'closed'
+}
+
+export function canCreateCheckout(product: CatalogProduct): boolean {
+  if (checkoutRelease() === 'closed') return false
   if (product.price_cents <= 0) return false
   if (!product.status.trim().toLowerCase().startsWith(PURCHASABLE_PREFIX)) return false
   const envKey = PRODUCT_ENV_MAP[product.id]
@@ -62,19 +87,25 @@ export function canCreateCheckout(product: { id: string; price_cents: number; st
 }
 ```
 
-This function is the cheap precheck: it never contacts Polar, so it cannot prove Gate 3. Your route handler does that, and must return the typed reasons the rehearsal below asserts:
+`canCreateCheckout` is the cheap precheck: it never contacts Polar, so it cannot prove Gate 3. Your route handler does that. The handler accepts a product id and nothing else from the caller, reads the record from the catalog on the server, and returns the typed reasons the rehearsal below asserts:
 
 ```typescript
-// POST /api/checkout
+// POST /api/checkout   body: { "productId": "[YOUR-PRODUCT-ID]" }
 const POLAR_API_BASE =
-  process.env.POLAR_SERVER === 'sandbox' ? 'https://sandbox-api.polar.sh' : 'https://api.polar.sh'
+  polarServer() === 'sandbox' ? 'https://sandbox-api.polar.sh' : 'https://api.polar.sh'
 
 export async function POST(request: Request) {
-  const { product } = await request.json()
-  if (!canCreateCheckout(product)) {
-    if (product.price_cents <= 0) return Response.json({ reason: 'free_product' }, { status: 400 })
-    return Response.json({ reason: 'checkout_gated' }, { status: 503 })
+  let productId: unknown
+  try {
+    productId = (await request.json())?.productId
+  } catch {
+    return Response.json({ reason: 'invalid_request' }, { status: 400 })
   }
+
+  const product = findCatalogProduct(productId)
+  if (!product) return Response.json({ reason: 'unknown_product' }, { status: 404 })
+  if (product.price_cents <= 0) return Response.json({ reason: 'free_product' }, { status: 400 })
+  if (!canCreateCheckout(product)) return Response.json({ reason: 'checkout_gated' }, { status: 503 })
 
   const envKey = PRODUCT_ENV_MAP[product.id]
   const controller = new AbortController()
@@ -88,7 +119,8 @@ export async function POST(request: Request) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        products: [{ product_id: process.env[envKey] }],
+        // Polar takes a list of product id strings, not objects.
+        products: [process.env[envKey]],
         success_url: `${process.env.POLAR_SUCCESS_URL}/delivery/${product.id}`,
       }),
     })

@@ -405,3 +405,28 @@ test('future file reads default to protection and all protected authored samples
     rmSync(temp, { recursive: true, force: true })
   }
 })
+
+test('recurring-payer-catalog.csv enum cells all appear in the 00-README.md data dictionary enum sets', () => {
+  const readme = read('products/blueprint/00-README.md')
+  const documentedValues = (column) => {
+    const row = readme.split('\n').find((line) => line.startsWith('| `' + column + '` | enum |'))
+    assert.ok(row, '00-README.md data dictionary has no enum row for ' + column)
+    // Notes in parentheses explain a value; they are not values.
+    const cell = row.split('|')[3].replace(/\([^)]*\)/g, '')
+    const values = [...cell.matchAll(/`([^`]+)`/g)].map((m) => m[1])
+    assert.ok(values.length >= 2, 'data dictionary enum for ' + column + ' lists fewer than two values')
+    return new Set(values)
+  }
+
+  const lines = read('products/blueprint/recurring-payer-catalog.csv').trimEnd().split('\n')
+  const header = parseCsvLine(lines[0])
+  for (const column of ['category', 'program_status', 'recurring_window', 'network', 'actionability']) {
+    const allowed = documentedValues(column)
+    const idx = header.indexOf(column)
+    assert.ok(idx >= 0, 'CSV header is missing ' + column)
+    for (let i = 1; i < lines.length; i += 1) {
+      const value = parseCsvLine(lines[i])[idx]
+      assert.ok(allowed.has(value), 'row ' + i + ' ' + column + ' "' + value + '" is not in the documented enum')
+    }
+  }
+})

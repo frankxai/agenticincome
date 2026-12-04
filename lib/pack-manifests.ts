@@ -203,7 +203,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
     "previewMode": "deliverable-files",
     "archiveName": "agentic-income-operating-desk-v3",
     "totalFilesLabel": "7 delivered files",
-    "totalSizeLabel": "66.2 KB",
+    "totalSizeLabel": "68.1 KB",
     "licenseShort": "Personal commercial license",
     "plateSvg": "/images/products/plate-blueprint.svg",
     "skipIf": "Skip this if you want video lectures, a chat community, private consulting, or guaranteed earnings predictions. Every financial table inside is a labeled scenario with named assumptions.",
@@ -212,8 +212,8 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "products/blueprint/00-README.md",
         "diskPath": "products/blueprint/00-README.md",
-        "bytes": 9098,
-        "sizeLabel": "8.9 KB",
+        "bytes": 9168,
+        "sizeLabel": "9.0 KB",
         "kind": "markdown",
         "badge": "Entry guide",
         "totalLines": 107,
@@ -358,11 +358,11 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "products/blueprint/polar-fulfillment-checklist.md",
         "diskPath": "products/blueprint/polar-fulfillment-checklist.md",
-        "bytes": 14665,
-        "sizeLabel": "14.3 KB",
+        "bytes": 16595,
+        "sizeLabel": "16.2 KB",
         "kind": "markdown",
         "badge": "Polar gate checklist",
-        "totalLines": 185,
+        "totalLines": 217,
         "excerpt": [
           "# Polar self-serve fulfillment and fail-closed checkout checklist (reusable template)",
           "",
@@ -417,7 +417,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "      \"filename\": \"00-README.md\",",
           "      \"format\": \"markdown\",",
           "      \"role\": \"60-minute install sequence, SHA-256 verification snippet, partner ledger data dictionary, and license boundaries\",",
-          "      \"bytes\": 9098,",
+          "      \"bytes\": 9168,",
           "      \"lines\": 107,"
         ]
       }

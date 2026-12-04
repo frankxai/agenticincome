@@ -40,7 +40,7 @@ The CSV is one header row plus 12 data rows and nothing else, so any parser read
 | `category` | enum | `video`, `voice`, `voice-video`, `creator-stack`, `web-publishing`, `automation`, `community`, `workspace` |
 | `program_status` | enum | `active` (open to new affiliates), `drift-watch` (terms changed recently, re-audit before promoting), `closed-to-new` (no new affiliates accepted) |
 | `commission_terms` | string | The published rate, kept as published. A ceiling stays a ceiling: "up to 25%" is not a starting rate, and no row here infers one |
-| `recurring_window` | enum | `12-month`, `lifetime`, `indefinite-tiered` (recurring with volume tiers), `one-time` (flat bounty, no recurring income), `closed` |
+| `recurring_window` | enum | `12-month`, `lifetime`, `indefinite-tiered` (recurring with volume tiers), `recurring` (the published terms say recurring and give no duration), `one-time` (flat bounty, no recurring income), `closed` |
 | `cookie_days` | integer days, or `unknown` | Attribution window in whole days. `unknown` = no window published on the official terms page. A third-party directory figure is not a substitute, and none has been inserted |
 | `network` | enum | `direct`, `Impact`, `PartnerStack` |
 | `non_affiliate_alternative` | string | A named free or open-source route a reader can take instead of the paid tool |

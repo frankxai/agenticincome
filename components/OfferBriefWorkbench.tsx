@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { TrackedLink } from '@/components/TrackedLink'
+import { CARRIED_BRIEF_KEY } from '@/components/CarriedOfferBrief'
 import { useRef, useState, useSyncExternalStore, type ChangeEvent, type FormEvent } from 'react'
 import {
   buildOfferBrief, offerBriefInputFromArtifact, offerBriefMarkdown, OFFER_CURRENCIES, OFFER_TEXT_LIMITS, OFFER_UNIT_LIMIT,
@@ -299,9 +300,32 @@ function OfferBriefEditor({ initial }: { initial: OfferBriefInput }) {
             <div className="ob-export">
               <h3>Keep this version</h3><p>{dirty ? 'Inputs changed. Generate the brief again to export your edits.' : 'Markdown for sharing. JSON for your next revision.'}</p>
               <div><button disabled={dirty} type="button" onClick={() => download('md')}>Download Markdown</button><button disabled={dirty} type="button" onClick={() => download('json')}>Download JSON</button></div>
-              <p className="ob-blueprint">Preview the offer ladder and fulfillment checklist.{' '}
-                <TrackedLink href="/offers/blueprint" event="owned_offer_clicked" payload={{ path: '/workbench/offer-brief', source: 'offer_brief', tool: 'blueprint' }}>
-                  Inspect the Blueprint <span aria-hidden="true">→</span>
+              <p className="ob-blueprint">The Blueprint turns this brief into the full operating desk ($67).{' '}
+                <TrackedLink
+                  href="/offers/blueprint"
+                  event="owned_offer_clicked"
+                  payload={{ path: '/workbench/offer-brief', source: 'offer_brief', tool: 'blueprint' }}
+                  onClick={() => {
+                    if (!brief) return
+                    try {
+                      window.sessionStorage.setItem(CARRIED_BRIEF_KEY, JSON.stringify({
+                        offer: brief.hypothesis.offer,
+                        buyer: brief.hypothesis.buyer,
+                        currency: brief.economics.currency,
+                        unitPrice: brief.economics.unitPrice,
+                        unitCost: brief.economics.unitCost,
+                        contribution: brief.economics.contribution,
+                        marginPercent: brief.economics.marginPercent,
+                        experiment: brief.validation.experiment,
+                        successCriterion: brief.validation.successCriterion,
+                        savedAt: new Date().toISOString(),
+                      }))
+                    } catch {
+                      // Ignore storage quota / private mode restrictions.
+                    }
+                  }}
+                >
+                  Open Blueprint ($67) with this brief <span aria-hidden="true">→</span>
                 </TrackedLink>
               </p>
             </div>

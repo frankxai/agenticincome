@@ -69,6 +69,10 @@ test('blueprint offer deliverables, catalog.json, pack-manifests.ts, and MANIFES
     'products/blueprint/recurring-payer-catalog.csv',
     'products/blueprint/offer-and-waitlist-ladder.md',
     'products/blueprint/polar-fulfillment-checklist.md',
+    'products/blueprint/scripts/verify-manifest.mjs',
+    'products/blueprint/scripts/claims-audit.mjs',
+    'products/blueprint/scripts/catalog-check.mjs',
+    'products/blueprint/reference/single-rail-checkout.ts',
     'products/blueprint/MANIFEST.json',
   ]
 
@@ -106,7 +110,7 @@ test('blueprint offer deliverables, catalog.json, pack-manifests.ts, and MANIFES
   assert.deepEqual(
     [...diskManifest.files.map((f) => f.path), 'products/blueprint/MANIFEST.json'],
     expectedFiles,
-    'products/blueprint/MANIFEST.json must cover all 6 peer deliverables alongside itself',
+    'products/blueprint/MANIFEST.json must cover all 10 peer deliverables alongside itself',
   )
 })
 

@@ -77,12 +77,17 @@ const blueprintBadges = {
   'products/blueprint/recurring-payer-catalog.csv': `${blueprintPreviewRecords}-row CSV sample`,
   'products/blueprint/offer-and-waitlist-ladder.md': 'Offer ladder & schema',
   'products/blueprint/polar-fulfillment-checklist.md': 'Polar gate checklist',
+  'products/blueprint/scripts/verify-manifest.mjs': 'SHA-256 CLI',
+  'products/blueprint/scripts/claims-audit.mjs': 'Claims linter CLI',
+  'products/blueprint/scripts/catalog-check.mjs': 'Catalog check CLI',
+  'products/blueprint/reference/single-rail-checkout.ts': 'Checkout guard TS',
   'products/blueprint/MANIFEST.json': 'SHA-256 manifest',
 }
 
 function inferKind(diskPath) {
   if (diskPath.endsWith('.csv')) return 'csv'
   if (diskPath.endsWith('.json')) return 'json'
+  if (diskPath.endsWith('.mjs') || diskPath.endsWith('.ts')) return 'script'
   return 'markdown'
 }
 

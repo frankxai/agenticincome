@@ -1,4 +1,5 @@
-import { createHmac, timingSafeEqual } from 'node:crypto'
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { catalogRefusal, checkoutRelease, findCatalogProduct } from './polar.ts'
 
 /**
@@ -97,4 +98,108 @@ export function verifyWhopWebhookSignature(
   }
 
   return { ok: false, reason: 'invalid_signature' }
+}
+
+export interface WhopAttribution {
+  utmSource?: string
+  utmMedium?: string
+  utmCampaign?: string
+  ref?: string
+}
+
+const SAFE_ATTR_RE = /^[a-z0-9._-]{1,64}$/i
+
+export function buildWhopCheckoutHref(
+  catalogId: string,
+  attribution: WhopAttribution = {},
+): string | null {
+  const gate = whopPathReady(catalogId)
+  if (!gate.ready) return null
+
+  const url = new URL(gate.url)
+  const pairs: Array<[string, string | undefined]> = [
+    ['utm_source', attribution.utmSource],
+    ['utm_medium', attribution.utmMedium],
+    ['utm_campaign', attribution.utmCampaign],
+    ['ref', attribution.ref],
+  ]
+
+  for (const [key, raw] of pairs) {
+    const clean = raw?.trim()
+    if (clean && SAFE_ATTR_RE.test(clean)) {
+      url.searchParams.set(key, clean)
+    }
+  }
+
+  return url.toString()
+}
+
+export interface ManifestFileRecord {
+  path: string
+  filename: string
+  sha256: string
+  bytes: number
+}
+
+export interface BlueprintManifest {
+  productId: string
+  archiveName: string
+  version: string
+  files: ManifestFileRecord[]
+}
+
+export interface WhopDeliveryReceipt {
+  schema: 'agenticincome.whop_receipt.v1'
+  paymentId: string
+  productId: string
+  buyerHash: string | null
+  deliveryPath: '/delivery/blueprint'
+  archiveName: string
+  packageVersion: string
+  fileCount: number
+  files: ManifestFileRecord[]
+}
+
+export function hashBuyerIdentifier(rawEmail: unknown): string | null {
+  if (typeof rawEmail !== 'string') return null
+  const normalized = rawEmail.trim().toLowerCase()
+  if (!normalized || !normalized.includes('@')) return null
+  return `sha256:${createHash('sha256').update(normalized, 'utf8').digest('hex')}`
+}
+
+export function loadBlueprintManifest(
+  manifestUrl: URL = new URL('../products/blueprint/MANIFEST.json', import.meta.url),
+): BlueprintManifest {
+  const parsed = JSON.parse(readFileSync(manifestUrl, 'utf8')) as BlueprintManifest
+  return {
+    productId: parsed.productId,
+    archiveName: parsed.archiveName,
+    version: parsed.version,
+    files: parsed.files.map((file) => ({
+      path: file.path,
+      filename: file.filename,
+      sha256: file.sha256,
+      bytes: file.bytes,
+    })),
+  }
+}
+
+export function buildWhopDeliveryReceipt(input: {
+  paymentId: string
+  productId?: string | null
+  buyerEmail?: unknown
+  manifest?: BlueprintManifest
+}): WhopDeliveryReceipt {
+  const manifest = input.manifest ?? loadBlueprintManifest()
+  return {
+    schema: 'agenticincome.whop_receipt.v1',
+    paymentId: input.paymentId.trim() || 'unknown',
+    productId: (input.productId ?? '').trim() || manifest.productId,
+    buyerHash: hashBuyerIdentifier(input.buyerEmail),
+    deliveryPath: '/delivery/blueprint',
+    archiveName: manifest.archiveName,
+    packageVersion: manifest.version,
+    fileCount: manifest.files.length,
+    files: manifest.files,
+  }
 }

@@ -3,7 +3,14 @@ import { createHmac, randomBytes } from 'node:crypto'
 import test from 'node:test'
 
 import { formatCatalogPrice } from '../lib/polar.ts'
-import { verifyWhopWebhookSignature, whopPathReady } from '../lib/whop.ts'
+import {
+  buildWhopCheckoutHref,
+  buildWhopDeliveryReceipt,
+  hashBuyerIdentifier,
+  loadBlueprintManifest,
+  verifyWhopWebhookSignature,
+  whopPathReady,
+} from '../lib/whop.ts'
 
 function withEnv(vars, fn) {
   const prev = {}
@@ -98,4 +105,61 @@ test('verifyWhopWebhookSignature validates Standard Webhooks HMAC and rejects ta
   const missingSecret = verifyWhopWebhookSignature(body, okHeaders, '', ts + 30)
   assert.equal(missingSecret.ok, false)
   assert.equal(missingSecret.reason, 'missing_secret')
+})
+
+test('buildWhopCheckoutHref fails closed unless released and filters unsafe params', () => {
+  withEnv(
+    {
+      AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL: 'https://whop.com/checkout/plan_XWjEbN6Sobqwo',
+      CHECKOUT_RELEASE: undefined,
+      POLAR_SERVER: undefined,
+    },
+    () => {
+      assert.equal(buildWhopCheckoutHref('blueprint', { utmSource: 'offers' }), null)
+    },
+  )
+
+  withEnv(
+    {
+      AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL: 'https://whop.com/checkout/plan_XWjEbN6Sobqwo',
+      CHECKOUT_RELEASE: 'live',
+      POLAR_SERVER: undefined,
+    },
+    () => {
+      const href = buildWhopCheckoutHref('blueprint', {
+        utmSource: 'offer_brief',
+        utmCampaign: 'first-dollar',
+        ref: 'invalid space value!',
+      })
+      assert.ok(href)
+      const parsed = new URL(href)
+      assert.equal(parsed.searchParams.get('utm_source'), 'offer_brief')
+      assert.equal(parsed.searchParams.get('utm_campaign'), 'first-dollar')
+      assert.equal(parsed.searchParams.get('ref'), null)
+    },
+  )
+})
+
+test('buildWhopDeliveryReceipt hashes buyer PII and binds Blueprint MANIFEST SHA-256 digests', () => {
+  const manifest = loadBlueprintManifest()
+  assert.equal(manifest.files.length, 6)
+
+  const buyerEmail = 'Buyer.Secret@Example.COM'
+  const receipt = buildWhopDeliveryReceipt({
+    paymentId: 'pay_whop_9001',
+    productId: 'prod_9sNmgyizULCjX',
+    buyerEmail,
+    manifest,
+  })
+
+  assert.equal(receipt.schema, 'agenticincome.whop_receipt.v1')
+  assert.equal(receipt.deliveryPath, '/delivery/blueprint')
+  assert.equal(receipt.fileCount, 6)
+  assert.equal(receipt.buyerHash, hashBuyerIdentifier(buyerEmail))
+  assert.match(receipt.buyerHash ?? '', /^sha256:[a-f0-9]{64}$/)
+
+  const serialized = JSON.stringify(receipt)
+  assert.equal(serialized.includes('Buyer.Secret@Example.COM'), false)
+  assert.equal(serialized.includes('buyer.secret@example.com'), false)
+  assert.ok(serialized.includes(manifest.files[0].sha256))
 })

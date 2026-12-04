@@ -203,7 +203,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
     "previewMode": "deliverable-files",
     "archiveName": "agentic-income-operating-desk-v3",
     "totalFilesLabel": "7 delivered files",
-    "totalSizeLabel": "68.1 KB",
+    "totalSizeLabel": "68.5 KB",
     "licenseShort": "Personal commercial license",
     "plateSvg": "/images/products/plate-blueprint.svg",
     "skipIf": "Skip this if you want video lectures, a chat community, private consulting, or guaranteed earnings predictions. Every financial table inside is a labeled scenario with named assumptions.",
@@ -358,11 +358,11 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "products/blueprint/polar-fulfillment-checklist.md",
         "diskPath": "products/blueprint/polar-fulfillment-checklist.md",
-        "bytes": 16595,
-        "sizeLabel": "16.2 KB",
+        "bytes": 16951,
+        "sizeLabel": "16.6 KB",
         "kind": "markdown",
         "badge": "Polar gate checklist",
-        "totalLines": 217,
+        "totalLines": 218,
         "excerpt": [
           "# Polar self-serve fulfillment and fail-closed checkout checklist (reusable template)",
           "",

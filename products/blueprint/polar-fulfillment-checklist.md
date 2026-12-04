@@ -57,7 +57,7 @@ const PRODUCT_ENV_MAP: Record<string, string> = {
   '[YOUR-PRODUCT-ID]': '[YOUR-ENV-KEY]',
 }
 
-type CatalogProduct = { id: string; price_cents: number; status: string }
+type CatalogProduct = { id: string; price_cents: number; status: string; delivery: { path: string } }
 
 // The only source of price and status. Nothing a caller sends can change this record.
 export function findCatalogProduct(productId: unknown): CatalogProduct | undefined {
@@ -121,7 +121,8 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         // Polar takes a list of product id strings, not objects.
         products: [process.env[envKey]],
-        success_url: `${process.env.POLAR_SUCCESS_URL}/delivery/${product.id}`,
+        // The post-purchase route is the catalog record's own delivery path, the one check 07 tests.
+        success_url: `${process.env.POLAR_SUCCESS_URL}${product.delivery.path}`,
       }),
     })
     if (!upstream.ok) return Response.json({ reason: 'checkout_gated' }, { status: 503 })
@@ -176,7 +177,7 @@ Sandbox steps, in this order:
 2. Set `POLAR_SERVER=sandbox`, `CHECKOUT_RELEASE=sandbox`, and the sandbox `[YOUR-ENV-KEY]`.
 3. Run checks **01 to 05, 07, 08, 09, 11, and 12** from Section 5 against the sandbox deployment.
 4. Confirm the redirect lands on `[YOUR-DELIVERY-PATH]` and that the files and license key arrive.
-5. Only then set `POLAR_SERVER=live`, `CHECKOUT_RELEASE=live`, and the live token, and run the whole list, including 06 and 10.
+5. Only then set `POLAR_SERVER=live`, `CHECKOUT_RELEASE=live`, the live token, and the production product ID in `[YOUR-ENV-KEY]` (the sandbox product ID does not exist on the live API), and run the whole list, including 06 and 10.
 
 What sandbox cannot prove: a real tax invoice, a real card authorisation, a real refund timeline, and the real dispute fee. Checks **06** and **10** therefore require live money, and they are the only two that do. Budget for them: a `$15` dispute fee applies if a payment is ever disputed, and a live test purchase plus refund still moves real money through your own account.
 
@@ -196,7 +197,7 @@ What sandbox cannot prove: a real tax invoice, a real card authorisation, a real
 - [ ] **08 · File download & SHA-256 check (sandbox):** Download every attached file from the buyer portal and run the `00-README.md` verification snippet against `MANIFEST.json` (`0` mismatches).
 - [ ] **09 · License key issuance (sandbox):** Confirm a valid, non-expiring license key appears in the buyer receipt.
 - [ ] **10 · 30-day refund execution (live):** Issue a full refund on the test order from the Polar dashboard, confirm the buyer refund email arrives, then confirm the license key is revoked and the download link returns `403` afterwards. A refund that leaves paid access live is a failed check.
-- [ ] **11 · Emergency rollback drill (sandbox):** Verify you can close checkout in under two minutes either by unsetting `[YOUR-ENV-KEY]` or by setting `CHECKOUT_RELEASE` back to `sandbox` (or unsetting it), returning the UI cleanly to `#request-access`.
+- [ ] **11 · Emergency rollback drill (sandbox):** Verify you can close checkout in under two minutes either by unsetting `[YOUR-ENV-KEY]` or by unsetting `CHECKOUT_RELEASE`, returning the UI cleanly to `#request-access`. In the sandbox drill the switch must be unset, because `sandbox` is the open value there; on production, setting it back to `sandbox` also closes checkout.
 - [ ] **12 · Receipt logged:** Record the rehearsal date, deployment ID, order ID, and pass status in your own runbook (`[YOUR-RUNBOOK-PATH]`), and in the Polar dashboard note.
 
 ---

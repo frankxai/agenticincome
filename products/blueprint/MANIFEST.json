@@ -63,9 +63,9 @@
       "filename": "polar-fulfillment-checklist.md",
       "format": "markdown",
       "role": "Reusable Polar.sh merchant-of-record template: 3-gate fail-closed checkout, sandbox-first ordering, 12-check rehearsal, and one worked example",
-      "bytes": 16595,
-      "lines": 217,
-      "sha256": "b62b4aa5296782375cbedb18641a47fb1a45be2587638f2aeb99a33e3cbc5b51"
+      "bytes": 16951,
+      "lines": 218,
+      "sha256": "875acc49dc9fa04dbcd0935bd7ce7215dae5cb96722171ec8b137c28577ad833"
     }
   ]
 }

@@ -123,6 +123,7 @@
                 "url",
                 "mediaType",
                 "bytes",
+                "digestAlgorithm",
                 "sha256"
               ],
               "properties": {
@@ -139,6 +140,9 @@
                   "type": "integer",
                   "minimum": 1
                 },
+                "digestAlgorithm": {
+                  "const": "sha256"
+                },
                 "sha256": {
                   "type": "string",
                   "pattern": "^[a-f0-9]{64}$"
@@ -146,6 +150,21 @@
               },
               "additionalProperties": false
             }
+          },
+          "if": {
+            "properties": {
+              "event": {
+                "const": "artifact.verified"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "artifact"
+            ]
           },
           "additionalProperties": false
         },

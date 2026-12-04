@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { baseOpenGraph } from '@/lib/open-graph'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { CarriedOfferBrief } from '@/components/CarriedOfferBrief'
 import { CheckoutLink } from '@/components/CheckoutLink'
 import { EmailCapture } from '@/components/EmailCapture'
 import { PackInspector } from '@/components/PackInspector'
@@ -52,7 +53,9 @@ export default async function OfferDetail({ params }: OfferPageProps) {
   // the sale AND the Polar env is set for this product. False until then, which
   // keeps the existing request-access CTA exactly as it is.
   const polarCheckoutLive = isCheckoutLive(offer.slug)
-  const anyLiveCheckout = Boolean(liveCheckout || polarCheckoutLive)
+  // Fail closed if both Polar Path B and an external Path A link are configured for one SKU.
+  const singleRailConflict = Boolean(liveCheckout && polarCheckoutLive)
+  const anyLiveCheckout = !singleRailConflict && Boolean(liveCheckout || polarCheckoutLive)
   const isFree = offer.checkout.fallback === 'delivery'
   const isScoped = offer.accessMode === 'scope-first'
   const accessSteps = [
@@ -69,7 +72,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
           <h1 className="mt-3 max-w-4xl text-5xl font-semibold leading-[1.02] text-ink">{offer.title}</h1>
           <p className="mt-5 max-w-3xl text-xl leading-8 text-muted">{offer.promise}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            {polarCheckoutLive ? (
+            {polarCheckoutLive && !singleRailConflict ? (
               <PolarCheckoutButton
                 productId={offer.slug}
                 source="offer-detail"
@@ -84,7 +87,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
                 offer={offer.slug}
                 source="offer-detail"
               >
-                {isFree || anyLiveCheckout ? offer.cta : 'Check access options'}
+                {anyLiveCheckout ? (offer.checkout.buyLabel ?? offer.cta) : isFree ? offer.cta : 'Check access options'}
               </CheckoutLink>
             )}
             {manifest ? (
@@ -147,6 +150,8 @@ export default async function OfferDetail({ params }: OfferPageProps) {
           </div>
         </aside>
       </section>
+
+      {offer.slug === 'blueprint' ? <CarriedOfferBrief /> : null}
 
       <section className="section-band">
         <div className="grid gap-5 md:grid-cols-3">

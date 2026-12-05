@@ -54,6 +54,10 @@ export default function PrivacyPage() {
           </p>
         </div>
         <div>
+          <h2 className="text-2xl font-semibold text-ink">Your privacy rights</h2>
+          <p className="mt-3">For privacy requests, <a href="mailto:frank@frankx.ai?subject=Agentic%20Income%20privacy%20request">email Frank Riemer</a>. You can request access, correction, erasure, restriction or portability where applicable, object to processing, or withdraw consent. You may lodge a complaint with the <a href="https://www.autoriteitpersoonsgegevens.nl/">Dutch Data Protection Authority</a>.</p>
+        </div>
+        <div>
           <h2 className="text-2xl font-semibold text-ink">Current runtime state</h2>
           <p className="mt-3">
             The no-secret readiness page shows whether intake, paid checkout, and analytics forwarding are configured without exposing credentials.

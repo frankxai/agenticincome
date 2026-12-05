@@ -3,6 +3,7 @@ allowBuilds:
   unrs-resolver: true
 
 overrides:
+  cross-spawn: 7.1.1
   '@modelcontextprotocol/sdk@<1.32.0': 1.32.1
   postcss: 8.5.23
   baseline-browser-mapping@<2.11.0: ^2.11.0

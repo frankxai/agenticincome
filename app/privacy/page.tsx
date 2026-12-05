@@ -26,6 +26,10 @@ export default function PrivacyPage() {
         <div className="kicker">Privacy</div>
         <h1 className="mt-3 text-5xl font-semibold leading-[1.02] text-ink">Data boundaries you can inspect.</h1>
         <p className="mt-5 text-xl leading-8 text-muted">
+          Agentic Income is published by Frank Riemer, proprietor of Starlight Intelligence, a Dutch eenmanszaak in Amsterdam. For questions about the site or your data, use the contact details in the{' '}
+          <a href="https://www.frankx.ai/legal/imprint" className="underline underline-offset-4">business imprint</a>.
+        </p>
+        <p className="mt-3 text-xl leading-8 text-muted">
           Agentic Income uses minimal first-party events to understand which public routes are useful. Access requests are handled according to the runtime state shown below.
         </p>
       </section>

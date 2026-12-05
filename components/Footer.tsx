@@ -38,6 +38,7 @@ export function Footer() {
               <Link href="/privacy" className="text-ink hover:text-accent">
                 Privacy
               </Link>
+              <a href="mailto:frank@frankx.ai?subject=Agentic%20Income%20support" className="text-ink hover:text-accent">Customer support</a>
             </div>
           </div>
         </div>

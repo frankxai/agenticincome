@@ -3,24 +3,24 @@
   "productId": "blueprint",
   "archiveName": "agentic-income-operating-desk-v4",
   "title": "Agentic Income Operating Desk Blueprint",
-  "version": "4.0.0",
-  "releasedAt": "2026-12-04",
+  "version": "4.1.0",
+  "releasedAt": "2026-12-06",
   "priceCents": 6700,
   "currency": "USD",
   "merchantOfRecord": "polar.sh",
   "refundPolicy": "30-day no-questions refund via Polar.sh receipt reply",
   "license": "Personal commercial license for buyer-owned business repositories and workflows; no resale or public redistribution.",
   "companionPublicRepo": "https://github.com/frankxai/agentic-income-skills",
-  "manifestSelfNote": "MANIFEST.json records SHA-256 digests for all 10 peer deliverables in this archive.",
+  "manifestSelfNote": "MANIFEST.json records SHA-256 digests for all 11 peer deliverables in this archive.",
   "files": [
     {
       "path": "products/blueprint/00-README.md",
       "filename": "00-README.md",
       "format": "markdown",
       "role": "60-minute install sequence, CLI quickstart, and license boundaries",
-      "bytes": 6346,
-      "lines": 79,
-      "sha256": "aa17127d90d8b314ec91ba4293db999a2307ce8a6c8f7b20eb72c898554f1458"
+      "bytes": 6793,
+      "lines": 83,
+      "sha256": "1a515d145f9f46259fae193c2184f26220a50df9a6e1d5b18827c45bd5caaf10"
     },
     {
       "path": "products/blueprint/operating-desk-architecture.md",
@@ -44,16 +44,16 @@
       "path": "products/blueprint/recurring-payer-catalog.csv",
       "filename": "recurring-payer-catalog.csv",
       "format": "csv",
-      "role": "12-row verified partner ledger with commission terms, cookie windows, primary source URLs, and non-affiliate alternatives",
-      "bytes": 4073,
-      "lines": 13,
-      "sha256": "7f43b4ae863ae78eac768217dd49786456a5256fca407b7a1546cdc07c4e0882"
+      "role": "19-row verified creator, cloud, GPU, and observability partner ledger with commission terms, cookie windows, primary source URLs, and non-affiliate alternatives",
+      "bytes": 6269,
+      "lines": 20,
+      "sha256": "c157f4874b445759c851561d52940480ef1bbcee6408ea962457954650beb19a"
     },
     {
       "path": "products/blueprint/offer-and-waitlist-ladder.md",
       "filename": "offer-and-waitlist-ladder.md",
       "format": "markdown",
-      "role": "4-stage offer and waitlist ladder from $0 starter to $19-$149 self-serve packs with TypeScript/JSON schema",
+      "role": "4-stage offer and waitlist ladder from  starter to - self-serve packs with TypeScript/JSON schema",
       "bytes": 7017,
       "lines": 108,
       "sha256": "543ef325ca6863ebc1f45996055f65aa27deed5408426ed68e1b91eb83f77aa9"
@@ -93,6 +93,15 @@
       "bytes": 5343,
       "lines": 136,
       "sha256": "80b0435ffd21ddb342c0580f073aeef511cf5b98f8c41d2f6ba11fd175997fdc"
+    },
+    {
+      "path": "products/blueprint/scripts/offer-economics.mjs",
+      "filename": "scripts/offer-economics.mjs",
+      "format": "script",
+      "role": "Fail-closed offer unit-economics, break-even order volume, and illustrative sensitivity scenario CLI",
+      "bytes": 4967,
+      "lines": 131,
+      "sha256": "814a6e60c74ef6e9132bb158cc68c23c06ce8817fcdd62e7e5be9d86b5a85150"
     },
     {
       "path": "products/blueprint/reference/single-rail-checkout.ts",

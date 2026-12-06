@@ -72,6 +72,7 @@ test('blueprint offer deliverables, catalog.json, pack-manifests.ts, and MANIFES
     'products/blueprint/scripts/verify-manifest.mjs',
     'products/blueprint/scripts/claims-audit.mjs',
     'products/blueprint/scripts/catalog-check.mjs',
+    'products/blueprint/scripts/offer-economics.mjs',
     'products/blueprint/reference/single-rail-checkout.ts',
     'products/blueprint/MANIFEST.json',
   ]
@@ -79,7 +80,7 @@ test('blueprint offer deliverables, catalog.json, pack-manifests.ts, and MANIFES
   assert.deepEqual(
     blueprintCatalog.delivery.files,
     expectedFiles,
-    'products/catalog.json blueprint.delivery.files must list the 7 Operating Desk files in install order',
+    'products/catalog.json blueprint.delivery.files must list the 12 Operating Desk files in install order',
   )
 
   const offersDeliverables = extractBlueprintDeliverablesFromOffersTs(read('lib/offers.ts'))
@@ -110,7 +111,7 @@ test('blueprint offer deliverables, catalog.json, pack-manifests.ts, and MANIFES
   assert.deepEqual(
     [...diskManifest.files.map((f) => f.path), 'products/blueprint/MANIFEST.json'],
     expectedFiles,
-    'products/blueprint/MANIFEST.json must cover all 10 peer deliverables alongside itself',
+    'products/blueprint/MANIFEST.json must cover all 11 peer deliverables alongside itself',
   )
 })
 

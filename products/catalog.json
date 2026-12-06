@@ -26,7 +26,7 @@
       "price_cents": 6700,
       "interval": null,
       "status": "for sale — private delivery via Polar",
-      "description": "The complete 11-file runnable Agentic Income Operating Desk (v4.0): workspace cadence, comparison matrix, 12-row recurring-payer CSV, 4-stage offer ladder, Polar checklist, plus 4 zero-dependency CLI & TypeScript checkout tools (verify-manifest.mjs, claims-audit.mjs, catalog-check.mjs, single-rail-checkout.ts) and SHA-256 MANIFEST.json.",
+      "description": "The complete 12-file runnable Agentic Income Operating Desk (v4.1): workspace cadence, comparison matrix, 19-row creator and cloud/GPU recurring-payer CSV, 4-stage offer ladder, Polar checklist, plus 5 zero-dependency CLI & TypeScript checkout tools (verify-manifest.mjs, claims-audit.mjs, catalog-check.mjs, offer-economics.mjs, single-rail-checkout.ts) and SHA-256 MANIFEST.json.",
       "delivery": {
         "type": "polar-files",
         "path": "/delivery/blueprint",
@@ -40,6 +40,7 @@
           "products/blueprint/scripts/verify-manifest.mjs",
           "products/blueprint/scripts/claims-audit.mjs",
           "products/blueprint/scripts/catalog-check.mjs",
+          "products/blueprint/scripts/offer-economics.mjs",
           "products/blueprint/reference/single-rail-checkout.ts",
           "products/blueprint/MANIFEST.json"
         ]

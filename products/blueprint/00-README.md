@@ -3,7 +3,7 @@
 > **Personal commercial license: purchased copies are for the buyer's own business repositories and workflows. Not for resale or public redistribution.**
 
 - **Product ID:** `blueprint`
-- **Version:** `4.0.0` · **Released:** `2026-12-04` · **Price:** `$67` one-time
+- **Version:** `4.1.0` · **Released:** `2026-12-06` · **Price:** `$67` one-time
 - **Merchant of record:** Polar.sh (handles VAT and sales tax at checkout; 30-day no-questions refund)
 - **Public companion skills (MIT):** [github.com/frankxai/agentic-income-skills](https://github.com/frankxai/agentic-income-skills)
 
@@ -11,7 +11,7 @@
 
 ## What this operating desk builds
 
-This package turns firsthand tool testing and technical comparison writing into a runnable, git-backed commercial system: workspace cadence, primary-sourced comparison templates, a verified recurring-payer CSV ledger, a 4-stage offer ladder, and zero-dependency Node CLI tools that audit claims, validate partner catalogs, enforce single-rail checkout safety, and verify every file's SHA-256 checksum.
+This package turns firsthand tool testing and technical comparison writing into a runnable, git-backed commercial system: workspace cadence, primary-sourced comparison templates, a 19-row verified recurring-payer CSV ledger across creator, cloud, GPU, and observability tools, a 4-stage offer ladder, and zero-dependency Node CLI tools that audit claims, model unit economics, validate partner catalogs, enforce single-rail checkout safety, and verify every file's SHA-256 checksum.
 
 Every file in this archive is plain Markdown, CSV, JSON, TypeScript, or zero-dependency Node ESM so you can drop it into any repository and run it immediately with Node 22+ and any coding assistant.
 
@@ -22,14 +22,15 @@ Every file in this archive is plain Markdown, CSV, JSON, TypeScript, or zero-dep
 | `01` | `00-README.md` | Markdown | 60-minute install sequence, CLI quickstart, and license boundaries |
 | `02` | `operating-desk-architecture.md` | Markdown | Repository folder structure, daily 45-minute and weekly 60-minute cadence, scenario economics, and 30-day / 90-day kill criteria |
 | `03` | `coding-tool-comparison-matrix.md` | Markdown | Primary-sourced matrix across Claude Code, OpenAI Codex, Gemini CLI, and Cursor plus reusable comparison page template and disclosure blocks |
-| `04` | `recurring-payer-catalog.csv` | CSV | 12-row verified partner ledger with commission terms, cookie windows, primary source URLs, verification dates, and named non-affiliate alternatives |
+| `04` | `recurring-payer-catalog.csv` | CSV | 19-row verified creator, cloud, GPU, and observability partner ledger with commission terms, cookie windows, primary source URLs, and non-affiliate alternatives |
 | `05` | `offer-and-waitlist-ladder.md` | Markdown | 4-stage offer architecture (`$0` starter to `$19-$149` self-serve packs), waitlist validation protocol, and copyable TypeScript/JSON offer schema |
 | `06` | `polar-fulfillment-checklist.md` | Markdown | Self-serve Polar.sh merchant-of-record setup, 3-gate fail-closed checkout pattern, attribution passthrough, and 12-point live purchase and refund rehearsal |
 | `07` | `scripts/verify-manifest.mjs` | Node ESM | Zero-dependency SHA-256, byte-size, line-count, and LF integrity verifier for every file in the desk |
 | `08` | `scripts/claims-audit.mjs` | Node ESM | Pre-publish FTC + EU Digital Fairness editorial linter catching unsourced multiples, unresolved placeholders, fake urgency, and missing affiliate disclosures |
 | `09` | `scripts/catalog-check.mjs` | Node ESM | CSV schema validator, staleness detector, deterministic `enroll`/`watch`/`skip` classifier, and `programs.json` compiler |
-| `10` | `reference/single-rail-checkout.ts` | TypeScript | Drop-in fail-closed single-rail checkout resolver enforcing strict Polar API vs. external URL mutual exclusion |
-| `11` | `MANIFEST.json` | JSON | Machine-readable manifest with exact byte sizes, line counts, and SHA-256 digests for every delivered file |
+| `10` | `scripts/offer-economics.mjs` | Node ESM | Fail-closed offer unit-economics, break-even order volume, and illustrative sensitivity scenario CLI |
+| `11` | `reference/single-rail-checkout.ts` | TypeScript | Drop-in fail-closed single-rail checkout resolver enforcing strict Polar API vs. external URL mutual exclusion |
+| `12` | `MANIFEST.json` | JSON | Machine-readable manifest with exact byte sizes, line counts, and SHA-256 digests for every delivered file |
 
 ## 60-second CLI quickstart (Node 22+, zero npm install)
 
@@ -39,11 +40,14 @@ Run these commands directly inside your extracted operating desk directory:
 # 1. Verify byte-for-byte SHA-256 integrity across all deliverables
 node scripts/verify-manifest.mjs
 
-# 2. Validate recurring-payer-catalog.csv, check freshness, and export programs.json
+# 2. Validate 19-row recurring-payer-catalog.csv, check freshness, and export programs.json
 node scripts/catalog-check.mjs recurring-payer-catalog.csv --max-age-days 90 --export-json programs.json
 
 # 3. Audit any draft comparison or offer page before publishing
 node scripts/claims-audit.mjs 00-README.md
+
+# 4. Model unit contribution, break-even volume, and conservative/base scenarios
+node scripts/offer-economics.mjs --price 67 --cost 4 --refund-pct 5 --visits 2000 --conv-pct 1.5 --goal 3000
 ```
 
 ## 60-minute first-day install sequence

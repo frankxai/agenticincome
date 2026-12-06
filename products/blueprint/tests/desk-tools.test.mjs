@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 
 import { verifyManifest } from '../scripts/verify-manifest.mjs'
 import { auditText } from '../scripts/claims-audit.mjs'
 import { analyzeCatalog, deriveActionability } from '../scripts/catalog-check.mjs'
+import { evaluateOfferEconomics } from '../scripts/offer-economics.mjs'
 import { resolveSingleRail } from '../reference/single-rail-checkout.ts'
 
 test('verifyManifest passes against the packaged MANIFEST.json', () => {
@@ -82,4 +84,35 @@ test('resolveSingleRail enforces strict Polar OR External mutual exclusion', () 
     AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL: 'https://whop.com/checkout/blueprint',
   }, keys)
   assert.deepEqual(bothConfigured, { ok: false, rail: 'none', reason: 'dual_rail_conflict' })
+})
+
+test('evaluateOfferEconomics computes break-even volume cleanly and fails closed on invalid inputs', () => {
+  const report = evaluateOfferEconomics({
+    unitPrice: 67,
+    unitCost: 4,
+    refundRatePct: 5,
+    monthlyVisits: 2000,
+    conversionRatePct: 1.5,
+    monthlyGoal: 3000,
+  })
+  assert.equal(report.illustrativeScenarioOnly, true)
+  assert.equal(report.unitMetrics.netContributionPerSale, 59.65)
+  assert.equal(report.unitMetrics.salesNeededForGoal, 51)
+  assert.equal(report.illustrativeScenarios.length, 3)
+  assert.equal(report.illustrativeScenarios[1].estimatedOrders, 30)
+
+  assert.throws(() => evaluateOfferEconomics({ unitPrice: 0 }), /greater than 0/)
+  assert.throws(() => evaluateOfferEconomics({ unitPrice: 67, unitCost: -1 }), /negative/)
+  assert.throws(() => evaluateOfferEconomics({ unitPrice: 10, unitCost: 12 }), /positive/)
+})
+
+test('shipped 19-row recurring-payer-catalog.csv and 00-README.md pass validation cleanly', () => {
+  const csvPath = new URL('../recurring-payer-catalog.csv', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
+  const readmePath = new URL('../00-README.md', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
+  const catalogReport = analyzeCatalog(readFileSync(csvPath, 'utf8'), { asOfDate: '2026-12-06', maxAgeDays: 120 })
+  assert.equal(catalogReport.ok, true, catalogReport.errors.join('; '))
+  assert.equal(catalogReport.summary.total, 19)
+
+  const readmeErrors = auditText(readFileSync(readmePath, 'utf8'), '00-README.md').filter((f) => f.severity === 'error')
+  assert.equal(readmeErrors.length, 0, JSON.stringify(readmeErrors))
 })

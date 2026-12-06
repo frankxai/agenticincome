@@ -83,17 +83,45 @@ export function ChallengeCompletion() {
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
   const [counts, setCounts] = useState<PublicCounts>(NO_COUNTS)
+  /** Store presence. `null` means not known yet, so the card renders nothing rather than a dead form. */
+  const [open, setOpen] = useState<boolean | null>(null)
+
+  /**
+   * Reads store presence and the public count. With no store the card says so before a
+   * visitor fills anything in, and a failed read leaves the count absent rather than
+   * showing a number the site cannot stand behind.
+   */
+  async function check() {
+    try {
+      const res = await fetch('/api/challenge/complete', { cache: 'no-store' })
+      if (!res.ok) return
+      const data = (await res.json().catch(() => null)) as
+        | { recordingOpen?: boolean; publicCounts?: PublicCounts }
+        | null
+      if (data?.publicCounts) setCounts(data.publicCounts)
+      if (typeof data?.recordingOpen === 'boolean') {
+        setOpen(data.recordingOpen)
+        if (data.recordingOpen) {
+          setStatus((current) => (current.kind === 'unavailable' && current.blocking ? { kind: 'idle' } : current))
+        }
+      }
+    } catch {
+      // A check that cannot reach the route leaves the last known state alone.
+    }
+  }
 
   useEffect(() => {
     clientId.current = loadClientId()
 
-    // The page is static. A missing store or a failed read leaves the count
-    // absent rather than showing a number the site cannot stand behind.
+    // Same read as `check`, written as a promise chain so the effect does not
+    // synchronously set state (react-hooks/set-state-in-effect).
     let cancelled = false
     fetch('/api/challenge/complete', { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { publicCounts?: PublicCounts } | null) => {
-        if (!cancelled && data?.publicCounts) setCounts(data.publicCounts)
+      .then((data: { recordingOpen?: boolean; publicCounts?: PublicCounts } | null) => {
+        if (cancelled || !data) return
+        if (data.publicCounts) setCounts(data.publicCounts)
+        if (typeof data.recordingOpen === 'boolean') setOpen(data.recordingOpen)
       })
       .catch(() => {})
 
@@ -165,6 +193,7 @@ export function ChallengeCompletion() {
         })
         return
       }
+      setOpen(true)
       setStatus({ kind: 'recorded', decision: chosen, duplicate: data.duplicate === true })
     } catch {
       setStatus({
@@ -186,6 +215,10 @@ export function ChallengeCompletion() {
     counts.total !== null && counts.byDecision
       ? { total: counts.total, ...counts.byDecision }
       : null
+
+  // No store is no card: the free challenge returns to exactly what it was, instead of
+  // showing a form that cannot record anything.
+  if (open !== true) return null
 
   return (
     <section className="section-band max-w-3xl">
@@ -328,11 +361,11 @@ export function ChallengeCompletion() {
               <p className="mt-1 text-sm leading-relaxed text-[color:var(--color-muted)]">{status.message}</p>
               <button
                 type="button"
-                onClick={() => void record()}
+                onClick={() => void check()}
                 disabled={busy}
                 className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[color:var(--color-accent)] underline underline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {busy ? 'Checking...' : 'Try again'}
+                {busy ? 'Checking...' : 'Check again'}
               </button>
             </div>
           ) : null}

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getPublicCounts, parseCompletion, recordCompletion, type PublicCounts } from '@/lib/challenge-completion'
-import { KvNotConfiguredError } from '@/lib/demand-capture/store'
+import { isKvConfigured, KvNotConfiguredError } from '@/lib/demand-capture/store'
 import {
   analyticsClientKey,
   consumeAnalyticsRateLimit,
@@ -89,7 +89,12 @@ export async function POST(req: Request) {
   }
 }
 
+/**
+ * `recordingOpen` is store presence, not a write test: with no store the card can say so
+ * before a visitor fills anything in, instead of failing on submit. It never reports a
+ * count, and a missing store still leaves every count withheld.
+ */
 export async function GET() {
   const publicCounts = await countsOrWithheld()
-  return NextResponse.json({ publicCounts }, { status: 200, headers: NO_STORE })
+  return NextResponse.json({ recordingOpen: isKvConfigured(), publicCounts }, { status: 200, headers: NO_STORE })
 }

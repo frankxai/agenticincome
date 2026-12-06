@@ -2,7 +2,12 @@ import type { Metadata } from 'next'
 import { baseOpenGraph } from '@/lib/open-graph'
 import Link from 'next/link'
 import { challengeDays } from '@/lib/challenge'
+import { getPublicCounts, type PublicCounts } from '@/lib/challenge-completion'
+import { ChallengeCompletion } from '@/components/ChallengeCompletion'
 import { FaqSection } from '@/components/FaqSection'
+
+/** The completion record shows a live count when one exists, so the page renders per request. */
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'The 7-Day Agentic Income Challenge',
@@ -41,7 +46,15 @@ const faqs = [
   },
 ]
 
-export default function ChallengePage() {
+export default async function ChallengePage() {
+  // A missing store or a read error is a withheld count, never a fabricated one.
+  let initialCounts: PublicCounts = { total: null, byDecision: null }
+  try {
+    initialCounts = await getPublicCounts()
+  } catch {
+    initialCounts = { total: null, byDecision: null }
+  }
+
   return (
     <>
       <section className="section-band pt-20">
@@ -102,6 +115,8 @@ export default function ChallengePage() {
           ))}
         </ol>
       </section>
+
+      <ChallengeCompletion initialCounts={initialCounts} />
 
       <section className="section-band max-w-3xl">
         <div className="section-heading motion-reveal">

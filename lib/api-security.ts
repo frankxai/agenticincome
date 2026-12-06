@@ -59,7 +59,10 @@ export function resetAnalyticsRateLimitForTests() {
   rateBuckets.clear()
 }
 
-export async function readBoundedJson(request: Request): Promise<
+export async function readBoundedJson(
+  request: Request,
+  maxBytes: number = ANALYTICS_MAX_BODY_BYTES,
+): Promise<
   | { ok: true; value: unknown }
   | { ok: false; error: 'payload_too_large' | 'invalid_json' }
 > {
@@ -67,11 +70,11 @@ export async function readBoundedJson(request: Request): Promise<
   if (declaredLength !== null) {
     const parsedLength = Number(declaredLength)
     if (!Number.isInteger(parsedLength) || parsedLength < 0) return { ok: false, error: 'invalid_json' }
-    if (parsedLength > ANALYTICS_MAX_BODY_BYTES) return { ok: false, error: 'payload_too_large' }
+    if (parsedLength > maxBytes) return { ok: false, error: 'payload_too_large' }
   }
 
   const text = await request.text()
-  if (new TextEncoder().encode(text).byteLength > ANALYTICS_MAX_BODY_BYTES) {
+  if (new TextEncoder().encode(text).byteLength > maxBytes) {
     return { ok: false, error: 'payload_too_large' }
   }
   try {

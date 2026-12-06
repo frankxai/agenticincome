@@ -59,21 +59,33 @@ type Status =
   | { kind: 'recorded'; duplicate: boolean }
   | { kind: 'unavailable'; message: string }
 
-type Props = {
-  initialCounts: PublicCounts
-}
+const NO_COUNTS: PublicCounts = { total: null, byDecision: null }
 
-export function ChallengeCompletion({ initialCounts }: Props) {
+export function ChallengeCompletion() {
   const clientId = useRef<string | null>(null)
   const [decision, setDecision] = useState<ChallengeDecision | ''>('')
   const [manifestHash, setManifestHash] = useState('')
   const [wouldPayBand, setWouldPayBand] = useState<PriceBand | ''>('')
   const [consent, setConsent] = useState(false)
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
-  const [counts, setCounts] = useState<PublicCounts>(initialCounts)
+  const [counts, setCounts] = useState<PublicCounts>(NO_COUNTS)
 
   useEffect(() => {
     clientId.current = loadClientId()
+
+    // The page is static. A missing store or a failed read leaves the count
+    // absent rather than showing a number the site cannot stand behind.
+    let cancelled = false
+    fetch('/api/challenge/complete', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { publicCounts?: PublicCounts } | null) => {
+        if (!cancelled && data?.publicCounts) setCounts(data.publicCounts)
+      })
+      .catch(() => {})
+
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   const busy = status.kind === 'submitting'

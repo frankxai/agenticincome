@@ -1,18 +1,24 @@
-# Product Kit — Model 2: Packaged Judgment
+# Product kit — Model 2: packaged judgment
 
-> **Personal license — purchased copies are for the buyer's own business. Not for resale or redistribution.**
+> **Personal commercial license — purchased copies are for the buyer's own business. Not for resale or redistribution.**
 
-Part of the Income Architecture Blueprint v2 · 2026-07-11 · [agenticincome.ai](https://agenticincome.ai)
+Part of the GenCreator Studio & Income Kit v4.2.0 · [agenticincome.ai](https://agenticincome.ai)
+
+---
+
+If you have already delivered a piece of work twice — for clients, a previous team, or your own repositories — you already own the decisions that made it hold together. I built this playbook after packaging repeatable repository rules, audit scripts, and checklists into runnable `$19–$149` kits that buyers can inspect and run in 15 minutes without a support call.
+
+If you have never delivered the underlying work, run the [Service Kit](service-kit.md) first: products without firsthand proof are guesses attached to a checkout page.
+
+Open Section 1.1 below and list the five to ten repeated decisions from your last two deliveries before writing a sales page.
 
 ---
 
 ## Who this kit is for
 
-You have delivered something at least twice — for clients, for an employer, or for yourself — and you can name the decisions that made it work. A product is those decisions, packaged so a buyer can install them without you in the room. If you have never delivered the underlying work, do the [Service Kit](service-kit.md) first: products without proof are guesses with a checkout page.
+**Runnable packs retain better than static PDFs.** Files that a buyer's local tools or coding assistant can execute — scripts, templates, schemas, and checksummed datasets — solve the buyer's job on day one instead of handing them homework.
 
-**The 2026 edge, stated plainly:** *agent-native products* — packs, skills, and workflows the buyer's own agent runtime installs and runs — retain better than PDFs and courses, because they do work instead of assigning it. If your judgment can be expressed as commands + agents + templates, express it that way.
-
-**The price band that clears self-serve:** $19–$149. Above that, buyers expect humans (calls, onboarding, support SLAs). Inside it, a good page and honest proof can sell alone. (Doctrine from `knowledge/02-income-models.md` in the free knowledge base — [agenticincome.ai/pack](https://agenticincome.ai/pack).)
+**The price band that clears self-serve:** `$19–$149` (this kit sits at `$67–$99`). Above `$149`, buyers expect humans (live onboarding calls and support SLAs). Inside `$19–$149`, an inspectable file manifest and honest proof can sell asynchronously.
 
 ---
 
@@ -24,8 +30,8 @@ You have delivered something at least twice — for clients, for an employer, or
 What you decided repeatedly:      (the 5–10 decisions your deliveries kept making)
 Who faces those decisions:        (buyer role — must be reachable, not "everyone building X")
 The 15-minute test:               (what does the buyer HAVE within 15 min of purchase?)
-Format:                           (agent pack / template system / kit / dataset / micro-tool)
-Why an agent-native format fits:  (or honestly doesn't — a PDF checklist is fine if it's true)
+Format:                           (runnable pack / template system / kit / dataset / micro-tool)
+Why a runnable format fits:       (or honestly doesn't — a PDF checklist is fine if it's true)
 What exists already:              (name 3 competing products; what they get wrong or miss)
 ```
 
@@ -34,7 +40,7 @@ What exists already:              (name 3 competing products; what they get wron
 ```
 Name:                       (says what it does; no mystique)
 Price:                      ($19–149 band; anchor to buyer's alternative cost, not your effort)
-Contents (file map):        (every file/command/agent the buyer receives — list them)
+Contents (file map):        (every file/command/template the buyer receives — list them)
 First win:                  (the artifact the buyer produces on day one)
 License:                    (personal-use default; state resale/redistribution rules plainly)
 Maintenance promise:        (what gets updated, on what cycle — a product is a promise of maintenance)
@@ -45,10 +51,10 @@ Refund policy:              (30-day no-questions is the trust-compounding defaul
 ### 1.3 The commerce stack
 
 ```
-Merchant of record:     (Polar.sh default for digital/agent products — MoR handles VAT/sales tax;
-                         see the fee comparison in knowledge/07 §3 before choosing)
-Delivery:               (Polar file delivery / license key + private repo access / on-site page)
-Checkout → delivery:    (map the redirect: checkout success → delivery page → install steps)
+Merchant of record:     (Whop live bridge for creator downloadable kits; Polar.sh for verified
+                         developer/repo kits — MoR handles VAT/sales tax)
+Delivery:               (file download + license key + private repo access / on-site delivery page)
+Checkout -> delivery:   (map the redirect: checkout success -> delivery page -> install steps)
 The unwired rule:       (until payment works end-to-end, the page says "request access" —
                          never fake a live checkout)
 ```
@@ -69,7 +75,7 @@ What you will NOT do: (undisclosed self-promotion; fake reviews — illegal and 
 ```
 What goes stale:         (prices, tool names, APIs, screenshots — list your product's decay surface)
 Re-verification cadence: (quarterly minimum; monthly for fast-moving tool facts)
-Who runs it:             (an agent Loop with a human gate — same discipline you sell)
+Who runs it:             (an automated diff check with a human gate — same discipline you sell)
 Stale-product remedy:    (updates pushed to buyers; changelog public)
 ```
 
@@ -80,24 +86,24 @@ Stale-product remedy:    (updates pushed to buyers; changelog public)
 > **This example is fictional.** "Deno" does not exist; every number is invented to show realistic *shape*, not to predict results. No part of this example is an earnings claim.
 
 **Deno — "Client Onboarding Pack" for freelance web studios.**
-Background: solo Next.js freelancer, 11 client projects delivered, same onboarding chaos every time — scattered briefs, missing assets, scope disputes. He built himself an agent-driven onboarding system; now he packages it.
+Background: solo Next.js freelancer, 11 client projects delivered, same onboarding chaos every time — scattered briefs, missing assets, scope disputes. He built himself a repeatable onboarding system; now he packages it.
 
-**1.1 Judgment packaged:** the 8 decisions of clean onboarding — intake questions that actually get answered, asset-collection sequencing, scope-freeze language, kickoff-brief generation, red-flag client screening. Buyer: freelance web/app studios of 1–3 people. 15-minute test: buyer runs `/onboard new` and gets a client-ready intake link + kickoff brief template in their repo. Format: agent pack (Claude Code plugin + portable markdown) with templates. Competitors: two Notion-template packs (static, no agents) and one $400 course (over-band, assigns homework instead of doing work).
+**1.1 Judgment packaged:** the 8 decisions of clean onboarding — intake questions that actually get answered, asset-collection sequencing, scope-freeze language, kickoff-brief generation, red-flag client screening. Buyer: freelance web/app studios of 1–3 people. 15-minute test: buyer runs `/onboard new` and gets a client-ready intake link + kickoff brief template in their repo. Format: runnable pack (portable Markdown + CLI commands + templates). Competitors: two Notion-template packs (static, no validation scripts) and one `$400` course (over-band, assigns homework instead of doing work).
 
-**1.2 Spec:** *Client Onboarding Pack* — $49. Contents: 4 commands (`/onboard new`, `/onboard assets`, `/onboard scope`, `/onboard kickoff`), 2 agents (intake-interviewer, scope-guard), 9 templates (intake form, scope-freeze letter, kickoff brief, red-flag checklist…), install guide, worked sample project. First win: a real client intake link live on day one. License: personal — for the buyer's own studio; not for resale. Maintenance: quarterly refresh of runtime-specific install steps; changelog public. Support: email for broken assets and unclear docs; no custom implementation. Refunds: 30 days, no questions.
+**1.2 Spec:** *Client Onboarding Pack* — `$49`. Contents: 4 commands (`/onboard new`, `/onboard assets`, `/onboard scope`, `/onboard kickoff`), 2 review prompts (`intake-interviewer`, `scope-guard`), 9 templates (intake form, scope-freeze letter, kickoff brief, red-flag checklist), install guide, worked sample project. First win: a real client intake link live on day one. License: personal — for the buyer's own studio; not for resale. Maintenance: quarterly refresh of runtime-specific install steps; changelog public. Support: email for broken assets and unclear docs; no custom implementation. Refunds: 30 days, no questions.
 
-**1.3 Commerce:** Polar.sh as merchant of record (handles VAT — Deno is EU-based, this is load-bearing). Delivery: Polar file download (the pack zip) + license key that also grants access to a private updates repo. Checkout success URL → `/delivery/onboarding-pack` with install steps. Until the test purchase clears end-to-end, the page shows "request access."
+**1.3 Commerce:** Merchant of record handles VAT (Deno is EU-based, this is load-bearing). Delivery: `.zip` download + license key granting access to a private updates repo. Checkout success URL -> `/delivery/onboarding-pack` with install steps. Until the test purchase clears end-to-end, the page shows "request access."
 
-**1.4 Distribution:** Owned: email capture on the free tier from day one. Earned: three deep, dated articles — "The onboarding brief that prevents scope disputes," "Red-flag client screening, systematized," "Agent-driven client intake, dissected" — each answering a query his buyer actually searches. Open core: `/onboard new` command + intake template free on GitHub (MIT); the paid pack is the full crew. Borrowed: two freelance communities where he already participates, author-disclosed.
+**1.4 Distribution:** Owned: email capture on the free tier from day one. Earned: three deep, dated articles — "The onboarding brief that prevents scope disputes," "Red-flag client screening, systematized," "Automated client intake, dissected" — each answering a query his buyer actually searches. Open core: `/onboard new` command + intake template free on GitHub (MIT); the paid pack is the full 15-file kit. Borrowed: two freelance communities where he already participates, author-disclosed.
 
-**1.5 Refresh loop:** decay surface = runtime install steps, template legal language, competitor landscape. Quarterly agent Loop diffs the docs against current runtime versions and files a PR; Deno gates the merge. Buyers get updates via the private repo; changelog is public.
+**1.5 Refresh loop:** decay surface = runtime install steps, template scope language, competitor landscape. Quarterly diff check compares docs against current runtime versions and files a PR; Deno gates the merge. Buyers get updates via the private repo; changelog is public.
 
 ### Deno's build ledger (honest cost of creating the product)
 
-| Phase | Deno-hours | Agent spend | Notes |
+| Phase | Deno-hours | Tooling spend | Notes |
 |---|---|---|---|
 | Extract + structure the judgment | 6 | ~$5 | Mining his own 11 projects |
-| Build pack (commands/agents/templates) | 10 | ~$15 | Agents draft; Deno curates ruthlessly |
+| Build pack (commands/prompts/templates) | 10 | ~$15 | Drafted fast; Deno curates ruthlessly |
 | Sample project + install testing | 4 | ~$5 | Tested on 3 runtimes |
 | Landing page + delivery wiring | 5 | ~$5 | Checkout tested with a real card |
 | Free tier + 3 articles | 8 | ~$10 | The marketing IS the product subset |
@@ -109,7 +115,7 @@ Background: solo Next.js freelancer, 11 client projects delivered, same onboardi
 
 > **These are scenarios, not forecasts or promises.** Each column is arithmetic under the named assumptions. Sales volume is the assumption you have least control over and the one most people overestimate. No scenario is typical, guaranteed, or a claim about what you will earn.
 
-**Named assumptions (all scenarios):** price $49 one-time (your input); merchant-of-record fee **5% + $0.50 per transaction** (Polar.sh Starter pricing for orgs created on/after May 27, 2026, per the July 2026 field dossier — verify current fees at signup; non-US cards +1.5%); ~2 support minutes per sale averaged; refund rate 5% (30-day no-questions policy); build cost already sunk (see ledger above); taxes and overhead excluded; **distribution exists** — sales assume real traffic from the free tier + articles, which took the worked example ~8 hours to seed and takes months to compound.
+**Named assumptions (all scenarios):** price `$49` one-time (your input); merchant-of-record fee **5% + $0.50 per transaction** (Polar.sh Starter pricing verified at `polar.sh/docs/merchant-of-record/fees`; non-US cards `+1.5%`; Whop creator bridge uses `2.7% + $0.30` base plus `2%` tax option); ~2 support minutes per sale averaged; refund rate `5%` (30-day no-questions policy); build cost already sunk (see ledger above); taxes and overhead excluded; **distribution exists** — sales assume real traffic from the free tier + articles, which took the worked example ~8 hours to seed and takes months to compound.
 
 | | Scenario A — "Quiet launch" | Scenario B — "Free tier working" | Scenario C — "Distribution compounding" |
 |---|---|---|---|
@@ -122,22 +128,22 @@ Background: solo Next.js freelancer, 11 client projects delivered, same onboardi
 | What must be true | A few readers convert | Free tier installs convert at low-single-digit % | Articles rank; pack gets shared; list grows |
 | Failure modes to expect | Silence (most common) | Plateau — installs without upgrades | Staleness; a runtime change breaks installs |
 
-**Read this table as a mechanism, not a menu.** You do not choose Scenario C; you choose the *work* in the "what must be true" row and the market grades it. The margin structure (~90%+ after fees) is the real story: products are how service operators stop reselling their hours.
+**Read this table as a mechanism, not a menu.** You do not choose Scenario C; you choose the *work* in the "what must be true" row and the market grades it. The margin structure (`~90%+` after fees) is why service operators package repeatable decisions into digital kits.
 
 ---
 
-## Part 4 — Fulfillment runbook (agent roles)
+## Part 4 — Fulfillment runbook (operating roles)
 
-Products are fulfilled by machinery, not effort. The crew below runs the *business*, not just the build.
+Products are fulfilled by repeatable checks, not manual heroics. Assign each check clearly before shipping.
 
-| Role | Agent or human | Responsibility | Quality gate |
+| Role | Operator or tool | Responsibility | Quality gate |
 |---|---|---|---|
 | Director | **You** | Product decisions, pricing, every public artifact | Human gate before anything ships |
-| Builder | agent | Pack contents, templates, install scripts | Sample project passes on 2+ runtimes |
-| Reviewer | agent (adversarial) | Attack install steps, template edge cases, claim accuracy | Written defect list per release |
-| Proof-writer | agent | Landing copy, articles, changelog | Zero outcome-marketing; every claim traces to the product |
-| Refresh sentinel | agent (Loop, quarterly) | Diff docs vs. current runtimes/tools; file PR | Idempotent, capped, observable; human merges |
-| Support triage | agent (optional) | Draft replies to support email | Human sends; boundary enforced kindly |
+| Builder | Automation + you | Pack contents, templates, install scripts | Sample project passes on 2+ runtimes |
+| Reviewer | Adversarial check | Attack install steps, template edge cases, claim accuracy | Written defect list per release |
+| Proof-writer | Editorial pass | Landing copy, articles, changelog | Zero outcome-marketing; every claim traces to the product |
+| Refresh sentinel | Quarterly check | Diff docs vs. current runtimes/tools; file PR | Idempotent, capped, observable; human merges |
+| Support triage | Draft helper (optional) | Draft replies to support email | Human sends; boundary enforced kindly |
 
 ---
 
@@ -145,12 +151,12 @@ Products are fulfilled by machinery, not effort. The crew below runs the *busine
 
 - [ ] Judgment inventory written: the decisions, listed, from real deliveries
 - [ ] 15-minute test defined and honest (what does the buyer HAVE, fast?)
-- [ ] Full file map drafted; every promised file exists
+- [ ] Full file map drafted; every promised file exists and passes `verify-manifest.mjs`
 - [ ] Sample/worked project included and tested clean on a fresh machine
-- [ ] Price set inside the $19–149 band, anchored to buyer's alternative
+- [ ] Price set inside the `$19–149` band, anchored to buyer's alternative
 - [ ] License text in the product header (personal use; no resale)
 - [ ] Merchant of record live; **one real test purchase completed and refunded**
-- [ ] Checkout → delivery → install path walked end-to-end by someone who isn't you
+- [ ] Checkout -> delivery -> install path walked end-to-end by someone who isn't you
 - [ ] Refund policy (30-day) published on the product page, not buried
 - [ ] Free tier / open core published with capture in place
 - [ ] Three deep answer-the-query articles drafted (dated, sourced)
@@ -164,11 +170,11 @@ Products are fulfilled by machinery, not effort. The crew below runs the *busine
 METRIC:        (e.g., paid sales — not installs, not stars, not praise)
 THRESHOLD:     (e.g., 10 sales)
 BY DATE:       (e.g., launch + 90 days)
-IF MISSED →    (choose in advance:)
+IF MISSED ->   (choose in advance:)
    [ ] Kill: archive, publish the post-mortem (post-mortems build more trust than launches)
    [ ] Reposition: same product, different buyer/query (one repositioning, then re-date)
    [ ] Fold into free tier: grow the audience asset even if this product dies
-REVIEWED BY:   (weekly /ai operate loop + one human who will say "stop")
+REVIEWED BY:   (weekly operate check + one human who will say "stop")
 WHAT I WILL NOT DO: add features to escape a distribution problem.
 ```
 

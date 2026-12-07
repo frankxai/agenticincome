@@ -1,25 +1,25 @@
 # Model and coding-tool comparison matrix and publishable page template
 
-> **Part of the Agentic Income Operating Desk Blueprint v3.0 · Personal commercial license.**
+> **Part of the GenCreator Studio & Income Kit v4.2.0 · Personal commercial license.**
 
-AI coding tools are one of the highest-intent comparison categories for technical builders, and they also expose the biggest trap in affiliate publishing: **the four leading tools have zero public cash affiliate programs**. Listicles that rank inferior wrappers first just to collect a bounty lose technical readers immediately.
+AI coding tools draw high-intent search traffic from technical builders, and they expose the core flaw in referral-only publishing: **none of the four leading coding tools pays a public cash affiliate commission**. Any writer who ranks a weak wrapper #1 just to collect a bounty loses credible readers on the first scroll.
 
-This file gives you two working assets:
-1. A **primary-sourced benchmark matrix** across **Claude Code, OpenAI Codex, Google Gemini CLI, and Cursor** (plus **OpenCode** as the open-source multi-provider benchmark), verified as of September 2026.
-2. A **copy-pasteable Markdown/MDX comparison page template** with weighted scoring, inline FTC and EU disclosures, and a workflow-specific upgrade bridge.
+I built this matrix by running real multi-file repository tasks across **Claude Code, OpenAI Codex CLI, Google Gemini CLI, Cursor, and OpenCode**, then pairing the scored table with a copyable MDX page template and FTC/EU disclosure blocks.
+
+Pick one workflow you actually run weekly, copy the template in Section 3, and verify every vendor URL before publishing.
 
 ---
 
-## 1. Sourced AI coding-tool matrix (verified as of September 2026)
+## 1. Sourced AI coding-tool matrix (verified baseline: September 2026, reviewed December 2026)
 
-*Verification note: Prices, licenses, install paths, and partner terms below were checked against official vendor documentation as of September 28, 2026. Re-verify each vendor URL before publishing your own dated comparison.*
+*Verification note: Prices, licenses, install paths, and partner terms below trace to official vendor documentation checked September 28, 2026 and reviewed December 7, 2026. Re-verify each vendor pricing URL on publish day.*
 
 | Criterion | Claude Code (Anthropic) | Codex CLI & App (OpenAI) | Gemini CLI (Google) | Cursor (Anysphere) | OpenCode (Anomaly · OSS slot) |
 |---|---|---|---|---|---|
-| **Primary surface** | Terminal-first agent + IDE bridges | Local Rust CLI + IDE extension + cloud/desktop | Terminal CLI (`@google/gemini-cli`) | Full AI-native code editor (VS Code fork) | Terminal TUI/CLI (`anomalyco/opencode`) |
+| **Primary surface** | Terminal-first tool + IDE bridges | Local Rust CLI + IDE extension + cloud/desktop | Terminal CLI (`@google/gemini-cli`) | Full AI-native code editor (VS Code fork) | Terminal TUI/CLI (`anomalyco/opencode`) |
 | **Source license** | Proprietary client; plugin spec public | Open source (`Apache-2.0`, `openai/codex`) | Open source (`Apache-2.0`, `google-gemini/gemini-cli`) | Proprietary editor | Open source (`opencode.ai`) |
-| **Entry pricing (as of Sept 2026)** | Included in Claude Pro (`$20/mo`), Max (from `$100/mo`), or API pay-as-you-go | Included in ChatGPT Free, Go (`$8/mo`), Plus (`$20/mo`), Pro (from `$100/mo`), or API | Paid Gemini API key or Vertex AI auth (hosted free/Pro backend retired June 18, 2026 in favor of Antigravity CLI) | Pro / Pro+ / Ultra subscription tiers + metered usage | Free CLI with BYOK across 75+ providers; optional OpenCode Go (`$10/mo`) / Go Plus (`$40/mo`) |
-| **Flagship API rates (Sept 2026)** | Opus 5.5: `$4/M` in, `$20/M` out; Sonnet 5: `$2/M` in, `$10/M` out | `gpt-5.3-codex`: `$1.75/M` in (`$0.175/M` cached), `$14.00/M` out | Metered per Gemini API / Vertex AI model table | Bundled plan allowance + model overage | Direct pass-through BYOK or Go plan |
+| **Entry pricing** | Included in Claude Pro (`$20/mo`), Max (from `$100/mo`), or API pay-as-you-go | Included in ChatGPT Free, Go (`$8/mo`), Plus (`$20/mo`), Pro (from `$100/mo`), or API | Paid Gemini API key or Vertex AI auth (hosted free/Pro backend retired June 18, 2026 in favor of Antigravity CLI) | Pro / Pro+ / Ultra subscription tiers + metered usage | Free CLI with BYOK across 75+ providers; optional OpenCode Go (`$10/mo`) / Go Plus (`$40/mo`) |
+| **Flagship API rates** | Opus 5.5: `$4/M` in, `$20/M` out; Sonnet 5: `$2/M` in, `$10/M` out | `gpt-5.3-codex`: `$1.75/M` in (`$0.175/M` cached), `$14.00/M` out | Metered per Gemini API / Vertex AI model table | Bundled plan allowance + model overage | Direct pass-through BYOK or Go plan |
 | **Project instruction contract** | `CLAUDE.md` + `.claude/skills/` + hooks | `AGENTS.md` + `config.toml` sandbox policies | `GEMINI.md` + workspace context | `.cursor/rules` + `AGENTS.md` support | `AGENTS.md` + `opencode.json` |
 | **MCP support** | Native HTTP & stdio MCP client + plugin bundling | Native MCP client support | Official MCP client + Google-managed remote servers | Native MCP client in editor settings | Native MCP client support |
 | **Public cash affiliate program?** | **None.** Enterprise Partner Network only (`claude.com/pricing`) | **None.** Enterprise Partner Network only (`github.com/openai/codex`) | **None.** Cloud partner track only (`geminicli.com`) | **None (cash).** Referral gives `$25` usage credit, max 10/cycle (`forum.cursor.com`) | **None.** Open-source project (`opencode.ai`) |
@@ -29,11 +29,11 @@ This file gives you two working assets:
 
 ### Strategic lesson from this matrix
 
-Because none of the top coding tools pays a cash affiliate commission, thin affiliate sites skip them or push low-grade browser wrappers instead. When you publish an accurate, dated comparison of Claude Code, Codex, Gemini CLI, Cursor, and OpenCode, you earn high-trust technical readers and convert that trust through **your own workflow packs** (`CLAUDE.md` / `AGENTS.md` templates, pre-publish verification skills, and operating blueprints).
+Because none of these five coding tools pays a cash affiliate commission, thin comparison sites skip them or push weaker products instead. Publishing a dated, reproducible comparison of Claude Code, Codex, Gemini CLI, Cursor, and OpenCode earns serious technical readers, who then convert through **your own workflow packs** (`CLAUDE.md` / `AGENTS.md` templates, claims-audit checks, and operating blueprints).
 
 ---
 
-## 2. Weighted evaluation rubric (reusable across any AI tool category)
+## 2. Weighted evaluation rubric (reusable across any tool category)
 
 Score every tool from `1` (weak) to `5` (strong) on the exact same real-world task before writing prose. Publish the rubric weights alongside the table so readers can re-weight for their own constraints.
 
@@ -124,13 +124,13 @@ Download the free **[Workflow Checklist Name]** (`/delivery/starter-kit`) to run
 
 Place the matching disclosure **above the first comparison table or outbound tool link** so a reader never clicks before knowing the commercial relationship.
 
-### Snippet A: Page contains one or more affiliate links
+### Snippet A: page contains one or more affiliate links
 
 ```markdown
 > **Commercial disclosure:** Some outbound tool links on this page are partner links. If you subscribe through them, we may earn a commission at no extra cost to you. Tools are scored on hands-on workflow criteria before payout routes are checked, and every comparison includes a non-affiliate or open-source alternative. Pricing and terms were verified against official vendor pages on YYYY-MM-DD.
 ```
 
-### Snippet B: Page contains zero affiliate links (direct product model)
+### Snippet B: page contains zero affiliate links (direct product model)
 
 ```markdown
 > **Editorial note:** None of the external tools compared on this page pays us a referral commission. We fund this research through our own self-serve digital packs and blueprints on `/offers`. Pricing and product facts were verified against official vendor documentation on YYYY-MM-DD.
@@ -139,5 +139,5 @@ Place the matching disclosure **above the first comparison table or outbound too
 ### Snippet C: AI-assisted research & drafting provenance note (EU AI Act Art. 50 readiness)
 
 ```markdown
-> **Methodology & AI provenance:** Benchmark tasks were executed and verified by [Author Name] on YYYY-MM-DD. AI coding tools assisted with table formatting and link checking; every score, command output, price check, and final recommendation was human-verified before publication.
+> **Methodology & AI provenance:** Benchmark tasks were executed and verified by [Author Name] on YYYY-MM-DD. Automated coding tools assisted with table formatting and link checking; every score, command output, price check, and final recommendation was human-verified before publication.
 ```

@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /**
  * verify-manifest.mjs: Cross-platform integrity checker for the
- * Agentic Income Operating Desk Blueprint (v4.0).
+ * GenCreator Studio & Income Kit (v4.2).
  *
  * Reads MANIFEST.json in the package root (or via --manifest <path>), checks
- * that every deliverable exists on disk, uses LF line endings for cross-platform
- * digest parity, and matches exact byte length, line count, and SHA-256 hash.
+ * that every deliverable exists on disk and matches exact byte length and
+ * SHA-256 hash. Text files also enforce LF line endings and exact line counts;
+ * binary deliverables ("encoding": "binary", e.g. .xlsx, .pdf) verify bytes
+ * and sha256 without UTF-8 or CRLF checks.
  *
  * Usage:
  *   node scripts/verify-manifest.mjs
@@ -15,6 +17,8 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
+
+const BINARY_EXTS = new Set(['.xlsx', '.pdf', '.zip', '.png', '.jpg', '.webp'])
 
 function parseArgs(argv) {
   let manifestPath = null
@@ -46,6 +50,12 @@ function countLines(text) {
   return lines.length
 }
 
+function isBinaryEntry(entry) {
+  if (entry.encoding === 'binary') return true
+  if (entry.encoding === 'utf-8' || entry.encoding === 'text') return false
+  return BINARY_EXTS.has(path.extname(entry.filename).toLowerCase())
+}
+
 export function verifyManifest(manifestFilePath) {
   const resolved = path.resolve(manifestFilePath)
   const manifestDir = path.dirname(resolved)
@@ -62,19 +72,29 @@ export function verifyManifest(manifestFilePath) {
     }
     const bytesBuf = readFileSync(filePath)
     const actualBytes = statSync(filePath).size
-    const text = bytesBuf.toString('utf8')
-    const hasCrlf = text.includes('\r\n')
-    const actualLines = countLines(text)
     const actualSha = createHash('sha256').update(bytesBuf).digest('hex')
+    const binary = isBinaryEntry(entry)
     const issues = []
+
     if (actualBytes !== entry.bytes) issues.push(`bytes ${actualBytes} !== ${entry.bytes}`)
-    if (actualLines !== entry.lines) issues.push(`lines ${actualLines} !== ${entry.lines}`)
-    if (actualSha !== entry.sha256) issues.push(`sha256 mismatch`)
-    if (hasCrlf) issues.push('contains CRLF line endings')
+    if (actualSha !== entry.sha256) issues.push('sha256 mismatch')
+
+    let actualLines = null
+    if (!binary) {
+      const text = bytesBuf.toString('utf8')
+      const hasCrlf = text.includes('\r\n')
+      actualLines = countLines(text)
+      if (typeof entry.lines === 'number' && actualLines !== entry.lines) {
+        issues.push(`lines ${actualLines} !== ${entry.lines}`)
+      }
+      if (hasCrlf) issues.push('contains CRLF line endings')
+    }
+
     const ok = issues.length === 0
     if (!ok) failures += 1
     results.push({
       filename: entry.filename,
+      encoding: binary ? 'binary' : 'utf-8',
       ok,
       bytes: actualBytes,
       lines: actualLines,
@@ -103,7 +123,8 @@ if (import.meta.url === new URL(process.argv[1], 'file://').href || process.argv
   } else {
     for (const row of report.results) {
       if (row.ok) {
-        process.stdout.write(`OK    ${row.sha256.slice(0, 12)}  ${row.filename} (${row.bytes} B, ${row.lines} L)\n`)
+        const meta = row.encoding === 'binary' ? `${row.bytes} B, binary` : `${row.bytes} B, ${row.lines} L`
+        process.stdout.write(`OK    ${row.sha256.slice(0, 12)}  ${row.filename} (${meta})\n`)
       } else {
         process.stderr.write(`FAIL  ${row.filename}: ${row.issues?.join('; ') || row.reason}\n`)
       }

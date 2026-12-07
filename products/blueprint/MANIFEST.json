@@ -1,86 +1,145 @@
 {
   "schemaVersion": "1.0.0",
   "productId": "blueprint",
-  "archiveName": "agentic-income-operating-desk-v4",
-  "title": "Agentic Income Operating Desk Blueprint",
-  "version": "4.1.0",
-  "releasedAt": "2026-12-06",
+  "archiveName": "gencreator-studio-income-kit-v4.2",
+  "title": "GenCreator Studio & Income Kit",
+  "version": "4.2.0",
+  "releasedAt": "2026-12-07",
   "priceCents": 6700,
+  "studioPriceCents": 9900,
   "currency": "USD",
-  "merchantOfRecord": "polar.sh",
-  "refundPolicy": "30-day no-questions refund via Polar.sh receipt reply",
+  "merchantOfRecord": "whop-live-bridge / polar.sh",
+  "refundPolicy": "30-day no-questions refund via checkout receipt reply",
   "license": "Personal commercial license for buyer-owned business repositories and workflows; no resale or public redistribution.",
   "companionPublicRepo": "https://github.com/frankxai/agentic-income-skills",
-  "manifestSelfNote": "MANIFEST.json records SHA-256 digests for all 11 peer deliverables in this archive.",
+  "manifestSelfNote": "MANIFEST.json records SHA-256 digests for all 23 peer deliverables; dist ZIP archive digest lives in dist/CHECKSUMS.sha256.",
   "files": [
     {
       "path": "products/blueprint/00-README.md",
       "filename": "00-README.md",
       "format": "markdown",
+      "encoding": "utf-8",
       "role": "60-minute install sequence, CLI quickstart, and license boundaries",
-      "bytes": 6793,
-      "lines": 83,
-      "sha256": "1a515d145f9f46259fae193c2184f26220a50df9a6e1d5b18827c45bd5caaf10"
+      "bytes": 8363,
+      "lines": 94,
+      "sha256": "8f8cd6a9225ae09cafac6e983c7b1257a8d1be9d4fff2e41a76cc3e95627480e"
     },
     {
       "path": "products/blueprint/operating-desk-architecture.md",
       "filename": "operating-desk-architecture.md",
       "format": "markdown",
-      "role": "Repository workspace layout, daily/weekly cadence, labeled scenario math, and 30-day / 90-day kill criteria",
-      "bytes": 11938,
-      "lines": 177,
-      "sha256": "fd88b26356cef53d284b0c6db6c3f022838010030225b59a6390feb9d6673082"
+      "encoding": "utf-8",
+      "role": "Repository folder layout, daily/weekly cadence, scenario economics, and 30-day / 90-day kill criteria",
+      "bytes": 12090,
+      "lines": 179,
+      "sha256": "2439f077af3b7b5f8aacc5f57074673f5e8a5976e688ab8110057aeda673dd50"
     },
     {
       "path": "products/blueprint/coding-tool-comparison-matrix.md",
       "filename": "coding-tool-comparison-matrix.md",
       "format": "markdown",
-      "role": "Primary-sourced matrix across Claude Code, OpenAI Codex, Gemini CLI, and Cursor plus reusable comparison template",
-      "bytes": 11739,
+      "encoding": "utf-8",
+      "role": "Primary-sourced matrix across Claude Code, OpenAI Codex, Gemini CLI, Cursor, and OpenCode plus comparison template",
+      "bytes": 11654,
       "lines": 143,
-      "sha256": "571edb28ea04638c6463d350db0b31ec70acffb07bb2236e25a5e9fe465974c7"
+      "sha256": "b8d8af44f633629172a27e41eb596b79938afa93f6c27ae68e2a7671de54dbba"
     },
     {
       "path": "products/blueprint/recurring-payer-catalog.csv",
       "filename": "recurring-payer-catalog.csv",
       "format": "csv",
-      "role": "19-row verified creator, cloud, GPU, and observability partner ledger with commission terms, cookie windows, primary source URLs, and non-affiliate alternatives",
-      "bytes": 6269,
+      "encoding": "utf-8",
+      "role": "19-row verified video, creator, cloud, GPU, and observability partner ledger with non-affiliate alternatives",
+      "bytes": 6295,
       "lines": 20,
-      "sha256": "c157f4874b445759c851561d52940480ef1bbcee6408ea962457954650beb19a"
+      "sha256": "4aeecaa1e3c75e59a89f44932de821edf1295680719196d12f4d7b0ff7885756"
+    },
+    {
+      "path": "products/blueprint/previews/recurring-payer-catalog.sample.csv",
+      "filename": "previews/recurring-payer-catalog.sample.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "role": "2-row preview extract of the verified partner ledger",
+      "bytes": 851,
+      "lines": 3,
+      "sha256": "a72a60eff44e207828cfd3e3061bc37f4cfb9844fe6b74c7e68e34b06ceed159"
     },
     {
       "path": "products/blueprint/offer-and-waitlist-ladder.md",
       "filename": "offer-and-waitlist-ladder.md",
       "format": "markdown",
-      "role": "4-stage offer and waitlist ladder from  starter to - self-serve packs with TypeScript/JSON schema",
-      "bytes": 7017,
-      "lines": 108,
-      "sha256": "543ef325ca6863ebc1f45996055f65aa27deed5408426ed68e1b91eb83f77aa9"
+      "encoding": "utf-8",
+      "role": "4-stage offer ladder ($0 starter to $67-$99 studio kits and $19/mo briefs) with TypeScript/JSON schema",
+      "bytes": 7291,
+      "lines": 110,
+      "sha256": "61ee54435c31abc09e1a7bedd651d4935741a1bf9a7810e5a727af5fecdfa2c6"
     },
     {
       "path": "products/blueprint/polar-fulfillment-checklist.md",
       "filename": "polar-fulfillment-checklist.md",
       "format": "markdown",
-      "role": "Self-serve Polar.sh merchant-of-record setup, 3-gate fail-closed checkout pattern, and 12-point live card rehearsal",
-      "bytes": 8388,
-      "lines": 87,
-      "sha256": "4b17faba412be000ca97923d3438ad267cb65c2ffa0551ecdcec075b6c1ea860"
+      "encoding": "utf-8",
+      "role": "Whop and Polar.sh MoR setup, 3-gate fail-closed checkout pattern, and 12-point live rehearsal",
+      "bytes": 8707,
+      "lines": 89,
+      "sha256": "927da763cc0cad0b2a129c3450563c201610848a581957ba25a55254a8ebe698"
+    },
+    {
+      "path": "products/blueprint/product-kit.md",
+      "filename": "product-kit.md",
+      "format": "markdown",
+      "encoding": "utf-8",
+      "role": "Model 2 playbook for packaging repeatable decisions into $19-$149 self-serve digital kits",
+      "bytes": 12692,
+      "lines": 185,
+      "sha256": "8f785294fc2c1d4aa6916ff1882dff3cb1fe49f418a41591407a87e67ad02ef8"
+    },
+    {
+      "path": "products/blueprint/service-kit.md",
+      "filename": "service-kit.md",
+      "format": "markdown",
+      "encoding": "utf-8",
+      "role": "Model 1 playbook for outcome-priced service deliveries with fixed scope armor and kill rules",
+      "bytes": 11700,
+      "lines": 176,
+      "sha256": "4fecb06584c25ea49f419a6cf57f9f2c97862aad83ed59f3ed3a08c9ad61797d"
+    },
+    {
+      "path": "products/blueprint/system-kit.md",
+      "filename": "system-kit.md",
+      "format": "markdown",
+      "encoding": "utf-8",
+      "role": "Model 3 playbook for comparison assets, disclosed partner registries, and monthly maintenance floors",
+      "bytes": 13176,
+      "lines": 181,
+      "sha256": "98cda5d09efac86b3f1ef58c775392b2d4d29c5a8f775626244fbbd92776769d"
+    },
+    {
+      "path": "products/blueprint/AGENTIC_INCOME_BLUEPRINT.md",
+      "filename": "AGENTIC_INCOME_BLUEPRINT.md",
+      "format": "markdown",
+      "encoding": "utf-8",
+      "role": "Compact architecture overview and 6 desk modules summary",
+      "bytes": 1932,
+      "lines": 105,
+      "sha256": "c7b2f4843379a3033be3e7927ec419220d70679390d58b60ab0be0b98ef2b228"
     },
     {
       "path": "products/blueprint/scripts/verify-manifest.mjs",
       "filename": "scripts/verify-manifest.mjs",
       "format": "script",
-      "role": "Zero-dependency SHA-256, byte-size, line-count, and LF integrity verifier for the Operating Desk",
-      "bytes": 4080,
-      "lines": 114,
-      "sha256": "c9005b14335cefb6594d2da31850af860a0593a717485cb99d1d0a037376cc59"
+      "encoding": "utf-8",
+      "role": "Zero-dependency binary-safe SHA-256, byte-size, line-count, and LF integrity verifier",
+      "bytes": 4777,
+      "lines": 135,
+      "sha256": "5e1611c20a4c09194e611685156e7707c882c44dc570ac475cf6158e9adf9010"
     },
     {
       "path": "products/blueprint/scripts/claims-audit.mjs",
       "filename": "scripts/claims-audit.mjs",
       "format": "script",
-      "role": "Pre-publish FTC and EU Digital Fairness editorial linter for comparisons and offer pages",
+      "encoding": "utf-8",
+      "role": "Pre-publish FTC and EU Digital Fairness editorial linter for Markdown and HTML",
       "bytes": 4807,
       "lines": 132,
       "sha256": "98391b606bd25126cc22ba313fb70e3bfea192a23a1ab7487fcf7b7b3f96823b"
@@ -89,6 +148,7 @@
       "path": "products/blueprint/scripts/catalog-check.mjs",
       "filename": "scripts/catalog-check.mjs",
       "format": "script",
+      "encoding": "utf-8",
       "role": "CSV schema validator, staleness auditor, actionability classifier, and programs.json compiler",
       "bytes": 5343,
       "lines": 136,
@@ -98,19 +158,89 @@
       "path": "products/blueprint/scripts/offer-economics.mjs",
       "filename": "scripts/offer-economics.mjs",
       "format": "script",
-      "role": "Fail-closed offer unit-economics, break-even order volume, and illustrative sensitivity scenario CLI",
+      "encoding": "utf-8",
+      "role": "Fail-closed unit-economics, break-even order volume, and illustrative sensitivity scenario CLI",
       "bytes": 4967,
       "lines": 131,
       "sha256": "814a6e60c74ef6e9132bb158cc68c23c06ce8817fcdd62e7e5be9d86b5a85150"
     },
     {
+      "path": "products/blueprint/scripts/build-atlas.mjs",
+      "filename": "scripts/build-atlas.mjs",
+      "format": "script",
+      "encoding": "utf-8",
+      "role": "Zero-dependency generator for the self-contained interactive HTML Atlas",
+      "bytes": 37540,
+      "lines": 894,
+      "sha256": "762a5c594813d479c7fc4200be0d3985753842d337ff26bf0503bb3b90ce60d2"
+    },
+    {
+      "path": "products/blueprint/scripts/build-workbook.py",
+      "filename": "scripts/build-workbook.py",
+      "format": "script",
+      "encoding": "utf-8",
+      "role": "Zero-dependency OOXML .xlsx 5-sheet workbook builder",
+      "bytes": 25764,
+      "lines": 438,
+      "sha256": "bc848b4d19dfeb7c1502912f2c040a34cd9e6cb744fde5f1dab8dc3ca109c4c0"
+    },
+    {
+      "path": "products/blueprint/scripts/build-pdf.py",
+      "filename": "scripts/build-pdf.py",
+      "format": "script",
+      "encoding": "utf-8",
+      "role": "Zero-dependency styled PDF 1.4 field guide builder with exact xref offsets",
+      "bytes": 25830,
+      "lines": 562,
+      "sha256": "6b32cc5243d7196a0f27f669698ca7565ba81ddccb9827d8c279d9dd30aae772"
+    },
+    {
+      "path": "products/blueprint/scripts/build-bundle.py",
+      "filename": "scripts/build-bundle.py",
+      "format": "script",
+      "encoding": "utf-8",
+      "role": "Deterministic MANIFEST.json, ZIP bundle, and CHECKSUMS.sha256 builder",
+      "bytes": 8811,
+      "lines": 183,
+      "sha256": "f5b25f05c451094672f88d5891bd63fbd03f5f6d7fc83dcea5654895f6ea35cb"
+    },
+    {
       "path": "products/blueprint/reference/single-rail-checkout.ts",
       "filename": "reference/single-rail-checkout.ts",
       "format": "script",
+      "encoding": "utf-8",
       "role": "Drop-in fail-closed single-rail checkout resolver enforcing Polar API vs. external URL mutual exclusion",
       "bytes": 3013,
       "lines": 91,
       "sha256": "bfe82cb38fe87fcf3bbed3567e573f28973df0cdedee48f9a75b5f984c5b4cca"
+    },
+    {
+      "path": "products/blueprint/dist/gencreator-income-atlas.html",
+      "filename": "dist/gencreator-income-atlas.html",
+      "format": "html",
+      "encoding": "utf-8",
+      "role": "Self-contained interactive HTML5 + inline SVG + embedded JSON Atlas",
+      "bytes": 47181,
+      "lines": 669,
+      "sha256": "fca67c0228c51acd27463c887fdff4acdd125b965f0bc0a7e1db68d2d49e6fdb"
+    },
+    {
+      "path": "products/blueprint/dist/gencreator-income-workbook.xlsx",
+      "filename": "dist/gencreator-income-workbook.xlsx",
+      "format": "xlsx",
+      "encoding": "binary",
+      "role": "5-sheet OOXML Excel workbook with live formulas and frozen headers",
+      "bytes": 13205,
+      "sha256": "da0dc6a38900feb11b62020198d7ccf63e50326d6f154ed7f05c3e218fdf2d84"
+    },
+    {
+      "path": "products/blueprint/dist/gencreator-income-blueprint-v4.2.pdf",
+      "filename": "dist/gencreator-income-blueprint-v4.2.pdf",
+      "format": "pdf",
+      "encoding": "binary",
+      "role": "Styled multi-page printable PDF 1.4 blueprint guide",
+      "bytes": 56103,
+      "sha256": "de968f49c9379cea922b8eefb7cd5a6c17d45ad0ba5c528ab4d5fbb5d47f1b9a"
     }
   ]
 }

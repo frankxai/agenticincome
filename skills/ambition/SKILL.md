@@ -57,4 +57,4 @@ Rung 3 is where durable workflows live and where the human leaves the loop. It u
 5. The rewritten prompt in one fenced block, ending with the outside judge and what counts as a pass.
 6. The highest rung you can finish right now, named in one line, then start.
 
-**Ambition raises the standard, not the permissions.** Spending money, deleting data, publishing and merging still go to Frank.
+**Ambition raises the standard, not the permissions.** Spending money, deleting data and publishing stay with Frank. Merge follows this repository's own contract: where it grants an autonomous merge, the procedure is `skills/merge-steward/SKILL.md`; where it does not, it stays with Frank.

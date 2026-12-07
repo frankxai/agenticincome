@@ -53,9 +53,9 @@ The loop stops when any of these is true:
    failure actually was. Do not thrash.
 3. **A step needs a decision only Frank can make** — money, credentials, publish, delete,
    a new vendor, or a product call. Stop, state the exact decision and your recommendation.
-   Merge is not on that list by default: `AGENTS.md` §5e grants an autonomous merge when its four
-   conditions hold, and `skills/merge-steward/SKILL.md` is the procedure for it. Route the merge
-   through the steward and escalate only the reserved cases it names.
+   Merge is not reserved by default. Where this repository's contract grants an autonomous merge,
+   route it through `skills/merge-steward/SKILL.md` and escalate only the cases that steward
+   reserves; where it does not, merge stays with Frank.
 4. **The next action is ambiguous.** Stop. An ambiguous `next:` is a PLAN failure, and continuing
    makes it worse.
 5. **Two consecutive units produced no change in the judge's output.** That is spinning. Stop.

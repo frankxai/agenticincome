@@ -207,3 +207,35 @@ Surface: `app/challenge/page.tsx`, not a protected surface. Copy and one removed
 A sales lead and finance owner arrive from the research index to decide whether a scoped quote-review pilot merits a real buyer test. The article names the sample and its modeled status before showing costs. The cost breakdown, four-hour rework scenario and buyer-capacity calculation give the reader one decision to inspect. Acceptance belongs to the finance owner.
 
 The page offers an editable JSON brief and a Markdown case. The existing offer workbench opens the JSON and recalculates its derived economics. One record supplies all three editions. The canonical page is `/blog/quote-review-pilot`.
+
+## Quote-review workbench · 2026-11-28
+
+At `/workbench/quote-review`, a sales lead can price a review of ten quotes and a finance owner can inspect what happens when human review overruns. The worked case and the main workbench both open the instrument. The two editable assumptions are fee and review hours.
+
+The first result shows euros retained per pilot before fixed costs. The stress case adds four review hours. Keep monthly break-even in whole pilots and buyer payback in months. State the value of redeployed time separately from cash savings. The user can carry the chosen assumptions into the existing brief editor, download the editable JSON, or print a decision memo. The source case and fixed assumptions are available from the same screen.
+
+The price negotiation disclosure compares a 20% contribution margin after rework with a four-month buyer payback target. When the price window is empty, show the seller’s cost reduction or the buyer’s extra monthly value needed to close the gap. The scenario API, print memo and editable brief carry the same bounds.
+
+## Pricing AI work field note, 28 November 2026
+
+A sales lead and a finance owner use `/blog/pricing-ai-work` to identify the billed unit, compare a downside seller fee with a buyer’s payback ceiling, and choose which assumption to test. A reader can open the quote-review calculator or inspect the source observations and scenario inputs in a public JSON download.
+
+The route reuses the existing research article layout and type styles. Four offer descriptions cite five provider guides plus one database description, with USD amounts scoped to the named products. A separate EUR ledger shows the formula and result on each row. Datelines, source URLs and machine-readable units travel with the observations. The blog registry, sitemap and LLM index point to the edition. Both reading and export work without signing in.
+
+## MCP tool reference, 28 November 2026
+
+Surface: the tool reference on `/mcp` (`app/mcp/page.tsx`). Not a protected surface. Copy, hrefs, checkout, and prices stay as they are.
+
+A reader checking a tool on a phone has to read the Returns sentence, including the availability line that checkout is not live, without scrolling sideways. Below the `md` breakpoint (768px) each tool is one stacked row in the existing bordered panel: the tool name, Arguments, then Returns. From 768px up the three-column table stays. The stack starts at `md` rather than `sm` because at 640px the table fits the page but the Returns column shrinks to about 175px. Tool names and argument strings are identifiers. The `#tool-reference` heading clears the sticky nav.
+
+## AI app builder cost calculator · 29 November 2026
+
+The founder compares one accepted application across five builders using the same currency, acceptance criteria, hosting window and hourly rate. Show separate allocations for prepaid credits, other charges, hosting and hands-on time. Empty receipts have no price or recommendation. The downloadable five-receipt record and existing offer brief are the handoff. This is a founder worksheet with user-entered data.
+
+
+## Request-to-Quote n8n planning prompt
+
+Build → reference desk → create a browser-local brief → inspect and copy a versioned
+planning prompt. The prompt requests a node plan, approval boundary, recovery path
+and synthetic acceptance cases. The public reference contract and n8n documentation
+appear beside the artifact. Sales and delivery commitments remain with the reviewer.

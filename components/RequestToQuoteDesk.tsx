@@ -1,6 +1,7 @@
 'use client'
 
 import { type FormEvent, useMemo, useState } from 'react'
+import { n8nWorkflowPrompt, requestToQuotePromptSources } from '@/lib/request-to-quote-prompt'
 
 type RequestState = {
   organization: string
@@ -29,6 +30,7 @@ export function RequestToQuoteDesk() {
   const [request, setRequest] = useState<RequestState>(initialState)
   const [artifactId, setArtifactId] = useState<string | null>(null)
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const [promptCopy, setPromptCopy] = useState('')
 
   const artifact = useMemo(() => {
     if (!artifactId) return ''
@@ -63,12 +65,14 @@ export function RequestToQuoteDesk() {
     setRequest((current) => ({ ...current, [key]: value }))
     setArtifactId(null)
     setCopyState('idle')
+    setPromptCopy('')
   }
 
   function generate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setArtifactId(`RTQ-${Date.now().toString(36).toUpperCase()}`)
     setCopyState('idle')
+    setPromptCopy('')
   }
 
   async function copyArtifact() {
@@ -77,6 +81,17 @@ export function RequestToQuoteDesk() {
       setCopyState('copied')
     } catch {
       setCopyState('failed')
+    }
+  }
+
+  const workflowPrompt = artifact ? n8nWorkflowPrompt(artifact) : ''
+
+  async function copyWorkflowPrompt() {
+    try {
+      await navigator.clipboard.writeText(workflowPrompt)
+      setPromptCopy('Workflow planning prompt copied.')
+    } catch {
+      setPromptCopy('Clipboard unavailable. Select the prompt text below to copy it.')
     }
   }
 
@@ -89,12 +104,12 @@ export function RequestToQuoteDesk() {
             <h2 id="rtq-desk-title" className="mt-2 text-3xl font-semibold text-ink">Create the review artifact.</h2>
           </div>
           <div className="rounded-full border border-accent/30 bg-accent/10 px-3 py-2 text-xs font-semibold text-accent">
-            No network request
+            Brief generated locally
           </div>
         </div>
 
         <div className="mt-7 grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
-          <form onSubmit={generate} className="grid content-start gap-5">
+          <form id="request-brief-form" onSubmit={generate} className="grid scroll-mt-24 content-start gap-5">
             <label className="grid gap-2 text-sm font-semibold text-ink">
               Organization or customer
               <input
@@ -188,7 +203,10 @@ export function RequestToQuoteDesk() {
                     {copyState === 'copied' ? 'Copied' : copyState === 'failed' ? 'Select and copy' : 'Copy Markdown'}
                   </button>
                 </div>
-                <pre className="mt-5 whitespace-pre-wrap break-words font-mono text-xs leading-6 text-muted">{artifact}</pre>
+                <a href="#n8n-workflow-prompt" className="mt-3 inline-flex min-h-11 items-center text-sm text-accent underline underline-offset-4">
+                  Inspect the n8n planning prompt
+                </a>
+                <pre className="mt-2 whitespace-pre-wrap break-words font-mono text-xs leading-6 text-muted">{artifact}</pre>
               </div>
             ) : (
               <div className="grid min-h-[28rem] place-items-center text-center">
@@ -203,6 +221,33 @@ export function RequestToQuoteDesk() {
             )}
           </div>
         </div>
+      </div>
+
+      <div className="mt-8 rounded-2xl border border-border bg-surface/80 p-5 sm:p-8">
+        <h2 id="n8n-workflow-prompt" className="scroll-mt-24 text-2xl font-semibold text-ink">n8n workflow planning prompt</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+          Use your brief to plan intake, duplicate handling, human approval and error recovery.
+          The prompt stays in this tab until you copy it. Review the brief for customer details before sharing it.
+        </p>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+          Example: a maintenance request without a site address should produce a missing-information draft for review.
+          The same request ID arriving twice should produce one draft record.
+        </p>
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-accent">
+          <li><a href={requestToQuotePromptSources.contract} className="underline underline-offset-4">Reference contract</a></li>
+          <li><a href={requestToQuotePromptSources.approvals} className="underline underline-offset-4">n8n human approvals</a></li>
+          <li><a href={requestToQuotePromptSources.errors} className="underline underline-offset-4">n8n error handling</a></li>
+        </ul>
+        {workflowPrompt ? (
+          <details open className="mt-5 rounded-xl border border-border bg-bg/70 p-4">
+            <summary className="min-h-11 cursor-pointer py-3 font-semibold text-ink">Inspect the prompt</summary>
+            <button type="button" className="cta-secondary mt-2" onClick={copyWorkflowPrompt}>Copy workflow planning prompt</button>
+            <p role="status" className="mt-2 text-sm text-muted">{promptCopy}</p>
+            <pre className="mt-3 whitespace-pre-wrap wrap-anywhere font-mono text-xs leading-6 text-muted">{workflowPrompt}</pre>
+          </details>
+        ) : (
+          <p className="mt-4 text-sm text-muted"><a href="#request-brief-form" className="text-accent underline underline-offset-4">Generate a local brief</a> to see the complete prompt.</p>
+        )}
       </div>
     </section>
   )

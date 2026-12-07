@@ -179,3 +179,34 @@ in the reader's email app.
 ## Quote-review pilot editorial layout
 
 Start with the decision and its sensitivity to four extra review hours. Present the buyer deliverable and itemized costs in reading order. Follow them with buyer payback, acceptance evidence and the downloadable brief. On narrow screens the cost lines keep their labels together with their amounts. The field note uses the existing editorial typography and introduces no animation. Native download links and the existing workbench support the same handoff with reduced motion.
+
+## Quote-review workbench · 2026-11-28
+
+A warm-paper worksheet sits inside the existing dark site. A navy ledger places the euro result beside the inputs on wide screens. Phone layouts stack the inputs over the result. The line describes contribution as review hours increase. Exact values sit in text below the line so the chart remains optional for interpretation.
+
+Preserve full-size native range targets and a visible keyboard focus ring. The fee, hours and results update together. Motion carries no information. Print draws a separate decision memo with the selected terms, downside, delivery costs, buyer payback, fixed-cost coverage, approval and source.
+
+Price negotiation opens on request below break-even and payback. Keep the two fee bounds and the size of any gap in text. Native disclosure preserves keyboard and reduced-motion behavior.
+
+## Pricing AI work field note, 28 November 2026
+
+The opening poses a concrete decision at a €1,500 buyer ceiling. Each of the four comparison sections separates its billing unit, observed terms and direct source. The cost ledger pairs left-aligned formula text with right-aligned currency, preserving reading order on narrow screens. Two final paragraphs translate the fee gap into 80 minutes of delivery work or €31.25 of monthly value. A link lets the reader test another fee and review time. Another link downloads the dated JSON.
+
+The reading surface inherits the journal’s static typography and has no bespoke motion, character or commissioned asset. Screenshots from the local production build cover the new ledger at phone, tablet and desktop widths. On the phone the article and dataset work with JavaScript disabled.
+
+## MCP tool reference, 28 November 2026
+
+Same obsidian panel, border, and type. No new motion, image, or brand. Below 768px each tool reads as a stacked name, Arguments, and Returns list so the honesty sentence wraps inside the viewport. From 768px the existing three-column table is the frame. The list and the table are static, so reduced motion changes nothing. The heading anchor sits below the sticky nav.
+
+## Build receipt and comparison · 29 November 2026
+
+Reuse the offer brief's typography, worksheet inputs, paper surface and existing brand tokens. On desktop keep the editable receipt beside the comparison. On phones stack the two sections and provide a direct jump to the comparison. Validation preserves all entries. Explicitly confirmed zero is a valid amount. Each builder retains its own entry while switching, and equal costs share the recommendation. The customer controls the JSON download. No new identity assets or motion.
+
+
+## Request-to-Quote planning artifact
+
+Reuse the reference desk and its surface tokens. A native disclosure reveals the
+planning prompt once a brief exists. The page gives a synthetic missing-address
+and duplicate-request example before the reader enters data. No visual assets or
+animation are required. Inspect the filled, empty and copy states at phone, tablet
+and desktop widths.

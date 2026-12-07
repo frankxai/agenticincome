@@ -129,12 +129,12 @@ export function EmailCapture({
                   placeholder="you@domain.com"
                   aria-label="Email address"
                   autoComplete="email"
-                  className="min-w-0 flex-1 rounded-lg border border-border bg-bg px-4 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+                  className="min-h-[44px] min-w-0 flex-1 rounded-lg border border-border bg-bg px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
                 />
               )}
               <button
                 type="submit"
-                className="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="min-h-[44px] rounded-lg bg-accent px-5 py-3 text-sm font-medium text-bg transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:opacity-50"
                 disabled={status === 'loading'}
               >
                 {status === 'loading'

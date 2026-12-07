@@ -1,0 +1,38 @@
+{
+  "schema": "agent.discovery.v1",
+  "name": "Agentic Income",
+  "url": "https://www.agenticincome.ai",
+  "description": "Operator workbench, verified partner-program registry, economics API, and 17-tool MCP server for testing income offers with AI agents.",
+  "owner": {
+    "name": "Frank Riemer"
+  },
+  "mcp": {
+    "endpoint": "https://www.agenticincome.ai/api/mcp",
+    "manifest": "https://www.agenticincome.ai/.well-known/mcp.json",
+    "transport": "streamable-http"
+  },
+  "discovery": {
+    "llmsTxt": "https://www.agenticincome.ai/llms.txt",
+    "llmsFullTxt": "https://www.agenticincome.ai/llms-full.txt",
+    "agentsMd": "https://www.agenticincome.ai/agents.md",
+    "openApi": "https://www.agenticincome.ai/economics.openapi.json"
+  },
+  "publicRoutes": [
+    "/",
+    "/mcp",
+    "/tools",
+    "/start",
+    "/offers",
+    "/trust",
+    "/disclosure",
+    "/downloads/agentic-income-starter-kit.md"
+  ],
+  "boundaries": {
+    "checkoutFailClosedWhenGated": true,
+    "requiresHumanApprovalFor": [
+      "payments",
+      "externalSends",
+      "programSignups"
+    ]
+  }
+}

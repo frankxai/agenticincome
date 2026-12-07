@@ -203,3 +203,27 @@ test('schema rejects artifact.verified without artifact evidence, zero-byte file
   wrongAlgorithm.gates[0].completion.artifact.digestAlgorithm = 'md5'
   assert.ok(validateSchema(gateCatalogSchema, wrongAlgorithm).length > 0)
 })
+
+
+test('the advertised schema and download are readable from another origin', async () => {
+  const config = await readFile(new URL('../next.config.mjs', import.meta.url), 'utf8')
+  const response = await GET()
+  const link = response.headers.get('link') ?? ''
+  const describedBy = /<([^>]+)>;\s*rel="describedby"/.exec(link)
+  assert.ok(describedBy, 'the catalog advertises a describedby schema')
+  const schemaPath = new URL(describedBy[1]).pathname
+  const downloadPath = '/downloads/agentic-income-starter-kit.md'
+
+  // Both targets are static files, which get no CORS of their own. Without this grant a
+  // browser on another origin can read the catalog and its Link header and then cannot read
+  // either resource it is told to verify — so artifact.verified is unreachable for that client.
+  for (const path of [schemaPath, downloadPath]) {
+    const escaped = path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const pattern = new RegExp("source: '" + escaped + "',\\s*headers: \\[\\{ key: 'Access-Control-Allow-Origin'")
+    assert.match(config, pattern, 'next.config.mjs must grant Access-Control-Allow-Origin for ' + path)
+  }
+
+  // The catalog itself already allows cross-origin reads and exposes the Link header.
+  assert.equal(response.headers.get('access-control-allow-origin'), '*')
+  assert.match(response.headers.get('access-control-expose-headers') ?? '', /link/i)
+})

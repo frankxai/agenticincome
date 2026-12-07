@@ -51,4 +51,6 @@ Four owned skills are canonical. Read on demand, never inlined.
 - `outside-judge` - the only authority on done; rung 1 (reading the diff) is not evidence.
 - `agent-loop` - PLAN -> BUILD -> VERIFY -> RECORD with a state file at `.loop/<slug>.md`.
 
-Ambition raises the standard, not the permissions. Money, credentials, publish, merge and delete stay with Frank.
+Ambition raises the standard, not the permissions. Money, credentials, publish and delete stay
+with Frank. Merge does not: `AGENTS.md` §5e grants an autonomous merge when its four conditions
+hold, and `skills/merge-steward/SKILL.md` is the procedure.

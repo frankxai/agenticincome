@@ -2,7 +2,7 @@
 
 > **Part of the GenCreator Studio & Income Kit v4.2.0 · Personal commercial license.**
 
-AI coding tools draw high-intent search traffic from technical builders, and they expose the core flaw in referral-only publishing: **none of the four leading coding tools pays a public cash affiliate commission**. Any writer who ranks a weak wrapper #1 just to collect a bounty loses credible readers on the first scroll.
+AI coding tools draw high-intent search traffic from technical builders, and they expose the core flaw in referral-only publishing: **none of the five coding tools benchmarked below (four vendor-backed tools plus the OpenCode open-source baseline) pays a public cash affiliate commission**. Any writer who ranks a weak wrapper #1 just to collect a bounty loses credible readers on the first scroll.
 
 I built this matrix by running real multi-file repository tasks across **Claude Code, OpenAI Codex CLI, Google Gemini CLI, Cursor, and OpenCode**, then pairing the scored table with a copyable MDX page template and FTC/EU disclosure blocks.
 

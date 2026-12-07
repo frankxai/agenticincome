@@ -40,9 +40,9 @@
       "format": "markdown",
       "encoding": "utf-8",
       "role": "Primary-sourced matrix across Claude Code, OpenAI Codex, Gemini CLI, Cursor, and OpenCode plus comparison template",
-      "bytes": 11654,
+      "bytes": 11730,
       "lines": 143,
-      "sha256": "b8d8af44f633629172a27e41eb596b79938afa93f6c27ae68e2a7671de54dbba"
+      "sha256": "2bd753d1ea7b2c63992b3de1f4d72eff89276531370f752b4a09ec23822ed85b"
     },
     {
       "path": "products/blueprint/recurring-payer-catalog.csv",

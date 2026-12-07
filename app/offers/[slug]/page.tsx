@@ -9,7 +9,7 @@ import { PackInspector } from '@/components/PackInspector'
 import { PolarCheckoutButton } from '@/components/PolarCheckoutButton'
 import { checkoutPath, checkoutUrl, getOffer, offers } from '@/lib/offers'
 import { PACK_MANIFESTS } from '@/lib/pack-manifests'
-import { isCheckoutLive } from '@/lib/polar'
+import { hasCheckoutRailConflict, isCheckoutLive } from '@/lib/polar'
 
 type OfferPageProps = {
   params: Promise<{ slug: string }>
@@ -47,12 +47,13 @@ export default async function OfferDetail({ params }: OfferPageProps) {
   if (!offer) notFound()
 
   const manifest = PACK_MANIFESTS[offer.slug]
-  const liveCheckout = checkoutUrl(offer)
+  const rawStaticCheckout = checkoutUrl(offer)
   // Server-side truth: the Polar API path is live only when the catalog permits
-  // the sale AND the Polar env is set for this product. False until then, which
-  // keeps the existing request-access CTA exactly as it is.
+  // the sale, Polar env is set, and no external Path A rail conflict exists.
   const polarCheckoutLive = isCheckoutLive(offer.slug)
-  const anyLiveCheckout = Boolean(liveCheckout || polarCheckoutLive)
+  const railConflict = hasCheckoutRailConflict(offer.slug)
+  const liveCheckout = railConflict ? null : rawStaticCheckout
+  const anyLiveCheckout = !railConflict && Boolean(liveCheckout || polarCheckoutLive)
   const isFree = offer.checkout.fallback === 'delivery'
   const isScoped = offer.accessMode === 'scope-first'
   const accessSteps = [
@@ -84,7 +85,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
                 offer={offer.slug}
                 source="offer-detail"
               >
-                {isFree || anyLiveCheckout ? offer.cta : 'Check access options'}
+                {anyLiveCheckout ? (offer.checkout.buyLabel ?? offer.cta) : isFree ? offer.cta : 'Check access options'}
               </CheckoutLink>
             )}
             {manifest ? (

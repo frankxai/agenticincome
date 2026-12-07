@@ -7,7 +7,7 @@ import { PACK_MANIFESTS } from '@/lib/pack-manifests'
 import { CheckoutLink } from '@/components/CheckoutLink'
 import { OperatorFitCheck } from '@/components/OperatorFitCheck'
 import { PolarCheckoutButton } from '@/components/PolarCheckoutButton'
-import { isCheckoutLive } from '@/lib/polar'
+import { hasCheckoutRailConflict, isCheckoutLive } from '@/lib/polar'
 
 export const metadata: Metadata = {
   title: 'Offers',
@@ -108,8 +108,9 @@ export default function Offers() {
                   const isFree = offer.checkout.fallback === 'delivery'
                   const isScoped = offer.accessMode === 'scope-first'
                   const polarLive = isCheckoutLive(offer.slug)
-                  const staticLive = checkoutUrl(offer)
-                  const checkoutReady = polarLive || staticLive
+                  const railConflict = hasCheckoutRailConflict(offer.slug)
+                  const staticLive = railConflict ? null : checkoutUrl(offer)
+                  const checkoutReady = !railConflict && Boolean(polarLive || staticLive)
                   const manifest = PACK_MANIFESTS[offer.slug]
 
                   return (
@@ -173,7 +174,7 @@ export default function Offers() {
                               offer={offer.slug}
                               source="offers-index"
                             >
-                              {offer.cta}
+                              {checkoutReady ? (offer.checkout.buyLabel ?? offer.cta) : offer.cta}
                             </CheckoutLink>
                           )}
                           <Link href={`/offers/${offer.slug}#inspect-files`} className="cta-secondary text-center">

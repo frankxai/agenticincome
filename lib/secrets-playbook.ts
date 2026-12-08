@@ -577,6 +577,11 @@ export const PROPOSED_DELIVERABLE_SPECS: Record<ProposedDeliverableId, ProposedD
 export type SecretsMarkdownSelection = {
   unlockedDeliverableIds?: readonly string[]
   customerSummaryLines?: readonly string[]
+  /**
+   * Restrict the export to these chapter numbers. Pre-billing fulfillment ships
+   * stream 01 as the inspectable sample; the rest unlock with the paid edition.
+   */
+  chapterNumbers?: readonly string[]
 }
 
 export function getStreamChapter(id: IncomeStreamId): IncomeStreamChapter | undefined {
@@ -592,6 +597,11 @@ export function renderSecretsMarkdown(selection?: SecretsMarkdownSelection | rea
     !Array.isArray(selection) && selection && 'customerSummaryLines' in selection && selection.customerSummaryLines
       ? selection.customerSummaryLines
       : []
+
+  const chapterNumbers =
+    !Array.isArray(selection) && selection && 'chapterNumbers' in selection && selection.chapterNumbers
+      ? new Set<string>(selection.chapterNumbers)
+      : null
 
   const lines: string[] = [
     `# ${SECRETS_PLAYBOOK.title}`,
@@ -627,6 +637,7 @@ export function renderSecretsMarkdown(selection?: SecretsMarkdownSelection | rea
   )
 
   for (const chapter of SECRETS_PLAYBOOK.chapters) {
+    if (chapterNumbers && !chapterNumbers.has(chapter.number)) continue
     lines.push(
       `---`,
       '',
@@ -664,6 +675,25 @@ export function renderSecretsMarkdown(selection?: SecretsMarkdownSelection | rea
       `**Recommended Add-Ons:** ${chapter.recommendedAddons.join(', ')}`,
       '',
     )
+  }
+
+  if (chapterNumbers) {
+    const locked = SECRETS_PLAYBOOK.chapters.filter((chapter) => !chapterNumbers.has(chapter.number))
+    if (locked.length > 0) {
+      lines.push(
+        '---',
+        '',
+        '## The other streams, unlocked with the playbook',
+        '',
+        ...locked.map(
+          (chapter) =>
+            `- **Stream ${chapter.number}: ${chapter.title}.** ${chapter.subtitle} Time to first dollar: ${chapter.timeToFirstDollar}. Price band: ${chapter.priceBand}.`,
+        ),
+        '',
+        'This preview file carries stream 01 in full. The remaining chapters, their architecture tables, workflows, labeled economics, failure modes and gate checklists ship with the paid edition.',
+        '',
+      )
+    }
   }
 
   const proposedIds: ProposedDeliverableId[] = [

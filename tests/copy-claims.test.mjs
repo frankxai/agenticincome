@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 
-import { SECRETS_PLAYBOOK } from '../lib/secrets-playbook.ts'
+import { SECRETS_PLAYBOOK, renderSecretsMarkdown } from '../lib/secrets-playbook.ts'
 
 // Read paths stay relative to this test file so the suite is checkout-location agnostic.
 const read = (relPath) => readFileSync(new URL(`../${relPath}`, import.meta.url), 'utf8')
@@ -142,6 +142,41 @@ test('every playbook chapter labels its scenario economics as illustrative, not 
     )
   }
 })
+
+test('preview markdown exports stream 01 only and never leaks chapters 02 to 06', () => {
+  const preview = renderSecretsMarkdown({ chapterNumbers: ['01'] })
+
+  const firstChapter = SECRETS_PLAYBOOK.chapters[0]
+  assert.ok(
+    preview.includes(firstChapter.title),
+    `preview export must contain the first chapter title "${firstChapter.title}"`,
+  )
+  assert.ok(
+    preview.includes('unlocked with the playbook'),
+    'preview export must name the locked chapters instead of omitting them silently',
+  )
+
+  const lockedPhrases = SECRETS_PLAYBOOK.chapters
+    .filter((chapter) => chapter.number !== '01')
+    .flatMap((chapter) => [
+      ...chapter.workflowSteps,
+      chapter.architecture.input,
+      chapter.architecture.agentWork,
+      chapter.architecture.humanGate,
+      chapter.architecture.customerOutput,
+      ...chapter.failureModes,
+      ...chapter.humanGateChecklist,
+    ])
+
+  const leaked = lockedPhrases.filter((phrase) => preview.includes(phrase))
+
+  assert.deepEqual(
+    leaked,
+    [],
+    `Preview export leaked protected chapter content:\n${leaked.join('\n')}`,
+  )
+})
+
 
 test('funnel catalog price labels match priceCents and interval, with only three documented exceptions', () => {
   const catalog = JSON.parse(readFileSync(new URL('../data/funnel-catalog.json', import.meta.url), 'utf8'))

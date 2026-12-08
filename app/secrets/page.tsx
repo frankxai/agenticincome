@@ -153,8 +153,8 @@ const CLOCKS = [
 ] as const
 
 const FIELD_NOTE = [
-  'For a long time I ran one income stream and called it a business. Scoped services, fixed price, fixed scope, delivered on a branch with a handoff note. It worked, until I took three weeks off calls and the number went to zero, which is what a services business does when the founder stops selling.',
-  'The obvious fix was affiliate comparisons. I built a set of them. They earned nothing for months, because indexing is slow, partner approvals are slower, and the payout only exists while the reader stays subscribed. Same effort as a sprint, completely different clock.',
+  'For a long time I ran one income stream and called it a business. Scoped services, fixed price, fixed scope, delivered on a branch with a handoff note. It held up, until I took three weeks off calls and the pipeline emptied, which is what a services business does when the founder stops selling.',
+  'The obvious fix was affiliate comparisons. I built a set of them. Nothing arrived for months, because indexing is slow, partner approvals are slower, and the payout only exists while the reader stays subscribed. Same effort as a sprint, completely different clock.',
   'For most of a year I treated these as one skill with six settings. They are six businesses that happen to share a toolkit. Pick one that does not match your calendar and your proof, and the work is real while the money never lands.',
 ] as const
 
@@ -199,7 +199,7 @@ const MANIFEST: readonly ManifestRow[] = [
   },
   {
     name: 'Interactive reader',
-    basis: 'The same six chapters in a reader with revision notes. No separate charge.',
+    basis: 'The same six chapters in a reader with a dated revision line. No separate charge.',
     state: 'proposed',
     label: 'proposed',
   },
@@ -210,14 +210,14 @@ const MANIFEST: readonly ManifestRow[] = [
     label: 'proposed',
   },
   {
-    name: 'One written review',
-    basis: 'Of your stream score and first offer draft. Capped by the calendar, and not priced as a bonus.',
+    name: 'One written review, when the cohort opens',
+    basis: 'Of your stream score and first offer draft. Offered to founding-cohort buyers after the first edition ships. The list opens at /start.',
     state: 'included',
-    label: 'founding cohort',
+    label: 'after launch',
   },
   {
     name: 'First-Dollar Sprint workbook, $17',
-    basis: 'A weighted rubric, a 14-day checklist and a pre-launch signoff sheet. A separate download, not a chapter in the book.',
+    basis: 'A weighted rubric, a 14-day checklist and a pre-launch signoff sheet. Ships as its own file with the first edition, not a chapter in the book.',
     state: 'proposed',
     label: 'separate',
   },
@@ -240,7 +240,7 @@ const SKIP = [
 const OBJECTIONS: readonly (readonly [string, string])[] = [
   [
     '$47 feels high for a document.',
-    'It is a book, not a document: six chapters, thirty workflow steps, twenty-four gate checks, and the arithmetic behind each stream. If it does not change how you choose, the merchant refunds it within 30 days.',
+    'It is a book, not a document: six chapters, thirty workflow steps, twenty-four gate checks, and the arithmetic behind each stream. When checkout opens, the merchant refunds it within 30 days if it does not change how you choose.',
   ],
   [
     'I am not technical.',
@@ -260,7 +260,7 @@ const OBJECTIONS: readonly (readonly [string, string])[] = [
   ],
   [
     'What if I want a refund?',
-    'Write one line to the merchant within 30 days and the $47 comes back. No form, no interview. The guarantee covers the price, not your hours or any revenue result.',
+    'When checkout opens, write one line to the merchant within 30 days and the $47 comes back. No form, no interview. The guarantee covers the price, not your hours or any revenue result.',
   ],
   [
     'I already bought a course like this.',
@@ -276,7 +276,7 @@ const OBJECTIONS: readonly (readonly [string, string])[] = [
   ],
   [
     'Is it built yet?',
-    'Not yet. It is a proposed build and the site says so above the button. You are reserving a place in the founding cohort, and if the build runs late you can take a refund before it ships.',
+    'Not yet. It is a proposed build and the site says so above the button. The preview records your choices in this browser only. The founding-cohort list opens at /start when the first edition is dated.',
   ],
   [
     'What if I pick the wrong stream?',
@@ -348,7 +348,8 @@ export default function SecretsPage() {
               </a>
             </div>
             <BoundaryNote label="Checkout is not connected">
-              No card is charged today. The button records a place in the founding cohort at $47.
+              No card is charged today. The button opens a preview order in this browser. Nothing is
+              sent and no list is joined.
             </BoundaryNote>
             <p className="dos-meta hidden sm:block">
               Six streams, five steps per workflow, four gate checks per chapter. No countdown timer.
@@ -651,7 +652,7 @@ export default function SecretsPage() {
               <div className="dos-receipt-row">
                 <dt>
                   First-Dollar Sprint workbook
-                  <small>optional, a separate download</small>
+                  <small>optional, ships with the first edition</small>
                 </dt>
                 <dd>$17</dd>
               </div>
@@ -664,9 +665,9 @@ export default function SecretsPage() {
             <div>
               <p className="dos-note-head">the guarantee</p>
               <p className="dos-body mt-3 max-w-2xl">
-                Read it for 30 days. If it does not change how you would choose your next stream,
-                write one line to the merchant and the $47 comes back. No form, no interview, no
-                question about what you did not like.
+                When checkout opens, read it for 30 days. If it does not change how you would choose
+                your next stream, write one line to the merchant and the $47 comes back. No form, no
+                interview, no question about what you did not like.
               </p>
               <p className="dos-body mt-3 max-w-2xl">
                 What it does not cover: your hours, your tooling bill, or any revenue result. I
@@ -680,7 +681,7 @@ export default function SecretsPage() {
             <PriceLine amount="$47" note="one payment, no subscription" />
             <p className="dos-body text-[0.95rem]">
               One payment. No subscription. Checkout is not connected and no card is charged today.
-              The button reserves your place in the founding cohort at $47.
+              The button opens a preview order in this browser. Nothing is sent.
             </p>
             <div className="dos-actions">
               <Link href="/funnel" className="btn-solid">
@@ -691,7 +692,7 @@ export default function SecretsPage() {
               See what is in the bundle
             </a>
             <BoundaryNote label="if the build runs late">
-              You can take a refund before it ships. No explanation needed.
+              When checkout opens, a refund before the first edition ships will be part of the terms.
             </BoundaryNote>
             <p className="dos-meta">
               $17 once for the workbook. It does not add a stream. It removes the week you would

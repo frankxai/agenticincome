@@ -220,7 +220,11 @@ export function FunnelFulfillmentClient() {
     ]
     const markdown = renderSecretsMarkdown({
       unlockedDeliverableIds: manifest.unlockedDeliverableIds,
-      customerSummaryLines: summaryLines,
+      customerSummaryLines: [
+        ...summaryLines,
+        'Preview file: stream 01 in full. Chapters 02 to 06 ship with the paid edition.',
+      ],
+      chapterNumbers: ['01'],
     })
     triggerDownload('agentic-income-secrets-playbook.md', markdown, 'text/markdown;charset=utf-8')
   }
@@ -521,8 +525,9 @@ export function FunnelFulfillmentClient() {
 
           {state.includeOrderBump ? (
             <p className={`${styles.paperSub} mt-3`}>
-              <strong>Bought the workbook?</strong> Open the scoring sheet first. It does the same job
-              as the first step above, with the weights printed and a day-by-day grid under them.
+              <strong>Holding the workbook?</strong> Open the scoring sheet first. It does the same job
+              as the first step above, with the weights printed and a day-by-day grid under them. The
+              workbook files ship with the first edition; nothing is charged in this preview.
             </p>
           ) : null}
 
@@ -539,18 +544,19 @@ export function FunnelFulfillmentClient() {
                 tabIndex={-1}
                 className={styles.paperTitle}
               >
-                Read the six chapters
+                Read stream 01, the sample
               </h2>
             </div>
-            <StatusTag state="specimen">readable here</StatusTag>
+            <StatusTag state="specimen">sample open</StatusTag>
           </div>
           <p className={styles.paperSub}>
-            One chapter per stream: the four fields, the five steps, labeled illustrative economics,
-            three failure modes and four gate checks. Every chapter opens on this page.
+            Stream 01 opens in full: the four fields, the five steps, labeled illustrative economics,
+            three failure modes and four gate checks. Chapters 02 to 06 are listed and locked until
+            the paid edition ships. The Markdown download carries stream 01 only.
           </p>
 
           <div className="mt-6">
-            <PlaybookReader />
+            <PlaybookReader previewOnly />
           </div>
 
           <details className={styles.more}>
@@ -609,8 +615,8 @@ export function FunnelFulfillmentClient() {
           <li>
             <span>00</span>
             <span>
-              Open stream 01 in the reader, not the chapters in order. It is the stream most buyers
-              can sell this month, which is why it opens first.
+              Open stream 01 in the reader, not the chapters in order. It needs no audience to
+              start, which is why it opens first.
             </span>
           </li>
           <li>

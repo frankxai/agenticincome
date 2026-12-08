@@ -40,7 +40,7 @@ const BUMP_BULLETS = [
 
 const PLAYBOOK_INCLUDES = [
   'Six chapters, each with five workflow steps and four gate checks.',
-  'Web reader with revision notes, no separate charge.',
+  'Web reader with a dated revision line, no separate charge.',
   'Markdown and JSON bundle, so the work leaves the browser.',
 ] as const
 
@@ -243,8 +243,8 @@ export function FunnelFlowClient() {
                     </ul>
                     <p className="mt-2.5">
                       $17 once. It does not add a stream. It removes the week you would spend
-                      deciding which one. Both files arrive together, and the workbook is a separate
-                      download, not a chapter inside the book.
+                      deciding which one. Both files ship together with the first edition, and the
+                      workbook is its own file, not a chapter inside the book.
                     </p>
                   </span>
                 </label>

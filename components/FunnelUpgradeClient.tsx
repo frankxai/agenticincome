@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -400,7 +400,7 @@ export function FunnelUpgradeClient() {
               <DocumentFrame tab="bundle / builder essentials" note="after decline">
                 <p className={styles.paperKicker}>you said no to the suite</p>
                 <p className={`${styles.paperSub} mt-2`}>
-                  That is a real answer, and most first-stream buyers give it, because the desk and
+                  That is a real answer, and a common one at this stage, because the desk and
                   the governance packs sit unopened for a month while you are still choosing.
                 </p>
                 <h2
@@ -438,8 +438,8 @@ export function FunnelUpgradeClient() {
                 <div className={styles.paperRule}>
                   <p className={styles.paperSub}>
                     <strong>This is not the suite at a lower price.</strong> Four products left the
-                    bundle, and the work they do left with them. What remains is the part almost every
-                    buyer uses in week one: the map, and one gate in front of publishing.
+                    bundle, and the work they do left with them. What remains is what the work needs
+                    first: the map, and one gate in front of publishing.
                   </p>
                 </div>
 
@@ -515,10 +515,10 @@ export function FunnelUpgradeClient() {
               </ul>
 
               <p className={styles.panelNote}>
-                Your first brief lands within 30 days of joining. If it does not, reply to the receipt
-                and that month is refunded. Cancel in one click in the merchant portal, with no email
-                required, no pause flow, and no retention call. Cancellation takes effect at the end of
-                the period you paid for, and every issue you paid for stays yours.
+                When checkout opens: your first brief lands within 30 days of joining, and if it does
+                not, that month is refunded. Cancel in one click in the merchant portal, with no email
+                required and no retention call. Every issue you paid for stays yours. Nothing is
+                subscribed or charged in this preview.
               </p>
               <BoundaryNote label="Not for you if">
                 You have not published a comparison page yet. The brief tracks drift in programs you
@@ -555,8 +555,9 @@ export function FunnelUpgradeClient() {
                 </span>
               </label>
               <p className={styles.panelNote}>
-                This flag opens a scope conversation. It adds no line item, no price, and no payment.
-                The receipt keeps it outside both totals.
+                This flag is recorded in this browser only. It adds no line item and no price. When
+                the sprint opens, the interest you marked here is where the conversation starts. The
+                receipt keeps it outside both totals.
               </p>
             </section>
           ) : null}

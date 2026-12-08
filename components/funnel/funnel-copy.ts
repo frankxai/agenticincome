@@ -41,14 +41,14 @@ export const CHAPTER_PARTS = [
 ] as const
 
 export const SCARCITY = [
-  'The product is limited by the build. This playbook is proposed and not shipped, and the site says so on every page. The founding cohort is the group that reserves before the first edition lands, which is why founding buyers get a written review of their stream score and first offer draft. When the review list reaches what I can answer in a week, the cohort closes, because that review is the actual work.',
+  'The product is limited by the build. This playbook is proposed and not shipped, and the site says so on every page. The founding cohort is the list that forms before the first edition lands, and founding buyers are first in line for the written review of their stream score and first offer draft. The list opens at /start; joining it is separate from the preview order and costs nothing.',
   'Capacity is limited at the top of the ladder. The implementation sprint is capped at two a month, and that number comes from my calendar, not from a marketing plan.',
 ] as const
 
 export const OBJECTIONS: readonly (readonly [string, string])[] = [
   [
     '$47 feels high for a document.',
-    'It is a book, not a document: six chapters, thirty workflow steps, twenty-four gate checks, and the arithmetic behind each stream. If it does not change how you choose, the merchant refunds it within 30 days.',
+    'It is a book, not a document: six chapters, thirty workflow steps, twenty-four gate checks, and the arithmetic behind each stream. When checkout opens, the merchant refunds it within 30 days if it does not change how you choose.',
   ],
   [
     'I am not technical.',
@@ -68,7 +68,7 @@ export const OBJECTIONS: readonly (readonly [string, string])[] = [
   ],
   [
     'What if I want a refund?',
-    'Write one line to the merchant within 30 days and the $47 comes back. No form, no interview. The guarantee covers the price, not your hours or any revenue result.',
+    'When checkout opens, write one line to the merchant within 30 days and the $47 comes back. No form, no interview. The guarantee covers the price, not your hours or any revenue result.',
   ],
   [
     'I already bought a course like this.',
@@ -81,7 +81,7 @@ export const OBJECTIONS: readonly (readonly [string, string])[] = [
   ],
   [
     'Is it built yet?',
-    'Not yet. It is a proposed build and the site says so above the button. You are reserving a place in the founding cohort, and if the build runs late you can take a refund before it ships.',
+    'Not yet. It is a proposed build and the site says so above the button. The preview records your choices in this browser only. The founding-cohort list opens at /start when the first edition is dated.',
   ],
   [
     'What if I pick the wrong stream?',

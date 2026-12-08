@@ -27,16 +27,21 @@ function DotItems({ items }: { items: readonly string[] }) {
 /**
  * The playbook, opened as one paper page at a time. Desktop keeps a 280px
  * chapter index pinned beside a 68ch column; the phone gets the same index as
- * a labelled stream selector. All six chapters are readable here, so the
- * reader is a specimen, not a promise of a future file.
+ * a labelled stream selector.
+ *
+ * `previewOnly` is the pre-billing state: stream 01 is the inspectable sample,
+ * the other five are listed but locked until the paid edition exists. Anything
+ * that hands out all six chapters here gives the $47 product away.
  */
-export function PlaybookReader() {
+export function PlaybookReader({ previewOnly = false }: { previewOnly?: boolean }) {
   const chapters = SECRETS_PLAYBOOK.chapters
+  const isLocked = (chapterNumber: string) => previewOnly && chapterNumber !== '01'
   const [activeId, setActiveId] = useState<IncomeStreamId>('services')
   const active = chapters.find((chapter) => chapter.id === activeId) ?? chapters[0]
   const selectId = useId()
   const headingId = useId()
   const economics = active.scenarioEconomics
+  const activeLocked = isLocked(active.number)
 
   return (
     <div className={styles.reader}>
@@ -45,25 +50,31 @@ export function PlaybookReader() {
         <ol className={styles.indexList}>
           {chapters.map((chapter) => {
             const current = chapter.id === active.id
+            const locked = isLocked(chapter.number)
             return (
               <li key={chapter.id}>
                 <button
                   type="button"
                   className={styles.indexBtn}
                   aria-current={current ? 'true' : undefined}
+                  aria-disabled={locked ? 'true' : undefined}
+                  disabled={locked}
                   onClick={() => setActiveId(chapter.id)}
                 >
                   <span className={styles.indexNum}>{chapter.number}</span>
                   <span className={styles.indexTitle}>{chapter.title}</span>
-                  <span className={styles.indexMeta}>{chapter.priceBand}</span>
+                  <span className={styles.indexMeta}>
+                    {locked ? 'ships with the playbook' : chapter.priceBand}
+                  </span>
                 </button>
               </li>
             )
           })}
         </ol>
         <p className={styles.readerIndexNote}>
-          The other five chapters open here too. Nothing in this reader is behind a paywall or an
-          email address.
+          {previewOnly
+            ? 'Stream 01 is open in full as the sample. The other five chapters ship with the paid edition.'
+            : 'All six chapters are open here. Nothing in this reader is behind a paywall or an email address.'}
         </p>
       </nav>
 
@@ -78,16 +89,52 @@ export function PlaybookReader() {
           onChange={(event) => setActiveId(event.target.value as IncomeStreamId)}
         >
           {chapters.map((chapter) => (
-            <option key={chapter.id} value={chapter.id}>
+            <option key={chapter.id} value={chapter.id} disabled={isLocked(chapter.number)}>
               {chapter.number} / {chapter.title}
+              {isLocked(chapter.number) ? ' (with the playbook)' : ''}
             </option>
           ))}
         </select>
         <p className={styles.readerSelectNote}>
-          All six chapters open here. Nothing is behind a paywall or an email address.
+          {previewOnly
+            ? 'Stream 01 opens in full. The other five chapters ship with the paid edition.'
+            : 'All six chapters open here. Nothing is behind a paywall or an email address.'}
         </p>
       </div>
 
+      {activeLocked ? (
+        <article className={styles.readerPane} aria-labelledby={headingId}>
+          <div className={styles.readerHead}>
+            <div>
+              <p className={styles.readerKicker}>stream {active.number} of 06 / with the playbook</p>
+              <h3 id={headingId} className={styles.readerTitle}>
+                {active.title}
+              </h3>
+            </div>
+            <p className={styles.readerTime}>{active.timeToFirstDollar}</p>
+          </div>
+          <p className={styles.readerLead}>{active.subtitle}</p>
+          <p className={styles.readerBody}>
+            This chapter is not open in the preview. It ships with the paid edition alongside its
+            architecture table, five-step workflow, labeled illustrative economics, three failure
+            modes and four gate checks.
+          </p>
+          <dl className={styles.readerMeta}>
+            <div>
+              <dt>maintenance floor</dt>
+              <dd>{active.maintenanceFloor}</dd>
+            </div>
+            <div>
+              <dt>price band</dt>
+              <dd>{active.priceBand}</dd>
+            </div>
+          </dl>
+          <p className="doc-foot mt-6">
+            <span>agentic income secrets / stream {active.number} / locked</span>
+            <span>stream 01 is open as the sample</span>
+          </p>
+        </article>
+      ) : (
       <article className={styles.readerPane} aria-labelledby={headingId}>
         <div className={styles.readerHead}>
           <div>
@@ -188,6 +235,7 @@ export function PlaybookReader() {
           <span>updated {SECRETS_PLAYBOOK.updatedAt}</span>
         </p>
       </article>
+      )}
     </div>
   )
 }

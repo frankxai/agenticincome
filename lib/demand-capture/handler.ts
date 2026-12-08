@@ -1,5 +1,5 @@
 import type { DemandSignal, PriceBand, Stage, Urgency, WaitlistState } from './types'
-import { addToAudience, getCount, isKvConfigured, joinSignal } from './store'
+import { addToAudience, getCount, isKvConfigured, joinSignal } from './store.ts'
 
 export interface ProductConfig {
   id: string

@@ -33,10 +33,10 @@ export function Footer() {
                 Agentic Income Secrets
               </Link>
               <Link href="/funnel" className="text-ink hover:text-accent">
-                Value Ladder Funnel
+                Offer
               </Link>
               <Link href="/catalog" className="text-ink hover:text-accent">
-                Offer Catalog
+                Offer catalog
               </Link>
               <Link href="/delivery/starter-kit" className="text-ink hover:text-accent">
                 Delivery

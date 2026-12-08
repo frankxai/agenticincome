@@ -4,15 +4,15 @@ import { baseOpenGraph } from '@/lib/open-graph'
 import { FunnelFulfillmentClient } from '@/components/FunnelFulfillmentClient'
 
 export const metadata: Metadata = {
-  title: 'Fulfillment Desk · Agentic Income Secrets',
+  title: 'Preview order · Agentic Income Secrets',
   description:
-    'Ready-to-connect order manifest, interactive 6-stream Agentic Income Secrets reader, unlocked skill package specifications, and Markdown/JSON export.',
+    'The order you assembled, the files that exist today, and the six-chapter reader. No purchase or payment was recorded.',
   robots: { index: false, follow: false },
   openGraph: {
     ...baseOpenGraph,
-    title: 'Fulfillment Desk · Agentic Income Secrets',
+    title: 'Preview order · Agentic Income Secrets',
     description:
-      'Interactive 6-stream Agentic Income Secrets playbook reader and staged order manifest.',
+      'A prepared preview order with the playbook reader, a Markdown bundle and a JSON manifest. Nothing is charged.',
     url: '/funnel/fulfillment',
   },
 }
@@ -22,9 +22,7 @@ export default function FunnelFulfillmentPage() {
     <Suspense
       fallback={
         <div className="py-16">
-          <div className="rounded-2xl border border-border bg-surface/80 p-8 font-mono text-sm text-muted">
-            Loading fulfillment desk...
-          </div>
+          <p className="dos-meta">Loading the preview order.</p>
         </div>
       }
     >

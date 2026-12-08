@@ -1,0 +1,53 @@
+﻿static checks, 2026-12-08, served from http://127.0.0.1:3247
+(pnpm start on the final build; HEAD 6ff432f plus this working tree)
+
+1. viewport export (AGENTS.md 11.3 predicate 1)
+   app/layout.tsx:33: width: 'device-width',
+   app/layout.tsx:34: initialScale: 1,
+   app/layout.tsx:35: maximumScale: 5,
+   app/layout.tsx:36: viewportFit: 'cover',
+
+2. env(safe-area-inset-*) consumers, now inside a viewportFit:cover document
+   dossier.module.css:6: padding-bottom: calc(88px + env(safe-area-inset-bottom));
+   dossier.module.css:1167: padding: 0.65rem 0.9rem calc(0.65rem + env(safe-area-inset-bottom));
+   dossier.module.css:2351: padding: 0.6rem 0.9rem calc(0.6rem + env(safe-area-inset-bottom));
+
+3. recipe label "Value Ladder Funnel"
+   absent from components/Footer.tsx
+   still present out of lane, app/page.tsx:475: "Open the Value Ladder funnel" (homepage CTA, not in this slice)
+
+4. footer link labels in the explicit block (destinations unchanged)
+   /secrets            -> Agentic Income Secrets
+   /funnel             -> Offer
+   /catalog            -> Offer catalog
+   /delivery/starter-kit -> Delivery
+   /disclosure         -> Disclosure
+   /privacy            -> Privacy
+   (site.nav is rendered above these from lib/site.ts and still uses the short
+   nav labels Secrets, Funnel, Catalog; that duplication predates this slice
+   and lib/site.ts is outside it.)
+
+5. first HTML paint. Both views are client-rendered because they read
+   useSearchParams inside Suspense. Pre-existing pattern, not introduced here.
+   fulfillment "Preview order prepared" in HTML: False
+   fulfillment fallback "Loading the preview order." in HTML: True
+   catalog "Inspect the artifact before you add it" in HTML: False
+   catalog fallback "Loading the offer index." in HTML: True
+
+6. required billing phrase in visible copy
+   FunnelFulfillmentClient.tsx:268: "No purchase or payment was recorded. This page is the order you assembled, the files that"
+   FunnelFulfillmentClient.tsx:212: also repeated inside the generated Markdown summary.
+
+7. fixed-width risk points, read from the CSS at 375/390/768/1440
+   reader index 280px + 68ch pane: only inside @media (min-width: 1024px)
+   catalog ledger 5 columns with a 12.5rem action column: only inside @media (min-width: 900px)
+   selection bar: count row above a full-width action row under 561px;
+     body padding while held is 104px + env(safe-area-inset-bottom)
+   paper template blocks: overflow-x auto; developer rows: one column under 561px
+   filter grid: 1 column under 640px, 2 under 1024px, 4 above
+
+8. gates, final run
+   tsc --noEmit                 exit 0
+   pnpm lint (max-warnings=0)   exit 0
+   pnpm build                   exit 0
+   node --test tests/copy-claims.test.mjs   5 pass, 0 fail

@@ -4,15 +4,15 @@ import { baseOpenGraph } from '@/lib/open-graph'
 import { CatalogExplorerClient } from '@/components/CatalogExplorerClient'
 
 export const metadata: Metadata = {
-  title: 'Offer & Skill-Package Catalog · Agentic Income',
+  title: 'Offer index · Agentic Income',
   description:
-    'Explore the full Agentic Income Value Ladder separating workspace-built skill packages and operating desks from proposed next builds.',
+    'Every artifact on the Agentic Income ladder, with who it is for, what is inside, whether it is built or proposed, and what it costs. Checkout is not connected.',
   alternates: { canonical: '/catalog' },
   openGraph: {
     ...baseOpenGraph,
-    title: 'Offer & Skill-Package Catalog · Agentic Income',
+    title: 'Offer index · Agentic Income',
     description:
-      'Filter existing workspace-built assets, proposed next builds, and modular skill-package add-ons.',
+      'Inspect the built packs, the proposed builds and the two free routes before adding anything to a preview order.',
     url: '/catalog',
   },
 }
@@ -22,9 +22,7 @@ export default function CatalogPage() {
     <Suspense
       fallback={
         <div className="py-16">
-          <div className="rounded-2xl border border-border bg-surface/80 p-8 font-mono text-sm text-muted">
-            Loading offer and skill-package catalog...
-          </div>
+          <p className="dos-meta">Loading the offer index.</p>
         </div>
       }
     >

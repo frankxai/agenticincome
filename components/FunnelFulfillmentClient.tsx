@@ -14,13 +14,27 @@ import {
   PROPOSED_DELIVERABLE_SPECS,
   SECRETS_PLAYBOOK,
   renderSecretsMarkdown,
-  type IncomeStreamId,
   type ProposedDeliverableId,
+  type ProposedDeliverableSpec,
 } from '@/lib/secrets-playbook'
 import { trackClientEvent } from '@/lib/client-analytics'
+import { BoundaryNote } from './funnel/BoundaryNote'
+import { DocumentFrame } from './funnel/DocumentFrame'
+import { FunnelRail } from './funnel/FunnelRail'
+import { PlaybookReader } from './funnel/PlaybookReader'
+import { StatusTag } from './funnel/StatusTag'
+import styles from './funnel/dossier.module.css'
 
 const STORAGE_KEY = 'agenticincome_funnel_order_v1'
 const STORAGE_EVENT = 'agenticincome-funnel-storage'
+
+const PROPOSED_SPEC_IDS: readonly ProposedDeliverableId[] = [
+  'secrets-sprint-workbook',
+  'mcp-monetization-skill-pack',
+  'funnel-architecture-skill-pack',
+]
+
+const CORE_ID = 'agentic-income-secrets'
 
 function subscribeStorage(callback: () => void) {
   window.addEventListener('storage', callback)
@@ -55,16 +69,78 @@ function triggerDownload(filename: string, content: string, mimeType: string) {
   URL.revokeObjectURL(url)
 }
 
-const PROPOSED_SPEC_IDS: readonly ProposedDeliverableId[] = [
-  'secrets-sprint-workbook',
-  'mcp-monetization-skill-pack',
-  'funnel-architecture-skill-pack',
-]
+function intervalNote(interval: 'month' | null) {
+  return interval === 'month' ? 'per month' : 'one-time'
+}
+
+type ProposedEntry = {
+  id: string
+  title: string
+  summary: string
+  spec?: ProposedDeliverableSpec
+}
+
+function ProposedRow({ entry }: { entry: ProposedEntry }) {
+  const spec = entry.spec
+
+  return (
+    <li className={styles.artifactRow}>
+      <div className={styles.artifactTop}>
+        <span className={styles.artifactName}>{entry.title}</span>
+        <StatusTag state="proposed">ships with the first edition</StatusTag>
+      </div>
+      <p className={styles.artifactNote}>{entry.summary}</p>
+
+      {spec ? (
+        <>
+          <p className={styles.artifactFacts}>
+            <span>install target: {spec.installTarget}</span>
+          </p>
+          <details className={styles.more}>
+            <summary>What is already written inside</summary>
+            <div className={styles.artifactNote}>
+              {spec.sections.map((section) => (
+                <div key={section.heading} className="mt-3">
+                  <p className="doc-cell-label">{section.heading}</p>
+                  {section.body.map((paragraph) => (
+                    <p key={paragraph} className={`${styles.artifactNote} mt-1`}>
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              ))}
+              {spec.checklists.map((checklist) => (
+                <div key={checklist.title} className="mt-4">
+                  <p className="doc-cell-label">{checklist.title}</p>
+                  <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
+                    {checklist.items.map((item) => (
+                      <li key={item} className="text-[0.88rem] leading-relaxed text-[#2f281f]">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
+          {spec.artifactTemplates.map((template) => (
+            <details key={template.filename} className={styles.more}>
+              <summary>Preview the worksheet: {template.filename}</summary>
+              <pre className={styles.templateBlock}>
+                <code>{template.content}</code>
+              </pre>
+            </details>
+          ))}
+        </>
+      ) : null}
+    </li>
+  )
+}
 
 export function FunnelFulfillmentClient() {
   const searchParams = useSearchParams()
   const storageToken = useSyncExternalStore(subscribeStorage, getStorageSnapshot, getServerSnapshot)
-  const [activeStreamId, setActiveStreamId] = useState<IncomeStreamId>('services')
+  const [copyState, setCopyState] = useState('')
   const trackedDelivery = useRef(false)
 
   const orderParam = searchParams.get('order')
@@ -76,10 +152,18 @@ export function FunnelFulfillmentClient() {
 
   const token = useMemo(() => encodeFunnelState(state), [state])
   const manifest = useMemo(() => buildCheckoutManifest(state), [state])
-  const activeChapter = useMemo(
-    () => SECRETS_PLAYBOOK.chapters.find((chapter) => chapter.id === activeStreamId) ?? SECRETS_PLAYBOOK.chapters[0],
-    [activeStreamId],
+  const summary = manifest.orderSummary
+
+  const selectedLines = useMemo(
+    () => summary.lineItems.filter((line) => line.supersededBy === null),
+    [summary.lineItems],
   )
+  const includedLines = useMemo(
+    () => summary.lineItems.filter((line) => line.supersededBy !== null),
+    [summary.lineItems],
+  )
+  const supersededCount = includedLines.length
+  const monthlyActive = summary.monthlyRecurringCents > 0
 
   useEffect(() => {
     if (trackedDelivery.current) return
@@ -106,455 +190,487 @@ export function FunnelFulfillmentClient() {
       .filter((item): item is NonNullable<typeof item> => Boolean(item && item.assetStatus === 'existing_built'))
   }, [manifest.unlockedDeliverableIds])
 
+  const proposedEntries = useMemo<ProposedEntry[]>(() => {
+    const entries: ProposedEntry[] = []
+    const core = getFunnelItem(CORE_ID)
+    if (core) {
+      entries.push({
+        id: core.id,
+        title: core.name,
+        summary:
+          'Six chapters, the reader on this page, and a Markdown bundle generated from the same source. The printed edition is not shipped yet.',
+      })
+    }
+    for (const spec of unlockedProposedSpecs) {
+      entries.push({ id: spec.id, title: spec.title, summary: spec.summary, spec })
+    }
+    return entries
+  }, [unlockedProposedSpecs])
+
   function handleDownloadMarkdown() {
     const summaryLines = [
-      `Provider status: ${manifest.providerStatus}`,
-      `Live charges executed: ${String(manifest.liveChargesExecuted)}`,
-      `One-time subtotal: ${manifest.orderSummary.formattedOneTimeSubtotal}`,
-      `Monthly recurring: ${manifest.orderSummary.formattedMonthlyRecurring}`,
-      `Staged total: ${manifest.orderSummary.formattedTotalDueToday}`,
-      ...manifest.orderSummary.chargedLineItems.map(
-        (line) => `Selected line item: ${line.name} (${formatCents(line.chargedCents, line.interval)})`,
+      'Order state: preview only. No purchase or payment was recorded.',
+      `One-time total: ${summary.formattedOneTimeSubtotal}`,
+      `Monthly total: ${monthlyActive ? summary.formattedMonthlyRecurring : '$0, no subscription in this order'}`,
+      ...selectedLines.map(
+        (line) =>
+          `Selected: ${line.name} (${formatCents(line.chargedCents, line.interval)}, ${intervalNote(line.interval)})`,
       ),
+      ...includedLines.map((line) => `Included at no extra charge: ${line.name}`),
     ]
     const markdown = renderSecretsMarkdown({
       unlockedDeliverableIds: manifest.unlockedDeliverableIds,
       customerSummaryLines: summaryLines,
     })
-    triggerDownload('agentic-income-secrets-bundle.md', markdown, 'text/markdown;charset=utf-8')
+    triggerDownload('agentic-income-secrets-playbook.md', markdown, 'text/markdown;charset=utf-8')
   }
 
   function handleDownloadJson() {
     triggerDownload(
-      'agentic-income-order-manifest.json',
+      'agentic-income-preview-order.json',
       JSON.stringify(manifest, null, 2),
       'application/json;charset=utf-8',
     )
   }
 
+  function handleOpenReader() {
+    const target = document.getElementById('reader-heading')
+    if (!target) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+    target.focus({ preventScroll: true })
+  }
+
+  async function handleCopyLink() {
+    const url = `${window.location.origin}/funnel/fulfillment?order=${encodeURIComponent(token)}`
+    try {
+      await navigator.clipboard.writeText(url)
+      setCopyState('Preview link copied. It carries the whole order.')
+    } catch {
+      setCopyState(`Copy this address from the bar: ${url}`)
+    }
+  }
+
   return (
-    <div className="py-12 sm:py-16">
-      {/* Funnel Progress Stepper */}
-      <nav aria-label="Funnel steps" className="mb-8 rounded-2xl border border-border bg-surface/80 p-3 sm:p-4">
-        <ol className="grid gap-2 text-xs sm:grid-cols-3">
-          <li className="flex items-center gap-2.5 rounded-xl border border-border bg-bg/50 px-3.5 py-2.5 text-muted">
-            <span className="font-mono text-accent">01</span>
-            <Link href={`/funnel?order=${encodeURIComponent(token)}`} className="hover:text-ink">
-              Core Offer &amp; Skill Add-Ons
-            </Link>
-          </li>
-          <li className="flex items-center gap-2.5 rounded-xl border border-border bg-bg/50 px-3.5 py-2.5 text-muted">
-            <span className="font-mono text-accent">02</span>
-            <Link href={`/funnel/upgrade?order=${encodeURIComponent(token)}`} className="hover:text-ink">
-              Self-Service Upgrades
-            </Link>
-          </li>
-          <li className="flex items-center gap-2.5 rounded-xl border border-accent/45 bg-accent/10 px-3.5 py-2.5 font-semibold text-ink">
-            <span className="font-mono text-accent">03</span>
-            <span>Ready-to-Connect Fulfillment Desk</span>
-          </li>
-        </ol>
-      </nav>
+    <div className={styles.shell}>
+      <FunnelRail current={3} token={token} />
 
-      {/* Fulfillment Header + Download Actions */}
-      <section className="rounded-3xl border border-accent/40 bg-surface/90 p-6 sm:p-8">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-xs font-semibold text-accent">
-              <span>providerStatus: {manifest.providerStatus}</span>
-              <span className="text-muted">·</span>
-              <span>liveChargesExecuted: {String(manifest.liveChargesExecuted)}</span>
-            </div>
-            <h1 className="mt-4 font-display text-3xl font-bold text-ink sm:text-4xl">
-              Fulfillment Desk &amp; Agentic Income Secrets Reader
-            </h1>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">
-              Your staged order manifest and full 6-stream deliverable bundle are ready below. No external payment APIs were called and no live card charge was executed.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={handleDownloadMarkdown}
-              className="cta min-h-[44px] text-sm"
-            >
-              Download Playbook (.md)
+      <section className={styles.hero} aria-labelledby="delivery-title">
+        <div className="dos-hero-copy">
+          <p className="dos-product-line">
+            Agentic Income Secrets
+            <span>/ delivery, step 03</span>
+          </p>
+          <h1 id="delivery-title" className="dos-hero-title">
+            Preview order prepared
+          </h1>
+          <p className="dos-lede">
+            No purchase or payment was recorded. This page is the order you assembled, the files that
+            exist today, and the reader for the rest.
+          </p>
+          <div className="dos-actions">
+            <button type="button" onClick={handleOpenReader} className="btn-solid">
+              Open the playbook reader
             </button>
-            <button
-              type="button"
-              onClick={handleDownloadJson}
-              className="cta-secondary min-h-[44px] text-sm"
-            >
-              Download Order Manifest (.json)
+            <button type="button" onClick={handleDownloadMarkdown} className="btn-quiet">
+              Download the playbook (.md)
+            </button>
+            <button type="button" onClick={handleDownloadJson} className="btn-quiet">
+              Download the order manifest (.json)
             </button>
           </div>
+          <p className="dos-meta">
+            The reader opens below. The Markdown is generated now from the same chapter source. The
+            manifest is this preview order, not an invoice. Neither file asks for an email address or
+            a password.
+          </p>
+          <BoundaryNote label="Nothing was paid">
+            No card was charged and no checkout provider was called. The order lives in this browser
+            and in the link that opened this page.
+          </BoundaryNote>
         </div>
 
-        {/* Ready-to-Connect Order Manifest Grid */}
-        <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="rounded-2xl border border-border bg-bg/70 p-5">
-            <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
-              <h2 className="font-mono text-xs font-semibold text-accent">
-                Itemized Order Manifest
-              </h2>
-              <span className="font-mono text-xs text-muted">
-                Staged total: <strong className="text-gold">{manifest.orderSummary.formattedTotalDueToday}</strong>
+        <div>
+          <p className="dos-meta">the order at a glance</p>
+          <dl className={`${styles.receipt} mt-3`}>
+            <div className={styles.receiptRow}>
+              <dt>
+                <span className={styles.receiptName}>Selected</span>
+                <span className={styles.receiptNote}>lines that carry a price</span>
+              </dt>
+              <dd className={styles.receiptPrice}>{selectedLines.length}</dd>
+            </div>
+            <div className={styles.receiptRow}>
+              <dt>
+                <span className={styles.receiptName}>Included</span>
+                <span className={styles.receiptNote}>
+                  covered by a larger item, no separate line
+                </span>
+              </dt>
+              <dd className={styles.receiptPrice}>{supersededCount}</dd>
+            </div>
+            <div className={styles.receiptRow}>
+              <dt>
+                <span className={styles.receiptName}>One-time total</span>
+                <span className={styles.receiptNote}>catalogue prices, nothing collected</span>
+              </dt>
+              <dd className={styles.receiptPrice}>{summary.formattedOneTimeSubtotal}</dd>
+            </div>
+            <div className={styles.receiptRow}>
+              <dt>
+                <span className={styles.receiptName}>Monthly total</span>
+                <span className={styles.receiptNote}>
+                  {monthlyActive ? 'cancels in the merchant portal when checkout opens' : 'no subscription'}
+                </span>
+              </dt>
+              <dd className={styles.receiptPrice}>
+                {monthlyActive ? summary.formattedMonthlyRecurring : '$0'}
+              </dd>
+            </div>
+          </dl>
+          <p className="dos-meta mt-4">
+            {supersededCount > 0
+              ? 'A line marked included is held at $0 while the item above it is selected. Nothing is charged twice.'
+              : 'Nothing in this order overlaps yet. If you add the suite later, the playbook line drops to $0.'}
+          </p>
+        </div>
+      </section>
+
+      <div className={styles.paper}>
+        <DocumentFrame tab="delivery / preview order" note="not a receipt">
+          <div className={styles.paperHeadRow}>
+            <p className={styles.paperKicker}>order record / preview only</p>
+            <StatusTag state="closed">no payment</StatusTag>
+          </div>
+          <h2 className={styles.paperTitle}>What this preview contains</h2>
+          <p className={styles.paperSub}>
+            Selected items, what arrives included with them, and the two totals kept apart. Nothing
+            here is a receipt for money.
+          </p>
+
+          <div className={styles.compare}>
+            <div className={styles.compareCell}>
+              <span className={styles.compareLabel}>one-time total</span>
+              <span className={styles.compareValue}>{summary.formattedOneTimeSubtotal}</span>
+              <span className={styles.compareNote}>
+                the sum of the one-time lines below, at catalogue prices
               </span>
             </div>
+            <div className={styles.compareCell}>
+              <span className={styles.compareLabel}>monthly total</span>
+              <span className={styles.compareValue}>
+                {monthlyActive ? summary.formattedMonthlyRecurring : '$0'}
+              </span>
+              <span className={styles.compareNote}>
+                {monthlyActive
+                  ? 'renews until cancelled in the merchant portal'
+                  : 'no subscription in this order'}
+              </span>
+            </div>
+          </div>
 
-            <ul className="mt-4 space-y-3 text-sm">
-              {manifest.orderSummary.lineItems.map((line) => (
-                <li
-                  key={line.id}
-                  className="flex items-start justify-between gap-3 border-b border-border/50 pb-2.5 last:border-b-0 last:pb-0"
-                >
-                  <div>
-                    <div className={line.supersededBy ? 'text-muted line-through' : 'font-medium text-ink'}>
-                      {line.name}
-                    </div>
-                    <div className="font-mono text-[11px] text-muted">
-                      {line.id} · {line.assetStatus === 'existing_built' ? 'Existing built' : 'Proposed new'}
-                      {line.supersededBy ? ` · superseded by ${line.supersededBy}` : ''}
-                    </div>
-                  </div>
-                  <span className="font-mono font-semibold text-ink">
-                    {line.supersededBy ? '$0' : formatCents(line.chargedCents, line.interval)}
+          <div className={styles.recordGroup}>
+            <div className={styles.recordGroupHead}>
+              <h3>Selected</h3>
+              <span>{selectedLines.length} lines</span>
+            </div>
+            <ul className={styles.record} aria-label="Selected items">
+              {selectedLines.map((line) => (
+                <li key={line.id} className={styles.recordRow}>
+                  <span>
+                    <span className={styles.recordName}>{line.name}</span>
+                    <span className={styles.recordNote}>
+                      {intervalNote(line.interval)}
+                      {line.assetStatus === 'existing_built'
+                        ? ' / already built'
+                        : ' / proposed edition'}
+                    </span>
+                  </span>
+                  <span className={styles.recordPrice}>
+                    {formatCents(line.chargedCents, line.interval)}
                   </span>
                 </li>
               ))}
             </ul>
+          </div>
 
-            {manifest.orderSummary.bundleSavingsCents > 0 ? (
-              <div className="mt-4 rounded-xl border border-accent/35 bg-accent/10 px-3.5 py-2 text-xs font-semibold text-accent">
-                Bundle deduplication applied: saved {manifest.orderSummary.formattedBundleSavings}
+          {includedLines.length > 0 ? (
+            <div className={styles.recordGroup}>
+              <div className={styles.recordGroupHead}>
+                <h3>Included, no separate line</h3>
+                <span>{includedLines.length} lines held at $0</span>
               </div>
+              <ul className={styles.record} aria-label="Included items">
+                {includedLines.map((line) => (
+                  <li
+                    key={line.id}
+                    className={styles.recordRow}
+                    data-superseded="true"
+                  >
+                    <span>
+                      <span className={styles.recordName}>{line.name}</span>
+                      <span className={styles.recordNote}>
+                        Included in {getFunnelItem(line.supersededBy ?? '')?.name ?? line.supersededBy}
+                      </span>
+                    </span>
+                    <span className={styles.recordPrice}>$0</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          {summary.bundleSavingsCents > 0 ? (
+            <p className={`${styles.paperMeta} mt-3`}>
+              Bundle arithmetic: {summary.formattedBundleSavings} less than the same items bought
+              separately. This is subtraction from this site&apos;s own prices, not a value claim.
+            </p>
+          ) : null}
+
+          <div className={styles.docDivider}>
+            <span>what arrives with it</span>
+            <i aria-hidden="true" />
+          </div>
+
+          {unlockedExistingItems.length > 0 ? (
+            <section className={styles.artifactGroup} aria-labelledby="built-artifacts">
+              <div className={styles.artifactGroupHead}>
+                <h3 id="built-artifacts">Built and inspectable now</h3>
+                <StatusTag state="specimen">built</StatusTag>
+              </div>
+              <ul className={styles.artifactList}>
+                {unlockedExistingItems.map((item) => (
+                  <li key={item.id} className={styles.artifactRow}>
+                    <div className={styles.artifactTop}>
+                      <span className={styles.artifactName}>{item.name}</span>
+                      <span className={styles.artifactFacts}>
+                        <span>{item.priceLabel}</span>
+                      </span>
+                    </div>
+                    <p className={styles.artifactNote}>{item.tagline}</p>
+                    <p className={styles.artifactFacts}>
+                      <span>{item.provenance.repo}</span>
+                      {item.skillPackage ? (
+                        <span>install target: {item.skillPackage.installTarget}</span>
+                      ) : null}
+                    </p>
+                    {item.provenance.existingOfferSlug ? (
+                      <Link
+                        href={`/offers/${item.provenance.existingOfferSlug}`}
+                        className={styles.artifactLink}
+                      >
+                        Inspect the written offer
+                      </Link>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {proposedEntries.length > 0 ? (
+            <section className={styles.artifactGroup} aria-labelledby="proposed-artifacts">
+              <div className={styles.artifactGroupHead}>
+                <h3 id="proposed-artifacts">Written, ships with the first edition</h3>
+                <StatusTag state="proposed">not a download today</StatusTag>
+              </div>
+              <ul className={styles.artifactList}>
+                {proposedEntries.map((entry) => (
+                  <ProposedRow key={entry.id} entry={entry} />
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          <p className={`${styles.paperMeta} mt-4`}>
+            Proposed means the specification is written and the files are not built yet. The reader
+            and the Markdown bundle are the two things you can use this minute.
+          </p>
+
+          <div className={styles.docDivider}>
+            <span>change or keep this order</span>
+            <i aria-hidden="true" />
+          </div>
+
+          <div className={styles.recover}>
+            <Link href={`/funnel?order=${encodeURIComponent(token)}`} className="btn-quiet">
+              Edit the order
+            </Link>
+            <button type="button" onClick={handleCopyLink} className={`btn-text ${styles.focusTarget}`}>
+              Copy the preview link
+            </button>
+            {summary.sprintRequested ? (
+              <Link
+                href={`/offers/implementation-sprint?order=${encodeURIComponent(token)}`}
+                className="btn-quiet"
+              >
+                Read the sprint scope
+              </Link>
             ) : null}
           </div>
+          <p className={styles.recoverState} aria-live="polite">
+            {copyState}
+          </p>
+          <p className={styles.recoverNote}>
+            Nothing was charged, so there is nothing to cancel or refund. The order is kept in this
+            browser; the copied link rebuilds it later, on another device or after the tab closes.
+            {summary.sprintRequested
+              ? ' Sprint interest is a scope conversation only: it adds no line and no price.'
+              : ''}
+          </p>
 
-          <div className="rounded-2xl border border-border bg-bg/70 p-5">
-            <h2 className="font-mono text-xs font-semibold text-accent-2">
-              Merchant-of-Record &amp; Polar Catalog Bindings
-            </h2>
-            <p className="mt-1.5 text-xs leading-5 text-muted">
-              Supported adapters: <span className="font-mono text-ink">{manifest.supportedProviders.join(', ')}</span>. Live card transactions remain disabled until provider keys and release flags are explicitly enabled.
+          {state.includeOrderBump ? (
+            <p className={`${styles.paperSub} mt-3`}>
+              <strong>Bought the workbook?</strong> Open the scoring sheet first. It does the same job
+              as the first step above, with the weights printed and a day-by-day grid under them.
             </p>
-            <ul className="mt-4 space-y-2 font-mono text-[11px]">
-              {manifest.polarCatalogBindings.map((binding) => (
-                <li
-                  key={binding.itemId}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/70 bg-surface/70 px-3 py-2"
-                >
-                  <span className="text-ink">{binding.itemId}</span>
-                  <span
-                    className={
-                      binding.catalogGateStatus === 'for_sale'
-                        ? 'text-accent'
-                        : binding.catalogGateStatus === 'checkout_gated'
-                          ? 'text-gold'
-                          : 'text-accent-2'
-                    }
-                  >
-                    {binding.catalogGateStatus}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+          ) : null}
 
-        {manifest.orderSummary.sprintRequested ? (
-          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-gold/45 bg-gold/10 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="text-sm text-ink">
-              <strong className="font-semibold text-gold">Scope-First Sprint Interest Flagged: </strong>
-              Review the fixed-scope Implementation Sprint brief and acceptance gates before any invoice milestone.
-            </div>
-            <Link href="/offers/implementation-sprint" className="cta-secondary min-h-[44px] shrink-0 text-xs">
-              Inspect Implementation Sprint Scope
-            </Link>
+          <div className={styles.docDivider}>
+            <span>the playbook / six streams</span>
+            <i aria-hidden="true" />
           </div>
-        ) : null}
-      </section>
 
-      {/* Interactive 6-Stream Playbook Reader */}
-      <section className="mt-12 rounded-3xl border border-border bg-surface/90 p-6 sm:p-8">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <div className="font-mono text-xs font-semibold text-accent">
-              Core Deliverable · Interactive Playbook Reader
-            </div>
-            <h2 className="mt-1.5 text-2xl font-bold text-ink sm:text-3xl">
-              {SECRETS_PLAYBOOK.title} (All 6 Streams)
-            </h2>
-          </div>
-          <span className="font-mono text-xs text-muted">
-            Updated {SECRETS_PLAYBOOK.updatedAt}
-          </span>
-        </div>
-
-        {/* Stream Selector Tabs */}
-        <div
-          role="tablist"
-          aria-label="Agentic Income Secrets streams"
-          className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {SECRETS_PLAYBOOK.chapters.map((chapter) => {
-            const selected = chapter.id === activeChapter.id
-            return (
-              <button
-                key={chapter.id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                onClick={() => setActiveStreamId(chapter.id)}
-                className={
-                  selected
-                    ? 'flex min-h-[44px] flex-col items-start rounded-xl border border-accent bg-accent/15 px-4 py-3 text-left'
-                    : 'flex min-h-[44px] flex-col items-start rounded-xl border border-border bg-bg/65 px-4 py-3 text-left transition-colors hover:border-accent/50'
-                }
+          <div className={styles.paperHeadRow}>
+            <div>
+              <p className={styles.paperKicker}>reader / updated {SECRETS_PLAYBOOK.updatedAt}</p>
+              <h2
+                id="reader-heading"
+                tabIndex={-1}
+                className={styles.paperTitle}
               >
-                <span className="font-mono text-[11px] font-bold text-accent">
-                  Stream {chapter.number}
-                </span>
-                <span className="mt-0.5 text-sm font-semibold text-ink">{chapter.title}</span>
-              </button>
-            )
-          })}
-        </div>
-
-        {/* Active Stream Full Chapter Panel */}
-        <article
-          role="tabpanel"
-          aria-label={`Stream ${activeChapter.number}: ${activeChapter.title}`}
-          className="mt-6 rounded-2xl border border-border bg-bg/75 p-6"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-xs font-semibold text-accent">
-              Stream {activeChapter.number} · {activeChapter.priceBand}
-            </span>
-            <span className="font-mono text-xs text-muted">
-              Time to first dollar: {activeChapter.timeToFirstDollar}
-            </span>
+                Read the six chapters
+              </h2>
+            </div>
+            <StatusTag state="specimen">readable here</StatusTag>
           </div>
-          <h3 className="mt-2 text-2xl font-bold text-ink">{activeChapter.title}</h3>
-          <p className="mt-1.5 text-sm text-accent-2">{activeChapter.subtitle}</p>
-          <p className="mt-4 text-sm leading-7 text-muted sm:text-base">{activeChapter.mechanism}</p>
+          <p className={styles.paperSub}>
+            One chapter per stream: the four fields, the five steps, labeled illustrative economics,
+            three failure modes and four gate checks. Every chapter opens on this page.
+          </p>
 
-          {/* 4-Stage Architecture */}
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-border bg-surface/80 p-4">
-              <div className="font-mono text-xs font-semibold text-accent-2">01 Input</div>
-              <p className="mt-1.5 text-xs leading-5 text-muted">{activeChapter.architecture.input}</p>
-            </div>
-            <div className="rounded-xl border border-border bg-surface/80 p-4">
-              <div className="font-mono text-xs font-semibold text-accent">02 Agent Work</div>
-              <p className="mt-1.5 text-xs leading-5 text-muted">{activeChapter.architecture.agentWork}</p>
-            </div>
-            <div className="rounded-xl border border-border bg-surface/80 p-4">
-              <div className="font-mono text-xs font-semibold text-gold">03 Human Gate</div>
-              <p className="mt-1.5 text-xs leading-5 text-muted">{activeChapter.architecture.humanGate}</p>
-            </div>
-            <div className="rounded-xl border border-border bg-surface/80 p-4">
-              <div className="font-mono text-xs font-semibold text-ink">04 Customer Output</div>
-              <p className="mt-1.5 text-xs leading-5 text-muted">{activeChapter.architecture.customerOutput}</p>
-            </div>
+          <div className="mt-6">
+            <PlaybookReader />
           </div>
 
-          <div className="mt-6 grid gap-6 lg:grid-cols-2">
-            <div className="rounded-xl border border-border bg-surface/70 p-5">
-              <div className="font-mono text-xs font-semibold text-accent">5-Step Execution Workflow</div>
-              <ol className="mt-3 space-y-2.5 text-sm leading-6 text-muted">
-                {activeChapter.workflowSteps.map((step, index) => (
-                  <li key={step} className="flex gap-3">
-                    <span className="font-mono text-xs font-bold text-accent">{index + 1}.</span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="rounded-xl border border-border bg-surface/70 p-5">
-              <div className="font-mono text-xs font-semibold text-gold">
-                {activeChapter.scenarioEconomics.label}
+          <details className={styles.more}>
+            <summary>Developer details</summary>
+            <p className={`${styles.paperMeta} ${styles.moreIntro}`}>
+              The adapter fields behind this page, kept out of the customer record. None of this is a
+              decision you have to make.
+            </p>
+            <dl className={styles.devGrid}>
+              <div className={styles.devRow}>
+                <dt>provider status</dt>
+                <dd>{manifest.providerStatus}</dd>
               </div>
-              <dl className="mt-3 space-y-2 text-sm">
-                <div className="border-b border-border/60 pb-2">
-                  <dt className="text-xs text-muted">Monthly gross (illustrative)</dt>
-                  <dd className="font-mono font-semibold text-ink">
-                    {activeChapter.scenarioEconomics.monthlyGrossIllustrative}
+              <div className={styles.devRow}>
+                <dt>live charges executed</dt>
+                <dd>{String(manifest.liveChargesExecuted)}</dd>
+              </div>
+              <div className={styles.devRow}>
+                <dt>supported adapters</dt>
+                <dd>{manifest.supportedProviders.join(', ')}</dd>
+              </div>
+              <div className={styles.devRow}>
+                <dt>order built at</dt>
+                <dd>{manifest.createdAtIso}</dd>
+              </div>
+              <div className={styles.devRow}>
+                <dt>order token</dt>
+                <dd>{token}</dd>
+              </div>
+              {manifest.polarCatalogBindings.map((binding) => (
+                <div key={binding.itemId} className={styles.devRow}>
+                  <dt>{binding.itemId}</dt>
+                  <dd>
+                    {binding.catalogProductId ?? 'no catalogue id'} / {binding.catalogGateStatus}
                   </dd>
                 </div>
-                <div className="border-b border-border/60 pb-2">
-                  <dt className="text-xs text-muted">Direct costs (illustrative)</dt>
-                  <dd className="font-mono text-muted">
-                    {activeChapter.scenarioEconomics.directCostsIllustrative}
-                  </dd>
-                </div>
-                <div className="border-b border-border/60 pb-2">
-                  <dt className="text-xs text-muted">Founder hours / month</dt>
-                  <dd className="font-mono text-ink">
-                    {activeChapter.scenarioEconomics.founderHoursPerMonth}
-                  </dd>
-                </div>
-              </dl>
-              <ul className="mt-3 space-y-1 text-xs leading-5 text-muted">
-                {activeChapter.scenarioEconomics.assumptions.map((assumption) => (
-                  <li key={assumption}>· {assumption}</li>
-                ))}
-              </ul>
-              <p className="mt-2 text-xs text-accent-2">{activeChapter.scenarioEconomics.breakevenNote}</p>
-            </div>
-          </div>
+              ))}
+            </dl>
+          </details>
+        </DocumentFrame>
+      </div>
 
-          <div className="mt-6 grid gap-6 lg:grid-cols-2">
-            <div className="rounded-xl border border-border bg-surface/70 p-5">
-              <div className="font-mono text-xs font-semibold text-gold">Failure Modes to Prevent</div>
-              <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
-                {activeChapter.failureModes.map((mode) => (
-                  <li key={mode} className="flex gap-2">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
-                    <span>{mode}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-xl border border-border bg-surface/70 p-5">
-              <div className="font-mono text-xs font-semibold text-accent">Human-Gate Checklist</div>
-              <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
-                {activeChapter.humanGateChecklist.map((item) => (
-                  <li key={item} className="flex gap-2">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <section className={styles.panel} aria-labelledby="next-ten">
+        <div className={styles.panelTop}>
+          <div>
+            <p className={styles.panelMark}>
+              <span>the next ten minutes</span>
+              <i aria-hidden="true" />
+            </p>
+            <h2 id="next-ten" className={styles.panelTitle}>
+              Ten minutes, four steps, one sentence.
+            </h2>
           </div>
-        </article>
+        </div>
+        <ol className={styles.panelList}>
+          <li>
+            <span>00</span>
+            <span>
+              Open stream 01 in the reader, not the chapters in order. It is the stream most buyers
+              can sell this month, which is why it opens first.
+            </span>
+          </li>
+          <li>
+            <span>03</span>
+            <span>
+              Score all six streams against your real calendar with{' '}
+              <Link href="/secrets#selection" className="text-accent underline underline-offset-2">
+                the decision ledger
+              </Link>
+              . The highest score is your sprint, even if it is the dull one.
+            </span>
+          </li>
+          <li>
+            <span>06</span>
+            <span>
+              Read the winning chapter&apos;s four fields before its five steps. The human gate is
+              the part a client pays for.
+            </span>
+          </li>
+          <li>
+            <span>10</span>
+            <span>
+              Write one sentence: who pays, for what, at what price. That sentence is your first
+              offer.
+            </span>
+          </li>
+        </ol>
+        <p className={styles.panelNote}>
+          No timer, no countdown. If the first step takes a week, take a week. Nothing on this page
+          expires.
+        </p>
       </section>
 
-      {/* Unlocked Proposed Deliverable Specs (Workbook & Proposed Skill Packs) */}
-      {unlockedProposedSpecs.length > 0 ? (
-        <section className="mt-12 space-y-6">
+      <section className={styles.panel} aria-labelledby="delivery-support">
+        <div className={styles.panelTop}>
           <div>
-            <div className="font-mono text-xs font-semibold text-gold">
-              Unlocked Proposed Deliverables ({unlockedProposedSpecs.length})
-            </div>
-            <h2 className="mt-1.5 text-2xl font-bold text-ink">
-              Complete Worksheets, Contracts &amp; Skill Specifications
+            <p className={styles.panelMark}>
+              <span>support / preview only</span>
+              <i aria-hidden="true" />
+            </p>
+            <h2 id="delivery-support" className={styles.panelTitle}>
+              If a file will not open, nothing is lost.
             </h2>
           </div>
-
-          {unlockedProposedSpecs.map((spec) => (
-            <div key={spec.id} className="rounded-3xl border border-gold/40 bg-surface/90 p-6 sm:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs font-semibold text-gold">{spec.id}</span>
-                <span className="font-mono text-xs text-muted">{spec.installTarget}</span>
-              </div>
-              <h3 className="mt-2 text-2xl font-bold text-ink">{spec.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted">{spec.summary}</p>
-
-              <div className="mt-6 grid gap-6 lg:grid-cols-2">
-                {spec.sections.map((section) => (
-                  <div key={section.heading} className="rounded-2xl border border-border bg-bg/70 p-5">
-                    <h4 className="font-mono text-xs font-semibold text-accent">{section.heading}</h4>
-                    <div className="mt-3 space-y-2 text-sm leading-6 text-muted">
-                      {section.body.map((paragraph) => (
-                        <p key={paragraph}>{paragraph}</p>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {spec.checklists.map((checklist) => (
-                <div key={checklist.title} className="mt-6 rounded-2xl border border-border bg-bg/70 p-5">
-                  <h4 className="font-mono text-xs font-semibold text-gold">{checklist.title}</h4>
-                  <ul className="mt-3 grid gap-2 text-sm text-muted sm:grid-cols-2">
-                    {checklist.items.map((item) => (
-                      <li key={item} className="flex gap-2">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-
-              {spec.artifactTemplates.map((tpl) => (
-                <div key={tpl.filename} className="mt-6 rounded-2xl border border-border bg-bg p-5">
-                  <div className="font-mono text-xs font-semibold text-accent-2">
-                    Template: {tpl.filename}
-                  </div>
-                  <pre className="mt-3 overflow-x-auto font-mono text-xs leading-6 text-ink/90">
-                    <code>{tpl.content}</code>
-                  </pre>
-                </div>
-              ))}
-            </div>
-          ))}
-        </section>
-      ) : null}
-
-      {/* Unlocked Existing Built Skill Packages & Workspace Assets */}
-      {unlockedExistingItems.length > 0 ? (
-        <section className="mt-12 space-y-6">
-          <div>
-            <div className="font-mono text-xs font-semibold text-accent">
-              Unlocked Workspace-Built Assets &amp; Skill Packages ({unlockedExistingItems.length})
-            </div>
-            <h2 className="mt-1.5 text-2xl font-bold text-ink">
-              Repository Provenance &amp; Install Specifications
-            </h2>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-2">
-            {unlockedExistingItems.map((item) => (
-              <div key={item.id} className="rounded-2xl border border-border bg-surface/90 p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
-                    {item.statusBadge}
-                  </span>
-                  <span className="font-mono text-sm font-bold text-gold">{item.priceLabel}</span>
-                </div>
-                <h3 className="mt-3 text-xl font-semibold text-ink">{item.name}</h3>
-                <p className="mt-1.5 text-sm leading-6 text-muted">{item.tagline}</p>
-
-                <div className="mt-4 rounded-xl border border-border bg-bg/75 p-3 font-mono text-xs text-muted">
-                  <div className="text-ink">Repo: {item.provenance.repo}</div>
-                  <div>Path: {item.provenance.localPath}</div>
-                  {item.skillPackage ? (
-                    <div className="mt-1 text-accent-2">Target: {item.skillPackage.installTarget}</div>
-                  ) : null}
-                </div>
-
-                {item.skillPackage ? (
-                  <div className="mt-4">
-                    <div className="font-mono text-[11px] text-muted">Included artifacts:</div>
-                    <ul className="mt-1.5 space-y-1 font-mono text-xs text-ink/90">
-                      {item.skillPackage.artifacts.map((artifact) => (
-                        <li key={artifact}>· {artifact}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-
-                {item.provenance.existingOfferSlug ? (
-                  <div className="mt-4">
-                    <Link
-                      href={`/offers/${item.provenance.existingOfferSlug}`}
-                      className="cta-secondary min-h-[44px] text-xs"
-                    >
-                      Inspect Full Offer Specification
-                    </Link>
-                  </div>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
+        </div>
+        <p className={styles.panelBody}>
+          There is no receipt and no support inbox, because nothing was paid. Both downloads
+          regenerate from this page, and the reader is already in the browser. If a file opens as raw
+          text, right click and save instead.
+        </p>
+        <div className="dos-actions">
+          <Link href="/funnel/upgrade" className="btn-quiet">
+            Review the optional bundle
+          </Link>
+          <Link href="/catalog" className="btn-text">
+            Inspect the whole catalogue
+          </Link>
+        </div>
+      </section>
     </div>
   )
 }
+

@@ -17,6 +17,9 @@ export const site = {
     { name: 'Agentic Passive Income', url: 'https://www.agenticpassiveincome.com', stage: 'AUTOMATE', pack: '/api', blurb: 'Streams that run on inspectable loops — content engines, product lines, honest affiliate systems.' },
   ],
   nav: [
+    { label: 'Secrets', href: '/secrets' },
+    { label: 'Funnel', href: '/funnel' },
+    { label: 'Catalog', href: '/catalog' },
     { label: 'MCP', href: '/mcp' },
     { label: 'Build', href: '/build' },
     { label: 'Operate', href: '/operate' },

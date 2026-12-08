@@ -1,0 +1,631 @@
+{
+  "updatedAt": "2026-12-08",
+  "valueLadderTitle": "Agentic Income Value Ladder: Free Entry to Scoped Implementation",
+  "items": [
+    {
+      "id": "starter-kit",
+      "name": "Income Flywheel Starter Kit",
+      "tagline": "30-minute first loop: one category, one honest comparison, one recurring payer, one owned subscriber list.",
+      "priceCents": 0,
+      "interval": null,
+      "priceLabel": "Free",
+      "funnelRole": "lead_magnet",
+      "valueLadderTier": 0,
+      "assetStatus": "existing_built",
+      "statusBadge": "Built in workspace",
+      "provenance": {
+        "repo": "agenticincome (public site)",
+        "localPath": "public/downloads/agentic-income-starter-kit.md",
+        "catalogProductId": "starter-kit",
+        "existingOfferSlug": "starter-kit"
+      },
+      "deliverables": [
+        "First-loop Markdown playbook delivered immediately on-site",
+        "Recurring-payer shortlist criteria and disclosure placement guide",
+        "Comparison-page outline with explicit non-affiliate slot",
+        "Workflow-specific email capture checklist",
+        "30-minute execution sprint sheet"
+      ],
+      "fitSummary": "Builders who want to test one complete income loop in 30 minutes before buying any template or skill package.",
+      "skipIf": "You already have a working comparison workflow and want the full 6-stream playbook or pre-built skill packages."
+    },
+    {
+      "id": "agentic-income-skills-core",
+      "name": "Agentic Income Skills & Quote Desk",
+      "tagline": "Open MIT schemas, validation CLI, and local request-to-quote drafting runtime for principal-owned income systems.",
+      "priceCents": 0,
+      "interval": null,
+      "priceLabel": "Free (MIT)",
+      "funnelRole": "lead_magnet",
+      "valueLadderTier": 0,
+      "assetStatus": "existing_built",
+      "statusBadge": "Built in workspace",
+      "provenance": {
+        "repo": "frankxai/agentic-income-skills",
+        "localPath": "skills/agentic-income/SKILL.md",
+        "catalogProductId": null,
+        "existingOfferSlug": null
+      },
+      "skillPackage": {
+        "skillsIncluded": ["agentic-income", "quote-desk", "affiliate-audit"],
+        "installTarget": "Claude Code, Codex, OpenCode, Cursor",
+        "artifacts": [
+          "skills/agentic-income/SKILL.md",
+          "skills/quote-desk/SKILL.md",
+          "schemas/income-system.v1.schema.json",
+          "scripts/validate-income-system.mjs",
+          "scripts/quote-desk.mjs",
+          "examples/request-to-quote-desk/income-system.json"
+        ]
+      },
+      "deliverables": [
+        "MIT-licensed income-system.v1 JSON schema and validation script",
+        "Self-contained Node.js quote-desk qualification and drafting runtime",
+        "Reference Outcome Pack example (request-to-quote-desk)",
+        "CLI scaffolding command to generate an owned local working copy"
+      ],
+      "fitSummary": "Technical founders who want inspectable open schemas and a zero-cost MIT starting point in git.",
+      "skipIf": "You prefer a step-by-step commercial playbook across all six stream models rather than raw repository schemas."
+    },
+    {
+      "id": "agentic-income-secrets",
+      "name": "Agentic Income Secrets: 6-Stream Playbook",
+      "tagline": "The complete field manual for building and operating six distinct agentic income streams with explicit human gates and unit-economics models.",
+      "priceCents": 4700,
+      "interval": null,
+      "priceLabel": "$47",
+      "funnelRole": "core_offer",
+      "valueLadderTier": 1,
+      "assetStatus": "proposed_new",
+      "statusBadge": "Proposed next build",
+      "provenance": {
+        "repo": "agenticincome (in-app)",
+        "localPath": "lib/secrets-playbook.ts",
+        "catalogProductId": null,
+        "existingOfferSlug": null
+      },
+      "deliverables": [
+        "Stream 01 workflow: Productized Agent Services & Scoped Sprints",
+        "Stream 02 workflow: Self-Serve Digital Toolkits & Skill Packages",
+        "Stream 03 workflow: Evidence-First Comparison & Recurring Partner Systems",
+        "Stream 04 workflow: Agent-Callable MCP & Metered Endpoint Products with HumanGate spend caps",
+        "Stream 05 workflow: Niche Research Briefs & Paid Registry Continuity",
+        "Stream 06 workflow: Deployable Vertical Web Templates & Micro-Workflow Licensing",
+        "Labeled illustrative scenario economics, failure modes, and 4-point human-gate checklists per stream",
+        "Interactive web reader and downloadable Markdown + JSON fulfillment bundle"
+      ],
+      "fitSummary": "Builders, solo founders, and product teams selecting and shipping one concrete agentic revenue stream with clear human approval boundaries.",
+      "skipIf": "You want done-for-you client work or promises of automatic earnings without building real customer artifacts."
+    },
+    {
+      "id": "secrets-sprint-workbook",
+      "name": "First-Dollar Sprint & Stream Selector Workbook",
+      "tagline": "14-day launch sprint worksheets and weighted stream-selection scoring rubric to pick and ship one stream fast.",
+      "priceCents": 1700,
+      "interval": null,
+      "priceLabel": "$17",
+      "funnelRole": "order_bump",
+      "valueLadderTier": 1,
+      "assetStatus": "proposed_new",
+      "statusBadge": "Proposed next build",
+      "provenance": {
+        "repo": "agenticincome (in-app)",
+        "localPath": "data/funnel-catalog.json",
+        "catalogProductId": null,
+        "existingOfferSlug": null
+      },
+      "deliverables": [
+        "Weighted 6-stream selection scoring rubric (time budget, proof assets, trust surface, maintenance floor)",
+        "Day-by-day 14-day launch sprint checklist from problem selection to live offer review",
+        "Pre-launch human-gate signoff sheet covering pricing, disclosures, and rollback checks",
+        "Exportable Markdown workbook section included in fulfillment bundle"
+      ],
+      "fitSummary": "Buyers of Agentic Income Secrets who want a structured 14-day worksheet so they execute one stream instead of reading passively.",
+      "skipIf": "You already keep a strict 14-day shipping scorecard in your own repository."
+    },
+    {
+      "id": "claims-guard-pack",
+      "name": "Claims Guard Pack",
+      "tagline": "Five-gate pre-publish editorial skill auditing regulated claims, dated citations, brand voice, AI-slop tells, and page structure.",
+      "priceCents": 3900,
+      "interval": null,
+      "priceLabel": "$39",
+      "funnelRole": "skill_addon",
+      "valueLadderTier": 2,
+      "assetStatus": "existing_built",
+      "statusBadge": "Built in workspace",
+      "provenance": {
+        "repo": "frankxai/agentic-business-os",
+        "localPath": "packs/claims-guard-pack/SKILL.md",
+        "catalogProductId": "claims-guard-pack",
+        "existingOfferSlug": "claims-guard-pack"
+      },
+      "skillPackage": {
+        "skillsIncluded": ["claims-guard"],
+        "installTarget": "Claude Code, Codex, OpenCode, Cursor, Claude Projects",
+        "artifacts": [
+          "packs/claims-guard-pack/SKILL.md",
+          "packs/claims-guard-pack/manifest.json",
+          "products/claims-guard-pack/PRODUCT.md"
+        ]
+      },
+      "deliverables": [
+        "Five-gate SKILL.md pre-publish audit specification",
+        "Zero-tolerance regulated claim and income-promise detection checklist",
+        "FTC 16 CFR Part 255 and EU inline disclosure pattern blocks",
+        "Versioned manifest.json and PRODUCT.md scope contract (editorial gate, not legal advice)"
+      ],
+      "fitSummary": "Founders and technical publishers shipping landing pages, comparisons, or digital product offers who want deterministic claim reviews.",
+      "skipIf": "You are already selecting the full Agentic Business OS Pack Bundle ($99) or OTO 1 Operating Suite ($147), which include this pack."
+    },
+    {
+      "id": "abos-pack-bundle",
+      "name": "Agentic Business OS Pack Bundle",
+      "tagline": "All four MIT business governance skills in one versioned package: Claims Guard, Business Intelligence, Design Contract, and Weekly Rhythm.",
+      "priceCents": 9900,
+      "interval": null,
+      "priceLabel": "$99",
+      "funnelRole": "skill_addon",
+      "valueLadderTier": 2,
+      "assetStatus": "existing_built",
+      "statusBadge": "Built in workspace",
+      "provenance": {
+        "repo": "frankxai/agentic-business-os",
+        "localPath": "packs/registry.json",
+        "catalogProductId": "abos-pack-bundle",
+        "existingOfferSlug": "abos-pack-bundle"
+      },
+      "includedItemIds": ["claims-guard-pack"],
+      "skillPackage": {
+        "skillsIncluded": [
+          "claims-guard-pack",
+          "business-intelligence-pack",
+          "design-contract-pack",
+          "weekly-rhythm-pack"
+        ],
+        "installTarget": "Claude Code, Codex, OpenCode, Cursor",
+        "artifacts": [
+          "packs/claims-guard-pack/SKILL.md",
+          "packs/business-intelligence-pack/SKILL.md",
+          "packs/design-contract-pack/SKILL.md",
+          "packs/weekly-rhythm-pack/SKILL.md",
+          "packs/registry.json",
+          "products/abos-pack-bundle/PRODUCT.md"
+        ]
+      },
+      "deliverables": [
+        "Pack 1: Claims Guard five-gate pre-publish copy auditor ($39 standalone included)",
+        "Pack 2: Business Intelligence file-based decision log and offer ledger",
+        "Pack 3: Design Contract workflow for DESIGN.md and taste.md tokens",
+        "Pack 4: Weekly Rhythm Monday planning and Friday review ritual",
+        "Unified registry.json and multi-tool install contract"
+      ],
+      "fitSummary": "Small product teams and solo builders running AI coding tools who want plain-text business governance inside git.",
+      "skipIf": "You upgrade to the Secrets Complete Operating Suite ($147), which already includes the entire ABOS Pack Bundle."
+    },
+    {
+      "id": "pathfinder-skill-addon",
+      "name": "AI-Native Business Pathfinder Pack",
+      "tagline": "Turn one slow or trust-sensitive business workflow into an evidence-led offer, architecture choice, and 7-day proof plan.",
+      "priceCents": 2900,
+      "interval": null,
+      "priceLabel": "$29",
+      "funnelRole": "skill_addon",
+      "valueLadderTier": 2,
+      "assetStatus": "existing_built",
+      "statusBadge": "Built skill asset (packaging staged)",
+      "provenance": {
+        "repo": "frankxai/agentic-business-os",
+        "localPath": "packs/ai-native-business-pathfinder-pack/SKILL.md",
+        "catalogProductId": null,
+        "existingOfferSlug": null
+      },
+      "skillPackage": {
+        "skillsIncluded": ["ai-native-business-pathfinder"],
+        "installTarget": "Claude Code, Codex, OpenCode, Cursor",
+        "artifacts": [
+          "packs/ai-native-business-pathfinder-pack/SKILL.md",
+          "packs/ai-native-business-pathfinder-pack/manifest.json",
+          "packs/ai-native-business-pathfinder-pack/references/route-matrix.md",
+          "packs/ai-native-business-pathfinder-pack/references/proof-plan-template.md"
+        ]
+      },
+      "deliverables": [
+        "8-step route and offer framing SKILL.md for services, packs, or micro-SaaS",
+        "Architecture route matrix with explicit rejected-alternative logging",
+        "7-day proof plan template with expected, edge, and blocked test cases",
+        "Strict refusal rules blocking income guarantees and unattended outreach"
+      ],
+      "fitSummary": "Builders choosing their first commercial service or vertical offer who need a 7-day proof plan before writing production code.",
+      "skipIf": "You already selected OTO 1 Operating Suite ($147), which bundles Pathfinder automatically."
+    },
+    {
+      "id": "web-studio-skill-addon",
+      "name": "Web & App Studio Kit",
+      "tagline": "Portable web delivery workspace, static studio starter, dependency graph, and release evidence CLI for client and template shipping.",
+      "priceCents": 4900,
+      "interval": null,
+      "priceLabel": "$49",
+      "funnelRole": "skill_addon",
+      "valueLadderTier": 2,
+      "assetStatus": "existing_built",
+      "statusBadge": "Built skill asset (packaging staged)",
+      "provenance": {
+        "repo": "frankxai/agentic-business-os",
+        "localPath": "packs/web-platform-studio-pack/SKILL.md",
+        "catalogProductId": null,
+        "existingOfferSlug": null
+      },
+      "skillPackage": {
+        "skillsIncluded": ["web-platform-studio"],
+        "installTarget": "Claude Code, Codex, OpenCode, Node.js >=22.16",
+        "artifacts": [
+          "packs/web-platform-studio-pack/SKILL.md",
+          "packs/web-platform-studio-pack/manifest.json",
+          "packs/web-platform-studio-pack/studio.mjs",
+          "packs/web-platform-studio-pack/graph.mjs",
+          "packs/web-platform-studio-pack/requirements.json",
+          "packs/web-platform-studio-pack/templates/"
+        ]
+      },
+      "deliverables": [
+        "Node.js studio.mjs scaffolding and verification report CLI (zero external npm runtime dependencies)",
+        "Dependency graph generator (graph.mjs) and requirement gate checks",
+        "Platform edition references covering marketing, agency delivery, and domain operations",
+        "Static studio site template and project.json evidence packet contract"
+      ],
+      "fitSummary": "Builders delivering Stream 01 web client sprints or Stream 06 vertical web templates who want repeatable QA and handoff packets.",
+      "skipIf": "You do not build web storefronts, marketing sites, or deployable vertical templates."
+    },
+    {
+      "id": "affiliate-ops-skill-addon",
+      "name": "Affiliate Ops & Audit Skill Pack",
+      "tagline": "Audit content against recurring AI partner programs, score applications in customer-months, and prepare T0-T3 human-approved packets.",
+      "priceCents": 2900,
+      "interval": null,
+      "priceLabel": "$29",
+      "funnelRole": "skill_addon",
+      "valueLadderTier": 2,
+      "assetStatus": "existing_built",
+      "statusBadge": "Built skill asset (packaging staged)",
+      "provenance": {
+        "repo": "frankxai/affiliate-agent-skills",
+        "localPath": "skills/affiliate-audit/SKILL.md",
+        "catalogProductId": null,
+        "existingOfferSlug": null
+      },
+      "skillPackage": {
+        "skillsIncluded": ["affiliate-audit", "affiliate-ops"],
+        "installTarget": "Claude Code, Codex, OpenCode, Cursor",
+        "artifacts": [
+          "skills/affiliate-audit/SKILL.md",
+          "skills/affiliate-ops/SKILL.md",
+          "scripts/affiliate-audit.mjs",
+          "data/programs.json"
+        ]
+      },
+      "deliverables": [
+        "affiliate-audit SKILL.md and CLI script mapping content gaps to verified recurring programs",
+        "affiliate-ops SKILL.md enforcing the T0-T3 boundary (agent prepares packets; publisher clicks Submit)",
+        "Verified AI program catalog JSON with disclosure strings and closed-program exclusions",
+        "Network-grouped application packet generator"
+      ],
+      "fitSummary": "Publishers operating Stream 03 comparison pages who want automated partner-link coverage audits with strict human submission gates.",
+      "skipIf": "You do not publish tool comparisons or partner content, or you already select OTO 1 Operating Suite ($147)."
+    },
+    {
+      "id": "vibe-os-pack",
+      "name": "Vibe OS Pack",
+      "tagline": "Three AI-music prompt skills and four Python audio utilities turning target work states into reproducible Suno prompts and local ambient mixes.",
+      "priceCents": 2400,
+      "interval": null,
+      "priceLabel": "$24",
+      "funnelRole": "skill_addon",
+      "valueLadderTier": 2,
+      "assetStatus": "existing_built",
+      "statusBadge": "Built in workspace",
+      "provenance": {
+        "repo": "frankxai/vibe-os",
+        "localPath": "products/vibe-os-pack/PRODUCT.md",
+        "catalogProductId": "vibe-os-pack",
+        "existingOfferSlug": "vibe-os-pack"
+      },
+      "skillPackage": {
+        "skillsIncluded": ["suno-prompt-architect", "session-state-designer", "catalog-release-qc"],
+        "installTarget": "Claude Code, Python 3",
+        "artifacts": [
+          "skills/suno-prompt-architect/SKILL.md",
+          "skills/session-state-designer/SKILL.md",
+          "skills/catalog-release-qc/SKILL.md",
+          "tools/state_to_prompt.py",
+          "tools/stem_mixer.py",
+          "tools/tone_layer.py",
+          "products/vibe-os-pack/PRODUCT.md"
+        ]
+      },
+      "deliverables": [
+        "Three Claude Code skills for Suno v4 prompt structure and release QC",
+        "Four Python utilities for state-to-prompt generation, stem mixing, and tone layering",
+        "Research-cited acoustic state-change whitepaper (explicitly non-medical)",
+        "Two worked session transcripts and pinned requirements.txt"
+      ],
+      "fitSummary": "Creators and audio builders packaging digital music packs, focus soundscapes, or Suno prompt workflows.",
+      "skipIf": "Your agentic income stream has no audio, creator soundscape, or music-catalog component."
+    },
+    {
+      "id": "stream-pack-01-affiliate",
+      "name": "Stream Pack 01: AI-Tool Affiliate Publication",
+      "tagline": "Cross-property playbook and publication workflow for running an honest AI-tool comparison site linked to recurring partner programs.",
+      "priceCents": 4700,
+      "interval": null,
+      "priceLabel": "$47",
+      "funnelRole": "skill_addon",
+      "valueLadderTier": 2,
+      "assetStatus": "existing_built",
+      "statusBadge": "Built in sister property",
+      "provenance": {
+        "repo": "agenticpassiveincome.com (sister property)",
+        "localPath": "products/stream-pack-01-affiliate-publication/",
+        "catalogProductId": null,
+        "existingOfferSlug": null
+      },
+      "skillPackage": {
+        "skillsIncluded": ["affiliate-publication-workflow"],
+        "installTarget": "Next.js / MDX sites, Claude Code, Codex",
+        "artifacts": [
+          "products/stream-pack-01-affiliate-publication/README.md",
+          "products/stream-pack-01-affiliate-publication/comparison-template.mdx",
+          "products/stream-pack-01-affiliate-publication/disclosure-blocks.md"
+        ]
+      },
+      "deliverables": [
+        "Comparison-publication editorial architecture for non-affiliate + recurring-payer slots",
+        "MDX comparison page template and evidence-date conventions",
+        "Partner term verification and broken-link maintenance checklist"
+      ],
+      "fitSummary": "Publishers doubling down on Stream 03 comparison publications who want a dedicated multi-post editorial template.",
+      "skipIf": "You prefer building services, MCP endpoints, or software packs rather than editorial comparison sites."
+    },
+    {
+      "id": "mcp-monetization-skill-pack",
+      "name": "Paid MCP & Metered Endpoint Skill Pack",
+      "tagline": "Blueprint skill, x402 and MPP settlement contract, HumanGate spend-cap rules, and API wrapper checklist for paid agent endpoints.",
+      "priceCents": 3900,
+      "interval": null,
+      "priceLabel": "$39",
+      "funnelRole": "skill_addon",
+      "valueLadderTier": 2,
+      "assetStatus": "proposed_new",
+      "statusBadge": "Proposed next build",
+      "provenance": {
+        "repo": "agenticincome (proposed)",
+        "localPath": "lib/secrets-playbook.ts",
+        "catalogProductId": null,
+        "existingOfferSlug": null
+      },
+      "skillPackage": {
+        "skillsIncluded": ["mcp-monetization-architect", "metered-spend-gate"],
+        "installTarget": "Claude Code, Codex, MCP servers, TypeScript",
+        "artifacts": [
+          "skills/mcp-monetization/SKILL.md (spec included in fulfillment)",
+          "contracts/x402-mpp-humangate.json",
+          "checklists/endpoint-pricing-unit-audit.md"
+        ],
+        "roadmapSpec": "Detailed skill specification, x402/MPP settlement rules, HumanGate spend-cap contract, and endpoint launch checklist shipped inside fulfillment and Markdown export."
+      },
+      "deliverables": [
+        "Complete MCP monetization SKILL.md blueprint aligned with lib/income-graph/settlement.ts",
+        "Machine-payment admission contract covering x402 (per-request) and MPP (capped session) in USDC/EURC",
+        "HumanGate daily/monthly spend-cap policy template preventing uncapped agent spending",
+        "Facilitator and network fee accounting worksheet plus read-only /api/mcp separation rules"
+      ],
+      "fitSummary": "Technical builders launching Stream 04 metered APIs or paid MCP tools who need strict settlement and spend-cap guardrails.",
+      "skipIf": "You are starting with human-billed services or downloadable files rather than metered machine endpoints."
+    },
+    {
+      "id": "funnel-architecture-skill-pack",
+      "name": "Direct-Response Funnel & Offer Ladder Skill Pack",
+      "tagline": "Skill blueprint for Hook-Story-Offer page copy, value-stack framing, order-bump pairing, OTO/downsell logic, and Claims Guard gating.",
+      "priceCents": 3900,
+      "interval": null,
+      "priceLabel": "$39",
+      "funnelRole": "skill_addon",
+      "valueLadderTier": 2,
+      "assetStatus": "proposed_new",
+      "statusBadge": "Proposed next build",
+      "provenance": {
+        "repo": "agenticincome (proposed)",
+        "localPath": "lib/secrets-playbook.ts",
+        "catalogProductId": null,
+        "existingOfferSlug": null
+      },
+      "skillPackage": {
+        "skillsIncluded": ["funnel-value-ladder", "offer-copy-gate"],
+        "installTarget": "Claude Code, Codex, Next.js App Router",
+        "artifacts": [
+          "skills/funnel-architecture/SKILL.md (spec included in fulfillment)",
+          "templates/hook-story-offer-outline.md",
+          "checklists/honest-funnel-claims-audit.md"
+        ],
+        "roadmapSpec": "Complete Hook-Story-Offer wireframe, Value Stack builder, OTO/Downsell state invariant spec, and Claims Guard checklist included in fulfillment."
+      },
+      "deliverables": [
+        "Hook-Story-Offer direct-response wireframe tailored for technical and creator products",
+        "Value Ladder mapping template (Tier 0 lead magnet through Tier 4 scoped service)",
+        "Order-bump, OTO 1 upsell, and OTO 1 downsell state-machine rules without dark patterns",
+        "Zero-income-promise Claims Guard rewrite checklist for public conversion copy"
+      ],
+      "fitSummary": "Founders selling Stream 02 digital packs or Stream 06 templates who want Russell Brunson funnel structure without hype or dark patterns.",
+      "skipIf": "You already have a tested direct-response funnel template and pre-publish claim review process."
+    },
+    {
+      "id": "blueprint",
+      "name": "Agentic Income Blueprint",
+      "tagline": "The complete 7-file git operating desk: workspace cadence, coding-tool matrix, 12-row recurring-payer CSV, 4-stage offer ladder, and Polar.sh checklist.",
+      "priceCents": 6700,
+      "interval": null,
+      "priceLabel": "$67",
+      "funnelRole": "core_offer",
+      "valueLadderTier": 2,
+      "assetStatus": "existing_built",
+      "statusBadge": "Built in workspace",
+      "provenance": {
+        "repo": "agenticincome (Polar SKU)",
+        "localPath": "products/blueprint/00-README.md",
+        "catalogProductId": "blueprint",
+        "existingOfferSlug": "blueprint"
+      },
+      "deliverables": [
+        "00-README.md: 60-minute install sequence and SHA-256 checksum verification",
+        "operating-desk-architecture.md: workspace layout, cadence, scenario math, and 30/90-day stop rules",
+        "coding-tool-comparison-matrix.md: dated matrix and reusable MDX comparison template",
+        "recurring-payer-catalog.csv: 12-row verified partner ledger with non-affiliate alternatives",
+        "offer-and-waitlist-ladder.md: 4-stage ladder and TypeScript/JSON schema",
+        "polar-fulfillment-checklist.md: fail-closed Polar.sh setup and 12-point card rehearsal",
+        "MANIFEST.json: exact byte counts and SHA-256 digests"
+      ],
+      "fitSummary": "Builders who want the verified 7-file git operating desk ready for immediate installation alongside Agentic Income Secrets.",
+      "skipIf": "You upgrade to the Secrets Complete Operating Suite ($147), which includes the full Blueprint plus four skill packs."
+    },
+    {
+      "id": "secrets-operating-suite",
+      "name": "Agentic Income Secrets: Complete Operating Suite",
+      "tagline": "OTO 1 Upsell bundling Secrets Playbook, Blueprint v3.0, ABOS 4-Pack Bundle, Pathfinder, and Affiliate Ops into one operating stack.",
+      "priceCents": 14700,
+      "interval": null,
+      "priceLabel": "$147",
+      "funnelRole": "oto_upsell",
+      "valueLadderTier": 3,
+      "assetStatus": "proposed_new",
+      "statusBadge": "Proposed next build",
+      "provenance": {
+        "repo": "agenticincome (funnel bundle)",
+        "localPath": "lib/checkout-adapter.ts",
+        "catalogProductId": null,
+        "existingOfferSlug": null
+      },
+      "includedItemIds": [
+        "agentic-income-secrets",
+        "blueprint",
+        "abos-pack-bundle",
+        "claims-guard-pack",
+        "pathfinder-skill-addon",
+        "affiliate-ops-skill-addon"
+      ],
+      "deliverables": [
+        "Agentic Income Secrets: 6-Stream Playbook ($47 standalone)",
+        "Agentic Income Blueprint v3.0 7-file operating desk ($67 standalone)",
+        "Agentic Business OS 4-Pack Bundle including Claims Guard ($99 standalone)",
+        "AI-Native Business Pathfinder Skill Pack ($29 standalone)",
+        "Affiliate Ops & Audit Skill Pack ($29 standalone)",
+        "Automatic bundle deduplication saving $124 vs buying items separately"
+      ],
+      "fitSummary": "Committed builders ready to install the complete playbook, git operating desk, governance skills, and partner audit workflow together.",
+      "skipIf": "You only need the core Secrets playbook or want a lighter upgrade with just Claims Guard."
+    },
+    {
+      "id": "secrets-builder-essentials",
+      "name": "Agentic Income Secrets: Builder Essentials",
+      "tagline": "OTO 1 Downsell pairing the 6-Stream Playbook with the Claims Guard 5-gate pre-publish auditor.",
+      "priceCents": 7900,
+      "interval": null,
+      "priceLabel": "$79",
+      "funnelRole": "oto_downsell",
+      "valueLadderTier": 2,
+      "assetStatus": "proposed_new",
+      "statusBadge": "Proposed next build",
+      "provenance": {
+        "repo": "agenticincome (funnel bundle)",
+        "localPath": "lib/checkout-adapter.ts",
+        "catalogProductId": null,
+        "existingOfferSlug": null
+      },
+      "includedItemIds": ["agentic-income-secrets", "claims-guard-pack"],
+      "deliverables": [
+        "Agentic Income Secrets: 6-Stream Playbook ($47 standalone)",
+        "Claims Guard Pack 5-gate pre-publish copy auditor ($39 standalone)",
+        "Combined essentials bundle saving $7 vs separate selection"
+      ],
+      "fitSummary": "Builders who skipped the full $147 Operating Suite but still want automated pre-publish claim verification alongside the playbook.",
+      "skipIf": "You accepted the Operating Suite ($147) or prefer only the core $47 Secrets playbook."
+    },
+    {
+      "id": "agent-team-pro",
+      "name": "Agent Team Pro",
+      "tagline": "Multi-role specifications, bounded loop budgets, and independent reviewer gates extending the public MIT skills into multi-branch delivery.",
+      "priceCents": 12900,
+      "interval": null,
+      "priceLabel": "$129",
+      "funnelRole": "core_offer",
+      "valueLadderTier": 3,
+      "assetStatus": "existing_built",
+      "statusBadge": "Built spec (payload in assembly)",
+      "provenance": {
+        "repo": "agenticincome (Polar SKU gated)",
+        "localPath": "products/agent-team-pro/PRODUCT.md",
+        "catalogProductId": "agent-team-pro",
+        "existingOfferSlug": "agent-team-pro"
+      },
+      "deliverables": [
+        "Role specifications for scout, builder, copy auditor, and independent reviewer",
+        "Bounded loop contracts with iteration and elapsed-time stop ceilings",
+        "Git worktree isolation and draft-PR verification checklists",
+        "12 months of tagged release updates once v1.0 payload assembly finishes"
+      ],
+      "fitSummary": "Technical founders running multi-branch agent delivery workflows who want explicit reviewer boundaries and budget ceilings.",
+      "skipIf": "You need ready-to-download files today; this SKU stays checkout-gated until v1.0 payload assembly is complete."
+    },
+    {
+      "id": "private-intel",
+      "name": "Private Intel Monthly Briefing",
+      "tagline": "Dated monthly intelligence tracking partner commission diffs, program sunsets, recurring AI tools, and researched comparison niches.",
+      "priceCents": 1900,
+      "interval": "month",
+      "priceLabel": "$19/mo",
+      "funnelRole": "continuity",
+      "valueLadderTier": 3,
+      "assetStatus": "existing_built",
+      "statusBadge": "Built in workspace",
+      "provenance": {
+        "repo": "agenticincome (Polar SKU gated)",
+        "localPath": "products/private-intel/2026-06-BRIEF.md",
+        "catalogProductId": "private-intel",
+        "existingOfferSlug": "private-intel"
+      },
+      "deliverables": [
+        "Monthly dated YYYY-MM-BRIEF.md research report",
+        "Verified commission-rate and cookie-window change table",
+        "Three researched comparison opportunities with buyer-intent notes",
+        "Async subscriber Q&A review window"
+      ],
+      "fitSummary": "Active publishers and product builders running Stream 03 or Stream 05 who want current partner-term diffs each month.",
+      "skipIf": "You are still validating your first offer and do not yet maintain a live comparison catalog."
+    },
+    {
+      "id": "implementation-sprint",
+      "name": "Revenue System Implementation Sprint",
+      "tagline": "Fixed-scope, milestone-gated engagement to design, implement on an isolated git branch, and verify one customer revenue surface.",
+      "priceCents": 0,
+      "interval": null,
+      "priceLabel": "Scoped proposal",
+      "funnelRole": "apex_service",
+      "valueLadderTier": 4,
+      "assetStatus": "existing_built",
+      "statusBadge": "Built in workspace",
+      "provenance": {
+        "repo": "agenticincome (scoped service)",
+        "localPath": "products/implementation-sprint/PRODUCT.md",
+        "catalogProductId": null,
+        "existingOfferSlug": "implementation-sprint"
+      },
+      "deliverables": [
+        "Written workflow and unit-economics scope brief (Days 1-2)",
+        "Page design, inline disclosure, and claim-audit contract (Days 3-4)",
+        "Isolated git branch implementation in your own repository (Days 5-8)",
+        "Verified Vercel preview deployment, test suite, and operating handoff (Days 9-10)"
+      ],
+      "fitSummary": "Founder-led teams with existing expertise or traffic who want a verified offer and conversion surface shipped directly in their codebase.",
+      "skipIf": "You prefer self-serve digital playbooks and want to implement everything in-house."
+    }
+  ]
+}

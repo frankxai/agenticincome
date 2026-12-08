@@ -177,6 +177,7 @@ export default function Home() {
             </p>
             <div className="assembly-actions">
               <Link href="/workbench/offer-brief" className="cta">Build an offer brief</Link>
+              <Link href="/secrets" className="cta-secondary">Explore Agentic Income Secrets</Link>
               <Link href="/offers/implementation-sprint" className="cta-secondary">Scope an implementation</Link>
             </div>
           </div>
@@ -470,6 +471,11 @@ export default function Home() {
             })}
           </ol>
         </div>
+        <div className="mt-6 flex flex-wrap gap-3" data-cine-reveal>
+          <Link href="/funnel" className="cta">Open the Value Ladder funnel</Link>
+          <Link href="/secrets" className="cta-secondary">Read Agentic Income Secrets</Link>
+          <Link href="/catalog" className="cta-secondary">Browse full asset catalog</Link>
+        </div>
         <p className="mt-6 max-w-3xl font-mono text-[0.7rem] leading-relaxed text-[color:var(--color-muted)]" data-cine-reveal>
           NO INCOME PROMISES — we sell machinery and education, never outcomes. Some research links
           are commission links, always disclosed inline.
@@ -483,7 +489,8 @@ export default function Home() {
         <div className="cine-close-actions" data-cine-reveal>
           <h2 id="close-title" className="kicker">Next step</h2>
           <div className="assembly-actions">
-            <Link href="/offers/implementation-sprint" className="cta">View the implementation sprint</Link>
+            <Link href="/funnel" className="cta">Launch the Agentic Income Secrets funnel</Link>
+            <Link href="/offers/implementation-sprint" className="cta-secondary">View the implementation sprint</Link>
             <Link href="/start" className="cta-secondary">Start free</Link>
           </div>
         </div>

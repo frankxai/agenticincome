@@ -29,6 +29,15 @@ export function Footer() {
                   {item.label}
                 </Link>
               ))}
+              <Link href="/secrets" className="text-ink hover:text-accent">
+                Agentic Income Secrets
+              </Link>
+              <Link href="/funnel" className="text-ink hover:text-accent">
+                Value Ladder Funnel
+              </Link>
+              <Link href="/catalog" className="text-ink hover:text-accent">
+                Offer Catalog
+              </Link>
               <Link href="/delivery/starter-kit" className="text-ink hover:text-accent">
                 Delivery
               </Link>

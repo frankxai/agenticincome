@@ -72,7 +72,32 @@ export default function Offers() {
         </div>
       </section>
 
-      <section className="mt-8 grid gap-4 rounded-2xl border border-border bg-surface/70 p-5 md:grid-cols-[1fr_auto] md:items-center">
+      <section className="mt-8 grid gap-4 rounded-2xl border border-accent/35 bg-surface/85 p-5 sm:p-6 md:grid-cols-[1fr_auto] md:items-center">
+        <div>
+          <div className="font-mono text-xs font-semibold text-accent">
+            Value Ladder · Core Offer &amp; Skill-Package Funnel
+          </div>
+          <h2 className="mt-1.5 text-xl font-semibold text-ink sm:text-2xl">
+            Explore Agentic Income Secrets &amp; Modular Skill Add-Ons
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">
+            Walk through the 6-stream Agentic Income Secrets playbook, pair an order bump or workspace-built skill package, and inspect the self-service upgrade flow in ready-to-connect mode before any live card billing opens.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2.5">
+          <Link href="/secrets" className="cta-secondary min-h-[44px] text-sm">
+            Read Secrets overview
+          </Link>
+          <Link href="/funnel" className="cta min-h-[44px] text-sm">
+            Open Funnel flow
+          </Link>
+          <Link href="/catalog" className="cta-secondary min-h-[44px] text-sm">
+            Compare built vs proposed
+          </Link>
+        </div>
+      </section>
+
+      <section className="mt-6 grid gap-4 rounded-2xl border border-border bg-surface/70 p-5 md:grid-cols-[1fr_auto] md:items-center">
         <div>
           <div className="text-sm font-semibold text-gold">Before you buy</div>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">

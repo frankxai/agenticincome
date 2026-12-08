@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AgentWorkflowProof } from '@/components/AgentWorkflowProof'
+import { PartnerBars } from '@/components/economics/PartnerBars'
 import { HomeWaitlist } from '@/components/HomeWaitlist'
 import { CharacterPlate, type CharacterKind } from '@/components/motion/CharacterPlate'
 import { CinematicMotion } from '@/components/motion/CinematicMotion'
@@ -342,8 +343,16 @@ export default function Home() {
                           {program.commission}
                           {program.commissionVerifiedAt ? <i data-cine="sweep" aria-hidden="true" /> : null}
                         </span>
+                        <PartnerBars
+                          metric="commission"
+                          commission={program.commission ?? ''}
+                          verified={Boolean(program.commissionVerifiedAt)}
+                        />
                       </td>
-                      <td className="px-5 py-4 text-muted">{program.cookieDays ? `${program.cookieDays} days` : 'not published'}</td>
+                      <td className="px-5 py-4 text-muted">
+                        {program.cookieDays ? `${program.cookieDays} days` : 'not published'}
+                        <PartnerBars metric="cookie" cookieDays={program.cookieDays} />
+                      </td>
                       <td className="px-5 py-4 text-muted">{program.status}</td>
                       <td className="px-5 py-2 cine-verified">
                         {program.commissionVerifiedAt ? <time dateTime={program.commissionVerifiedAt}>{formatDate(program.commissionVerifiedAt)}</time> : null}

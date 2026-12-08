@@ -210,3 +210,7 @@ planning prompt once a brief exists. The page gives a synthetic missing-address
 and duplicate-request example before the reader enters data. No visual assets or
 animation are required. Inspect the filled, empty and copy states at phone, tablet
 and desktop widths.
+
+## Partner economics bars, 28 November 2026
+
+The board keeps its dark stage, gold accent and mono labels. The only new marks are two 4px tracks per row, one in the Commission cell and one in the Cookie cell, each with a small `sale %` or `days` label so the two are never read as one figure. A hollow dashed rule is the deliberate still for anything that is not one settled number, which is most rows; that is the honest state, not a missing one. Nothing moves, so reduced motion changes nothing.

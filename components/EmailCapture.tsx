@@ -8,10 +8,10 @@ type CaptureMode = 'webhook' | 'manual_email' | 'unwired'
 type Receipt = { mode: 'webhook' | 'manual_email'; requestId: string; mailto?: string }
 
 export function EmailCapture({
-  headline = 'Get the stack that earns',
-  sub = 'One email when a new tool is available.',
+  headline = 'Freedom Engine',
+  sub = 'Biweekly teardowns of AI tool margins, open product stacks, and inspectable solo-operator systems.',
   source = 'email-capture',
-  buttonLabel = 'Subscribe',
+  buttonLabel = 'Join free',
   successMessage = 'Your email was received.',
 }: {
   headline?: string
@@ -76,39 +76,87 @@ export function EmailCapture({
 
   const closed = mode === 'unwired' || mode === 'unavailable'
   return (
-    <div className="my-10 card text-center">
-      <h3 className="text-2xl font-semibold">{closed ? 'Access requests are paused' : headline}</h3>
+    <div className="my-10 border-y border-border py-10 text-center">
+      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+        Agentic Income · Dispatch
+      </p>
+      <h3 className="mt-2 text-2xl font-medium tracking-[-0.02em]">
+        {closed ? 'Access requests are paused' : headline}
+      </h3>
       <div className="mx-auto mt-3 max-w-md" aria-live="polite">
         {closed ? (
           <>
-            <p className="text-muted">{mode === 'unwired' ? 'Online requests are closed. The free Starter Kit is available now.' : 'Intake availability could not be confirmed. You can still open the free Starter Kit.'}</p>
-            <Link href="/delivery/starter-kit" className="cta-secondary mt-4 inline-flex">Open the free Starter Kit</Link>
+            <p className="text-sm leading-relaxed text-muted">
+              {mode === 'unwired'
+                ? 'Online intake is paused while the webhook is connected. Open the free Starter Kit directly below.'
+                : 'Intake availability could not be confirmed right now. Open the free Starter Kit directly below.'}
+            </p>
+            <Link href="/delivery/starter-kit" className="cta-secondary mt-4 inline-flex">
+              Open the free Starter Kit
+            </Link>
           </>
         ) : receipt ? (
           <>
-            <p>{receipt.mode === 'manual_email' ? 'Send the prepared message from your email app to complete your request.' : successMessage}</p>
-            {receipt.mailto && <a href={receipt.mailto} className="cta-secondary mt-4 inline-flex">Open email draft</a>}
-            <p className="mt-3 break-all font-mono text-xs text-muted">Reference {receipt.requestId}</p>
+            <p className="text-sm leading-relaxed">
+              {receipt.mode === 'manual_email'
+                ? 'Send the prepared message from your email app to complete your request.'
+                : successMessage}
+            </p>
+            {receipt.mailto && (
+              <a href={receipt.mailto} className="cta-secondary mt-4 inline-flex">
+                Open email draft
+              </a>
+            )}
+            <p className="mt-3 break-all font-mono text-xs text-muted">
+              Reference {receipt.requestId}
+            </p>
           </>
         ) : mode === 'checking' ? (
-          <p className="text-muted">Checking access availability…</p>
+          <p className="text-sm text-muted">Checking access availability…</p>
         ) : (
           <>
-            <p className="text-muted">{mode === 'manual_email' ? 'Prepare an email to the team. You choose when to send it.' : sub}</p>
-            <form className="mt-5 flex flex-col justify-center gap-3 sm:flex-row" onSubmit={submit}>
+            <p className="text-sm leading-relaxed text-muted">
+              {mode === 'manual_email'
+                ? 'Prepare an email to the team. You choose when to send it.'
+                : sub}
+            </p>
+            <form className="mt-5 flex flex-col justify-center gap-2.5 sm:flex-row" onSubmit={submit}>
               {mode === 'webhook' && (
-                <input name="email" type="email" required placeholder="you@email.com" aria-label="Email address"
-                  autoComplete="email" className="min-w-0 flex-1 rounded-xl border border-border bg-bg px-5 py-3 text-sm focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2" />
+                <input
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="you@domain.com"
+                  aria-label="Email address"
+                  autoComplete="email"
+                  className="min-h-[44px] min-w-0 flex-1 rounded-lg border border-border bg-bg px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+                />
               )}
-              <button type="submit" className="rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-bg" disabled={status === 'loading'}>
-                {status === 'loading' ? 'Working…' : mode === 'manual_email' ? 'Prepare email request' : buttonLabel}
+              <button
+                type="submit"
+                className="min-h-[44px] rounded-lg bg-accent px-5 py-3 text-sm font-medium text-bg transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:opacity-50"
+                disabled={status === 'loading'}
+              >
+                {status === 'loading'
+                  ? 'Working…'
+                  : mode === 'manual_email'
+                    ? 'Prepare email request'
+                    : buttonLabel}
               </button>
             </form>
-            {status === 'error' && <p role="alert" className="mt-3 text-sm text-gold">Your request could not be confirmed. Please try again.</p>}
+            {status === 'error' && (
+              <p role="alert" className="mt-3 text-sm text-gold">
+                Your request could not be confirmed. Please try again.
+              </p>
+            )}
           </>
         )}
       </div>
-      <noscript><Link className="cta-secondary mt-4 inline-flex" href="/delivery/starter-kit">Open the free Starter Kit</Link></noscript>
+      <noscript>
+        <Link className="cta-secondary mt-4 inline-flex" href="/delivery/starter-kit">
+          Open the free Starter Kit
+        </Link>
+      </noscript>
     </div>
   )
 }

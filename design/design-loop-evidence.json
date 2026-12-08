@@ -667,5 +667,40 @@
       "author": "Codex (maker): PR-body verification record and the original entry.",
       "recorder": "opencode (GLM), 2026-11-29: independent route/capture verification and this recording, made during cross-harness review of PR 193."
     }
+  },
+  "freedom_engine_email_capture": {
+    "author": "Antigravity (Gemini)",
+    "created_at": "2026-12-07",
+    "scope": [
+      "components/EmailCapture.tsx",
+      "tests/email-capture-contract.test.mjs",
+      "design/PAGE_SPEC.md",
+      "design/SCENE_BRIEF.md"
+    ],
+    "constitution_revision": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "sources": [
+      "DESIGN.md",
+      "design/PAGE_SPEC.md",
+      "design/SCENE_BRIEF.md",
+      "app/api/subscribe/route.ts"
+    ],
+    "direction": "Align EmailCapture with the estate Freedom Engine dispatch identity, calm border-y hairline framing, min-h-[44px] mobile touch targets, and crisp emerald focus-visible rings while preserving /api/subscribe availability checks and /delivery/starter-kit fallback.",
+    "checks": [
+      {
+        "name": "email-capture-contract",
+        "status": "pass",
+        "evidence": "tests/email-capture-contract.test.mjs verifies default Freedom Engine headline, min-h-[44px] and focus-visible:outline-2 on input/submit button, /delivery/starter-kit fallback, and absence of apologetic disclaimers."
+      },
+      {
+        "name": "rendered_inspection",
+        "status": "pending",
+        "evidence": "Central CDP multiplexer hub at http://localhost:9223/wsEndpoint was unreachable during this verification pass; desktop (1440px), tablet (768px), mobile (390px), and prefers-reduced-motion visual inspection on the Vercel preview remains pending."
+      }
+    ],
+    "decision": "draft-review",
+    "known_risks": [
+      "Visual inspection in a real browser at 390px/768px/1440px and reduced motion remains pending until CDP hub or hosted preview inspection runs.",
+      "Availability continues to fail closed to /delivery/starter-kit when SUBSCRIBE_WEBHOOK_URL and ACCESS_REQUEST_EMAIL are unset."
+    ]
   }
 }

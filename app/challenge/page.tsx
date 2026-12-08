@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { baseOpenGraph } from '@/lib/open-graph'
 import Link from 'next/link'
 import { challengeDays } from '@/lib/challenge'
+import { ChallengeCompletion } from '@/components/ChallengeCompletion'
 import { FaqSection } from '@/components/FaqSection'
 
 export const metadata: Metadata = {
@@ -41,6 +42,11 @@ const faqs = [
   },
 ]
 
+/**
+ * The page stays static. The completion card reads the public count from
+ * `/api/challenge/complete` after mount, so a missing store or a failed read
+ * shows nothing instead of turning a static page dynamic on every request.
+ */
 export default function ChallengePage() {
   return (
     <>
@@ -102,6 +108,8 @@ export default function ChallengePage() {
           ))}
         </ol>
       </section>
+
+      <ChallengeCompletion />
 
       <section className="section-band max-w-3xl">
         <div className="section-heading motion-reveal">

@@ -667,5 +667,63 @@
       "author": "Codex (maker): PR-body verification record and the original entry.",
       "recorder": "opencode (GLM), 2026-11-29: independent route/capture verification and this recording, made during cross-harness review of PR 193."
     }
+  },
+  "secrets_funnel_dossier": {
+    "date": "2026-12-08",
+    "route": "/secrets",
+    "author": "OpenCode subagent, vercel/deepseek-v4.1-flash (design lane)",
+    "revision": 1,
+    "constitution_revision": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "scope": [
+      "app/secrets/page.tsx",
+      "components/funnel/",
+      "components/Nav.tsx",
+      "app/globals.css",
+      "design/PAGE_SPEC.md",
+      "design/SCENE_BRIEF.md",
+      "design/design-loop-evidence.json"
+    ],
+    "sources": [
+      "docs/funnel/COPY-DECK.md",
+      "lib/secrets-playbook.ts",
+      "lib/funnel-catalog.ts",
+      "DESIGN.md",
+      "TASTE.md",
+      "AGENTS.md"
+    ],
+    "baseline": "The committed page published all six chapters in full while calling the core product 'proposed next build'. Every section was a 24px bordered card with a mono uppercase eyebrow, 12 to 14px muted body copy, radial emerald and gold hero glows, and the shared .cta pill for every action.",
+    "direction": "The signed field dossier: an archive ground, warm-paper chapter specimens, one clipped document corner, annotation typography, and the approval trace (Input, Agent work, Human approval, Buyer artifact). Sections separated by space and a rule, not cards. The buyer sees stream 01 in full and streams 02-06 as summaries, so the page sells the product instead of giving it away.",
+    "boundary_decision": "Stream 01 renders as the full specimen. Streams 02-06 publish title, promise, time to first dollar, maintenance floor, price band, three what-you-get lines and the skip line only. Their architecture tables, workflows, economics, failure modes and gate checklists are absent from the public HTML, confirmed by string probes for chapter 02, 03 and 04 content.",
+    "frames": {
+      "design/evidence/2026-12-08-secrets-refresh/secrets-1440-fold.png": "1440 x 900. Hero at rest: field-manual left, closed paper folder right.",
+      "design/evidence/2026-12-08-secrets-refresh/secrets-390-fold.png": "390 x 844. Above the fold: product line, headline, proposition, $47, proposed status, primary action, no-payment note, specimen tab and title.",
+      "design/evidence/2026-12-08-secrets-refresh/secrets-375-fold.png": "375 x 812. Same order, no overflow.",
+      "design/evidence/2026-12-08-secrets-refresh/viewport-1440-stream-01.png": "The opened chapter with the approval trace in the sticky right margin.",
+      "design/evidence/2026-12-08-secrets-refresh/viewport-1440-offer.png": "The docket: $47, the $17 workbook, the guarantee, the payment boundary.",
+      "design/evidence/2026-12-08-secrets-refresh/viewport-1440-objections.png": "Twelve objections as native disclosures.",
+      "design/evidence/2026-12-08-secrets-refresh/section-390-selection.png": "The ledger as labelled rows at 390.",
+      "design/evidence/2026-12-08-secrets-refresh/section-390-stream-01.png": "The trace as a vertical spine above the chapter at 390.",
+      "design/evidence/2026-12-08-secrets-refresh/nav-390-open.png": "The mobile nav disclosure open with ten 44px links."
+    },
+    "browser_checks": [
+      "Headless Chromium against the local production build (pnpm build, next start) at 1440x900, 390x844 and 375x812. Document scrollWidth equalled clientWidth at all three widths; zero horizontal overflow.",
+      "Display and body contrast measured on the rendered page: h1 Bricolage Grotesque 700 at 66.4px / 65.7px line-height at 1440 and 37.6px at 390 and 375; body 16px Geist rgb(199,204,218) at 27.2px line-height.",
+      "Paper specimen type measured on the opened chapter: 16px chapter subtitle and mechanism, 15.2px for the four fields and the five steps, 14.4px assumptions, 12.8px mono for prices and counts. The document page had no inner horizontal overflow at 390, 375 or 1440.",
+      "Primary action 50px tall, 6px radius, rgb(16,185,129). Zero .cta or .cta-secondary elements on the page. One .doc-frame and one .doc-page enclosure.",
+      "No radial-gradient background on any element in main (count 0) and no radial-gradient string in the served HTML.",
+      "HTML probes: 'Double-charging buyers', 'Bundle pricing arithmetic', 'Wire a fail-closed checkout adapter', 'HumanGate enforces' and 'Dated vendor pricing pages' absent. Stream 01 workflow steps and '$3,000 gross across 2 scoped sprints' present. No lorem ipsum.",
+      "Approval trace computed grid: 4 columns at 1440, 1 column (vertical spine) at 390. Aside position sticky, top 96px.",
+      "Mobile nav: disclosure display none at 1440 and desktop row flex; at 390 the panel is 336px wide inside a 390px viewport with ten links at 44px each.",
+      "Above-the-fold offsets at 390x844: product line 120, headline 151, price 400, status 450, primary 490, boundary note 616, specimen 726 (118px of the specimen visible). At 375x812 the specimen starts at 725 (87px visible)."
+    ],
+    "verification": "pnpm type-check exit 0, pnpm lint exit 0 (max-warnings=0), pnpm build exit 0, and the focused tests funnel-routes, secrets-playbook and stale-claims passed 15 of 15.",
+    "limits": "Headless Chromium only: no real device, Safari, Firefox or screen reader pass. Playwright element stitching paints the fixed skip link at stitch boundaries; measured on the live page it sits at top -74px with no focus, so this is a capture artifact, not page state. No Lighthouse or axe run.",
+    "known_risks": [
+      "docs/funnel/COPY-DECK.md is marked unverified; the Claims Guard pass and an independent read remain required before publication.",
+      "Checkout, fulfillment and the founding-cohort reservation are not connected. The page states all three.",
+      "The deck places its scarcity block on /funnel and in the final email only; this page therefore carries only the refund-if-late line, not the full block.",
+      "Independent provider review of the exact revision is pending. This entry reports the author's own rendered checks."
+    ],
+    "decision": "draft-review"
   }
 }

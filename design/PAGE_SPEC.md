@@ -239,3 +239,72 @@ Build → reference desk → create a browser-local brief → inspect and copy a
 planning prompt. The prompt requests a node plan, approval boundary, recovery path
 and synthetic acceptance cases. The public reference contract and n8n documentation
 appear beside the artifact. Sales and delivery commitments remain with the reviewer.
+
+## Agentic Income Secrets sales page and shared funnel primitives, 8 December 2026
+
+Author: OpenCode subagent, vercel/deepseek-v4.1-flash (design lane). Revision 1.
+Constitution: e25fab4c5a0dac2ea8c7b91e9397972f5af4b454. Copy source: `docs/funnel/COPY-DECK.md`.
+Review state: build, type, lint and rendered checks passed locally; independent provider review pending.
+
+Surface: `app/secrets/page.tsx`, `components/funnel/` (`ApprovalTrace`, `ChapterSpecimen`,
+`StreamLedger`, `PriceLine`, `StatusTag`, `BoundaryNote`, `FunnelSection`, `DocumentFrame`),
+`components/Nav.tsx`, `app/globals.css`. No change to `app/funnel/`, `components/Funnel*Client.tsx`,
+`lib/`, `data/`, `app/page.tsx`, `app/offers/` or prices.
+
+### Buyer and job
+
+A builder or consultant who already runs an agent setup and needs the commercial layer: which of
+six streams their calendar and proof can carry, what the gate before publishing is, and what it
+costs them to be wrong. The page answers one question before it asks for $47: does one of these six
+clocks match mine.
+
+### Conversion
+
+Primary: `Get the playbook, $47` to `/funnel`. Secondary: `Read stream 01` to `#stream-01`.
+Tertiary: `What is in the bundle` (desktop) and `See what is in the bundle` (docket) to `#included`.
+Anchors `#selection`, `#stream-01`, `#included` resolve for the CTA ladder and email links.
+
+### Section order
+
+1. Field-manual hero, asymmetric 7/5: product line, headline, proposition, $47 and proposed status,
+   the primary and secondary actions (the bundle link appears from 640px), the no-payment boundary,
+   then the closed chapter folder on the right. A field note and the six clocks follow inside the
+   same section.
+2. `#selection` six-stream decision ledger, six ruled rows, one per stream.
+3. `#stream-01` the opened chapter, with the approval trace in a sticky right margin.
+4. Streams 02-06 as summaries only.
+5. Failure modes and ownership as two editorial note columns.
+6. `#included` package manifest with a status per item.
+7. Fit and skip.
+8. `#offer` the docket: $47, the $17 workbook, the guarantee, the payment boundary.
+9. Twelve objections as native disclosures, then the final action.
+
+### Product boundary
+
+Stream 01 renders in full as the specimen. Streams 02-06 publish a title, a promise, time to first
+dollar, maintenance floor, price band, three "what you get" lines and the skip line. Their
+architecture tables, workflows, economics, failure modes and gate checklists are not in the public
+HTML. One closing line states that the full chapters ship with the playbook. This replaces the
+earlier behavior of publishing all six chapters while calling the product "proposed next build".
+
+### Access states
+
+The playbook is proposed. Checkout is not connected and no card is charged. The button reserves a
+place in the founding cohort at $47. Fulfillment is not wired and the manifest says so. Every
+status on the page is one of: on this page, proposed, included, not connected.
+
+### Mobile
+
+At 390 and 375 the first viewport holds the product line, headline, proposition, $47, proposed
+status, the full-width 50px primary action, the no-payment note and the top of the real specimen.
+The ledger becomes labelled rows, never a horizontal table. The approval trace becomes a vertical
+spine and is ordered before the chapter. Body copy is 16px `#c7ccda`; links are 44px.
+
+### Design record
+
+The page follows the "signed field dossier" direction: dark archive ground, warm-paper chapter
+specimens, one clipped document corner, annotation typography and the approval trace. Section
+separation is space plus a rule; the only document enclosure on the view is the hero folder. The
+shared `.cta` pill is not used on this page. Radial hero glows are removed. Radii follow DESIGN.md:
+6px buttons, 3px status stamps, 9999px kept only for existing pills elsewhere.
+

@@ -210,3 +210,64 @@ planning prompt once a brief exists. The page gives a synthetic missing-address
 and duplicate-request example before the reader enters data. No visual assets or
 animation are required. Inspect the filled, empty and copy states at phone, tablet
 and desktop widths.
+
+## Agentic Income Secrets: the signed field dossier, 8 December 2026
+
+Author: OpenCode subagent, vercel/deepseek-v4.1-flash (design lane). Revision 1.
+Review state: built and rendered locally at 1440, 390 and 375 px; independent review pending.
+
+### Creative thesis
+
+The product is a field manual whose claims trace to a page, a file, an assumption and a named human
+approval. The page is the manual's dossier: an archive ground, warm paper specimens, and a trace
+that shows where a person has to stand. It is not a dashboard, a bento grid, a crypto surface or a
+Linear clone. Stream 01 is readable in full; the other five are catalogued, not published.
+
+### Static frame
+
+`#05060a` archive ground with the existing 56px grid. Section separation is a 1px `#212838` rule
+and generous space, never a border box. One document enclosure per view: the hero folder, warm
+paper `#f2e9d8`, a 34px clipped top-right corner with its fold, and a mono file tab
+(`stream 01 / services.md`). The opened chapter is the same paper as a full page, without the clip.
+Typography: Bricolage Grotesque at 66px/700 for the headline, 46px for section heads; Geist 16px
+`#c7ccda` for body; Geist Mono for prices, counters, file paths and the ledger's price bands.
+Emerald appears only on the primary action, the readable-specimen stamp and focus rings. Gold is
+the commercial boundary and the human gate. Cyan marks agent work.
+
+### Signature motif
+
+The approval trace: Input, Agent work, Human approval, Buyer artifact. Numbered dots on one thin
+rule, horizontal above 900px and a vertical spine below it, real text in HTML rather than SVG
+microtype. The rule turns cyan to gold as it reaches the gate. The last node is drawn dashed and
+open because nothing has shipped: the trace closes on the branch, when a client accepts a preview.
+Emerald is deliberately withheld there.
+
+### Motion
+
+None added. The only transitions are 120ms color and border feedback on actions, gated behind
+`(hover: hover) and (pointer: fine)`. Native `<details>` handles the objections and the mobile menu,
+so both work without JavaScript.
+
+### Reduced motion
+
+Identical document. Every disclosure, row, trace node and specimen is present at rest. The
+preference only removes the short color transitions.
+
+### Mobile
+
+One column. The hero orders product line, headline, proposition, price, status, the full-width
+primary action, the boundary note, then the specimen's tab and title inside the first viewport.
+The ledger's six columns become labelled rows; the trace becomes a spine and moves above the
+chapter; the ledger price band stays mono and wraps rather than scrolling.
+
+### Assets
+
+None. No raster image, video, WebGL or new dependency. The art is type, paper, rules and the trace.
+
+### What was cut
+
+The radial emerald and gold hero glows, the `.cta` pill used as every action, the value-stack table
+and its "Core Offer / Order Bump / OTO" language, the six-chapter publication that gave the product
+away, and the "Hook, Story, Offer", "Epiphany Bridge" and "Value Ladder Funnel" labels. The deck's
+scarcity block stays off this page per its own implementation order; the refund-if-late line moved
+into the docket.

@@ -1,371 +1,740 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { baseOpenGraph } from '@/lib/open-graph'
-import { SECRETS_PLAYBOOK } from '@/lib/secrets-playbook'
-import { getFunnelCatalog, getSkillAddons } from '@/lib/funnel-catalog'
+import { SECRETS_PLAYBOOK, type IncomeStreamId } from '@/lib/secrets-playbook'
+import { getFunnelCatalog } from '@/lib/funnel-catalog'
+import { ApprovalTrace, type TraceNode } from '@/components/funnel/ApprovalTrace'
+import { BoundaryNote } from '@/components/funnel/BoundaryNote'
+import { ChapterSpecimen } from '@/components/funnel/ChapterSpecimen'
+import { FunnelSection } from '@/components/funnel/FunnelSection'
+import { PriceLine } from '@/components/funnel/PriceLine'
+import { StatusTag, type StatusState } from '@/components/funnel/StatusTag'
+import { StreamLedger, type StreamLedgerRow } from '@/components/funnel/StreamLedger'
 
 export const metadata: Metadata = {
-  title: 'Agentic Income Secrets · 6-Stream Playbook',
+  title: 'Six streams, six clocks',
   description:
-    'The complete field manual for building six distinct agentic income streams with explicit human gates, concrete 5-step workflows, and labeled illustrative economics.',
+    'The field manual for six agentic income streams: five-step workflows, labeled illustrative economics, failure modes, and the approval a person has to own. $47, one payment.',
   alternates: { canonical: '/secrets' },
   openGraph: {
     ...baseOpenGraph,
-    title: 'Agentic Income Secrets · 6-Stream Playbook',
+    title: 'Agentic Income Secrets · six streams, six clocks',
     description:
-      'Build and run six distinct agentic income streams with explicit human approval gates, real unit economics, and modular skill-package add-ons.',
+      'Six distinct cash-flow mechanisms, each with its own clock, its own verification burden and its own gate. Stream 01 is readable in full on this page.',
     url: '/secrets',
   },
 }
 
-const VALUE_STACK_ROWS = [
+type StreamProfile = {
+  id: IncomeStreamId
+  number: string
+  title: string
+  promise: string
+  artifact: string
+  timeShort: string
+  maintenanceShort: string
+  priceShort: string
+  bullets: readonly [string, string, string]
+  /** The deck's skip line, lower case so it reads after the label. */
+  wrongFor: string
+}
+
+/**
+ * Public names, promises and skip lines come from docs/funnel/COPY-DECK.md.
+ * Time, maintenance and price are the chapter's own values from
+ * lib/secrets-playbook.ts; the short forms below drop only the qualifier.
+ */
+const PROFILES: readonly StreamProfile[] = [
   {
-    tier: 'Core Offer',
-    name: 'Agentic Income Secrets: 6-Stream Playbook',
-    format: 'Interactive Reader + Markdown Bundle',
-    status: 'Proposed next build',
-    value: '$47',
+    id: 'services',
+    number: '01',
+    title: 'Productized agent services and scoped sprints',
+    promise: 'Sell a fixed-scope sprint the client can inspect, at a price you can defend.',
+    artifact: 'A preview branch and a handoff note',
+    timeShort: '7 to 21 days',
+    maintenanceShort: 'low between sprints',
+    priceShort: '$750 to $4,500 per sprint',
+    bullets: [
+      'The five-step path from one narrow pain point to a preview link and a handoff note the client can operate.',
+      'The scope contract pattern: deliverables, an out-of-scope list and acceptance checks, so the retainer creep has a written stopping point.',
+      'Illustrative economics: two fixed-scope sprints a month at $1,500 each, $120 in model, hosting and merchant costs, about 3% processing, and 28 to 36 founder hours.',
+    ],
+    wrongFor: 'you want income that arrives without a sales conversation. This stream is sold, not listed.',
   },
   {
-    tier: 'Order Bump',
-    name: 'First-Dollar Sprint & Stream Selector Workbook',
-    format: '14-Day Execution Worksheet + Scoring Rubric',
-    status: 'Proposed next build',
-    value: '$17',
+    id: 'skill-products',
+    number: '02',
+    title: 'Self-serve digital toolkits and skill packages',
+    promise: 'Turn one workflow you already run into a pack that sells without you on the call.',
+    artifact: 'A checksummed pack',
+    timeShort: '14 to 30 days',
+    maintenanceShort: '2 to 4 hours a month',
+    priceShort: '$17 to $147 one-time',
+    bullets: [
+      'The packaging order: SKILL.md, MANIFEST.json, SHA-256 hashes, then checkout. Files first, buy button second.',
+      'The stale-file failure mode and the byte check that catches it before a buyer does.',
+      'The $17 to $147 one-time band, the 2 to 4 hour monthly maintenance floor for errata, and the illustrative economics behind both.',
+    ],
+    wrongFor: 'you will not maintain files after launch. Errata is part of the product.',
   },
   {
-    tier: 'Workspace Desk',
-    name: 'Agentic Income Blueprint v3.0 (7-File Git Desk)',
-    format: 'Verified 7-File Archive + SHA-256 Manifest',
-    status: 'Built in workspace',
-    value: '$67',
+    id: 'partner-systems',
+    number: '03',
+    title: 'Evidence-first comparison and recurring partner systems',
+    promise: 'Rank for the comparisons buyers already search, with the disclosure above the link.',
+    artifact: 'A dated comparison page',
+    timeShort: '30 to 90 days',
+    maintenanceShort: '3 to 5 hours a month',
+    priceShort: '15% to 60% recurring',
+    bullets: [
+      'A three-tool evaluation log with dated pricing URLs and the failure cases you hit yourself.',
+      'The rule that a zero-commission option gets equal billing on every page, so the recommendation survives the payout.',
+      'The illustrative cohort math, with the indexing window, the churn assumption and the zero revenue in the first two months named.',
+    ],
+    wrongFor: 'you need money this month. Indexing takes 30 to 90 days and partner approval takes longer.',
   },
   {
-    tier: 'Governance Skills',
-    name: 'Agentic Business OS 4-Pack Bundle (incl. Claims Guard)',
-    format: '4 Portable SKILL.md Packs + Registry',
-    status: 'Built in workspace',
-    value: '$99',
+    id: 'mcp-endpoints',
+    number: '04',
+    title: 'Agent-callable MCP and metered endpoint products',
+    promise: 'Charge agents per call without letting a wallet run unattended.',
+    artifact: 'A metered receipt',
+    timeShort: '21 to 45 days',
+    maintenanceShort: '4 to 8 hours a month',
+    priceShort: '$0.01 to $0.50 per call',
+    bullets: [
+      'The split between free read-only discovery and paid metered execution, and why the two must not share a route.',
+      'The spend cap pattern: an amount, a period, and a rule that only a human can raise it.',
+      'Illustrative unit math on 10,000 metered calls a month, with compute, facilitator and observability costs named per call.',
+    ],
+    wrongFor: 'you will not review a schema. This stream fails on a loose validation rule, and it fails with money attached.',
   },
   {
-    tier: 'Pathfinder + Partner Ops',
-    name: 'AI-Native Business Pathfinder + Affiliate Ops & Audit Packs',
-    format: 'Staged MIT Skill Packages',
-    status: 'Built skill asset (packaging staged)',
-    value: '$58 ($29 + $29)',
+    id: 'research-continuity',
+    number: '05',
+    title: 'Niche research briefs and paid registry continuity',
+    promise: 'Get paid monthly to check what everyone else assumes is still true.',
+    artifact: 'A dated brief',
+    timeShort: '14 to 30 days',
+    maintenanceShort: '4 to 6 hours a month',
+    priceShort: '$15 to $49 a month',
+    bullets: [
+      'The brief format: primary URL, as-of date, and a diff table instead of commentary.',
+      'The 5 to 7 hour monthly budget that keeps the promise, on a 4 to 6 hour floor, plus the scope line that stops it becoming unpriced consulting.',
+      'Cancel and refund terms written before the first subscriber arrives, not after the first complaint.',
+    ],
+    wrongFor: 'you would rather write opinion. This stream only pays for verified term changes.',
   },
+  {
+    id: 'vertical-templates',
+    number: '06',
+    title: 'Deployable vertical templates and micro-workflow licensing',
+    promise: 'License the site you already shipped, minus the keys and the client data.',
+    artifact: 'A clean repository archive',
+    timeShort: '21 to 45 days',
+    maintenanceShort: '3 to 6 hours a month',
+    priceShort: '$49 to $199 per license',
+    bullets: [
+      'The clean-room strip: secret scan, client paths removed, synthetic seed data, .env.example in place of real config.',
+      'License language for one organization, with redistribution excluded in writing.',
+      'The release checks: build, type check, and renders at 390, 768 and 1440 pixels before a demo goes public.',
+    ],
+    wrongFor: 'you have never shipped a production site. There is nothing to extract yet.',
+  },
+]
+
+const CLOCKS = [
+  'Services close in days and need a signature.',
+  'Packs close in weeks and need a manifest.',
+  'Partner income arrives in months and needs dated sources.',
+  'Metered calls close in minutes and need a spend cap.',
+  'Briefings renew monthly on fresh primary sources.',
+  'Templates sell when a demo runs and the archive is clean.',
 ] as const
+
+const FIELD_NOTE = [
+  'For a long time I ran one income stream and called it a business. Scoped services, fixed price, fixed scope, delivered on a branch with a handoff note. It worked, until I took three weeks off calls and the number went to zero, which is what a services business does when the founder stops selling.',
+  'The obvious fix was affiliate comparisons. I built a set of them. They earned nothing for months, because indexing is slow, partner approvals are slower, and the payout only exists while the reader stays subscribed. Same effort as a sprint, completely different clock.',
+  'For most of a year I treated these as one skill with six settings. They are six businesses that happen to share a toolkit. Pick one that does not match your calendar and your proof, and the work is real while the money never lands.',
+] as const
+
+const TRACE: readonly TraceNode[] = [
+  {
+    label: 'Input',
+    detail: 'Brief, repo access, acceptance criteria',
+  },
+  {
+    label: 'Agent work',
+    detail: 'Inspect, draft, scaffold, check',
+  },
+  {
+    label: 'Human approval',
+    detail: 'Scope, invoice, security, signoff',
+  },
+  {
+    label: 'Buyer artifact',
+    detail: 'Preview, test command, handoff note',
+  },
+]
+
+type ManifestRow = {
+  name: string
+  basis: string
+  state: StatusState
+  label: string
+}
+
+const MANIFEST: readonly ManifestRow[] = [
+  {
+    name: 'Stream 01 chapter',
+    basis: 'Architecture, five steps, illustrative economics, three failure modes and four gate checks. Readable in full on this page.',
+    state: 'specimen',
+    label: 'on this page',
+  },
+  {
+    name: 'The other five chapters',
+    basis: 'The same structure as stream 01. They ship with the playbook and are summarized here, not published.',
+    state: 'proposed',
+    label: 'proposed',
+  },
+  {
+    name: 'Interactive reader',
+    basis: 'The same six chapters in a reader with revision notes. No separate charge.',
+    state: 'proposed',
+    label: 'proposed',
+  },
+  {
+    name: 'Markdown and JSON bundle',
+    basis: 'So the work leaves the browser: chapter text, step lists and the economics tables.',
+    state: 'proposed',
+    label: 'proposed',
+  },
+  {
+    name: 'One written review',
+    basis: 'Of your stream score and first offer draft. Capped by the calendar, and not priced as a bonus.',
+    state: 'included',
+    label: 'founding cohort',
+  },
+  {
+    name: 'First-Dollar Sprint workbook, $17',
+    basis: 'A weighted rubric, a 14-day checklist and a pre-launch signoff sheet. A separate download, not a chapter in the book.',
+    state: 'proposed',
+    label: 'separate',
+  },
+]
+
+const FIT = [
+  'You already run an agent setup and need the commercial layer under it.',
+  'You will choose one stream this week and run its five steps, not all six at once.',
+  'You want the gate list, the failure modes and the arithmetic before you spend a month.',
+  'You would rather read a chapter than a promise.',
+] as const
+
+const SKIP = [
+  'You want income that arrives without a sales conversation. Stream 01 is sold, not listed.',
+  'You need money this month. Partner income takes 30 to 90 days to index, and approval takes longer.',
+  'You will not maintain files or review a schema. Streams 02 and 04 fail exactly there.',
+  'You have never shipped a production site. Stream 06 has nothing to extract yet.',
+] as const
+
+const OBJECTIONS: readonly (readonly [string, string])[] = [
+  [
+    '$47 feels high for a document.',
+    'It is a book, not a document: six chapters, thirty workflow steps, twenty-four gate checks, and the arithmetic behind each stream. If it does not change how you choose, the merchant refunds it within 30 days.',
+  ],
+  [
+    'I am not technical.',
+    'Then streams one, two, three and five are your range. Streams four and six assume you can read a schema or ship a site. The book says which is which, and it does not pretend the technical streams are for everyone.',
+  ],
+  [
+    'AI content is slop.',
+    'Most of it is, because nobody checked it. Every chapter ends with a gate list and a claims audit for that reason. The product is the checking, not the generation.',
+  ],
+  [
+    'I do not have time for this.',
+    'The book is short by design. The first decision takes one sitting, and the sprint plans are sized to real weeks, not retreats. If you have no hour this month, wait.',
+  ],
+  [
+    'Will this work in my niche?',
+    'The six streams are mechanisms, not niches, and the book names the vertical each one suits. If your niche has no buyer with a budget and a search habit, no playbook fixes that. It will tell you early.',
+  ],
+  [
+    'What if I want a refund?',
+    'Write one line to the merchant within 30 days and the $47 comes back. No form, no interview. The guarantee covers the price, not your hours or any revenue result.',
+  ],
+  [
+    'I already bought a course like this.',
+    'Then check whether it named the human gate for each stream. Most stop at prompts and leave you to discover the money rules during a live launch. This one starts there and stays there.',
+  ],
+  [
+    "Aren't these just prompts?",
+    'No. Each chapter is a mechanism: who pays, what the deliverable is, what it costs to run, what fails, and what a person must approve. Prompts are the smallest part and the easiest to replace.',
+  ],
+  [
+    'Why pay when the MIT skills are free?',
+    'The open pack gives you schemas and a quote desk to inspect. The playbook gives you the commercial reasoning across all six streams, including the failure modes. Use both. Start free and see whether you want the map.',
+  ],
+  [
+    'Is it built yet?',
+    'Not yet. It is a proposed build and the site says so above the button. You are reserving a place in the founding cohort, and if the build runs late you can take a refund before it ships.',
+  ],
+  [
+    'What if I pick the wrong stream?',
+    'The selection section is built for exactly that, and the workbook adds weights. If you still pick wrong, the failure is a wasted sprint, not a lost year, and the other five chapters are already paid for.',
+  ],
+  [
+    'Do I need a specific tool?',
+    'No. The workflows assume a general agent setup and name the tool categories rather than brands. Stream four is the exception, because metered endpoints need a real HTTP surface and a schema you can test.',
+  ],
+]
+
+const chapterById = new Map(SECRETS_PLAYBOOK.chapters.map((chapter) => [chapter.id, chapter]))
+
+function requireChapter(id: IncomeStreamId) {
+  const chapter = chapterById.get(id)
+  if (!chapter) throw new Error(`chapter ${id} is missing from the playbook`)
+  return chapter
+}
+
+const streamOne = requireChapter('services')
+
+const ledgerRows: readonly StreamLedgerRow[] = PROFILES.map((profile) => ({
+  number: profile.number,
+  title: profile.title,
+  promise: profile.promise,
+  artifact: profile.artifact,
+  maintenance: profile.maintenanceShort,
+  time: profile.timeShort,
+  price: profile.priceShort,
+  href: `#stream-${profile.number}`,
+}))
+
+const streamTitle = (id: IncomeStreamId) =>
+  PROFILES.find((profile) => profile.id === id)?.title ?? chapterById.get(id)?.title ?? ''
 
 export default function SecretsPage() {
   const catalog = getFunnelCatalog()
-  const skillAddons = getSkillAddons()
   const coreOffer = catalog.find((item) => item.id === 'agentic-income-secrets')
-  const story = SECRETS_PLAYBOOK.epiphanyBridgeStory
 
   return (
-    <div className="py-14 sm:py-20">
-      {/* Hook */}
-      <section className="relative overflow-hidden rounded-3xl border border-border bg-surface/90 p-6 sm:p-10">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_18%,rgba(16,185,129,0.14),transparent_38%),radial-gradient(circle_at_12%_88%,rgba(245,158,11,0.10),transparent_42%)]"
-        />
-        <div className="relative max-w-4xl">
-          <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-accent/35 bg-accent/10 px-3 py-1 font-mono text-xs font-semibold text-accent">
-            <span>Core Product · {coreOffer?.priceLabel ?? '$47'}</span>
-            <span className="text-muted">·</span>
-            <span>Ready-to-connect self-service funnel</span>
+    <div className="pb-2">
+      <section className="dos-section dos-section-first" aria-labelledby="secrets-title">
+        <div className="dos-hero">
+          <div className="dos-hero-copy">
+            <p className="dos-product-line">
+              Agentic Income Secrets
+              <span>/ field manual, six streams</span>
+            </p>
+            <h1 id="secrets-title" className="dos-hero-title">
+              Six streams, six clocks. The gate makes one real.
+            </h1>
+            <p className="dos-lede">
+              A field manual for six distinct cash-flow mechanisms, each with workflows, labeled
+              illustrative economics, its failure modes, and the approval a person has to make.
+            </p>
+            <div className="dos-price-row">
+              <PriceLine amount={coreOffer?.priceLabel ?? '$47'} note="one payment, no subscription" />
+              <StatusTag state="proposed">proposed build</StatusTag>
+            </div>
+            <div className="dos-actions">
+              <Link href="/funnel" className="btn-solid">
+                Get the playbook, $47
+              </Link>
+              <a href="#stream-01" className="btn-quiet">
+                Read stream 01
+              </a>
+              <a href="#included" className="btn-text btn-hero-tertiary">
+                See what is in the bundle
+              </a>
+            </div>
+            <BoundaryNote label="Checkout is not connected">
+              No card is charged today. The button records a place in the founding cohort at $47.
+            </BoundaryNote>
+            <p className="dos-meta hidden sm:block">
+              Six streams, five steps per workflow, four gate checks per chapter. No countdown timer.
+            </p>
           </div>
 
-          <h1 className="mt-5 font-display text-4xl font-bold tracking-tight text-ink sm:text-6xl">
-            Agentic Income Secrets
-          </h1>
-          <p className="mt-3 text-lg font-medium text-accent-2 sm:text-xl">
-            {SECRETS_PLAYBOOK.subtitle}
-          </p>
-          <p className="mt-5 max-w-3xl text-base leading-7 text-muted sm:text-lg">
-            {story.hook}
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/funnel" className="cta min-h-[44px] text-sm sm:text-base">
-              Enter the Value Ladder Funnel
-            </Link>
-            <Link href="/catalog" className="cta-secondary min-h-[44px] text-sm sm:text-base">
-              Inspect All {catalog.length} Assets &amp; Add-Ons
-            </Link>
-          </div>
-
-          <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-border bg-bg/70 p-4">
-              <div className="font-mono text-xs font-semibold text-accent">6 Distinct Streams</div>
-              <div className="mt-1 text-sm text-ink">
-                Services, digital packs, comparisons, metered MCP, research briefs, and vertical templates.
-              </div>
-            </div>
-            <div className="rounded-xl border border-border bg-bg/70 p-4">
-              <div className="font-mono text-xs font-semibold text-gold">Human-Gated Design</div>
-              <div className="mt-1 text-sm text-ink">
-                Every workflow pairs AI speed with explicit founder approval on money, claims, and shipping.
-              </div>
-            </div>
-            <div className="rounded-xl border border-border bg-bg/70 p-4">
-              <div className="font-mono text-xs font-semibold text-accent-2">{`${skillAddons.length} Skill Add-Ons`}</div>
-              <div className="mt-1 text-sm text-ink">
-                {skillAddons.filter((item) => item.assetStatus === 'existing_built').length} built workspace packages and{' '}
-                {skillAddons.filter((item) => item.assetStatus === 'proposed_new').length} proposed next builds.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Epiphany Bridge Story */}
-      <section className="mt-14 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="rounded-2xl border border-border bg-surface/80 p-6 sm:p-8">
-          <div className="font-mono text-xs font-semibold text-gold">Epiphany Bridge · Why Six Streams</div>
-          <h2 className="mt-2 text-2xl font-semibold text-ink sm:text-3xl">
-            Stop betting on prompt tricks. Map the exact mechanism that earns buyer trust.
-          </h2>
-          <div className="mt-5 space-y-4 text-sm leading-7 text-muted sm:text-base">
-            <p>
-              <strong className="text-ink">The false start: </strong>
-              {story.backstory}
-            </p>
-            <p>
-              <strong className="text-ink">The structural shift: </strong>
-              {story.epiphany}
-            </p>
-            <p>
-              <strong className="text-ink">The new opportunity: </strong>
-              {story.newOpportunity}
-            </p>
+          <div>
+            <ChapterSpecimen
+              chapter={streamOne}
+              variant="plate"
+              title={streamTitle('services')}
+              tab="stream 01 / services.md"
+              note="specimen"
+            />
           </div>
         </div>
 
-        <aside className="rounded-2xl border border-border bg-surface/80 p-6 sm:p-8">
-          <div className="font-mono text-xs font-semibold text-accent">Operating Principles</div>
-          <h3 className="mt-2 text-xl font-semibold text-ink">Non-negotiable boundaries</h3>
-          <ul className="mt-5 space-y-3 text-sm leading-6 text-muted">
-            {SECRETS_PLAYBOOK.corePrinciples.map((principle, index) => (
-              <li key={principle} className="flex gap-3 rounded-xl border border-border/70 bg-bg/60 p-3.5">
-                <span className="font-mono text-xs font-bold text-accent">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span>{principle}</span>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      </section>
-
-      {/* 6 Streams Breakdown */}
-      <section id="streams" className="mt-16 scroll-mt-24">
-        <div className="max-w-3xl">
-          <div className="font-mono text-xs font-semibold text-accent">Inside the Playbook</div>
-          <h2 className="mt-2 text-3xl font-semibold text-ink sm:text-4xl">
-            All 6 Agentic Income Stream Types
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-muted sm:text-base">
-            Stream 01 is expanded in full below as an inspectable chapter preview. Expand any of the remaining five streams to inspect its architecture, 5-step execution plan, labeled scenario math, failure modes, and human-gate checklist.
-          </p>
-        </div>
-
-        <div className="mt-8 space-y-6">
-          {SECRETS_PLAYBOOK.chapters.map((chapter, index) => (
-            <details
-              key={chapter.id}
-              open={index === 0}
-              className="group rounded-2xl border border-border bg-surface/85 open:border-accent/45"
-            >
-              <summary className="flex cursor-pointer list-none flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="rounded-md border border-accent/35 bg-accent/10 px-2 py-0.5 font-mono text-xs font-bold text-accent">
-                      Stream {chapter.number}
+        <div className="dos-section">
+          <div className="dos-columns">
+            <div>
+              <p className="dos-note-head">field note / why six and not one</p>
+              <div className="mt-4 grid gap-3.5">
+                {FIELD_NOTE.map((paragraph) => (
+                  <p key={paragraph} className="dos-body max-w-2xl">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="dos-note-head">the six clocks, one line each</p>
+              <ol className="mt-4">
+                {CLOCKS.map((clock, index) => (
+                  <li
+                    key={clock}
+                    className="grid grid-cols-[1.6rem_minmax(0,1fr)] gap-3 border-t border-[color:var(--color-rule)] py-2.5 text-[0.95rem] leading-relaxed text-[color:var(--color-body)]"
+                  >
+                    <span className="pt-0.5 font-mono text-[0.7rem] text-[color:var(--color-muted)]">
+                      {String(index + 1).padStart(2, '0')}
                     </span>
-                    <span className="font-mono text-xs text-gold">{chapter.priceBand}</span>
-                  </div>
-                  <h3 className="mt-2 text-xl font-semibold text-ink sm:text-2xl">{chapter.title}</h3>
-                  <p className="mt-1 text-sm text-muted">{chapter.subtitle}</p>
-                </div>
-                <div className="shrink-0 font-mono text-xs font-semibold text-accent group-open:text-gold">
-                  <span className="group-open:hidden">Inspect chapter</span>
-                  <span className="hidden group-open:inline">Hide chapter</span>
-                </div>
-              </summary>
+                    <span>{clock}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
 
-              <div className="border-t border-border/80 px-5 pb-6 pt-5 sm:px-6">
-                <div className="grid gap-3 sm:grid-cols-3">
-                  <div className="rounded-xl border border-border bg-bg/60 p-3.5">
-                    <div className="font-mono text-[11px] text-muted">Time to first dollar</div>
-                    <div className="mt-1 text-sm font-medium text-ink">{chapter.timeToFirstDollar}</div>
-                  </div>
-                  <div className="rounded-xl border border-border bg-bg/60 p-3.5">
-                    <div className="font-mono text-[11px] text-muted">Maintenance floor</div>
-                    <div className="mt-1 text-sm font-medium text-ink">{chapter.maintenanceFloor}</div>
-                  </div>
-                  <div className="rounded-xl border border-border bg-bg/60 p-3.5">
-                    <div className="font-mono text-[11px] text-muted">Recommended add-ons</div>
-                    <div className="mt-1 font-mono text-xs text-accent-2">
-                      {chapter.recommendedAddons.join(' · ')}
-                    </div>
-                  </div>
-                </div>
+      <FunnelSection
+        id="selection"
+        marker="02"
+        markerLabel="the decision ledger"
+        title="Pick by clock, not by mood."
+        lede="Each row names the first artifact you can hand over, the maintenance it needs, how long the money takes and the band it sells in. Stream 01 is open below. The other five open as summaries."
+      >
+        <StreamLedger rows={ledgerRows} />
+        <p className="dos-meta mt-5 max-w-2xl">
+          Time and maintenance are the floors each chapter states, not an average across the six.
+          Price bands are the stated band, with the qualifier removed for the row.
+        </p>
+      </FunnelSection>
 
-                <p className="mt-5 text-sm leading-7 text-ink/90">{chapter.mechanism}</p>
+      <FunnelSection
+        id="stream-01"
+        marker="03"
+        markerLabel="stream 01, opened"
+        title="Stream 01, opened."
+        lede={PROFILES[0].promise}
+      >
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-start lg:gap-12">
+          <ChapterSpecimen chapter={streamOne} title={streamTitle('services')} />
 
-                <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  <div className="rounded-xl border border-border bg-bg/70 p-4">
-                    <div className="font-mono text-xs font-semibold text-accent-2">01 Input</div>
-                    <p className="mt-1.5 text-xs leading-5 text-muted">{chapter.architecture.input}</p>
-                  </div>
-                  <div className="rounded-xl border border-border bg-bg/70 p-4">
-                    <div className="font-mono text-xs font-semibold text-accent">02 Agent Work</div>
-                    <p className="mt-1.5 text-xs leading-5 text-muted">{chapter.architecture.agentWork}</p>
-                  </div>
-                  <div className="rounded-xl border border-border bg-bg/70 p-4">
-                    <div className="font-mono text-xs font-semibold text-gold">03 Human Gate</div>
-                    <p className="mt-1.5 text-xs leading-5 text-muted">{chapter.architecture.humanGate}</p>
-                  </div>
-                  <div className="rounded-xl border border-border bg-bg/70 p-4">
-                    <div className="font-mono text-xs font-semibold text-ink">04 Customer Output</div>
-                    <p className="mt-1.5 text-xs leading-5 text-muted">{chapter.architecture.customerOutput}</p>
-                  </div>
-                </div>
+          <aside className="order-first lg:order-none lg:sticky lg:top-24">
+            <p className="dos-note-head">the approval trace</p>
+            <div className="mt-5">
+              <ApprovalTrace
+                nodes={TRACE}
+                closed={false}
+                caption="Cyan marks the agent's work. Gold marks the approval a person owns. The last node stays open on purpose: nothing has been delivered yet, so the trace closes on the branch, when a client accepts the preview."
+              />
+            </div>
+            <div className="mt-7">
+              <BoundaryNote label="What this page does not promise">
+                No client, no preview and no revenue today. The chapter is the reasoning and the gate
+                list. The sprint is the work.
+              </BoundaryNote>
+            </div>
+          </aside>
+        </div>
+      </FunnelSection>
 
-                <div className="mt-6 grid gap-6 lg:grid-cols-2">
-                  <div className="rounded-xl border border-border bg-bg/60 p-5">
-                    <div className="font-mono text-xs font-semibold text-accent">5-Step Execution Workflow</div>
-                    <ol className="mt-3 space-y-2.5 text-sm leading-6 text-muted">
-                      {chapter.workflowSteps.map((step, stepIndex) => (
-                        <li key={step} className="flex gap-3">
-                          <span className="font-mono text-xs font-bold text-accent">
-                            {stepIndex + 1}.
+      <FunnelSection
+        id="streams"
+        marker="04"
+        markerLabel="the other five"
+        title="The other five, summarized."
+        lede="The promise, the three things inside, and the line that says who should skip it. That is the whole of the public summary for each one."
+      >
+        <div>
+          {PROFILES.slice(1).map((profile) => {
+            const chapter = chapterById.get(profile.id)
+            return (
+              <article
+                key={profile.id}
+                id={`stream-${profile.number}`}
+                className="scroll-mt-24 border-t border-[color:var(--color-rule)] py-8 lg:py-10"
+              >
+                <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14">
+                  <div>
+                    <p className="dos-meta">stream {profile.number}</p>
+                    <h3 className="mt-1.5 font-display text-[1.45rem] font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[1.65rem]">
+                      {profile.title}
+                    </h3>
+                    <p className="dos-body mt-2.5 max-w-lg">{profile.promise}</p>
+                    {chapter ? (
+                      <dl className="mt-5 grid">
+                        <div className="grid grid-cols-[8.75rem_minmax(0,1fr)] gap-3 border-t border-[color:var(--color-rule)] py-1.5">
+                          <dt className="pt-0.5 font-mono text-[0.67rem] leading-relaxed text-[color:var(--color-muted)]">
+                            time to first dollar
+                          </dt>
+                          <dd className="text-[0.87rem] leading-snug text-[color:var(--color-body)]">
+                            {chapter.timeToFirstDollar}
+                          </dd>
+                        </div>
+                        <div className="grid grid-cols-[8.75rem_minmax(0,1fr)] gap-3 border-t border-[color:var(--color-rule)] py-1.5">
+                          <dt className="pt-0.5 font-mono text-[0.67rem] leading-relaxed text-[color:var(--color-muted)]">
+                            maintenance floor
+                          </dt>
+                          <dd className="text-[0.87rem] leading-snug text-[color:var(--color-body)]">
+                            {chapter.maintenanceFloor}
+                          </dd>
+                        </div>
+                        <div className="grid grid-cols-[8.75rem_minmax(0,1fr)] gap-3 border-y border-[color:var(--color-rule)] py-1.5">
+                          <dt className="pt-0.5 font-mono text-[0.67rem] leading-relaxed text-[color:var(--color-muted)]">
+                            price band
+                          </dt>
+                          <dd className="font-mono text-[0.8rem] leading-snug text-[color:var(--color-body)]">
+                            {chapter.priceBand}
+                          </dd>
+                        </div>
+                      </dl>
+                    ) : null}
+                  </div>
+
+                  <div>
+                    <ul className="grid gap-2.5">
+                      {profile.bullets.map((bullet, index) => (
+                        <li
+                          key={bullet}
+                          className="grid grid-cols-[1.7rem_minmax(0,1fr)] gap-2.5 text-[0.95rem] leading-relaxed text-[color:var(--color-body)]"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="pt-0.5 font-mono text-[0.7rem] text-[color:var(--color-muted)]"
+                          >
+                            {String(index + 1).padStart(2, '0')}
                           </span>
-                          <span>{step}</span>
+                          <span>{bullet}</span>
                         </li>
                       ))}
-                    </ol>
-                  </div>
-
-                  <div className="rounded-xl border border-border bg-bg/60 p-5">
-                    <div className="font-mono text-xs font-semibold text-gold">
-                      {chapter.scenarioEconomics.label}
+                    </ul>
+                    <div className="mt-5">
+                      <BoundaryNote label="wrong for you if">{profile.wrongFor}</BoundaryNote>
                     </div>
-                    <dl className="mt-3 space-y-2 text-sm">
-                      <div className="flex flex-col gap-0.5 border-b border-border/60 pb-2">
-                        <dt className="text-xs text-muted">Monthly gross (illustrative)</dt>
-                        <dd className="font-mono font-semibold text-ink">
-                          {chapter.scenarioEconomics.monthlyGrossIllustrative}
-                        </dd>
-                      </div>
-                      <div className="flex flex-col gap-0.5 border-b border-border/60 pb-2">
-                        <dt className="text-xs text-muted">Direct costs (illustrative)</dt>
-                        <dd className="font-mono text-muted">
-                          {chapter.scenarioEconomics.directCostsIllustrative}
-                        </dd>
-                      </div>
-                      <div className="flex flex-col gap-0.5 border-b border-border/60 pb-2">
-                        <dt className="text-xs text-muted">Founder hours / month</dt>
-                        <dd className="font-mono text-ink">
-                          {chapter.scenarioEconomics.founderHoursPerMonth}
-                        </dd>
-                      </div>
-                    </dl>
-                    <ul className="mt-3 space-y-1 text-xs leading-5 text-muted">
-                      {chapter.scenarioEconomics.assumptions.map((assumption) => (
-                        <li key={assumption}>· {assumption}</li>
-                      ))}
-                    </ul>
-                    <p className="mt-2 text-xs text-accent-2">{chapter.scenarioEconomics.breakevenNote}</p>
                   </div>
                 </div>
+              </article>
+            )
+          })}
 
-                <div className="mt-6 grid gap-6 lg:grid-cols-2">
-                  <div className="rounded-xl border border-border bg-bg/60 p-5">
-                    <div className="font-mono text-xs font-semibold text-gold">Failure Modes to Prevent</div>
-                    <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
-                      {chapter.failureModes.map((mode) => (
-                        <li key={mode} className="flex gap-2">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
-                          <span>{mode}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+          <p className="dos-body mt-8 max-w-2xl">
+            Those five are summaries. Each full chapter, with its architecture table, workflow,
+            economics, failure modes and gate checks, ships with the playbook.
+          </p>
+        </div>
+      </FunnelSection>
 
-                  <div className="rounded-xl border border-border bg-bg/60 p-5">
-                    <div className="font-mono text-xs font-semibold text-accent">Human-Gate Checklist</div>
-                    <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
-                      {chapter.humanGateChecklist.map((item) => (
-                        <li key={item} className="flex gap-2">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+      <FunnelSection
+        id="boundaries"
+        marker="05"
+        markerLabel="where it breaks"
+        title="What fails, and what stays with you."
+        lede="Stream 01's three failure modes on the left. On the right, the four checks that keep the money, the domain and the publish decision with a person."
+      >
+        <div className="dos-columns">
+          <div>
+            <p className="dos-note-head">three ways this stream fails</p>
+            <ul className="dos-note-list is-failure">
+              {streamOne.failureModes.map((mode, index) => (
+                <li key={mode}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <span>{mode}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="dos-note-head">four things the agent does not get</p>
+            <ul className="dos-note-list">
+              {streamOne.humanGateChecklist.map((item, index) => (
+                <li key={item}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </FunnelSection>
+
+      <FunnelSection
+        id="included"
+        marker="06"
+        markerLabel="what is in the package"
+        title="What is in the package, item by item."
+        lede="Four things arrive with the playbook, one of them optional. Each item carries its real status, and proposed means it is not a download today."
+      >
+        <div className="manifest">
+          {MANIFEST.map((row) => (
+            <div key={row.name} className="manifest-row">
+              <p className="manifest-name">{row.name}</p>
+              <p className="manifest-basis">{row.basis}</p>
+              <span className="manifest-tag">
+                <StatusTag state={row.state}>{row.label}</StatusTag>
+              </span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-6">
+          <BoundaryNote label="Fulfillment is not wired">
+            Nothing in this list is delivered by email yet. Delivery opens with the first edition,
+            and the reservation you leave today does not charge a card.
+          </BoundaryNote>
+        </div>
+      </FunnelSection>
+
+      <FunnelSection
+        id="fit"
+        marker="07"
+        markerLabel="fit and skip"
+        title="Who this fits, and who should skip it."
+        lede="Read the right column first. A playbook bought for the wrong stream is a month spent building something nobody asked to buy."
+      >
+        <div className="dos-columns">
+          <div>
+            <p className="dos-note-head">this fits you if</p>
+            <ul className="dos-note-list">
+              {FIT.map((item, index) => (
+                <li key={item}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="dos-note-head">skip it if</p>
+            <ul className="dos-note-list is-failure">
+              {SKIP.map((item, index) => (
+                <li key={item}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </FunnelSection>
+
+      <FunnelSection
+        id="offer"
+        marker="08"
+        markerLabel="the offer docket"
+        title="The docket: $47, one payment."
+        lede="The playbook is the reasoning layer. It sits below the $67 blueprint because you do not install it, and above the $17 workbook because the workbook is a worksheet for a decision this book teaches."
+      >
+        <div className="dos-docket">
+          <div className="dos-docket-main">
+            <div>
+              <p className="dos-note-head">why $47</p>
+              <p className="dos-body mt-3 max-w-2xl">
+                It is the price of one stream pack already on this site, and it buys the map for all
+                six. It sits below the $67 blueprint because this is the reasoning layer, not the
+                working desk you install. It sits above the $17 workbook because the workbook is a
+                worksheet for a decision this book teaches you to make. And it is not a $9
+                tripwire, because a $9 buyer is not a builder and the support would cost more than
+                the sale.
+              </p>
+            </div>
+
+            <dl className="dos-receipt">
+              <div className="dos-receipt-row">
+                <dt>
+                  Agentic Income Secrets
+                  <small>six chapters, reader, Markdown and JSON bundle</small>
+                </dt>
+                <dd>$47</dd>
               </div>
+              <div className="dos-receipt-row">
+                <dt>
+                  First-Dollar Sprint workbook
+                  <small>optional, a separate download</small>
+                </dt>
+                <dd>$17</dd>
+              </div>
+              <div className="dos-receipt-row">
+                <dt>Total if you add the workbook</dt>
+                <dd>$64</dd>
+              </div>
+            </dl>
+
+            <div>
+              <p className="dos-note-head">the guarantee</p>
+              <p className="dos-body mt-3 max-w-2xl">
+                Read it for 30 days. If it does not change how you would choose your next stream,
+                write one line to the merchant and the $47 comes back. No form, no interview, no
+                question about what you did not like.
+              </p>
+              <p className="dos-body mt-3 max-w-2xl">
+                What it does not cover: your hours, your tooling bill, or any revenue result. I
+                cannot refund what I do not control, and I will not pretend otherwise. Refunds run
+                through the merchant of record, so the window is theirs and it is 30 days.
+              </p>
+            </div>
+          </div>
+
+          <div className="dos-docket-side">
+            <PriceLine amount="$47" note="one payment, no subscription" />
+            <p className="dos-body text-[0.95rem]">
+              One payment. No subscription. Checkout is not connected and no card is charged today.
+              The button reserves your place in the founding cohort at $47.
+            </p>
+            <div className="dos-actions">
+              <Link href="/funnel" className="btn-solid">
+                Get the playbook, $47
+              </Link>
+            </div>
+            <a href="#included" className="btn-text">
+              See what is in the bundle
+            </a>
+            <BoundaryNote label="if the build runs late">
+              You can take a refund before it ships. No explanation needed.
+            </BoundaryNote>
+            <p className="dos-meta">
+              $17 once for the workbook. It does not add a stream. It removes the week you would
+              spend deciding which one.
+            </p>
+          </div>
+        </div>
+      </FunnelSection>
+
+      <FunnelSection
+        id="objections"
+        marker="09"
+        markerLabel="questions"
+        title="Twelve questions, answered plainly."
+        lede="Placed before the last button, because an honest answer is cheaper than a refund."
+      >
+        <div className="objections">
+          {OBJECTIONS.map(([question, answer]) => (
+            <details key={question} className="objection">
+              <summary>{question}</summary>
+              <p>{answer}</p>
             </details>
           ))}
         </div>
-      </section>
 
-      {/* Value Stack Table */}
-      <section className="mt-16 rounded-3xl border border-border bg-surface/90 p-6 sm:p-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mt-10 grid gap-5 border-t border-[color:var(--color-rule)] pt-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
           <div>
-            <div className="font-mono text-xs font-semibold text-gold">Value Stack · Transparent Pricing</div>
-            <h2 className="mt-2 text-2xl font-semibold text-ink sm:text-3xl">
-              From $47 Core Playbook to the Complete Operating Suite
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-              Start with Agentic Income Secrets ($47), pair any modular skill pack on the funnel page, or step up to the $147 Operating Suite after checkout configuration to unlock $271 in standalone assets and save $124 automatically.
+            <PriceLine amount="$47" note="one payment, no subscription" />
+            <p className="dos-body mt-2 max-w-xl">
+              Six streams, six clocks, and the gate that turns one of them into a business you can
+              defend.
             </p>
+            <a href="#selection" className="btn-text mt-1">
+              Back to the ledger
+            </a>
           </div>
-          <Link href="/funnel" className="cta min-h-[44px] shrink-0 text-sm">
-            Configure Your Order in Funnel
-          </Link>
-        </div>
-
-        <div className="mt-6 overflow-x-auto">
-          <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-border font-mono text-xs text-muted">
-                <th scope="col" className="py-3 pr-4 font-medium">Role</th>
-                <th scope="col" className="py-3 pr-4 font-medium">Asset</th>
-                <th scope="col" className="py-3 pr-4 font-medium">Workspace Status</th>
-                <th scope="col" className="py-3 text-right font-medium">Standalone</th>
-              </tr>
-            </thead>
-            <tbody>
-              {VALUE_STACK_ROWS.map((row) => (
-                <tr key={row.name} className="border-b border-border/60">
-                  <td className="py-3.5 pr-4 font-mono text-xs text-accent">{row.tier}</td>
-                  <td className="py-3.5 pr-4">
-                    <div className="font-semibold text-ink">{row.name}</div>
-                    <div className="text-xs text-muted">{row.format}</div>
-                  </td>
-                  <td className="py-3.5 pr-4 font-mono text-xs text-muted">{row.status}</td>
-                  <td className="py-3.5 text-right font-mono font-semibold text-gold">{row.value}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-border bg-bg/70 p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-xs leading-5 text-muted">
-            <strong className="text-ink">Ready-to-connect billing boundary: </strong>
-            The self-service funnel lets you configure the playbook, order bump, skill add-ons, and OTO upgrades end-to-end with zero live card charges executed.
+          <div className="dos-actions sm:justify-end">
+            <Link href="/funnel" className="btn-solid">
+              Get the playbook, $47
+            </Link>
           </div>
-          <Link href="/funnel" className="cta-secondary min-h-[44px] shrink-0 text-sm">
-            Go to /funnel
-          </Link>
         </div>
-      </section>
+      </FunnelSection>
     </div>
   )
 }

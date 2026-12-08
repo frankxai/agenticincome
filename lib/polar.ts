@@ -61,15 +61,30 @@ const CHECKOUT_ID_PLACEHOLDER = '{CHECKOUT_ID}'
 
 export const CHECKOUT_SUCCESS_PATH = '/checkout/success'
 
+export type CatalogCurrency = 'USD' | 'EUR'
+
 export type CatalogProduct = {
   id: string
   name: string
   price_cents: number
+  currency?: CatalogCurrency
   interval: string | null
   status: string
   description: string
   delivery: { type: string; path: string; files: string[] }
   license: string
+}
+
+export function formatCatalogPrice(product: Pick<CatalogProduct, 'price_cents' | 'currency' | 'interval'>): string {
+  if (product.price_cents === 0) return 'Free'
+  const currency = product.currency === 'EUR' ? 'EUR' : 'USD'
+  const amount = product.price_cents / 100
+  const formatted = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency,
+    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+  }).format(amount)
+  return product.interval ? `${formatted}/${product.interval}` : formatted
 }
 
 /** Why a checkout was refused. Machine-readable; safe to return to a client. */

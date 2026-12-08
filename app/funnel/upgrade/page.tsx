@@ -4,14 +4,15 @@ import { baseOpenGraph } from '@/lib/open-graph'
 import { FunnelUpgradeClient } from '@/components/FunnelUpgradeClient'
 
 export const metadata: Metadata = {
-  title: 'Self-Service Upgrades · Agentic Income Secrets Funnel',
+  title: 'Optional bundle · Agentic Income Secrets',
   description:
-    'Review optional Operating Suite bundle upgrades, lighter downsell options, and monthly intelligence continuity before viewing your fulfillment desk.',
+    'Review the optional working desk against your current selection, decline it for the lighter two-piece option, and decide on the monthly briefing. Checkout is not connected.',
   robots: { index: false, follow: false },
   openGraph: {
     ...baseOpenGraph,
-    title: 'Self-Service Upgrades · Agentic Income Secrets Funnel',
-    description: 'Step 2 self-service upgrade flow for Agentic Income Secrets.',
+    title: 'Optional bundle · Agentic Income Secrets',
+    description:
+      'Add the working desk and the audit trail, or continue with just the playbook. Nothing is charged.',
     url: '/funnel/upgrade',
   },
 }
@@ -21,9 +22,7 @@ export default function FunnelUpgradePage() {
     <Suspense
       fallback={
         <div className="py-16">
-          <div className="rounded-2xl border border-border bg-surface/80 p-8 font-mono text-sm text-muted">
-            Loading upgrade options...
-          </div>
+          <p className="dos-meta">Loading the optional bundle.</p>
         </div>
       }
     >

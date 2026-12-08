@@ -1,14 +1,9 @@
-'use client'
+﻿'use client'
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import {
-  formatCents,
-  getFunnelItem,
-  getSkillAddons,
-  type FunnelCatalogItem,
-} from '@/lib/funnel-catalog'
+import { getFunnelItem, getSkillAddons, type FunnelCatalogItem } from '@/lib/funnel-catalog'
 import {
   applyOrderBump,
   computeOrderSummary,
@@ -18,11 +13,36 @@ import {
   toggleAddon,
   type FunnelOrderState,
 } from '@/lib/checkout-adapter'
-import { SECRETS_PLAYBOOK } from '@/lib/secrets-playbook'
 import { trackClientEvent } from '@/lib/client-analytics'
+import { BottomOrderBar } from './funnel/BottomOrderBar'
+import { BoundaryNote } from './funnel/BoundaryNote'
+import { DocumentFrame } from './funnel/DocumentFrame'
+import { FunnelSection } from './funnel/FunnelSection'
+import { OrderReceipt } from './funnel/OrderReceipt'
+import { StatusTag } from './funnel/StatusTag'
+import {
+  fitFor,
+  OTHER_ASSET_IDS,
+  OTHER_ASSET_NOTE,
+  STREAM_CHOICES,
+  type StreamKey,
+} from './funnel/addon-streams'
+import styles from './funnel/dossier.module.css'
 
 const STORAGE_KEY = 'agenticincome_funnel_order_v1'
 const STORAGE_EVENT = 'agenticincome-funnel-storage'
+
+const BUMP_BULLETS = [
+  'A weighted scoring rubric across all six streams: time budget, proof assets, trust surface, maintenance floor. Weights printed, not implied.',
+  'A day-by-day 14-day sprint checklist, from problem selection to a live offer review, with the stop criteria on the page.',
+  'A pre-launch signoff sheet for pricing, disclosures, and rollback, so the gate is a form you fill in rather than a feeling.',
+] as const
+
+const PLAYBOOK_INCLUDES = [
+  'Six chapters, each with five workflow steps and four gate checks.',
+  'Web reader with revision notes, no separate charge.',
+  'Markdown and JSON bundle, so the work leaves the browser.',
+] as const
 
 function subscribeStorage(callback: () => void) {
   window.addEventListener('storage', callback)
@@ -54,18 +74,43 @@ function persistOrderToken(token: string) {
   }
 }
 
-function StatusBadge({ item }: { item: FunnelCatalogItem }) {
-  const isBuilt = item.assetStatus === 'existing_built'
+function AssetStamp({ item }: { item: FunnelCatalogItem }) {
+  return item.assetStatus === 'existing_built' ? (
+    <StatusTag state="specimen">built</StatusTag>
+  ) : (
+    <StatusTag state="proposed">proposed</StatusTag>
+  )
+}
+
+function AddonRow({
+  item,
+  selected,
+  onToggle,
+}: {
+  item: FunnelCatalogItem
+  selected: boolean
+  onToggle: () => void
+}) {
   return (
-    <span
-      className={
-        isBuilt
-          ? 'inline-flex items-center rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent'
-          : 'inline-flex items-center rounded-full border border-gold/40 bg-gold/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-gold'
-      }
-    >
-      {item.statusBadge}
-    </span>
+    <li className={styles.addonRow}>
+      <div className={styles.addonBody}>
+        <div className={styles.addonMeta}>
+          <AssetStamp item={item} />
+          <span className={styles.addonPrice}>{item.priceLabel}</span>
+        </div>
+        <h4 className={styles.addonName}>{item.name}</h4>
+        <p className={styles.addonFit}>{fitFor(item.id)}</p>
+      </div>
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-pressed={selected}
+        aria-label={`${selected ? 'Remove' : 'Add'} ${item.name}`}
+        className={styles.addonAction}
+      >
+        {selected ? 'Remove' : `Add ${item.priceLabel}`}
+      </button>
+    </li>
   )
 }
 
@@ -74,6 +119,7 @@ export function FunnelFlowClient() {
   const searchParams = useSearchParams()
   const storageToken = useSyncExternalStore(subscribeStorage, getStorageSnapshot, getServerSnapshot)
   const [overrideState, setOverrideState] = useState<FunnelOrderState | null>(null)
+  const [stream, setStream] = useState<StreamKey>('services')
   const trackedOfferView = useRef(false)
 
   const orderParam = searchParams.get('order')
@@ -101,9 +147,20 @@ export function FunnelFlowClient() {
 
   const coreItem = getFunnelItem('agentic-income-secrets')
   const bumpItem = getFunnelItem('secrets-sprint-workbook')
-  const skillAddons = getSkillAddons()
-  const existingAddons = skillAddons.filter((item) => item.assetStatus === 'existing_built')
-  const proposedAddons = skillAddons.filter((item) => item.assetStatus === 'proposed_new')
+  const addons = useMemo(() => getSkillAddons(), [])
+  const addonMap = useMemo(() => new Map(addons.map((item) => [item.id, item])), [addons])
+  const otherAssets = OTHER_ASSET_IDS.map((id) => getFunnelItem(id)).filter(
+    (item): item is FunnelCatalogItem => Boolean(item),
+  )
+
+  const choice = STREAM_CHOICES.find((item) => item.id === stream) ?? STREAM_CHOICES[0]
+  const shortlist = choice.addonIds
+    .map((id) => addonMap.get(id))
+    .filter((item): item is FunnelCatalogItem => Boolean(item))
+  const shortlistIds = new Set(shortlist.map((item) => item.id))
+  const rest = addons.filter((item) => !shortlistIds.has(item.id))
+  const selectedCount = state.addonIds.length
+  const allSelected = selectedCount === addons.length
 
   useEffect(() => {
     if (trackedOfferView.current) return
@@ -124,367 +181,213 @@ export function FunnelFlowClient() {
     persistOrderToken(token)
     trackClientEvent('checkout_click', {
       offer: 'agentic-income-secrets',
-      source: 'funnel-ready-to-connect',
+      source: 'funnel-preview-order',
     })
     router.push(`/funnel/upgrade?order=${encodeURIComponent(token)}`)
   }
 
-  const story = SECRETS_PLAYBOOK.epiphanyBridgeStory
-
   return (
-    <div className="py-12 sm:py-16">
-      {/* Funnel Progress Stepper */}
-      <nav aria-label="Funnel steps" className="mb-8 rounded-2xl border border-border bg-surface/80 p-3 sm:p-4">
-        <ol className="grid gap-2 text-xs sm:grid-cols-3">
-          <li className="flex items-center gap-2.5 rounded-xl border border-accent/45 bg-accent/10 px-3.5 py-2.5 font-semibold text-ink">
-            <span className="font-mono text-accent">01</span>
-            <span>Core Offer, Bump &amp; Skill Add-Ons</span>
-          </li>
-          <li className="flex items-center gap-2.5 rounded-xl border border-border bg-bg/50 px-3.5 py-2.5 text-muted">
-            <span className="font-mono">02</span>
-            <span>Self-Service Upgrade Path (OTO 1 &amp; Continuity)</span>
-          </li>
-          <li className="flex items-center gap-2.5 rounded-xl border border-border bg-bg/50 px-3.5 py-2.5 text-muted">
-            <span className="font-mono">03</span>
-            <span>Ready-to-Connect Fulfillment Desk</span>
-          </li>
-        </ol>
-      </nav>
-
-      {/* Hook & Epiphany Bridge */}
-      <section className="relative overflow-hidden rounded-3xl border border-border bg-surface/90 p-6 sm:p-10">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_20%,rgba(16,185,129,0.14),transparent_38%),radial-gradient(circle_at_15%_90%,rgba(6,182,212,0.10),transparent_42%)]"
-        />
-        <div className="relative grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-start">
-          <div>
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-accent/35 bg-accent/10 px-3 py-1 font-mono text-xs font-semibold text-accent">
-              <span>Hook · Story · Offer</span>
-              <span className="text-muted">·</span>
-              <span>Zero live card charges</span>
-            </div>
-            <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
-              Build an inspectable agentic income stream in 14 days without guessing the architecture.
-            </h1>
-            <p className="mt-4 text-base leading-7 text-muted sm:text-lg">{story.hook}</p>
-
-            <div className="mt-6 space-y-3 rounded-2xl border border-border bg-bg/65 p-5 text-sm leading-6 text-muted">
-              <div className="font-mono text-xs font-semibold text-gold">Epiphany Bridge</div>
-              <p>
-                <strong className="text-ink">What broke: </strong>
-                {story.backstory}
-              </p>
-              <p>
-                <strong className="text-ink">What works: </strong>
-                {story.epiphany}
-              </p>
-              <p>
-                <strong className="text-ink">Your next step: </strong>
-                {story.newOpportunity}
-              </p>
-            </div>
-          </div>
-
-          {/* Core Offer Card */}
-          <div className="rounded-2xl border border-accent/40 bg-bg/85 p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-xs font-semibold text-accent">Core Front-End Offer</span>
-              {coreItem ? <StatusBadge item={coreItem} /> : null}
-            </div>
-            <h2 className="mt-3 text-2xl font-bold text-ink">
-              {coreItem?.name ?? 'Agentic Income Secrets: 6-Stream Playbook'}
-            </h2>
-            <div className="mt-2 flex items-baseline gap-2">
-              <span className="font-mono text-3xl font-bold text-gold">
-                {coreItem?.priceLabel ?? '$47'}
-              </span>
-              <span className="font-mono text-xs text-muted">one-time · ready to connect</span>
-            </div>
-            <p className="mt-3 text-sm leading-6 text-muted">{coreItem?.tagline}</p>
-
-            <ul className="mt-5 space-y-2 text-xs leading-5 text-ink/90">
-              {(coreItem?.deliverables ?? []).slice(0, 6).map((deliverable) => (
-                <li key={deliverable} className="flex gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                  <span>{deliverable}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-5 rounded-xl border border-border bg-surface/80 p-3 text-xs leading-5 text-muted">
-              <strong className="text-ink">Fit boundary: </strong>
-              {coreItem?.fitSummary}
-            </div>
-
-            <div className="mt-4 flex flex-wrap gap-3">
-              <a href="#order-configurator" className="cta min-h-[44px] w-full text-sm">
-                Configure Bump &amp; Add-Ons Below
-              </a>
-              <Link href="/secrets" className="cta-secondary min-h-[44px] w-full text-sm">
-                Preview All 6 Stream Chapters
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Two-Column Configurator + Sticky Summary */}
-      <div
-        id="order-configurator"
-        className="mt-12 grid gap-8 scroll-mt-24 lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-start"
+    <>
+      <FunnelSection
+        id="docket"
+        marker="iii"
+        markerLabel="the order docket"
+        title="Choose the base, then the pieces."
+        lede="The playbook is the base. The workbook and the skill packs are optional. Every price below is the catalogue price, and the receipt never prints a total you cannot itemise."
       >
-        <div className="space-y-10">
-          {/* Step 1A: Order Bump */}
-          {bumpItem ? (
-            <section className="rounded-2xl border border-gold/45 bg-surface/90 p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="font-mono text-xs font-semibold text-gold">
-                  One-Time Order Bump · Add Action Worksheets
-                </div>
-                <StatusBadge item={bumpItem} />
+        <div className={styles.orderGrid}>
+          <div className={styles.paper}>
+            <DocumentFrame tab="order docket / one payment" note="preview">
+              <div className={styles.paperHeadRow}>
+                <p className={styles.paperKicker}>the playbook / the base of the order</p>
+                <StatusTag state="proposed">proposed build</StatusTag>
               </div>
+              <h3 className={styles.paperTitle}>
+                {coreItem?.name ?? 'Agentic Income Secrets: 6-Stream Playbook'}
+              </h3>
+              <div className={styles.paperPrice}>
+                <span className={styles.paperAmount}>{coreItem?.priceLabel ?? '$47'}</span>
+                <span className={styles.paperAmountNote}>one payment, no subscription</span>
+              </div>
+              <p className={styles.paperSub}>
+                Six chapters. Thirty workflow steps. Twenty-four gate checks. A web reader and a
+                Markdown plus JSON bundle. Written for builders who already have an agent setup and
+                need the commercial layer.
+              </p>
+              <ul className={styles.paperList}>
+                {PLAYBOOK_INCLUDES.map((line, index) => (
+                  <li key={line}>
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
 
-              <label className="mt-4 flex min-h-[44px] cursor-pointer items-start gap-4 rounded-xl border border-border bg-bg/70 p-4 transition-colors hover:border-gold/60">
-                <input
-                  type="checkbox"
-                  checked={state.includeOrderBump}
-                  onChange={(event) => updateState(applyOrderBump(state, event.target.checked))}
-                  className="mt-1 h-5 w-5 shrink-0 accent-[#F59E0B]"
-                />
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="text-base font-semibold text-ink sm:text-lg">
-                      Yes, add the {bumpItem.name}
-                    </span>
-                    <span className="font-mono text-lg font-bold text-gold">
-                      +{bumpItem.priceLabel}
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-sm leading-6 text-muted">{bumpItem.tagline}</p>
-                  <ul className="mt-3 grid gap-1.5 text-xs text-muted sm:grid-cols-2">
-                    {bumpItem.deliverables.map((deliverable) => (
-                      <li key={deliverable} className="flex gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
-                        <span>{deliverable}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </label>
-            </section>
-          ) : null}
+              {bumpItem ? (
+                <label className={styles.bump}>
+                  <input
+                    type="checkbox"
+                    checked={state.includeOrderBump}
+                    onChange={(event) => updateState(applyOrderBump(state, event.target.checked))}
+                  />
+                  <span className={styles.bumpTitle}>Add the first-dollar sprint workbook</span>
+                  <span className={styles.bumpPrice}>+{bumpItem.priceLabel}</span>
+                  <span className={styles.bumpBody}>
+                    <p>{bumpItem.tagline}</p>
+                    <ul className={styles.bumpBullets}>
+                      {BUMP_BULLETS.map((bullet) => (
+                        <li key={bullet}>
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-2.5">
+                      $17 once. It does not add a stream. It removes the week you would spend
+                      deciding which one. Both files arrive together, and the workbook is a separate
+                      download, not a chapter inside the book.
+                    </p>
+                  </span>
+                </label>
+              ) : null}
 
-          {/* Step 1B: Dedicated Skill-Package Add-On Configurator */}
-          <section className="rounded-2xl border border-border bg-surface/90 p-6">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <div className="font-mono text-xs font-semibold text-accent">
-                  Dedicated Skill-Package Add-Ons
+              <div className={styles.pickerHead}>
+                <div>
+                  <p className={styles.paperKicker}>add skill packs / choose your stream first</p>
+                  <p className={`${styles.paperSub} mt-1`}>
+                    Pick the stream you are building this month. The shortlist stays at three packs
+                    or fewer; the rest are one disclosure away.
+                  </p>
                 </div>
-                <h2 className="mt-1 text-2xl font-semibold text-ink">
-                  Pair workspace-built or proposed skill packages
-                </h2>
-                <p className="mt-2 text-sm leading-6 text-muted">
-                  Every add-on clearly shows whether it is already built in the repository estate or staged as a proposed next build with full specifications included at fulfillment.
+                <p className={styles.paperMeta}>
+                  {selectedCount} of {addons.length} packs selected
                 </p>
               </div>
-              <Link href="/catalog" className="cta-secondary min-h-[44px] shrink-0 text-xs">
-                Inspect full catalog
-              </Link>
-            </div>
 
-            {/* Existing Built Add-Ons */}
-            <div className="mt-7">
-              <div className="mb-3 flex items-center justify-between border-b border-border pb-2">
-                <span className="font-mono text-xs font-semibold text-accent">
-                  Existing Built Skill Assets ({existingAddons.length})
-                </span>
-                <span className="font-mono text-[11px] text-muted">Verified repo provenance</span>
+              <div className={styles.picker} role="group" aria-label="Choose the stream you are building first">
+                {STREAM_CHOICES.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={styles.streamBtn}
+                    aria-pressed={stream === item.id}
+                    onClick={() => setStream(item.id)}
+                  >
+                    <b>{item.number}</b>
+                    {item.chip}
+                  </button>
+                ))}
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {existingAddons.map((addon) => {
-                  const selected = state.addonIds.includes(addon.id)
-                  const lineItem = summary.lineItems.find((line) => line.id === addon.id)
-                  const supersedingName = lineItem?.supersededBy
-                    ? (getFunnelItem(lineItem.supersededBy)?.name ?? lineItem.supersededBy)
-                    : null
-                  return (
-                    <div
-                      key={addon.id}
-                      className={
-                        selected
-                          ? 'flex flex-col justify-between rounded-xl border border-accent bg-accent/5 p-4'
-                          : 'flex flex-col justify-between rounded-xl border border-border bg-bg/65 p-4'
-                      }
-                    >
-                      <div>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <StatusBadge item={addon} />
-                          <span className="font-mono text-base font-bold text-gold">
-                            {addon.priceLabel}
-                          </span>
-                        </div>
-                        <h3 className="mt-3 text-base font-semibold text-ink">{addon.name}</h3>
-                        <p className="mt-1.5 text-xs leading-5 text-muted">{addon.tagline}</p>
 
-                        <div className="mt-3 rounded-lg border border-border/80 bg-surface/70 p-2.5 font-mono text-[11px] text-muted">
-                          <div className="truncate text-ink/90">{addon.provenance.repo}</div>
-                          <div className="truncate">{addon.provenance.localPath}</div>
-                          {addon.skillPackage ? (
-                            <div className="mt-1 text-accent-2">
-                              Skills: {addon.skillPackage.skillsIncluded.join(', ')}
-                            </div>
-                          ) : null}
-                        </div>
+              <p className={styles.paperMeta} role="status" aria-live="polite">
+                Stream {choice.number}, {choice.label}. {shortlist.length}{' '}
+                {shortlist.length === 1 ? 'pack fits' : 'packs fit'}. {choice.note}
+              </p>
 
-                        {supersedingName ? (
-                          <div className="mt-2 rounded-lg border border-accent/35 bg-accent/10 px-2.5 py-1.5 text-[11px] text-accent">
-                            Included automatically inside {supersedingName} ($0 extra charge).
-                          </div>
-                        ) : null}
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => updateState(toggleAddon(state, addon.id))}
-                        aria-pressed={selected}
-                        className={
-                          selected
-                            ? 'mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-accent bg-accent px-4 py-2 text-sm font-semibold text-bg transition-opacity hover:opacity-90'
-                            : 'mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-accent'
-                        }
-                      >
-                        {selected ? 'Selected (Click to remove)' : `Add ${addon.priceLabel} Skill Pack`}
-                      </button>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* Proposed Next Build Add-Ons */}
-            <div className="mt-8">
-              <div className="mb-3 flex items-center justify-between border-b border-border pb-2">
-                <span className="font-mono text-xs font-semibold text-gold">
-                  Proposed Next Build Skill Packages ({proposedAddons.length})
-                </span>
-                <span className="font-mono text-[11px] text-muted">Full spec shipped in fulfillment</span>
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {proposedAddons.map((addon) => {
-                  const selected = state.addonIds.includes(addon.id)
-                  return (
-                    <div
-                      key={addon.id}
-                      className={
-                        selected
-                          ? 'flex flex-col justify-between rounded-xl border border-gold bg-gold/5 p-4'
-                          : 'flex flex-col justify-between rounded-xl border border-border bg-bg/65 p-4'
-                      }
-                    >
-                      <div>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <StatusBadge item={addon} />
-                          <span className="font-mono text-base font-bold text-gold">
-                            {addon.priceLabel}
-                          </span>
-                        </div>
-                        <h3 className="mt-3 text-base font-semibold text-ink">{addon.name}</h3>
-                        <p className="mt-1.5 text-xs leading-5 text-muted">{addon.tagline}</p>
-
-                        <div className="mt-3 rounded-lg border border-border/80 bg-surface/70 p-2.5 font-mono text-[11px] text-muted">
-                          <div className="truncate text-ink/90">{addon.provenance.repo}</div>
-                          <div className="truncate">{addon.provenance.localPath}</div>
-                          {addon.skillPackage ? (
-                            <div className="mt-1 text-gold">
-                              Skills: {addon.skillPackage.skillsIncluded.join(', ')}
-                            </div>
-                          ) : null}
-                        </div>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => updateState(toggleAddon(state, addon.id))}
-                        aria-pressed={selected}
-                        className={
-                          selected
-                            ? 'mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-gold bg-gold px-4 py-2 text-sm font-semibold text-bg transition-opacity hover:opacity-90'
-                            : 'mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-gold'
-                        }
-                      >
-                        {selected ? 'Selected (Click to remove)' : `Add ${addon.priceLabel} Proposed Pack`}
-                      </button>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          </section>
-        </div>
-
-        {/* Sticky Itemized Order Summary & Ready-to-Connect Checkout Launch */}
-        <aside className="rounded-2xl border border-accent/40 bg-surface/95 p-6 lg:sticky lg:top-24">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs font-semibold text-accent">Order Summary</span>
-            <span className="rounded-full border border-border bg-bg px-2.5 py-0.5 font-mono text-[11px] text-accent-2">
-              ready_to_connect
-            </span>
-          </div>
-          <h2 className="mt-2 text-xl font-semibold text-ink">Self-service selection</h2>
-
-          <ul className="mt-5 space-y-3 border-t border-border pt-4 text-sm">
-            {summary.lineItems.map((line) => (
-              <li key={line.id} className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <div className={line.supersededBy ? 'text-muted line-through' : 'font-medium text-ink'}>
-                    {line.name}
-                  </div>
-                  <div className="font-mono text-[11px] text-muted">
-                    {line.assetStatus === 'existing_built' ? 'Existing built asset' : 'Proposed new asset'}
-                    {line.supersededBy ? ` · included in ${line.supersededBy}` : ''}
-                  </div>
+              <div className={styles.paperRule}>
+                <div className={styles.paperHeadRow}>
+                  <p className={styles.paperKicker}>matched to stream {choice.number}</p>
+                  <p className={styles.paperMeta}>built or proposed, stamped per row</p>
                 </div>
-                <span className="shrink-0 font-mono font-semibold text-ink">
-                  {line.supersededBy ? '$0' : formatCents(line.chargedCents, line.interval)}
-                </span>
-              </li>
-            ))}
-          </ul>
+                <ul className={styles.addonList}>
+                  {shortlist.map((item) => (
+                    <AddonRow
+                      key={item.id}
+                      item={item}
+                      selected={state.addonIds.includes(item.id)}
+                      onToggle={() => updateState(toggleAddon(state, item.id))}
+                    />
+                  ))}
+                </ul>
+                {allSelected ? (
+                  <p className={`${styles.paperMeta} mt-3`}>
+                    All nine packs are selected. The shortlist shows the ones that fit this stream;
+                    the rest stay under Browse all add-ons.
+                  </p>
+                ) : null}
 
-          {summary.bundleSavingsCents > 0 ? (
-            <div className="mt-4 flex items-center justify-between rounded-xl border border-accent/35 bg-accent/10 px-3 py-2 text-xs font-semibold text-accent">
-              <span>Automatic bundle deduplication saved</span>
-              <span className="font-mono">{summary.formattedBundleSavings}</span>
-            </div>
-          ) : null}
+                {rest.length > 0 ? (
+                  <details className={styles.more}>
+                    <summary>Browse all add-ons ({rest.length} more)</summary>
+                    <p className={`${styles.paperMeta} ${styles.moreIntro}`}>
+                      Every pack stays available. None of them is required for the playbook to work.
+                    </p>
+                    <ul className={`${styles.addonList} ${styles.addonListTight}`}>
+                      {rest.map((item) => (
+                        <AddonRow
+                          key={item.id}
+                          item={item}
+                          selected={state.addonIds.includes(item.id)}
+                          onToggle={() => updateState(toggleAddon(state, item.id))}
+                        />
+                      ))}
+                    </ul>
+                  </details>
+                ) : null}
+              </div>
 
-          <div className="mt-5 space-y-2 border-t border-border pt-4 text-sm">
-            <div className="flex items-center justify-between text-muted">
-              <span>One-time total</span>
-              <span className="font-mono text-ink">{summary.formattedOneTimeSubtotal}</span>
-            </div>
-            <div className="flex items-center justify-between text-base font-bold text-ink">
-              <span>Staged order total</span>
-              <span className="font-mono text-2xl text-gold">{summary.formattedTotalDueToday}</span>
-            </div>
+              <div className={styles.otherGroup}>
+                <div className={styles.otherHead}>
+                  <p className={styles.paperKicker}>other assets</p>
+                  <p className={styles.paperMeta}>not part of this order</p>
+                </div>
+                <p className={`${styles.paperMeta} mt-1`}>
+                  Listed for inspection. None of these change the total on the receipt.
+                </p>
+                <ul className={styles.otherList}>
+                  {otherAssets.map((item) => (
+                    <li key={item.id} className={styles.otherRow}>
+                      <div>
+                        <span className={styles.otherName}>{item.name}</span>
+                        <span className={styles.otherNote}>
+                          {OTHER_ASSET_NOTE[item.id] ?? item.tagline}
+                        </span>
+                        <Link href="/catalog" className={styles.otherLink}>
+                          View in catalog
+                        </Link>
+                      </div>
+                      <span className={styles.addonPrice}>{item.priceLabel}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </DocumentFrame>
           </div>
 
-          <button
-            type="button"
-            onClick={handleLaunchUpgrade}
-            className="cta mt-6 min-h-[44px] w-full text-center text-sm font-bold"
-          >
-            Continue to Self-Service Upgrades
-          </button>
+          <aside className={styles.summary} aria-label="Order summary">
+            <div className={styles.summaryHead}>
+              <div>
+                <p className="dos-meta">preview order</p>
+                <h3>Your selection</h3>
+              </div>
+              <StatusTag state="closed">checkout not connected</StatusTag>
+            </div>
+            <OrderReceipt summary={summary} />
+            <button
+              type="button"
+              onClick={handleLaunchUpgrade}
+              className={`btn-solid ${styles.summaryAction}`}
+            >
+              Open the optional bundle
+            </button>
+            <p className="dos-meta">
+              One payment. A 30-day refund through the merchant. No subscription.
+            </p>
+            <BoundaryNote label="No payment recorded">
+              Checkout is not connected. No card is charged today. This page stores your choices in
+              this browser; nothing is sent to a payment provider.
+            </BoundaryNote>
+          </aside>
+        </div>
+      </FunnelSection>
 
-          <p className="mt-3 text-xs leading-5 text-muted">
-            <strong className="text-ink">Checkout boundary: </strong>
-            Runs in <code className="font-mono text-accent-2">ready_to_connect</code> mode. Zero live payment keys are read and zero external card charges execute. Next screen lets you review OTO 1 ($147 Operating Suite), an optional lighter downsell ($79), and continuity before viewing your fulfillment desk.
-          </p>
-        </aside>
-      </div>
-    </div>
+      <BottomOrderBar
+        oneTime={summary.formattedOneTimeSubtotal}
+        actionLabel="Open the optional bundle"
+        onAction={handleLaunchUpgrade}
+      />
+    </>
   )
 }
+
+
+

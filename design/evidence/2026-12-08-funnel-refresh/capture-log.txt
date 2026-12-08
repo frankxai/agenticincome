@@ -1,0 +1,30 @@
+rail text (funnel): 01 Offer 02 Optional bundle 03 Delivery Preview order. No payment recorded.
+aria-current=step count (funnel): 1
+progress nav count (funnel): 1
+visible shortlist rows: 3
+stream status text: Stream 02, Self-serve toolkits and skill packs. 3 packs fit. Files, a manifest and a buy button, with a gate in front of publishing.
+rail text (upgrade): 01 Offer 02 Optional bundle 03 Delivery Preview order. No payment recorded.
+aria-current=step count (upgrade): 1
+second stepper present: false
+catalogue sum line: true
+math lines: ["$47 + $67 + $99 + $29 + $29 = $271","$271 - $147 = $124"]
+arithmetic parts sum and difference: true
+suite h1/h2 duplication: false
+accept box: {"x":196,"y":1372.9375,"width":326.40625,"height":52}
+decline box: {"x":533.59375,"y":1372.9375,"width":326.40625,"height":52}
+downsell heading visible: true
+focused element after decline: Two pieces instead of five
+announcement: The suite decision is closed. Showing Builder Essentials, the lighter two-piece option.
+continuity price adjacent: true
+cancel honesty: true
+sprint outside totals: true
+390 funnel overflow + body padding: {"scrollWidth":390,"innerWidth":390,"bodyPad":"88px"}
+mobile bar box: {"x":0,"y":774.21875,"width":390,"height":69.78125}
+mobile bar action box: {"x":166.078125,"y":785.609375,"width":209.53125,"height":48}
+mobile summary action hidden: true
+390 all-selected overflow: {"scrollWidth":390,"innerWidth":390}
+add-on rows selected: 9
+390 upgrade overflow: {"scrollWidth":390,"innerWidth":390}
+390 focused after decline: Two pieces instead of five
+390 downsell overflow: {"scrollWidth":390,"innerWidth":390}
+mobile targets under 44px: []

@@ -1,3 +1,21 @@
+# RE-REGISTRATION COPY of surface-guard.yml.
+#
+# Why this file exists: .github/workflows/surface-guard.yml has produced
+# startup_failure with zero jobs on every pull_request_target run for weeks, which
+# means the required "Surface Guard" commit status is never published and every PR on
+# this repo is unmergeable.
+#
+# The file's content is not the cause: it is byte-identical to the copy in
+# frankxai/gencreator.ai (which runs and succeeds) except for the runner line, and
+# ubuntu-latest is proven working in this repo (release-contract.yml, success).
+# YAML is valid, the workflow state is ctive, and every other workflow here runs.
+#
+# The standard remedy for a wedged workflow registration is to register it under a new
+# path, which gives GitHub a fresh workflow id. This copy is that new path. The old file
+# is removed in the same commit so only one workflow publishes "Surface Guard".
+#
+# Cannot be validated before merge: pull_request_target reads the workflow from the BASE
+# branch, so this run only starts working after it lands on main.
 name: Surface Guard
 
 # Protected surfaces (.github/protected-surfaces.json) are evolved, not replaced: a pull request that touches one
@@ -26,7 +44,7 @@ jobs:
   surface-guard:
     # gh, git and Node run on the 1-vCPU runner; the job takes seconds. Drafts are not skipped: the synchronize run
     # withdraws surface-approved, and a skipped run would leave an approval standing for a head Frank has not seen.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 3
     permissions:
       contents: read

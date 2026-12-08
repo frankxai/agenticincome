@@ -53,6 +53,15 @@ const PRODUCT_ID_ENV_KEYS: Record<string, string> = {
   'vibe-os-pack': 'POLAR_PRODUCT_ID_VIBE_OS_PACK',
 }
 
+export const EXTERNAL_CHECKOUT_ENV_KEYS: Record<string, string> = {
+  blueprint: 'AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL',
+  'agent-team-pro': 'AGENTIC_INCOME_AGENT_TEAM_PRO_CHECKOUT_URL',
+  'private-intel': 'AGENTIC_INCOME_PRIVATE_INTEL_CHECKOUT_URL',
+  'claims-guard-pack': 'AGENTIC_INCOME_CLAIMS_GUARD_PACK_CHECKOUT_URL',
+  'abos-pack-bundle': 'AGENTIC_INCOME_ABOS_PACK_BUNDLE_CHECKOUT_URL',
+  'vibe-os-pack': 'AGENTIC_INCOME_VIBE_OS_PACK_CHECKOUT_URL',
+}
+
 /** The only catalog `status` prefix that means "this may be sold". */
 const PURCHASABLE_STATUS_PREFIX = 'for sale'
 
@@ -79,6 +88,7 @@ export type CheckoutRefusal =
   | 'checkout_gated'
   | 'checkout_unconfigured'
   | 'checkout_unreleased'
+  | 'checkout_rail_conflict'
 
 const PRODUCTS = catalog.products as readonly CatalogProduct[]
 
@@ -159,13 +169,42 @@ export function isPolarConfigured(catalogId: string): boolean {
 }
 
 /**
+ * True when an external Path A checkout URL (e.g. Whop) is configured with a
+ * valid https URL AND CHECKOUT_RELEASE=live.
+ */
+export function isExternalCheckoutConfigured(catalogId: string): boolean {
+  if (checkoutRelease() !== 'live') return false
+  const envKey = EXTERNAL_CHECKOUT_ENV_KEYS[catalogId]
+  if (!envKey) return false
+  const raw = process.env[envKey]?.trim()
+  if (!raw) return false
+  try {
+    return new URL(raw).protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Single-rail mutual exclusion: true when a purchasable SKU has BOTH Polar
+ * credentials AND a live external Path A checkout URL configured simultaneously.
+ * Callers must fail closed whenever this returns true.
+ */
+export function hasCheckoutRailConflict(catalogId: string): boolean {
+  const product = findCatalogProduct(catalogId)
+  if (!product || catalogRefusal(product)) return false
+  return isPolarConfigured(catalogId) && isExternalCheckoutConfigured(catalogId)
+}
+
+/**
  * True only when the catalog permits the sale, Polar is configured for it,
- * AND the release switch approves the server in use. Public surfaces render
- * from this: false means show the waitlist state.
+ * the release switch approves the server in use, and no dual-rail conflict
+ * exists. Public surfaces render from this: false means show the waitlist state.
  */
 export function isCheckoutLive(catalogId: string): boolean {
   const product = findCatalogProduct(catalogId)
   if (!product || catalogRefusal(product)) return false
+  if (hasCheckoutRailConflict(catalogId)) return false
   return isPolarConfigured(catalogId) && checkoutRelease() !== 'closed'
 }
 
@@ -188,6 +227,9 @@ export function checkoutReadiness(catalogId: string): CheckoutReadiness {
   if (!product) return { productId: catalogId, state: 'unknown_product', missingEnv: [] }
   const refusal = catalogRefusal(product)
   if (refusal) return { productId: catalogId, state: refusal, missingEnv: [] }
+  if (hasCheckoutRailConflict(catalogId)) {
+    return { productId: catalogId, state: 'checkout_rail_conflict', missingEnv: [] }
+  }
 
   const missingEnv: string[] = []
   if (!polarToken()) missingEnv.push('POLAR_ACCESS_TOKEN')

@@ -25,7 +25,7 @@ const NEGATED = /\b(removed|dropped|deleted|gone|lost|cut|replaced by nothing)\b
 const GOVERNANCE = {
   id: 'governance',
   policy: 'locked',
-  paths: [REGISTRY_PATH, 'scripts/governance/**', 'scripts/tests/governance-gates.test.mjs', '.github/workflows/surface-guard.yml', '.github/workflows/review-gate.yml'],
+  paths: [REGISTRY_PATH, 'scripts/governance/**', 'scripts/tests/governance-gates.test.mjs', '.github/workflows/surface-guard.yml', '.github/workflows/surface-guard-reregister.yml', '.github/workflows/review-gate.yml'],
   jobs: ['gate integrity'],
 }
 

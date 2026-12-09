@@ -11,7 +11,6 @@ overrides:
   brace-expansion@<1.1.18: ^1.1.18
   brace-expansion@>=5.0.0 <5.0.9: ^5.0.9
   browserslist@<4.28.7: ^4.28.7
-  cross-spawn@>=7.0.0 <7.1.0: 7.1.0
   fast-uri@<3.1.6: ^3.1.6
   hono@<4.13.5: ^4.13.5
   ip-address@<10.5.1: ^10.5.1
@@ -19,6 +18,7 @@ overrides:
   nanoid@>=3.0.0 <3.3.18: ^3.3.18
   qs@<6.16.0: ^6.16.0
   source-map-js@<1.2.2: ^1.2.2
+  cross-spawn@<7.1.1: ^7.1.2
 
 importers:
 
@@ -1097,8 +1097,8 @@ packages:
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
 
-  cross-spawn@7.1.0:
-    resolution: {integrity: sha512-/PHUIV1x/hZLpJN8KmyV2aYkT8pll4RjQ59TmhwkL/9B4HdOtlBQ2pos6iB2cfVRzpGHk3HXlRa8sdVYrPjIYw==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   csstype@3.2.4:
@@ -3410,7 +3410,7 @@ snapshots:
 
   convert-source-map@2.0.0: {}
 
-  cross-spawn@7.1.0:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -3783,7 +3783,7 @@ snapshots:
       '@types/estree': 1.0.9
       ajv: 6.15.0
       chalk: 4.1.2
-      cross-spawn: 7.1.0
+      cross-spawn: 7.1.2
       debug: 4.4.3
       escape-string-regexp: 4.0.0
       eslint-scope: 8.4.0

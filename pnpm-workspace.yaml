@@ -9,7 +9,6 @@ overrides:
   brace-expansion@<1.1.18: ^1.1.18
   brace-expansion@>=5.0.0 <5.0.9: ^5.0.9
   browserslist@<4.28.7: ^4.28.7
-  cross-spawn@>=7.0.0 <7.1.0: 7.1.0
   fast-uri@<3.1.6: ^3.1.6
   hono@<4.13.5: ^4.13.5
   ip-address@<10.5.1: ^10.5.1
@@ -17,3 +16,4 @@ overrides:
   nanoid@>=3.0.0 <3.3.18: ^3.3.18
   qs@<6.16.0: ^6.16.0
   source-map-js@<1.2.2: ^1.2.2
+  'cross-spawn@<7.1.1': ^7.1.2

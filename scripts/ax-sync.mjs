@@ -14,15 +14,15 @@ const card = renderServerCard(m)
 const targets = {
   'public/llms.txt': renderLlmsTxt(m),
   'public/.well-known/ai-catalog.json': JSON.stringify(renderAiCatalog(m), null, 2) + '\n',
+  'public/.well-known/mcp/server-card.json': card ? JSON.stringify(card, null, 2) + '\n' : null,
   'ax/jsonld.json': JSON.stringify(jsonLdGraph(m), null, 2) + '\n',
   'ax/answer.html': answerBlock(m).html + '\n',
   'ax/head.html': llmsLinkTags(m) + '\n',
   'components/ax/ax-data.ts': answerDataModule(m),
 }
-if (card) targets['public/.well-known/mcp/server-card.json'] = JSON.stringify(card, null, 2) + '\n'
-
 const drift = []
 for (const [rel, body] of Object.entries(targets)) {
+  if (body == null) continue
   const abs = join(ROOT, rel)
   if (check) {
     let disk = null

@@ -24,7 +24,7 @@ test('request-to-quote reference is local and cannot send or price', () => {
   const desk = read('components/RequestToQuoteDesk.tsx')
 
   assert.match(page, /does not submit data, contact anyone, calculate a price, or create an agreement/)
-  assert.match(desk, /No network request/)
+  assert.match(desk, /Brief generated locally/)
   assert.match(desk, /Not allowed: send a quote, promise an outcome, sign terms, access production credentials, or move money/)
   assert.doesNotMatch(desk, /fetch\(/)
   assert.doesNotMatch(desk, /localStorage/)

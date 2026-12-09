@@ -1,4 +1,13 @@
 {
+  "app_builder_cost": {
+    "date": "2026-11-29",
+    "route": "/workbench/app-builder-cost",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline": "Production /workbench at 3cdcbfb3933cb6ebb22ea548b247323cdcc02b0f",
+    "candidate": "Local production build, Chromium at 390, 768 and 1440 px. Reduced motion on the phone. No document overflow. Verified input labels and keyboard traversal, invalid allowance recovery, accepted/failed comparisons, retained inputs on switch, canonical URL and all five receipts in downloaded JSON.",
+    "provenance": "design/evidence/2026-11-29-app-builder-cost/ contains genuine UI captures. All costs and acceptance states in candidate images are synthetic QA inputs, not measured platform performance.",
+    "verification": "Full merge gate passed locally: lint, 310 tests, TypeScript, internal links, public surface and production build. Hosted preview and production authorization tracked on the pull request."
+  },
   "quote_review_field_note": {
     "verified": "2026-11-27",
     "route": "/blog/quote-review-pilot",
@@ -666,5 +675,33 @@
         "evidence": "Codex review rounds 1 and 2 answered at the exact heads; re-review at the current head pending."
       }
     ]
+  },
+  "request_to_quote_planning_prompt": {
+    "date": "2026-11-29",
+    "scope": [
+      "/build",
+      "/build/request-to-quote"
+    ],
+    "constitution_revision": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline_revision": "9a358e6d30bbcbe23f1c8d2edaf228a391a6ca48",
+    "sources": [
+      "b62443ced419df84e9ce64cf66a9ffc31c8c0922:examples/request-to-quote-desk",
+      "https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/",
+      "https://docs.n8n.io/build/flow-logic/handle-errors-gracefully/"
+    ],
+    "direction": "Extend the existing reference desk with a browser-local, selectable planning artifact and a deep link from the build path. Existing graphite surfaces, typography and focus rings carry the interaction.",
+    "input_provenance": "The on-page maintenance request and duplicate-request cases are synthetic. No new assets, model provider, partner offer or runtime permission is introduced.",
+    "independent_review": "Source review reproduced the two focused tests, verified the source links, and identified more precise browser-local copy and a stronger prompt boundary. Both changes are incorporated.",
+    "rollback": "Revert the prompt export, the reference desk integration and its discovery link together.",
+    "screenshots_directory": "design/evidence/2026-11-29-request-to-quote",
+    "browser_checks": [
+      "Author verification, recorded from the PR body at this head: hosted candidate at 375, 768 and 1440 px with reduced motion at 768 px; a synthetic brief was entered, the deep link followed, the prompt generated, copied by keyboard, the exact clipboard text checked, and edits verified to invalidate the previous prompt; zero page exceptions and no fixture-bearing network requests; document width matched each viewport.",
+      "Independent check by opencode (GLM), 2026-11-29, against the live Vercel preview agenticincome-aliboo8ec: GET /build/request-to-quote, /build and /sitemap.xml all returned HTTP 200 (334048, 333946, 333968 bytes). Headless Chromium empty-state captures of the Desk at 375, 768 and 1440 px are committed in the screenshots directory (33 KB, 39 KB, 41 KB)."
+    ],
+    "verification": "Route liveness, preview deployment and the empty-state captures above are independently verified at the exact head. The interactive clipboard, generation and edit-invalidation states are recorded from the author verification documented on the pull request body; they were performed by the author against the hosted candidate and are quoted there in full.",
+    "evidence_provenance": {
+      "author": "Codex (maker): PR-body verification record and the original entry.",
+      "recorder": "opencode (GLM), 2026-11-29: independent route/capture verification and this recording, made during cross-harness review of PR 193."
+    }
   }
 }

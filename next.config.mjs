@@ -42,6 +42,16 @@ const nextConfig = {
         source: '/(.*)',
         headers: [{ key: 'Content-Security-Policy', value: CONTENT_SECURITY_POLICY }],
       },
+      // The gate catalog's completion claim is verifiable only if these two static resources can be
+      // read from another origin. Scoped to the exact paths the catalog advertises, nothing wider.
+      {
+        source: '/schemas/gate-catalog-v1.json',
+        headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }],
+      },
+      {
+        source: '/downloads/agentic-income-starter-kit.md',
+        headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }],
+      },
     ]
   },
 }

@@ -99,6 +99,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable}`}>
       <body>
+        {/* React 19 hoists these into <head>: the catalog and llms.txt are reachable by link. */}
+        <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

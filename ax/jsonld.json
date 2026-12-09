@@ -1,0 +1,120 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.agenticincome.ai/#organization",
+      "name": "Starlight Intelligence Systems",
+      "alternateName": "Agentic Income",
+      "url": "https://www.agenticincome.ai",
+      "description": "Operating kits and a live MCP server for building income systems with agent teams, with dated claims and no revenue promises.",
+      "founder": {
+        "@type": "Person",
+        "name": "Frank Riemer"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Amsterdam, NL"
+      },
+      "email": "frank@frankx.ai",
+      "sameAs": [
+        "https://github.com/frankxai",
+        "https://www.linkedin.com/in/frankxai"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.agenticincome.ai/#website",
+      "url": "https://www.agenticincome.ai",
+      "name": "Agentic Income",
+      "description": "Operating kits and a live MCP server for building income systems with agent teams, with dated claims and no revenue promises.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://www.agenticincome.ai/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.agenticincome.ai/#product",
+      "name": "Agentic Income",
+      "description": "Agentic Income is a working operating system for building income with AI agent teams: playbooks, partner economics, working code, and a live MCP server your own agents can query. It ships a free starter kit that works in 30 minutes, then focused skill packs, then scoped implementation. Claims are dated and sourced and it does not promise income.",
+      "applicationCategory": "agent software and operating kits",
+      "operatingSystem": "Web",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Solo builders who can spend 8 hours a week or more on an income system and want the evidence behind each claim."
+      },
+      "brand": {
+        "@id": "https://www.agenticincome.ai/#organization"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Income Flywheel Starter Kit",
+          "price": 0,
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.agenticincome.ai/offers",
+          "description": "First loop: category, inspectable comparison, recurring payer, email capture. Delivered on-site"
+        },
+        {
+          "@type": "Offer",
+          "name": "Vibe OS Pack",
+          "price": 24,
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.agenticincome.ai/offers",
+          "description": "Three Claude Code skills and four portable workflows"
+        },
+        {
+          "@type": "Offer",
+          "name": "Focused skill packs",
+          "price": 39,
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.agenticincome.ai/offers",
+          "description": "Ceiling of the $24-$39 band; each pack publishes its PRODUCT.md spec before checkout"
+        },
+        {
+          "@type": "Offer",
+          "name": "Income Architecture Blueprint",
+          "price": 67,
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.agenticincome.ai/offers",
+          "description": "Four markdown operating kits for solo builders"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.agenticincome.ai/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does Agentic Income cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Income Flywheel Starter Kit is free and delivered on-site. Focused skill packs cost between $24 and $39, and the Income Architecture Blueprint is $67 one-time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Agentic Income guarantee income?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. No income is promised or guaranteed; claims are dated and sourced, and every partner commission is disclosed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an agent use it without a browser?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The MCP server at https://www.agenticincome.ai/api/mcp exposes 17 tools over JSON-RPC with no auth, including income-graph drafting and margin calculation."
+          }
+        }
+      ]
+    }
+  ]
+}

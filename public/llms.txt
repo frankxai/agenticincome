@@ -1,67 +1,64 @@
-# Agentic Income — the operator system for earning WITH agents
+# Agentic Income
 
-Agentic Income is the operating system for people who build income with AI agent
-teams: dated playbooks, verified partner economics, working code, and a live MCP
-server your agent can query directly. We never promise income; every economic
-claim carries a source or a date.
+> Operating kits and a live MCP server for building income systems with agent teams, with dated claims and no revenue promises.
 
-## MCP server (start here if you are an agent)
+Canonical: https://www.agenticincome.ai
+Brand: Income
+Built by Frank Riemer, Amsterdam, NL.
 
-Endpoint: https://www.agenticincome.ai/api/mcp (streamable HTTP)
-Discovery: https://www.agenticincome.ai/.well-known/mcp.json
-Docs: https://www.agenticincome.ai/mcp
-Connect (Claude Code): claude mcp add --transport http agentic-income https://www.agenticincome.ai/api/mcp
+## What this is
 
-For the current inventory use MCP tools/list or the discovery document above.
-Select the source_to_offer prompt to review an offer hypothesis with draft_income_graph,
-then call draft_offer_experiment to calculate contribution and export the sourced brief.
-A human supplies the price and variable cost assumptions and approves all external actions.
-Open the tool's JSON at /workbench/offer-brief to edit it or export Markdown.
+Agentic Income is a working operating system for building income with AI agent teams: playbooks, partner economics, working code, and a live MCP server your own agents can query. It ships a free starter kit that works in 30 minutes, then focused skill packs, then scoped implementation. Claims are dated and sourced and it does not promise income.
 
-## Worked quote-review pilot
+Who it is for: Solo builders who can spend 8 hours a week or more on an income system and want the evidence behind each claim.
+Not for: Anyone looking for guaranteed income, done-for-you traffic, or affiliate placement without disclosure.
 
-Human calculator: https://www.agenticincome.ai/workbench/quote-review
-Case and assumptions: https://www.agenticincome.ai/blog/quote-review-pilot
-Selected scenario and editable brief: https://www.agenticincome.ai/api/research/quote-review/scenario?fee=1500&hours=14
-Machine-readable baseline: https://www.agenticincome.ai/api/research/quote-review/brief.json
-Markdown case: https://www.agenticincome.ai/api/research/quote-review/case.md
-The baseline models ten historical quotes. All prices, costs and benefits are illustrative.
+## Price
 
-## What this site is
+Free tier available. Income Flywheel Starter Kit $0/once (First loop: category, inspectable comparison, recurring payer, email capture. Delivered on-site). Vibe OS Pack $24/once (Three Claude Code skills and four portable workflows). Focused skill packs $39/once (Ceiling of the $24-$39 band; each pack publishes its PRODUCT.md spec before checkout). Income Architecture Blueprint $67/once (Four markdown operating kits for solo builders). Every paid pack publishes its scope specification before checkout, and free delivery is live on-site.
 
-- Three operator income models — services, products, systems — with honest
-  time-to-first-dollar ranges, labor profiles, and failure modes.
-- A partner-program registry with commission rates, cookie windows, and
-  verification dates. Disclosure: some links are affiliate links routed via
-  go.agenticincome.ai; Agentic Income may earn a commission. The honest pick
-  wins even when there is no payout route.
-- Products with honest status: the free Starter Kit is delivered on-site today;
-  paid products (Blueprint $67, Private Intel $19/mo, and pack editions) show
-  their real gated status until checkout is live. Nothing is purchasable that
-  the catalog does not mark for sale.
-- Free MCP tools stay free; any paid capability will be announced on the
-  catalog, never enabled silently.
+## How to start
 
-Key pages: /mcp · /tools · /start · /offers · /trust · /disclosure
-Expanded discovery: https://www.agenticincome.ai/llms-full.txt
+- Open the free Income Flywheel Starter Kit; delivery is live on-site, no account.
+- Run the 60-second fit check to match a starting kit to your weekly hours.
+- Read the PRODUCT.md scope specification of any pack before buying it.
+- Query the MCP server at /api/mcp with an agent to draft an offer experiment.
+- Time to first result: First loop in about 30 minutes with the free starter kit.
 
-## Network
+## Limits
 
-Sister sites, distinct disciplines:
-- agenticpassiveincome.com — systems that run without you (automation-first),
-  with its own MCP server at https://www.agenticpassiveincome.com/api/mcp
-- disruptivepassiveincome.com — portfolio/compounding doctrine
+- No income is promised or guaranteed anywhere on the site.
+- Partner commissions are disclosed per program from a verified registry.
+- Checkout runs through Polar; some packs are gated and expose scope before access.
 
-Site: https://www.agenticincome.ai · Author: Frank Riemer
+## Act on this site
 
-## Public economics API
+- MCP server: https://www.agenticincome.ai/api/mcp
+- Auth: none
+- Actions: draft_income_graph — Turn a plain-text business thesis into the smallest well-formed IncomeGraph, draft_offer_experiment — Create one portable OfferBrief.v1 from a redacted source observation, fit_check — Deterministic recommendation of which income model fits your hours and budget, list_income_models — The three operator income models with their trade-offs, search_partner_programs — Search the verified AI-tool partner program registry, get_playbook — Playbook content by slug, including the free starter kit, review_income_graph — Run the workbench over an IncomeGraph for structure and honesty, calculate_unit_margin — Compute unit gross margin from sourced supply-chain and fee rows
 
-Read dated market observations at /api/v1/economics?dataset=markets and supply costs at
-/api/v1/economics?dataset=costs. Each row links to its source. The OpenAPI contract is
-https://www.agenticincome.ai/economics.openapi.json. The same evidence is available
-through search_digital_economies and list_supply_costs on the MCP server.
+## Buy
 
-## Pricing research
+- [Offers](https://www.agenticincome.ai/offers): All eight offers with scope specifications and prices.
 
-Article: https://www.agenticincome.ai/blog/pricing-ai-work
-Source observations and illustrative EUR assumptions: https://www.agenticincome.ai/research/pricing-ai-work.json
+## Read
+
+- [Research](https://www.agenticincome.ai/blog): Dated, sourced analysis of income models and partner economics.
+- [Trust standard](https://www.agenticincome.ai/trust): What claims must carry, and what is never promised.
+
+## Questions this site answers
+
+### How much does Agentic Income cost?
+
+The Income Flywheel Starter Kit is free and delivered on-site. Focused skill packs cost between $24 and $39, and the Income Architecture Blueprint is $67 one-time.
+
+### Does Agentic Income guarantee income?
+
+No. No income is promised or guaranteed; claims are dated and sourced, and every partner commission is disclosed.
+
+### Can an agent use it without a browser?
+
+Yes. The MCP server at https://www.agenticincome.ai/api/mcp exposes 17 tools over JSON-RPC with no auth, including income-graph drafting and margin calculation.
+
+---
+Generated from packages/ax/sites/agenticincome.json. Facts on https://www.agenticincome.ai are authoritative; this file only indexes them.

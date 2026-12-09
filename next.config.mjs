@@ -30,6 +30,11 @@ const CONTENT_SECURITY_POLICY = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   pageExtensions: ['ts', 'tsx', 'mdx'],
+  // Agents ask for /pricing by default; the offers data lives at /offers and is
+  // not duplicated. A permanent redirect answers the question without a 404.
+  async redirects() {
+    return [{ source: '/pricing', destination: '/offers', permanent: true }]
+  },
   experimental: { mdxRs: true },
   outputFileTracingIncludes: {
     '/api/mcp/[transport]': ['./knowledge/*.md', './public/downloads/*.md'],

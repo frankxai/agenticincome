@@ -1,0 +1,180 @@
+/* Copilot dock for agenticincome.ai — surface-2 glass over the bg field,
+   tokens from globals.css @theme. GSAP owns the reveal; CSS holds the panel
+   hidden until the first frame. */
+
+.dock {
+  /* The wrapper only exists so global `body > *` rules meet one inert element;
+     it renders nothing, lays out nothing. */
+  display: contents;
+}
+
+.srStatus {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.launcher {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  color: var(--color-accent);
+  font-family: var(--font-sans);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: border-color 140ms ease;
+}
+
+.launcher:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Hover affordances only where a fine pointer exists. */
+@media (hover: hover) and (pointer: fine) {
+  .launcher:hover {
+    border-color: var(--color-accent);
+  }
+  .starter:hover {
+    color: var(--color-ink);
+    border-color: var(--color-accent);
+  }
+}
+
+.panel {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 4.75rem);
+  z-index: 60;
+  width: min(22.5rem, calc(100vw - 2.5rem));
+  max-height: min(28rem, calc(100dvh - 8rem));
+  /* Native dialogs keep the UA's inset-inline-start: 0, which pins the panel
+     to the left edge; only the right edge is wanted (codex round 2). */
+  left: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-surface-2) 88%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  overflow-y: auto;
+  color: var(--color-ink);
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* A class-level display beats the dialog UA's closed-state display:none, so
+   the closed state is restated (codex round 2: the panel stayed interactive
+   after close). */
+.panel:not([open]) {
+  display: none;
+}
+
+.introTitle {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+
+.starters {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.starter {
+  text-align: left;
+  padding: 0.5rem 0.625rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.userTurn,
+.assistantTurn {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.userTurn {
+  color: var(--color-accent);
+}
+
+.assistantTurn {
+  color: var(--color-ink);
+}
+
+.notice {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.625rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.input::placeholder {
+  color: var(--color-muted);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.send {
+  padding: 0.5rem 0.875rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-accent);
+  background: transparent;
+  color: var(--color-accent);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.send:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

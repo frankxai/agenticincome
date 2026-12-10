@@ -1,5 +1,11 @@
 import { checkoutUrl, getOffer } from './offers.ts'
-import { catalogRefusal, isCheckoutLive, pricedCatalogProducts } from './polar.ts'
+import {
+  catalogRefusal,
+  hasCheckoutRailConflict,
+  isCheckoutLive,
+  pricedCatalogProducts,
+} from './polar.ts'
+import { isWhopCheckoutLive } from './whop.ts'
 
 import { getSubscribeDestination } from './subscribe-security.ts'
 
@@ -35,7 +41,10 @@ function checkoutItems(): ReadinessItem[] {
   return pricedCatalogProducts().map((product) => {
     const offer = getOffer(product.id)
     const staticLink = offer ? checkoutUrl(offer) : null
-    const configured = isCheckoutLive(product.id) || Boolean(staticLink)
+    const railConflict = hasCheckoutRailConflict(product.id)
+    const polarLive = isCheckoutLive(product.id)
+    const whopLive = isWhopCheckoutLive(product.id)
+    const configured = !railConflict && (polarLive || whopLive || Boolean(staticLink))
     const forSale = catalogRefusal(product) === null
 
     return {
@@ -44,11 +53,15 @@ function checkoutItems(): ReadinessItem[] {
       category: 'checkout',
       configured,
       requiredForFullLaunch: forSale,
-      detail: configured
-        ? 'Buyers can reach secure Polar checkout from the product page.'
-        : forSale
-          ? 'On sale, but the payment provider is not connected. The product page shows a waitlist.'
-          : 'Not on sale yet. The product page shows a waitlist.',
+      detail: railConflict
+        ? 'Dual-rail conflict: both Polar and an external checkout URL are configured. Checkout fails closed until only one rail is active.'
+        : polarLive
+          ? 'Buyers can reach secure Polar checkout from the product page.'
+          : whopLive || Boolean(staticLink)
+            ? 'Buyers can reach verified external Whop checkout from the product page.'
+            : forSale
+              ? 'On sale, but the payment provider is not connected. The product page shows a waitlist.'
+              : 'Not on sale yet. The product page shows a waitlist.',
     }
   })
 }

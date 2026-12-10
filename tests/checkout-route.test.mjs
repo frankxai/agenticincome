@@ -4,6 +4,7 @@ import { afterEach, beforeEach, test } from 'node:test'
 import './support/alias.mjs'
 
 import { hasCheckoutRailConflict, isCheckoutLive } from '../lib/polar.ts'
+import { getLaunchReadiness } from '../lib/readiness.ts'
 import { whopPathReady } from '../lib/whop.ts'
 import { getOffer } from '../lib/offers.ts'
 
@@ -233,4 +234,38 @@ test('offer detail and offers index render offer.checkout.buyLabel ?? offer.cta 
   assert.match(detailSrc, /anyLiveCheckout\s*\?\s*\(offer\.checkout\.buyLabel\s*\?\?\s*offer\.cta\)/)
   assert.match(indexSrc, /hasCheckoutRailConflict\(offer\.slug\)/)
   assert.match(indexSrc, /checkoutReady\s*\?\s*\(offer\.checkout\.buyLabel\s*\?\?\s*offer\.cta\)/)
+})
+
+test('getLaunchReadiness fails closed on dual-rail conflict and reports Whop vs Polar rail cleanly', () => {
+  process.env.SUBSCRIBE_WEBHOOK_URL = 'https://hooks.example/subscribe'
+  process.env.ANALYTICS_WEBHOOK_URL = 'https://hooks.example/analytics'
+  process.env.CHECKOUT_RELEASE = 'live'
+
+  // Dual-rail conflict -> configured: false, fullLaunchReady: false
+  setPolarCredentials()
+  process.env.AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL = 'https://whop.com/checkout/plan_conflict_readiness'
+  const conflictReadiness = getLaunchReadiness()
+  const conflictItem = conflictReadiness.items.find((item) => item.id === 'blueprint_checkout')
+  assert.equal(conflictItem?.configured, false)
+  assert.match(conflictItem?.detail ?? '', /Dual-rail conflict/i)
+  assert.equal(conflictReadiness.fullLaunchReady, false)
+
+  // Whop Path A only -> configured: true, fullLaunchReady: true
+  delete process.env.POLAR_ACCESS_TOKEN
+  delete process.env.POLAR_PRODUCT_ID_BLUEPRINT
+  delete process.env.POLAR_SUCCESS_URL
+  const whopReadiness = getLaunchReadiness()
+  const whopItem = whopReadiness.items.find((item) => item.id === 'blueprint_checkout')
+  assert.equal(whopItem?.configured, true)
+  assert.match(whopItem?.detail ?? '', /Whop checkout/i)
+  assert.equal(whopReadiness.fullLaunchReady, true)
+
+  // Polar only -> configured: true, fullLaunchReady: true
+  delete process.env.AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL
+  setPolarCredentials()
+  const polarReadiness = getLaunchReadiness()
+  const polarItem = polarReadiness.items.find((item) => item.id === 'blueprint_checkout')
+  assert.equal(polarItem?.configured, true)
+  assert.match(polarItem?.detail ?? '', /Polar checkout/i)
+  assert.equal(polarReadiness.fullLaunchReady, true)
 })

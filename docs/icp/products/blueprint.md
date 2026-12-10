@@ -1,0 +1,29 @@
+# PERSONA: Agentic Income Blueprint
+
+Author: Claude (Sonnet 5.5), 2026-12-10, revision 1. Review state: unreviewed draft. Every audience and price row is a hypothesis until waitlist answers or sales confirm it.
+
+Primary persona: P1 Solo operator  | Secondary: P4 Startup founder
+
+## Situation
+
+Has a day job or a small practice, wants one agent-run offer working in 30 days.
+
+## Main objection and answer
+
+| Objection | Answer on the page |
+|---|---|
+| Another income course. | Public contracts, workbench tools and dated proof on `/proof`, `/trust` and `/workbench`. Copy states capability gained, never income. |
+
+## CTA
+
+Buy (price pending Frank: Polar holds 5,900 and 6,700 minor units) or waitlist until checkout returns 200 and the gate passes.
+
+## Status
+
+Polar product exists, 0 orders. Canonical zip unconfirmed (v3, v4 candidate, v4.2).
+
+## Avoid
+
+Income promises, guaranteed, passive, effortless. No result number, testimonial or benchmark without a dated source.
+
+Last reviewed: 2026-12-10 (draft, not yet reviewed by Frank)

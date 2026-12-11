@@ -12,7 +12,7 @@ A person with a day job, a small shop or a freelance practice who wants agent-ru
 
 ## Job to be done
 
-Build one working agent-run offer in 30 days and keep a receipt for each step. Copy states the capability gained and never promises income (repo rule for the Challenge and offers).
+Build one working agent-run offer and keep a receipt for each step. Copy states the capability gained and never promises income (repo rule for the Challenge and offers).
 
 ## Trigger events
 
@@ -24,7 +24,7 @@ Layoff or contract end, a side-income goal, watching an agent demo, hitting the 
 |---|---|
 | Another course that promises income | `/proof` and `/trust`: show what ran, what it earned, what failed, with dates. No income claims without a source. |
 | Will this work for me | `/readiness` and the workbench tools (`/workbench/offer-brief`, `/workbench/quote-review`, `/workbench/app-builder-cost`) give a personal result before any purchase. |
-| I can build it myself | `/mcp` (17 tools, free to run) and the starter kit show the machinery. The Blueprint sells the sequence and the checks. |
+| I can build it myself | `/mcp` (17 tools per README.md, free to run) and the starter kit show the machinery. The Blueprint sells the sequence and the checks. |
 
 ## Proof on the page
 
@@ -32,7 +32,7 @@ Public contracts, the MCP endpoint, the workbench tools, delivery pages, `/discl
 
 ## CTA ladder
 
-- Primary: Get the Blueprint (USD 67 hypothesis; Polar holds two prices, one must be chosen). Until the gate passes and checkout returns 200, the primary CTA is the waitlist.
+- Primary: Get the Blueprint (Polar holds EUR 59 and USD 67, one price per currency, read 2026-12-10; Frank sets any change). Until the gate passes and checkout returns 200, the primary CTA is the waitlist.
 - Secondary: free Starter Kit (`/start`).
 - Tertiary: community (Circle) and newsletter.
 

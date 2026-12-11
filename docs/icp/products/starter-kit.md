@@ -12,7 +12,7 @@ Curious, wants a first working loop without paying.
 
 | Objection | Answer on the page |
 |---|---|
-| Takes too long. | A first receipt in 30 minutes, shown on `/start` and `/delivery/starter-kit`. |
+| Takes too long. | A first receipt is the goal (target time of 30 minutes is a hypothesis to measure), shown on `/start` and `/delivery/starter-kit`. |
 
 ## CTA
 

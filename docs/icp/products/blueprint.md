@@ -6,7 +6,7 @@ Primary persona: P1 Solo operator  | Secondary: P4 Startup founder
 
 ## Situation
 
-Has a day job or a small practice, wants one agent-run offer working in 30 days.
+Has a day job or a small practice, wants one agent-run offer working. A 30-day target is a hypothesis to test, not a promise.
 
 ## Main objection and answer
 
@@ -16,11 +16,11 @@ Has a day job or a small practice, wants one agent-run offer working in 30 days.
 
 ## CTA
 
-Buy (price pending Frank: Polar holds 5,900 and 6,700 minor units) or waitlist until checkout returns 200 and the gate passes.
+Buy (Polar read 2026-12-10: EUR 59 and USD 67, one price per currency; any change is Frank's) or waitlist until checkout returns 200 and the gate passes.
 
 ## Status
 
-Polar product exists, 0 orders. Canonical zip unconfirmed (v3, v4 candidate, v4.2).
+Polar product exists, 0 orders (Polar read 2026-12-10). Canonical zip unconfirmed (v3, v4 candidate, v4.2).
 
 ## Avoid
 

@@ -12,7 +12,7 @@ Author: Claude (Sonnet 5.5), 2026-12-10, revision 1. Review state: unreviewed dr
 | Fulfilment | `/checkout/success`, `/delivery/blueprint`, `/delivery/starter-kit`, `/delivery/private-intel`, `/delivery/[slug]` | Delivery pages exist before checkout is live |
 | Tools | `/tools`, `/workbench`, `/workbench/offer-brief`, `/workbench/quote-review`, `/workbench/app-builder-cost` | Free personal results |
 | Build and operate | `/build`, `/build/request-to-quote`, `/operate`, `/command`, `/design` | Operator surfaces |
-| Agents | `/mcp` | 17 tools over Streamable HTTP, discovery at `/.well-known/mcp.json` |
+| Agents | `/mcp` | 17 tools over Streamable HTTP (per README.md), discovery at `/.well-known/mcp.json` |
 | Content | `/blog` and 7 posts: best-ai-tools-faceless-youtube, elevenlabs-alternatives, personal-ai-coe-under-100, pricing-ai-work, quote-review-pilot, the-agentic-income-flywheel-2026, two-day-sprint-dissected | Hub for stream A (resource and affiliate) |
 
 ## Feature map
@@ -20,11 +20,11 @@ Author: Claude (Sonnet 5.5), 2026-12-10, revision 1. Review state: unreviewed dr
 | Feature | State | Gap to revenue |
 |---|---|---|
 | Hub and offer pages | Live | Buttons point at `/api/checkout` |
-| Checkout (Polar) | Code complete, `POST /api/checkout` returns 503 `checkout_unconfigured` | Env, product link, test purchase, release flag, gate receipt |
+| Checkout (Polar) | Route exists; `POST /api/checkout` returned 503 `checkout_unconfigured` in the 2026-12-09 probe, re-check before relying on it | Env, product link, test purchase, release flag, gate receipt |
 | Blueprint delivery | Page exists | Canonical zip SHA to confirm (v3, v4 candidate, v4.2 all exist) |
 | MCP server | Live, 17 tools | Not monetised, acts as the free proof layer |
 | Workbench tools | Live | Add email capture with price-band question |
-| Blog | 7 posts | Add affiliate disclosure block, comparison pages, internal links to offers |
+| Blog | 7 posts | Disclose every compensated link before the click (not footer-only) and name a non-affiliate alternative first, comparison pages, internal links to offers |
 | Waitlist capture | Needs the shared `packages/demand-capture/` on all paid offers | Replace any bespoke form |
 | Analytics and attribution | Unknown [OPEN] | UTM and funnel id on every CTA |
 

@@ -16,7 +16,7 @@ Has a day job or a small practice, wants one agent-run offer working. A 30-day t
 
 ## CTA
 
-Buy (Polar read 2026-12-10: EUR 59 and USD 67, one price per currency; any change is Frank's) or waitlist until checkout returns 200 and the gate passes.
+Buy (Polar product 849ec997-4372-4280-9811-420377ea854c read 2026-12-10 through the Polar API: EUR 59 and USD 67, one price per currency; any change is Frank's) or waitlist until checkout returns 200 and the gate passes.
 
 ## Status
 

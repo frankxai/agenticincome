@@ -210,3 +210,7 @@ planning prompt once a brief exists. The page gives a synthetic missing-address
 and duplicate-request example before the reader enters data. No visual assets or
 animation are required. Inspect the filled, empty and copy states at phone, tablet
 and desktop widths.
+
+## Offer access · 15 December 2026
+
+Keep existing typography, plates and motion. Show availability beside the title on small screens. Distinguish the dated two-row preview from the full CSV. Keyboard navigation must reach the CSV without page overflow. Never count a free kit click as a payment.

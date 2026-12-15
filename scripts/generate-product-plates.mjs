@@ -101,7 +101,7 @@ const plates = {
     badge: 'BLUEPRINT V3 · OPERATING DESK',
     code: 'ONE-TIME · $67',
     title: '7-File Operating Desk + SHA-256 Manifest',
-    subtitle: 'Comparison matrix, verified payer CSV, offer ladder, Polar gate, and kill criteria',
+    subtitle: 'Comparison matrix, dated partner CSV, offer ladder, Polar gate, and kill criteria',
     footerLeft: 'FILES: 00-README + 5 DESK GUIDES/CSV + MANIFEST.json',
     footerRight: '30-DAY REFUND · POLAR MoR',
     body: `
@@ -117,7 +117,7 @@ const plates = {
       <text x="245" y="152" fill="#10B981" font-family="ui-monospace, monospace" font-size="10">02 · MATRIX &amp; CSV</text>
       <text x="245" y="173" fill="#F1F3F9" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">comparison + payer.csv</text>
       <text x="245" y="195" fill="#8A90A8" font-family="system-ui, sans-serif" font-size="11">4 coding tools scored</text>
-      <text x="245" y="213" fill="#8A90A8" font-family="system-ui, sans-serif" font-size="11">12 verified payer rows</text>
+      <text x="245" y="213" fill="#8A90A8" font-family="system-ui, sans-serif" font-size="11">12 partner records</text>
       <text x="245" y="231" fill="#8A90A8" font-family="system-ui, sans-serif" font-size="11">FTC/EU disclosure MDX</text>
       <text x="245" y="262" fill="#10B981" font-family="ui-monospace, monospace" font-size="10">Non-affiliate slot first</text>
 

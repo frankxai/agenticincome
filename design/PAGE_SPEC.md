@@ -240,6 +240,10 @@ planning prompt. The prompt requests a node plan, approval boundary, recovery pa
 and synthetic acceptance cases. The public reference contract and n8n documentation
 appear beside the artifact. Sales and delivery commitments remain with the reviewer.
 
+## Offer analytics (16 December 2026)
+
+Keep the scope enquiry distinct from a product preview. Only product previews include a tool slug. Neither click indicates a sale.
+
 ## Offer access · 15 December 2026
 
 A visitor with no access can still draft one tool comparison. Lead closed digital offers to the existing free Markdown kit, keep the full price labelled and preserve the original fallback anchor. Route scoped work to the existing founder studio even when intake is unavailable.

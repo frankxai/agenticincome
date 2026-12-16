@@ -41,6 +41,13 @@ export type AnalyticsEvent = {
   ts?: string
 }
 
+export function offerIndexTracking(scoped: boolean, slug: string) {
+  const source = 'offers-index'
+  return scoped
+    ? { event: 'implementation_request_clicked', payload: { source } } as const
+    : { event: 'owned_offer_clicked', payload: { source, tool: slug } } as const
+}
+
 type AnalyticsProperty = Exclude<keyof AnalyticsEvent, 'event'>
 
 const PROPERTY_LIMITS: Record<AnalyticsProperty, number> = {

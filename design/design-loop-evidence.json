@@ -1,4 +1,12 @@
 {
+  "offer_tracking_20261216": {
+    "date": "2026-12-16",
+    "baseline": "e33cf3f30ce1f9cff63f9aee71756e7336a36e40",
+    "routes": ["/offers"],
+    "change": "Omit the tool slug for scoped work. Keep it for digital previews. No visual or checkout changes.",
+    "verification": "The original enquiry payload returned null from normalizeAnalyticsEvent. Run node --test tests/offer-route-output.test.mjs to verify both paths.",
+    "pending": "Independent review, full build and preview. No live event sent."
+  },
   "offer_access_20261215": {
     "date": "2026-12-15",
     "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",

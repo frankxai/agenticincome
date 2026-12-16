@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import { offerIndexTracking } from '@/lib/analytics'
 import { baseOpenGraph } from '@/lib/open-graph'
 import { checkoutPath, checkoutUrl, offers, type OfferStage } from '@/lib/offers'
 import { PACK_MANIFESTS } from '@/lib/pack-manifests'
@@ -160,8 +161,7 @@ export default function Offers() {
                         <div className="grid gap-3">
                           {!isFree && !checkoutReady ? (
                             <TrackedLink href={`/offers/${offer.slug}`} className="cta text-center"
-                              event={isScoped ? 'implementation_request_clicked' : 'owned_offer_clicked'}
-                              payload={{ source: 'offers-index', tool: offer.slug }}>
+                              {...offerIndexTracking(isScoped, offer.slug)}>
                               {isScoped ? 'Review the project scope' : 'View preview and free kit'}
                             </TrackedLink>
                           ) : polarLive ? (

@@ -1,0 +1,72 @@
+.sprint, .next {
+  display: grid;
+  grid-template-columns: 1.07fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+.sprint h1 {
+  margin: 1rem 0 1.25rem;
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.sprint p, .next p {
+  color: #b6bed2;
+  line-height: 1.6;
+  max-width: 46ch;
+}
+.sprint p { font-size: 1.12rem; margin-bottom: 1.75rem; }
+.sprint small { display: block; margin-top: .9rem; color: #abb4ca; }
+.label, .caption, .sheet summary span {
+  font: 500 .78rem/1.5 var(--font-mono);
+  color: var(--color-green);
+  letter-spacing: .035em;
+}
+.label, .caption { text-transform: uppercase; letter-spacing: .1em; }
+.sheet {
+  padding: .5rem clamp(1rem, 2.2vw, 2rem);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  border: 1px solid #293040;
+}
+.caption, .sheet summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 1.2rem;
+  gap: .75rem;
+}
+.caption, .sheet summary span { color: #abb4ca; }
+.sheet details { border-top: 1px solid #293040; }
+.sheet summary {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+  line-height: 1.4;
+}
+.sheet summary::-webkit-details-marker { display: none; }
+.sheet summary::after { content: '+'; color: #abb4ca; }
+.sheet details[open] summary::after { content: '−'; }
+.sheet details[open] summary span, .sheet summary:hover { color: var(--color-green); }
+.sheet p { margin: -.55rem 1rem 1.2rem 4.75rem; font-size: .96rem; }
+.next { padding-block: 2rem; border-block: 1px solid #293040; }
+.next h2 { font-size: 1.4rem; font-weight: 600; letter-spacing: -.025em; }
+.next p { margin-top: .5rem; }
+.next a { display: flex; align-items: center; min-height: 44px; gap: .5rem; width: fit-content; }
+.next a:hover { text-decoration: underline; text-underline-offset: .25rem; }
+.next div:first-child a { margin-top: .45rem; color: var(--color-green); }
+.next div:last-child { padding-left: 2rem; border-left: 1px solid #293040; }
+@media (max-width: 850px) {
+  .sprint, .next { grid-template-columns: 1fr; gap: 1.8rem; padding-block: 2rem; }
+  .sprint h1 { max-width: 16ch; }
+  .sprint p { font-size: 1rem; }
+  .sheet summary { font-size: .93rem; grid-template-columns: 3.2rem 1fr auto; padding-block: .95rem; }
+  .sheet summary span { font-size: .72rem; }
+  .sheet p { margin: 0 0 1rem 3.95rem; font-size: .9rem; }
+  .next div:last-child { padding-left: 0; border-left: 0; }
+}

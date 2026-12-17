@@ -214,3 +214,7 @@ and desktop widths.
 ## Offer access · 15 December 2026
 
 Keep existing typography, plates and motion. Show availability beside the title on small screens. Distinguish the dated two-row preview from the full CSV. Keyboard navigation must reach the CSV without page overflow. Never count a free kit click as a payment.
+
+## Starter Kit · 17 December 2026
+
+The existing Geist and emerald design pairs an editorial question with five expandable time ranges drawn from the actual download. A podcast editing example makes every decision concrete. Native disclosures require no motion or JavaScript.

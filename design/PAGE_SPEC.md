@@ -243,3 +243,7 @@ appear beside the artifact. Sales and delivery commitments remain with the revie
 ## Offer access · 15 December 2026
 
 A visitor with no access can still draft one tool comparison. Lead closed digital offers to the existing free Markdown kit, keep the full price labelled and preserve the original fallback anchor. Route scoped work to the existing founder studio even when intake is unavailable.
+
+## Offers · 17 December 2026
+
+Help independent publishers turn a reader’s question into a comparison using the free Starter Kit. Offer the Blueprint file preview as the next step. Keep free events separate from paid intent.

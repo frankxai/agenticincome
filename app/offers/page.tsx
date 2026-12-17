@@ -1,3 +1,4 @@
+import styles from './sprint.module.css'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -11,13 +12,13 @@ import { PolarCheckoutButton } from '@/components/PolarCheckoutButton'
 import { isCheckoutLive } from '@/lib/polar'
 
 export const metadata: Metadata = {
-  title: 'Offers',
-  description: 'Inspectable skill packs, operating blueprints, monthly payer intelligence, and scoped implementation from Agentic Income.',
+  title: 'Free AI tool comparison kit and Blueprint preview',
+  description: 'Plan a comparison of two AI tools you know in 30 minutes. Get the free Markdown guide or preview the seven Blueprint files.',
   alternates: { canonical: '/offers' },
   openGraph: {
     ...baseOpenGraph,
-    title: 'Offers',
-    description: 'Inspectable digital packs, blueprints, and scoped implementation from Agentic Income.',
+    title: 'Free AI tool comparison kit and Blueprint preview',
+    description: 'Turn a reader’s question into a useful AI tool comparison. Open the free Starter Kit or preview the Blueprint.',
     url: '/offers',
   },
 }
@@ -31,8 +32,8 @@ const STAGE_BANDS: {
   {
     stage: 'entry',
     index: '01',
-    title: 'Free entry loop',
-    subtitle: 'Prove one category, one honest comparison, and one email capture in 30 minutes before spending a cent.',
+    title: 'The free Starter Kit',
+    subtitle: 'Read the guide online or download it to work at your own pace.',
   },
   {
     stage: 'pack',
@@ -43,46 +44,61 @@ const STAGE_BANDS: {
   {
     stage: 'system',
     index: '03',
-    title: 'Operating systems and crews ($67 to $129)',
-    subtitle: 'Complete 7-file operating desks, 4-pack governance bundles, and multi-agent verification workflows.',
+    title: 'Blueprint and team resources',
+    subtitle: 'Compare the files you can use on your own with resources for a team.',
   },
   {
     stage: 'continuity',
     index: '04',
-    title: 'Continuity and scoped delivery',
-    subtitle: 'Monthly partner-term diffs for active publishers, or a scope-first implementation sprint in your own repo.',
+    title: 'Research and implementation',
+    subtitle: 'Read a sample of the monthly research or explore a project in your own repository.',
   },
 ]
 
 export default function Offers() {
   return (
-    <div className="py-16">
-      <section className="max-w-4xl">
-        <div className="kicker">Digital packs and scoped systems</div>
-        <h1 className="mt-3 text-5xl font-semibold text-ink">Choose the right depth.</h1>
-        <p className="mt-4 text-xl leading-8 text-muted">
-          Start with the free 30-minute kit, run the 60-second fit check to match your weekly hours, or inspect the deliverables and scope specifications across every offer.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a href="#fit-check" className="cta">
-            Run 60-second fit check
-          </a>
-          <a href="#pack-ladder" className="cta-secondary">
-            Browse all {offers.length} offers
-          </a>
+    <div>
+      <section className={styles.sprint} aria-labelledby="kit-title">
+        <div>
+          <div className={styles.label}>Starter Kit · Free</div>
+          <h1 id="kit-title">Which AI tool would you recommend?</h1>
+          <p>Turn a question your readers keep asking into a comparison they can use. In 30 minutes, outline what you tested, who each tool suits and where a referral link belongs.</p>
+          <TrackedLink className="cta" href="/delivery/starter-kit" event="unpaid_route_clicked"
+            payload={{ source: 'offers-intro', tool: 'starter-kit' }}>
+            Open the free Starter Kit
+          </TrackedLink>
+          <small>Read online or download Markdown. No email required.</small>
+        </div>
+
+        <div className={styles.sheet}>
+          <div className={styles.caption}><span>Inside the kit</span><span>30 min</span></div>
+          {[
+            ['00–05', 'Choose two tools you know', 'Use the same task for both. Try editing a 20-minute podcast, for example.'],
+            ['05–12', 'Write the reader’s question', '“Which editor can remove long pauses without cutting off the next word?”'],
+            ['12–20', 'Show where each tool wins', 'Compare the same clip. Note every cut you had to fix by hand.'],
+            ['20–25', 'Check the referral terms', 'Would you still recommend it without a commission? Disclose any paid links.'],
+            ['25–30', 'Give readers a reason to return', 'Offer the editing checklist you used, or invite readers back for the next test.'],
+          ].map(([time, task, example], i) => (
+            <details key={time} name="kit-steps" open={i === 1}>
+              <summary><span>{time}</span>{task}</summary>
+              <p>{example}</p>
+            </details>
+          ))}
         </div>
       </section>
 
-      <section className="mt-8 grid gap-4 rounded-2xl border border-border bg-surface/70 p-5 md:grid-cols-[1fr_auto] md:items-center">
+      <section className={styles.next} aria-label="More ways to start">
         <div>
-          <div className="text-sm font-semibold text-gold">Before you buy</div>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">
-            Download the free Starter Kit, read excerpts from the seven Blueprint files or review a sample of Private Intel. Each listing shows whether checkout is open.
-          </p>
+          <h2>Already publishing comparisons?</h2>
+          <p>Preview the Blueprint’s seven files, including a coding tool comparison and a spreadsheet of referral programs.</p>
+          <TrackedLink href="/offers/blueprint#inspect-files" event="owned_offer_clicked"
+            payload={{ source: 'offers-intro', tool: 'blueprint' }}>Preview the Blueprint <span aria-hidden="true">→</span></TrackedLink>
         </div>
-        <Link href="/trust" className="cta-secondary">
-          Read trust standard
-        </Link>
+        <div>
+          <a href="#fit-check">Find a plan for your week</a>
+          <a href="#pack-ladder">Browse all {offers.length} offers</a>
+          <Link href="/trust">How we review tools</Link>
+        </div>
       </section>
 
       <section id="fit-check" className="mt-12 scroll-mt-24">
@@ -158,7 +174,12 @@ export default function Offers() {
                         </div>
 
                         <div className="grid gap-3">
-                          {!isFree && !checkoutReady ? (
+                          {isFree ? (
+                            <TrackedLink href={offer.deliveryPath} className="cta text-center"
+                              event="unpaid_route_clicked" payload={{ source: 'offers-index', tool: offer.slug }}>
+                              {offer.cta}
+                            </TrackedLink>
+                          ) : !checkoutReady ? (
                             <TrackedLink href={`/offers/${offer.slug}`} className="cta text-center"
                               event={isScoped ? 'implementation_request_clicked' : 'owned_offer_clicked'}
                               payload={{ source: 'offers-index', tool: offer.slug }}>
@@ -211,7 +232,7 @@ export default function Offers() {
       </div>
 
       <section className="mt-16 max-w-4xl border-t border-border pt-8 text-sm leading-6 text-muted">
-        Every offer follows one standard: concrete scope, inspectable deliverables or product specifications before checkout, honest access state, and zero unsupported income claims.
+        Review the licence and support limits on each product page. A preview gives you sample material only.
         <div className="mt-3">
           <Link href="/start" className="text-accent">
             Return to the free playbook

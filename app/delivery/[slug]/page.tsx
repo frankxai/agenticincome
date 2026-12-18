@@ -12,7 +12,7 @@ import { findCatalogProduct, isCheckoutLive } from '@/lib/polar'
  * page hands buyers off, so every priced product needs one. Static routes
  * (blueprint, private-intel, starter-kit) take precedence over this one.
  */
-const GENERIC_DELIVERY_SLUGS = ['agent-team-pro', 'claims-guard-pack', 'abos-pack-bundle', 'vibe-os-pack']
+const GENERIC_DELIVERY_SLUGS = ['agent-team-pro', 'claims-guard-pack', 'abos-pack-bundle', 'vibe-os-pack', 'founding-cohort']
 
 export const dynamicParams = false
 

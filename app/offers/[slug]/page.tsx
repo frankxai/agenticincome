@@ -9,7 +9,7 @@ import { PackInspector } from '@/components/PackInspector'
 import { PolarCheckoutButton } from '@/components/PolarCheckoutButton'
 import { checkoutPath, checkoutUrl, getOffer, offers } from '@/lib/offers'
 import { PACK_MANIFESTS } from '@/lib/pack-manifests'
-import { isCheckoutLive } from '@/lib/polar'
+import { catalogPriceLabel, findCatalogProduct, isCheckoutLive } from '@/lib/polar'
 
 type OfferPageProps = {
   params: Promise<{ slug: string }>
@@ -55,6 +55,10 @@ export default async function OfferDetail({ params }: OfferPageProps) {
   const anyLiveCheckout = Boolean(liveCheckout || polarCheckoutLive)
   const isFree = offer.checkout.fallback === 'delivery'
   const isScoped = offer.accessMode === 'scope-first'
+  // Currency-aware price from the catalog (price_cents + currency), so a EUR
+  // row renders € and a USD row renders $; offer.price is only the fallback.
+  const catalogProduct = findCatalogProduct(offer.slug)
+  const displayPrice = catalogProduct ? catalogPriceLabel(catalogProduct) : offer.price
   const accessSteps = [
     ['01', 'Click', offer.checkoutOutcome],
     ['02', 'Deliver', `The handoff route is ${offer.deliveryPath}. ${offer.receiptInstruction}`],
@@ -120,7 +124,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
 
           <div className="rounded-2xl border border-border bg-surface/80 p-5">
             <div className="text-sm font-semibold text-gold">Access path</div>
-            <div className="mt-3 font-mono text-3xl font-semibold text-ink">{offer.price}</div>
+            <div className="mt-3 font-mono text-3xl font-semibold text-ink">{displayPrice}</div>
             <p className="mt-3 text-sm leading-6 text-muted">
               {isFree
                 ? 'Delivered immediately on-site.'

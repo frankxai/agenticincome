@@ -43,3 +43,29 @@ test('gated products remain gated', () => {
   assert.ok(privateIntel)
   assert.equal(catalogRefusal(privateIntel), 'checkout_gated')
 })
+
+test('founding cohort is staged, EUR-priced, and refused for sale', () => {
+  const founding = catalog.products.find((p) => p.id === 'founding-cohort')
+  assert.ok(founding, 'founding-cohort needs a catalog row')
+  assert.equal(founding.price_cents, 14900)
+  assert.equal(founding.currency, 'eur', 'price_cents 14900 must be declared as EUR')
+  assert.equal(founding.interval, null)
+  // Staged status must NOT start with "for sale": checkout stays fail-closed
+  // until the status is flipped by Frank's publication yes.
+  assert.ok(!founding.status.trim().toLowerCase().startsWith('for sale'))
+  assert.equal(catalogRefusal(founding), 'checkout_gated')
+})
+
+test('every catalog row declares a known currency (or none, meaning USD)', () => {
+  for (const product of catalog.products) {
+    assert.ok(
+      product.currency === undefined || product.currency === 'usd' || product.currency === 'eur',
+      `${product.id} has unsupported currency ${product.currency}`,
+    )
+  }
+})
+
+test('founding cohort maps to its own Polar product env key', () => {
+  const polarSource = readFileSync(path.join(process.cwd(), 'lib', 'polar.ts'), 'utf8')
+  assert.match(polarSource, /'founding-cohort': 'POLAR_PRODUCT_ID_FOUNDING_COHORT'/)
+})

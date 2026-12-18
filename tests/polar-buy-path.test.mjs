@@ -5,6 +5,7 @@ import './support/alias.mjs'
 
 import catalog from '../products/catalog.json' with { type: 'json' }
 import {
+  catalogPriceLabel,
   catalogRefusal,
   checkoutReadiness,
   createCheckoutSession,
@@ -33,6 +34,8 @@ const ENV_KEYS = [
   'POLAR_PRODUCT_ID_CLAIMS_GUARD_PACK',
   'POLAR_PRODUCT_ID_ABOS_PACK_BUNDLE',
   'POLAR_PRODUCT_ID_VIBE_OS_PACK',
+  'POLAR_PRODUCT_ID_FOUNDING_COHORT',
+  'AGENTIC_INCOME_FOUNDING_COHORT_CHECKOUT_URL',
   'AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL',
   'AGENTIC_INCOME_PRIVATE_INTEL_CHECKOUT_URL',
   'AGENTIC_INCOME_AGENT_TEAM_PRO_CHECKOUT_URL',
@@ -116,9 +119,13 @@ test('every priced catalog SKU has an offer page whose price matches the catalog
   for (const product of priced) {
     const offer = getOffer(product.id)
     assert.ok(offer, `${product.id} needs an offer entry in lib/offers.ts`)
-    const dollars = `$${product.price_cents / 100}`
-    const expected = product.interval === 'month' ? `${dollars}/mo` : dollars
-    assert.equal(offer.price, expected, `${product.id} price must match products/catalog.json`)
+    // Currency-aware: a EUR row renders €, USD (or unset) renders $.
+    assert.equal(offer.price, catalogPriceLabel(product), `${product.id} price must match products/catalog.json`)
+    // The founding cohort is the EUR SKU: guard against a bare "$" regression.
+    if (product.currency === 'eur') {
+      assert.equal(product.price_cents, 14900)
+      assert.doesNotMatch(offer.price, /\$/)
+    }
     // A SKU the catalog still gates may point its handoff at its own waitlist;
     // once for sale, the offer and the catalog must agree on the delivery desk.
     const allowed = catalogRefusal(product)
@@ -163,6 +170,26 @@ test('checkoutReadiness names the exact missing env vars for a for-sale SKU', ()
   assert.deepEqual(checkoutReadiness('private-intel').missingEnv, [])
   assert.equal(checkoutReadiness('private-intel').state, 'checkout_gated')
   assert.equal(checkoutReadiness('starter-kit').state, 'free_product')
+})
+
+test('founding cohort stays staged and is catalog-gated even with every env var set', () => {
+  // With every env var set (configureEverything includes
+  // POLAR_PRODUCT_ID_FOUNDING_COHORT), the staged status still refuses:
+  // env vars alone can never open a sale.
+  configureEverything()
+  assert.equal(checkoutReadiness('founding-cohort').state, 'checkout_gated')
+  assert.deepEqual(checkoutReadiness('founding-cohort').missingEnv, [])
+  assert.equal(isCheckoutLive('founding-cohort'), false)
+  assert.equal(checkoutUrl(getOffer('founding-cohort')), null)
+})
+
+test('catalogPriceLabel renders currency-aware prices from the catalog', () => {
+  const founding = catalog.products.find((p) => p.id === 'founding-cohort')
+  const blueprint = catalog.products.find((p) => p.id === 'blueprint')
+  const privateIntel = catalog.products.find((p) => p.id === 'private-intel')
+  assert.equal(catalogPriceLabel(founding), '€149')
+  assert.equal(catalogPriceLabel(blueprint), '$67')
+  assert.equal(catalogPriceLabel(privateIntel), '$19/mo')
 })
 
 test('GET /api/checkout sends an unconfigured SKU to its waitlist section', async () => {
@@ -234,7 +261,7 @@ test('a sandbox release opens the API path against sandbox only; static links st
 
 test('catalog-gated SKUs stay closed on both paths even with every env var set', async () => {
   configureEverything()
-  for (const id of ['private-intel', 'agent-team-pro', 'claims-guard-pack', 'abos-pack-bundle', 'vibe-os-pack']) {
+  for (const id of ['private-intel', 'agent-team-pro', 'claims-guard-pack', 'abos-pack-bundle', 'vibe-os-pack', 'founding-cohort']) {
     assert.equal(isCheckoutLive(id), false, id)
     const response = await postCheckout(id)
     assert.equal(response.status, 503, id)
@@ -425,7 +452,7 @@ test('readiness is full-launch ready once sale SKUs, capture, and analytics are 
 
 test('new offer copy keeps internal language off the public site (AGENTS.md)', () => {
   const internal = /\b(harness|operators?|queue|swarm|internal tier|environment|coordination)\b/i
-  for (const id of ['agent-team-pro', 'claims-guard-pack', 'abos-pack-bundle', 'vibe-os-pack']) {
+  for (const id of ['agent-team-pro', 'claims-guard-pack', 'abos-pack-bundle', 'vibe-os-pack', 'founding-cohort']) {
     assert.doesNotMatch(JSON.stringify(getOffer(id)), internal, id)
   }
 })

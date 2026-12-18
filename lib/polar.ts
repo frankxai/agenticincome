@@ -51,6 +51,11 @@ const PRODUCT_ID_ENV_KEYS: Record<string, string> = {
   'claims-guard-pack': 'POLAR_PRODUCT_ID_CLAIMS_GUARD_PACK',
   'abos-pack-bundle': 'POLAR_PRODUCT_ID_ABOS_PACK_BUNDLE',
   'vibe-os-pack': 'POLAR_PRODUCT_ID_VIBE_OS_PACK',
+  // Staged founding SKU (EUR 149, one time). The map entry makes activation
+  // possible later; the env var stays unset and the catalog status stays
+  // staged (not "for sale") until Frank's publication yes, so checkout stays
+  // fail-closed by construction.
+  'founding-cohort': 'POLAR_PRODUCT_ID_FOUNDING_COHORT',
 }
 
 /** The only catalog `status` prefix that means "this may be sold". */
@@ -65,11 +70,24 @@ export type CatalogProduct = {
   id: string
   name: string
   price_cents: number
+  /** Currency of price_cents; USD when unset (the catalog default). */
+  currency?: 'usd' | 'eur'
   interval: string | null
   status: string
   description: string
   delivery: { type: string; path: string; files: string[] }
   license: string
+}
+
+/**
+ * Currency-aware price label for a catalog product, so a EUR row never
+ * renders with a bare "$" symbol. Derived from price_cents + currency; the
+ * catalog stays the only price authority.
+ */
+export function catalogPriceLabel(product: CatalogProduct): string {
+  const symbol = product.currency === 'eur' ? '€' : '$'
+  const base = `${symbol}${product.price_cents / 100}`
+  return product.interval === 'month' ? `${base}/mo` : base
 }
 
 /** Why a checkout was refused. Machine-readable; safe to return to a client. */

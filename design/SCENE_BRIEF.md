@@ -210,3 +210,19 @@ planning prompt once a brief exists. The page gives a synthetic missing-address
 and duplicate-request example before the reader enters data. No visual assets or
 animation are required. Inspect the filled, empty and copy states at phone, tablet
 and desktop widths.
+
+## Day-seven completion card, opencode on DeepSeek V4.1 Flash, 6 December 2026
+
+Author: opencode (DeepSeek V4.1 Flash). Revision 2. Constitution:
+`e25fab4c5a0dac2ea8c7b91e9397972f5af4b454`. Review state: local production build
+inspected at 390, 768 and 1440 px and at 390 px reduced motion; independent
+review pending. Revision 2 records the store-presence gate at `0e285b1`; the
+composition is unchanged.
+
+The card between the day list and "The one rule" is a static panel in the existing
+card language, and it is not in the document unless the store reports itself open:
+with no store the band does not exist and the two sections sit against each other.
+The decision is three native radios drawn as the existing chips; the optional hash
+and price sit behind a native disclosure; a recorded state, or the panel a failed
+submit earns, replaces the fields inside the same panel. No scene, image, motion,
+colour or token is introduced, and reduced motion changes nothing.

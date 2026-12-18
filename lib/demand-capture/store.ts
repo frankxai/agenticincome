@@ -80,6 +80,9 @@ async function kv(command: unknown[]): Promise<unknown> {
   return reply.result
 }
 
+/** The REST helper other captures reuse; exposed under a name that says what it is. */
+export { kv as kvCommand }
+
 /**
  * Email is the identity, so a re-submit returns the recorded position instead of taking a new one.
  *

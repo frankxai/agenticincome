@@ -667,5 +667,93 @@
       "author": "Codex (maker): PR-body verification record and the original entry.",
       "recorder": "opencode (GLM), 2026-11-29: independent route/capture verification and this recording, made during cross-harness review of PR 193."
     }
+  },
+  "challenge_completion": {
+    "date": "2026-12-06",
+    "evidence_revision": 2,
+    "route": "/challenge",
+    "scope": [
+      "components/ChallengeCompletion.tsx",
+      "app/api/challenge/complete/route.ts"
+    ],
+    "constitution_revision": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline_revision": "ad9fe0c",
+    "verified_revision": "0e285b1",
+    "sources": [
+      "design/DESIGN.md",
+      "design/TASTE.md",
+      "design/SCENE_BRIEF.md",
+      "design/MOTION.md",
+      "app/challenge/page.tsx",
+      "lib/challenge-completion.ts",
+      "lib/demand-capture/store.ts (isKvConfigured, the presence check the card depends on)",
+      "components/HomeWaitlist.tsx (closed-state pattern)"
+    ],
+    "baseline_observations": [
+      "The card used the full display-size h2 (1.9 to 2.75 rem) inside a bordered panel, so it competed with the page's section headings instead of reading as a step between them.",
+      "The intro, a No email chip, the consent line and a closing idle line all repeated the same email promise; the card also explained itself twice.",
+      "Two optional fields (hash, price band) carried the same visual weight as the decision they sit under.",
+      "Three aria-pressed buttons were three separate tab stops for one exclusive choice.",
+      "After a successful record the form and the primary button stayed live, inviting a second submit.",
+      "With no store configured, the form accepted a full submission and only then printed a gold error under an enabled green button, which reads as broken rather than unavailable.",
+      "A malformed hash surfaced 64 characters of rule below the submit button, with no association to the field.",
+      "The count line read '4 of 7 recorded completions chose implement' and never showed the revise and stop records it already had."
+    ],
+    "direction": "Keep the decision first: native radios styled as the existing chips, one consent line, the optional hash and price behind a native disclosure, and state panels that replace the fields when a record can be written or cannot. The card keeps the page's card, kicker, border, surface and accent tokens; no new colour, gradient, font, asset, dependency or animation is introduced. The card is no longer part of the page unless the store can record.",
+    "state_model": "No store means no card: the component returns nothing until GET /api/challenge/complete answers recordingOpen: true, and the page keeps its four section bands with no empty gap where the card would have been. recordingOpen is store presence, not a write test. When the store reports open, the card renders as built: three decision chips, one consent line, the optional hash and price behind a disclosure, one action, and the status region. The 503 panel appears only after a submit itself returned 503, and it replaces the fields and the action rather than sitting under a live button. The count sentence appears only when the server returned counts, which happens only at or above the five-record threshold; below it the card carries no number at all.",
+    "copy": {
+      "body": "Day seven ends in one choice: implement, revise, or stop. Recording it is optional, and it stores no email. A recorded decision is not proof of income or demand.",
+      "consent": "I understand this saves my choice, and I will not be contacted.",
+      "recorded": "Recorded: Revise. Your decision is counted once.",
+      "duplicate": "Already recorded. Nothing was counted twice.",
+      "unavailable": "Recording is not available right now. Nothing was saved, so no decision was counted. Your decision still stands.",
+      "count": "999 decisions recorded so far: 333 implement, 333 revise, 333 stop. (placeholder figures used for layout only; never shipped)"
+    },
+    "screenshots_directory": "design/evidence/2026-12-06-challenge-completion",
+    "frames": {
+      "before/page-390.webp, before/page-768.webp, before/page-1440.webp": "Whole route before the edit, full page, with the old form rendered on every request.",
+      "before/card-390.webp, before/card-768.webp, before/card-1440.webp": "The old card alone before the edit.",
+      "before/unwired-390.webp, before/unwired-1440.webp": "Baseline 503 with no KV configured: the form stayed live and the gold message printed under the enabled button.",
+      "before/recorded-390.webp, before/recorded-1440.webp": "Baseline recorded state from a mocked 200 response; the form and the primary button remained.",
+      "before/invalid-hash-1440.webp": "Baseline server 400 for a malformed hash, shown below the submit button.",
+      "before/focus-keyboard-390.webp": "The old three-button chips as three tab stops, with the browser focus ring on one of them.",
+      "before/page-390-reduced-motion.webp": "Baseline route at 390 with reduced motion, kept as the reference side of the motion comparison.",
+      "after/nostore-page-390.webp, after/nostore-page-768.webp, after/nostore-page-1440.webp": "Shipped state with no store: real build, KV unset, no card anywhere on the route. The day list is followed directly by The one rule, and the measured gap between those two sections is 0 px at every width.",
+      "after/open-card-390.webp, after/open-card-1440.webp": "Shipped state with the store reporting open and the count withheld, which is the below-threshold case: the card at rest, one heading, one paragraph, the three chips, one consent line, the disclosure row and one action, and no count sentence.",
+      "after/open-count-390.webp, after/open-count-1440.webp": "The same card with counts at or above the threshold, so the count sentence is present. The figures 999 / 333 / 333 / 333 are a placeholder pattern chosen so they cannot be read as a real count.",
+      "after/open-details-1440.webp": "Optional hash and price band expanded behind Add the hash or a price.",
+      "after/open-focus-radio-390.webp": "Keyboard focus on the radio group: a 2 px emerald ring with a 2 px gap around the chip, no ring on the hidden input.",
+      "after/open-focus-keyboard-390.webp": "Next Tab stop after the radio group is the consent checkbox, with the global focus ring.",
+      "after/open-hash-error-1440.webp": "Local hash check: the disclosure opens, the message sits under the field, the field keeps focus.",
+      "after/open-recorded-390.webp, after/open-recorded-1440.webp": "Recorded state from a mocked 200 response: the fields and the action are replaced by Recorded: Revise., with the count sentence below.",
+      "after/open-recorded-390-reduced-motion.webp": "Recorded state at 390 with prefers-reduced-motion: reduce; identical layout.",
+      "after/open-503-390.webp, after/open-503-1440.webp": "A submit that returned 503 after the store had reported open: the fields and the action are replaced by the status panel and one Check again action."
+    },
+    "provenance": "All frames are Chromium captures of the local production build at head 0e285b1 (pnpm build, then pnpm exec next start, Next 16.4.6) at 390, 768 and 1440 CSS px, device scale 2, dark colour scheme; viewport heights were 624, 1229 and 2304 px and the page frames are full-page, downsampled to 1x, while the card frames stay at 2x. The nostore frames are the real route with KV_REST_API_* and UPSTASH_REDIS_REST_* removed from the server's own environment: the real GET answered {recordingOpen:false, publicCounts:{total:null,byDecision:null}} and no card was in the DOM. Every open- frame comes from a Playwright route mock that answers GET with recordingOpen:true, because no store exists locally; the below-threshold frames answer publicCounts null, and the count frames answer the placeholder 999 / 333 / 333 / 333, which sits above the five-record threshold, appears in no copy, and is shaped so it cannot be mistaken for a real count. The 503 frame is a mocked 503 whose reason is unwired, which is what the real route returns when the store is missing; it is not a capture of a real failed write. No generated image, font or external asset is used.",
+    "browser_checks": [
+      "No store, real server at 390, 768 and 1440: the route carries four section bands (hero, day list, The one rule, Start Day 1), nothing matches the card selector section.section-band form, no document horizontal overflow and no page exceptions. The distance between the day list section and The one rule section measured 0 px at every width, so removing the card leaves no empty band and no reserved height. Page heights were 5463, 4414 and 3883 px.",
+      "Store reported open at 390 and 1440: the card mounts after hydration as the third band. The card element measured 358 by 547 CSS px at 390 and 768 by 453 at 1440, the same box the earlier evidence recorded, so the composition is unchanged; its section band measured 691 px and 597 px, and the gap from that band to The one rule is 0 px.",
+      "Keyboard at 390: the three chips are one tab stop; ArrowRight moves the selection from implement to revise and checks it; Tab then reaches the consent checkbox. The visible ring is a 2 px emerald ring with a 2 px offset around the chip.",
+      "Counts: with publicCounts null the card renders no number; with the placeholder payload it renders '999 decisions recorded so far: 333 implement, 333 revise, 333 stop.' at 390 and 1440, wrapping to two lines at 390 with each decision kept on one line.",
+      "Submit returned 503 with reason unwired: the fields and the Record decision action were gone (zero buttons named Record decision), the panel read Recording is not available right now. followed by the nothing-was-saved sentence, and Check again was the only action, at 390 and 1440.",
+      "Mocked 200: submitting revise rendered Recorded: Revise. and Your decision is counted once., with the count sentence below, at 390, 1440 and 390 reduced motion. Duplicate copy was not exercised in the browser; it is reachable only by submitting the same decision twice.",
+      "Optional details: opening the disclosure renders the hash field, the price band and the hint; a three-character hash opens the disclosure, shows the message under the field, moves focus to the field and sends no request.",
+      "Reduced motion at 390: same document and same card; the global reduce rule collapses the existing transitions and the motion runtime does not mount."
+    ],
+    "verification": "Local, Node 24.22.1, pnpm 11.5.0, at head 0e285b1 on the final working tree, all four gates re-run for this refresh rather than carried over: pnpm type-check exit 0; pnpm lint exit 0 with zero warnings; pnpm test exit 0, 347 tests, 347 pass, 0 fail, 0 skipped; pnpm build exit 0 (Next 16.4.6, Turbopack, 62 static pages, /challenge prerendered static and /api/challenge/complete dynamic). The build ran before the captures, and the capture server was started from that build with the KV environment removed, then stopped.",
+    "limits": [
+      "Chromium only. Firefox, WebKit and Safari were not run, so the peer ring on the chips and the details marker are unverified there.",
+      "No screen-reader pass. The radio group, the disclosure and the two status panels were checked by markup and keyboard, not by VoiceOver, NVDA or JAWS.",
+      "No real KV store was configured. Every open state is a mocked response, so a real write, the five-record threshold against a live store and the duplicate path remain unverified. recordingOpen is presence only: a store that exists but rejects writes still shows the card and fails at submit.",
+      "No axe or Lighthouse run, no contrast computation, no 320 px width and no landscape phone.",
+      "The hash field still expects a value whose origin the site never explains; the hint now says it can stay blank, but the field remains speculative."
+    ],
+    "decision": "draft-review",
+    "known_risks": [
+      "The card depends on one GET. If that request fails, open stays null and the card never appears, with no message and no retry: a visitor whose network dropped the call sees the free challenge with the record option missing, which is silent rather than wrong.",
+      "The card is 48 rem wide inside the 72 rem container, like The one rule section; the right side is empty at desktop widths by design.",
+      "Gold is the site's attention token and is used for the unavailable panel and the hash message because globals.css defines no danger colour; adding one would be a new token.",
+      "Production promotion and KV configuration stay outside this change. The API contract grew one read-only field, recordingOpen, which reports presence and never a count."
+    ]
   }
 }

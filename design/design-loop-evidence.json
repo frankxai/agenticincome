@@ -640,6 +640,42 @@
     "verification": "pnpm run merge:gate passed on the layout commit: eslint, 307 tests, type-check, static links, public-surface verification and the production build. /mcp stayed a static route. No new client JavaScript, images, fonts or motion.",
     "limits": "Chromium only. The dev overlay badge is not part of the production page."
   },
+  "copilot_dock": {
+    "author": "OpenCode (GLM-5.3)",
+    "created_at": "2026-11-30",
+    "source_revision": "c314042-family, see PR 191",
+    "route": "site-wide floating dock + /api/copilot",
+    "decision": "One floating question dock on every page: launcher bottom-right above safe-area, native dialog panel, glass over surface-2, 16px input, GSAP state-only motion (panel open, reply arrival) with reduced-motion instant paths. Fail-closed route: 503 without operator env, 429 rate limit per IP, upstream errors never echoed.",
+    "references": [
+      "DESIGN.md",
+      "TASTE.md",
+      "MOTION.md",
+      "https://github.com/frankxai/agenticincome/pull/191"
+    ],
+    "coverage": [
+      "Phone-first at 360px, safe-area insets",
+      "Hover affordances only inside (hover:hover) and (pointer:fine)",
+      "aria-live output announces replies, failures, thinking",
+      "Bounded 12-turn outgoing history; unconfigured placeholder never resent"
+    ],
+    "checks": [
+      {
+        "name": "route-and-unit",
+        "status": "pass",
+        "evidence": "node --test tests/copilot-route.test.mjs 8 pass 0 fail (fail-closed, malformed bodies, real REST choices shape mapping, binding-shape fallback, upstream-leak guard, null-root 400, rate-limit 429 on 11th request, GET 405). pnpm type-check, links:check:static, lint and build all exit 0 in the PR worktree."
+      },
+      {
+        "name": "visual",
+        "status": "pending",
+        "evidence": "Screenshot pass at 375/768/1440 with reduced-motion comparison has NOT run; machine gate held browser work. Required before draft-to-ready."
+      },
+      {
+        "name": "independent-review",
+        "status": "pending",
+        "evidence": "Codex review rounds 1 and 2 answered at the exact heads; re-review at the current head pending."
+      }
+    ]
+  },
   "request_to_quote_planning_prompt": {
     "date": "2026-11-29",
     "scope": [

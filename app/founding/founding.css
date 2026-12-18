@@ -1,0 +1,602 @@
+/* ============================================================
+   Founding window (/founding)
+   One composition: a charter instrument. Hairline rules, mono
+   metadata, numbered clauses, one dated close. No cards, no
+   counters, no timers, no decorative art.
+   ============================================================ */
+
+.fw {
+  --fw-rule: color-mix(in oklab, var(--color-border) 88%, white 6%);
+  padding: clamp(2.25rem, 5vw, 3.5rem) 0 clamp(3rem, 7vw, 5rem);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+
+/* ---- head ---- */
+
+.fw-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--fw-rule);
+  padding-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.fw-kicker {
+  margin: 0;
+}
+
+.fw-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  letter-spacing: 0.09em;
+}
+
+.fw-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+}
+
+.fw-stamp-undated .fw-dot {
+  background: transparent;
+  border: 1px solid color-mix(in oklab, var(--color-accent) 70%, var(--color-muted));
+  box-shadow: none;
+}
+
+.fw-stamp-undated {
+  color: color-mix(in oklab, var(--color-ink) 62%, var(--color-muted));
+}
+
+.fw-stamp-closed .fw-dot {
+  background: var(--color-muted);
+  box-shadow: none;
+}
+
+.fw-stamp-closed {
+  color: var(--color-muted);
+}
+
+.fw-title {
+  max-width: 21ch;
+  margin: 1.5rem 0 0;
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+  font-size: clamp(2.5rem, 6.4vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.96;
+  text-wrap: balance;
+  color: #f7f9ff;
+}
+
+.fw-deck {
+  max-width: 44ch;
+  margin: 1.4rem 0 0;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.1vw, 1.45rem);
+  line-height: 1.5;
+  color: color-mix(in oklab, var(--color-ink) 84%, var(--color-muted));
+}
+
+.fw-terms {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2.4rem 0 0;
+}
+
+.fw-term {
+  border-top: 1px solid var(--fw-rule);
+  padding-top: 0.9rem;
+}
+
+.fw-term dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.fw-term dd {
+  margin: 0.45rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+/* ---- the one action ---- */
+
+.fw-reserve {
+  max-width: 42rem;
+  margin-top: 2.4rem;
+  scroll-margin-top: 6rem;
+}
+
+.fw-reserve-closed {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+
+.fw-reserve-body {
+  display: grid;
+  gap: 1rem;
+}
+
+.fw-reserve-note {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.fw-cta {
+  width: 100%;
+  min-height: 3.25rem;
+  padding-inline: 1.9rem;
+}
+
+/* ---- closing date band ---- */
+
+.fw-band {
+  margin-top: clamp(2.75rem, 6vw, 4rem);
+  border-top: 1px solid var(--fw-rule);
+  border-bottom: 1px solid var(--fw-rule);
+  padding: clamp(1.6rem, 3.5vw, 2.4rem) 0;
+}
+
+.fw-band-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.fw-date {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-mono);
+  font-size: clamp(1.15rem, 4.2vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--color-gold);
+}
+
+.fw-date-closed {
+  color: var(--color-muted);
+}
+
+.fw-band-undated {
+  max-width: 34ch;
+  margin: 0.7rem 0 0;
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+  font-size: clamp(1.4rem, 3.2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.fw-band-text {
+  max-width: 52ch;
+  margin: 0.9rem 0 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+/* ---- shared section type ---- */
+
+.fw-h2 {
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+  font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.fw-lead {
+  max-width: 56ch;
+  margin: 1rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+/* ---- clauses ---- */
+
+.fw-clauses {
+  padding-top: clamp(2.75rem, 6vw, 4rem);
+}
+
+.fw-clause-list {
+  display: grid;
+  gap: 0;
+  margin: 2.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fw-clause {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 1.25rem;
+  border-top: 1px solid var(--fw-rule);
+  padding: 1.6rem 0;
+}
+
+.fw-clause-n {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+.fw-clause > div {
+  border-left: 1px solid var(--fw-rule);
+  padding-left: 1.4rem;
+}
+
+.fw-clause h3 {
+  margin: 0;
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.fw-clause p {
+  max-width: 60ch;
+  margin: 0.7rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: color-mix(in oklab, var(--color-ink) 74%, var(--color-muted));
+}
+
+.fw-clause .fw-fact {
+  margin-top: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+/* ---- tables ---- */
+
+.fw-manifest,
+.fw-after {
+  padding-top: clamp(2.75rem, 6vw, 4rem);
+}
+
+.fw-table {
+  width: 100%;
+  margin-top: 2rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.fw-caption {
+  caption-side: top;
+  padding-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--color-muted);
+  text-align: left;
+}
+
+.fw-table thead th {
+  border-bottom: 1px solid var(--fw-rule);
+  padding: 0 0.75rem 0.6rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.fw-table tbody tr {
+  border-top: 1px solid var(--fw-rule);
+}
+
+.fw-table tbody th,
+.fw-table tbody td {
+  padding: 1rem 0.75rem 1rem 0;
+  font-weight: 400;
+  vertical-align: top;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.fw-table tbody th {
+  color: var(--color-ink);
+}
+
+.fw-file {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 600 !important;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.fw-num {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.fw-digest-col {
+  width: 9rem;
+  text-align: right;
+}
+
+.fw-digest-col code {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: color-mix(in oklab, var(--color-muted) 80%, var(--color-ink));
+}
+
+.fw-table-split thead th {
+  padding-top: 0.2rem;
+}
+
+.fw-table-split tbody th {
+  width: 11rem;
+  font-size: 1rem;
+}
+
+.fw-table-split tbody td {
+  font-size: 1rem;
+}
+
+.fw-after-cell {
+  color: color-mix(in oklab, var(--color-muted) 86%, var(--color-ink));
+}
+
+.fw-split-label {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* ---- close ---- */
+
+.fw-close {
+  display: grid;
+  gap: 2rem;
+  margin-top: clamp(2.75rem, 6vw, 4rem);
+  border-top: 1px solid var(--fw-rule);
+  padding-top: clamp(2rem, 4vw, 2.75rem);
+}
+
+.fw-close-actions {
+  margin-top: 1.6rem;
+}
+
+.fw-close-notes h3 {
+  margin: 0;
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--color-ink);
+}
+
+.fw-close-notes p {
+  margin: 0.7rem 0 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+.fw-fine {
+  font-size: 0.9375rem !important;
+  line-height: 1.7 !important;
+}
+
+.fw-inline-link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* ---- form surface, at the page's type scale ---- */
+
+.fw .wl-note,
+.fw .wl-label,
+.fw .wl-panel-text {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.fw .wl-panel-title {
+  font-size: 1.0625rem;
+}
+
+.fw .wl-input {
+  min-height: 3rem;
+  font-size: 1rem;
+}
+
+.fw .wl-btn {
+  min-height: 3rem;
+  font-size: 1rem;
+}
+
+/* ---- desktop composition ---- */
+
+@media (min-width: 720px) {
+  .fw-terms {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .fw-cta {
+    width: auto;
+  }
+
+  .fw-close {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 3.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .fw-title {
+    font-size: clamp(3.4rem, 5.6vw, 4.6rem);
+  }
+}
+
+/* ---- phone: the same document, one column ---- */
+
+@media (max-width: 719px) {
+  .fw {
+    font-size: 1rem;
+  }
+
+  .fw-title {
+    max-width: 15ch;
+  }
+
+  .fw-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .fw-table,
+  .fw-table tbody,
+  .fw-table tbody tr,
+  .fw-table tbody th,
+  .fw-table tbody td {
+    display: block;
+  }
+
+  .fw-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    padding: 1rem 0;
+  }
+
+  .fw-table tbody th,
+  .fw-table tbody td {
+    padding: 0;
+  }
+
+  .fw-file {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .fw-num {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .fw-table tbody td:not(.fw-num) {
+    grid-column: 1 / -1;
+  }
+
+  .fw-digest-col {
+    display: none;
+  }
+
+  .fw-table-split tbody tr {
+    grid-template-columns: 1fr;
+    row-gap: 0.55rem;
+  }
+
+  .fw-table-split tbody th,
+  .fw-table-split tbody td,
+  .fw-table-split .fw-num {
+    grid-column: 1;
+  }
+
+  .fw-split-label {
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+
+  .fw-clause {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .fw-clause > div {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+/* ---- one load sequence, and only under no-preference ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .fw-rise {
+    animation: fw-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .fw-head .fw-deck {
+    animation-delay: 70ms;
+  }
+
+  .fw-head .fw-terms {
+    animation-delay: 140ms;
+  }
+
+  .fw-head .fw-reserve {
+    animation-delay: 210ms;
+  }
+
+  @keyframes fw-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ---- pointer-only hover ---- */
+
+@media (hover: hover) and (pointer: fine) {
+  .fw-inline-link:hover {
+    color: color-mix(in oklab, var(--color-accent) 70%, var(--color-ink));
+    text-decoration-thickness: 2px;
+  }
+}

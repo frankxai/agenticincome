@@ -210,3 +210,27 @@ planning prompt once a brief exists. The page gives a synthetic missing-address
 and duplicate-request example before the reader enters data. No visual assets or
 animation are required. Inspect the filled, empty and copy states at phone, tablet
 and desktop widths.
+
+
+﻿## Founding window, 29 November 2026
+
+The scene is a charter instrument, not a shop. Hairline rules divide the page into a
+masthead, a dated band, three clauses and two tables; nothing floats as a card. Mono
+metadata carries state, dates, file names and digests. One editorial serif line
+(Newsreader italic) sits under the display headline so the page reads as written
+rather than generated. Emerald is spent only on the live-state dot and the single
+action; the closing date is the one gold element because it is the commercial
+boundary.
+
+Motion is one load sequence on the masthead: headline, serif line, terms, then the
+action, 520ms with 70ms steps, only under `prefers-reduced-motion: no-preference`.
+Nothing scrolls, counts or loops. Hover styling is gated to
+`(hover: hover) and (pointer: fine)`.
+
+Phones: the same document in one column. The manifest table becomes two-line rows
+(file name and size, then role) and the inside/after table carries its own column
+labels. The action is full width and at least 52px tall. No safe-area insets are
+used, so no dead padding can appear.
+
+No generated imagery, no illustration, no ornament. The page carries its status
+through composition and real product data.

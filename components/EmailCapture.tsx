@@ -88,7 +88,7 @@ export function EmailCapture({
           <>
             <p className="text-sm leading-relaxed text-muted">
               {mode === 'unwired'
-                ? 'Online intake is paused while the webhook is connected. Open the free Starter Kit directly below.'
+                ? 'Online requests are closed. The free Starter Kit is available now.'
                 : 'Intake availability could not be confirmed right now. Open the free Starter Kit directly below.'}
             </p>
             <Link href="/delivery/starter-kit" className="cta-secondary mt-4 inline-flex">

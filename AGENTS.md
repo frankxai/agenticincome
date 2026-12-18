@@ -7,6 +7,10 @@
 - Supporting models: digital products, open-source distribution, and disclosed editorial/affiliate research.
 - Production promotion, domain changes, checkout activation, and customer promises remain human-gated.
 
+## Read first (portfolio)
+
+Before portfolio-level work (strategy, cross-repo agents, gates), read [`frankxai/agentic-ops` AGENTS.md](https://github.com/frankxai/agentic-ops/blob/main/AGENTS.md), the estate's reviewed portfolio authority. Proposed strategy docs are in review at [agentic-ops#784](https://github.com/frankxai/agentic-ops/pull/784) and are not policy until merged. Link, don't copy: if this file conflicts with agentic-ops, agentic-ops wins.
+
 ## Frontier Experience Constitution
 
 Before work on interfaces, editorial experiences, or brand and media assets, read the [Frontier Experience Constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/e25fab4c5a0dac2ea8c7b91e9397972f5af4b454/portfolio/frontier-experience-constitution.md) and record the revision in the handoff. Resolve the owning product, Figma, brand pack, and VIS authorities for the change. Hold generation and release of owned identity when its source or approval is unresolved. Apply the repository's existing checks and attach the workflow, responsive, provenance, and independent review evidence the constitution requires.
@@ -29,10 +33,16 @@ Before work on interfaces, editorial experiences, or brand and media assets, rea
 
 ```powershell
 pnpm install --frozen-lockfile
+pnpm run lint
 pnpm run type-check
+pnpm test
+pnpm run test:governance
 pnpm run links:check:static
+pnpm run verify:public
 pnpm run build
 ```
+
+One-shot equivalent before asking for review: `pnpm run merge:gate` (lint, test, type-check, links, verify:public, build).
 
 For visual work, inspect desktop, mobile, and reduced-motion output and validate the design evidence manifest.
 

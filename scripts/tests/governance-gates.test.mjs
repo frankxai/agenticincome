@@ -95,6 +95,12 @@ test('changing the gates themselves is a locked governance surface once they exi
   assert.deepEqual(bootstrap.errors, [], 'the PR that introduces the gates is not blocked by them')
 })
 
+test('the re-registered surface guard workflow is locked like the original', () => {
+  for (const file of ['.github/workflows/surface-guard.yml', '.github/workflows/surface-guard-reregister.yml']) {
+    assert.match(run({ changed: [file], body: '' }).errors.join('\n'), /governance/, file)
+  }
+})
+
 test('a brief left inside the template comment does not count', () => {
   assert.match(run({ body: `<!--\n${brief()}\n-->` }).errors.join('\n'), /Add a Surface change brief/)
   assert.match(run({ body: `Notes <!-- never closed\n${brief()}` }).errors.join('\n'), /Add a Surface change brief/, 'GitHub hides everything after an unclosed comment')

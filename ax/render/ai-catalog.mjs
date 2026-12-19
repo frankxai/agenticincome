@@ -20,7 +20,7 @@ export function renderAiCatalog(manifest) {
   if (m.surfaces?.pricing) {
     resources.push({ type: 'text/html', rel: 'pricing', href: abs(m, m.surfaces.pricing), title: 'Pricing', description: 'Plans, limits and prices as text.' })
   }
-  resources.push({ type: 'application/json', rel: 'structured-data', href: `${m.canonical}/`, title: 'schema.org JSON-LD', description: 'Organization, WebSite, Product/Offer and FAQ nodes embedded in the homepage.' })
+  resources.push({ type: 'text/html', rel: 'structured-data', href: `${m.canonical}/offers`, title: 'schema.org JSON-LD', description: 'Organization, WebSite, Product/Offer and FAQ nodes embedded in the offers page.' })
 
   const agent = m.agent || {}
   if (agent.serverCard) {

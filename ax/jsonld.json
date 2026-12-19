@@ -62,7 +62,7 @@
           "name": "Vibe OS Pack",
           "price": 24,
           "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
+          "availability": "https://schema.org/OutOfStock",
           "url": "https://www.agenticincome.ai/offers",
           "description": "Three Claude Code skills and four portable workflows"
         },
@@ -71,7 +71,7 @@
           "name": "Focused skill packs",
           "price": 39,
           "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
+          "availability": "https://schema.org/PreOrder",
           "url": "https://www.agenticincome.ai/offers",
           "description": "Ceiling of the $24-$39 band; each pack publishes its PRODUCT.md spec before checkout"
         },

@@ -9,16 +9,17 @@ import { renderLlmsTxt, llmsLinkTags, renderAiCatalog, jsonLdGraph, answerBlock,
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const m = JSON.parse(readFileSync(join(ROOT, 'ax', 'site.json'), 'utf8'))
+const catalog = JSON.parse(readFileSync(join(ROOT, 'products', 'catalog.json'), 'utf8'))
 const check = process.argv.includes('--check')
 const card = renderServerCard(m)
 const targets = {
   'public/llms.txt': renderLlmsTxt(m),
   'public/.well-known/ai-catalog.json': JSON.stringify(renderAiCatalog(m), null, 2) + '\n',
   'public/.well-known/mcp/server-card.json': card ? JSON.stringify(card, null, 2) + '\n' : null,
-  'ax/jsonld.json': JSON.stringify(jsonLdGraph(m), null, 2) + '\n',
+  'ax/jsonld.json': JSON.stringify(jsonLdGraph(m, catalog), null, 2) + '\n',
   'ax/answer.html': answerBlock(m).html + '\n',
   'ax/head.html': llmsLinkTags(m) + '\n',
-  'components/ax/ax-data.ts': answerDataModule(m),
+  'components/ax/ax-data.ts': answerDataModule(m, catalog),
 }
 const drift = []
 for (const [rel, body] of Object.entries(targets)) {

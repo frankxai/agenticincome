@@ -20,8 +20,68 @@
       "description": "Create one portable OfferBrief.v1 from a redacted source observation",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false,
+        "required": [
+          "sourceTitle",
+          "sourceDate",
+          "excerpt",
+          "buyer",
+          "offer",
+          "currency",
+          "unitPrice",
+          "unitCost",
+          "experiment",
+          "successCriterion"
+        ],
+        "properties": {
+          "sourceTitle": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "sourceDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "buyer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "offer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "EUR"
+            ]
+          },
+          "unitPrice": {
+            "type": "number",
+            "minimum": 0
+          },
+          "unitCost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "experiment": {
+            "type": "string",
+            "minLength": 1
+          },
+          "successCriterion": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
       }
     },
     {
@@ -30,7 +90,7 @@
       "inputSchema": {
         "type": "object",
         "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false
       }
     },
     {
@@ -38,8 +98,20 @@
       "description": "One income model in full, including the playbook to read first",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "services",
+              "products",
+              "systems"
+            ]
+          }
+        }
       }
     },
     {
@@ -47,8 +119,15 @@
       "description": "Search the verified AI-tool partner program registry",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "recurringOnly": {
+            "type": "boolean"
+          }
+        }
       }
     },
     {
@@ -56,8 +135,15 @@
       "description": "Full record for one partner program by slug, with verification date",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false,
+        "required": [
+          "slug"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          }
+        }
       }
     },
     {
@@ -66,7 +152,7 @@
       "inputSchema": {
         "type": "object",
         "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false
       }
     },
     {
@@ -74,8 +160,30 @@
       "description": "Which income model fits your hours, budget, audience and code skills",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false,
+        "required": [
+          "hoursPerWeek",
+          "upfrontBudgetUsd",
+          "hasAudience",
+          "canCode"
+        ],
+        "properties": {
+          "hoursPerWeek": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 168
+          },
+          "upfrontBudgetUsd": {
+            "type": "number",
+            "minimum": 0
+          },
+          "hasAudience": {
+            "type": "boolean"
+          },
+          "canCode": {
+            "type": "boolean"
+          }
+        }
       }
     },
     {
@@ -83,8 +191,15 @@
       "description": "Playbook content by slug, including the free starter kit",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false,
+        "required": [
+          "slug"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          }
+        }
       }
     },
     {
@@ -93,7 +208,7 @@
       "inputSchema": {
         "type": "object",
         "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false
       }
     },
     {
@@ -102,7 +217,7 @@
       "inputSchema": {
         "type": "object",
         "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false
       }
     },
     {
@@ -110,8 +225,20 @@
       "description": "Run the workbench over an IncomeGraph: structure, economics and adversarial checks",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false,
+        "required": [
+          "graph",
+          "today"
+        ],
+        "properties": {
+          "graph": {
+            "type": "object"
+          },
+          "today": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
       }
     },
     {
@@ -119,8 +246,24 @@
       "description": "Turn a plain-text business thesis into the smallest well-formed IncomeGraph",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false,
+        "required": [
+          "thesis",
+          "today"
+        ],
+        "properties": {
+          "thesis": {
+            "type": "string",
+            "minLength": 12
+          },
+          "today": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "principal": {
+            "type": "string"
+          }
+        }
       }
     },
     {
@@ -128,8 +271,15 @@
       "description": "Project an IncomeGraph into a draft IncomeSystem.v1 manifest",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false,
+        "required": [
+          "graph"
+        ],
+        "properties": {
+          "graph": {
+            "type": "object"
+          }
+        }
       }
     },
     {
@@ -137,8 +287,15 @@
       "description": "Export installable operating tasks, gates and cadences for an IncomeGraph",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false,
+        "required": [
+          "graph"
+        ],
+        "properties": {
+          "graph": {
+            "type": "object"
+          }
+        }
       }
     },
     {
@@ -146,8 +303,18 @@
       "description": "Query sourced platform and marketplace rows from the Economy Vault",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false,
+        "properties": {
+          "sector": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "confirmedOnly": {
+            "type": "boolean"
+          }
+        }
       }
     },
     {
@@ -155,8 +322,15 @@
       "description": "Sourced unit costs and transaction fee rows from the supply chain",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "confirmedOnly": {
+            "type": "boolean"
+          }
+        }
       }
     },
     {
@@ -164,8 +338,41 @@
       "description": "Compute unit gross margin from sourced supply and fee rows",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "additionalProperties": true
+        "additionalProperties": false,
+        "required": [
+          "priceUsd"
+        ],
+        "properties": {
+          "priceUsd": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "costLines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "supplyId",
+                "quantity"
+              ],
+              "properties": {
+                "supplyId": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          },
+          "feeSupplyIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       }
     }
   ],

@@ -9,6 +9,39 @@
 
 export const SERVER_CARD_PATH = '/.well-known/mcp/server-card.json'
 
+const TOOL_INPUT_SCHEMAS = {
+  draft_offer_experiment: {
+    type: 'object',
+    additionalProperties: false,
+    required: ['sourceTitle', 'sourceDate', 'excerpt', 'buyer', 'offer', 'currency', 'unitPrice', 'unitCost', 'experiment', 'successCriterion'],
+    properties: {
+      sourceTitle: { type: 'string', minLength: 1 },
+      sourceUrl: { type: 'string', format: 'uri' },
+      sourceDate: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' },
+      excerpt: { type: 'string', minLength: 1 },
+      buyer: { type: 'string', minLength: 1 },
+      offer: { type: 'string', minLength: 1 },
+      currency: { type: 'string', enum: ['USD', 'EUR'] },
+      unitPrice: { type: 'number', minimum: 0 },
+      unitCost: { type: 'number', minimum: 0 },
+      experiment: { type: 'string', minLength: 1 },
+      successCriterion: { type: 'string', minLength: 1 },
+    },
+  },
+  get_income_model: { type: 'object', additionalProperties: false, required: ['id'], properties: { id: { type: 'string', enum: ['services', 'products', 'systems'] } } },
+  search_partner_programs: { type: 'object', additionalProperties: false, properties: { category: { type: 'string' }, recurringOnly: { type: 'boolean' } } },
+  get_partner_program: { type: 'object', additionalProperties: false, required: ['slug'], properties: { slug: { type: 'string' } } },
+  fit_check: { type: 'object', additionalProperties: false, required: ['hoursPerWeek', 'upfrontBudgetUsd', 'hasAudience', 'canCode'], properties: { hoursPerWeek: { type: 'number', minimum: 0, maximum: 168 }, upfrontBudgetUsd: { type: 'number', minimum: 0 }, hasAudience: { type: 'boolean' }, canCode: { type: 'boolean' } } },
+  get_playbook: { type: 'object', additionalProperties: false, required: ['slug'], properties: { slug: { type: 'string' } } },
+  review_income_graph: { type: 'object', additionalProperties: false, required: ['graph', 'today'], properties: { graph: { type: 'object' }, today: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' } } },
+  draft_income_graph: { type: 'object', additionalProperties: false, required: ['thesis', 'today'], properties: { thesis: { type: 'string', minLength: 12 }, today: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' }, principal: { type: 'string' } } },
+  draft_income_system_manifest: { type: 'object', additionalProperties: false, required: ['graph'], properties: { graph: { type: 'object' } } },
+  export_income_system_tasks: { type: 'object', additionalProperties: false, required: ['graph'], properties: { graph: { type: 'object' } } },
+  search_digital_economies: { type: 'object', additionalProperties: false, properties: { sector: { type: 'string' }, query: { type: 'string' }, confirmedOnly: { type: 'boolean' } } },
+  list_supply_costs: { type: 'object', additionalProperties: false, properties: { category: { type: 'string' }, confirmedOnly: { type: 'boolean' } } },
+  calculate_unit_margin: { type: 'object', additionalProperties: false, required: ['priceUsd'], properties: { priceUsd: { type: 'number', exclusiveMinimum: 0 }, costLines: { type: 'array', items: { type: 'object', required: ['supplyId', 'quantity'], properties: { supplyId: { type: 'string' }, quantity: { type: 'number', exclusiveMinimum: 0 } } } }, feeSupplyIds: { type: 'array', items: { type: 'string' } } } },
+}
+
 export function renderServerCard(m) {
   const a = m.agent || {}
   if (!a.actions?.length) return null
@@ -18,7 +51,7 @@ export function renderServerCard(m) {
     return {
       name: name.trim().replace(/[^a-z0-9_]+/gi, '_').toLowerCase(),
       description: description || `${name.trim()} on ${m.name}`,
-      inputSchema: { type: 'object', properties: {}, additionalProperties: true },
+      inputSchema: TOOL_INPUT_SCHEMAS[name.trim().replace(/[^a-z0-9_]+/gi, '_').toLowerCase()] ?? { type: 'object', properties: {}, additionalProperties: false },
     }
   })
   return {

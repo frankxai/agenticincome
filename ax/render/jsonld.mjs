@@ -51,15 +51,28 @@ export function websiteNode(m) {
   }
 }
 
-/**
- * An offer's availability is a claim about whether someone can buy today.
- * `live` is the only status that earns InStock; a parked surface advertising
- * PreOrder tells an agent to send a buyer to a dead checkout.
- */
-function availability(m) {
-  switch (m.status) {
-    case 'live':
+/** An offer's availability comes from the product catalog's sale gate. */
+const CATALOG_PLAN_IDS = {
+  'Income Flywheel Starter Kit': 'starter-kit',
+  'Vibe OS Pack': 'vibe-os-pack',
+  'Income Architecture Blueprint': 'blueprint',
+  'Private Intel': 'private-intel',
+  'Claims Guard Pack': 'claims-guard-pack',
+  'Agentic Business OS Pack Bundle': 'abos-pack-bundle',
+  'Agent Team Pro': 'agent-team-pro',
+}
+
+function availability(m, planName, catalog) {
+  const catalogId = CATALOG_PLAN_IDS[planName]
+  const product = catalog?.products?.find((item) => item.id === catalogId)
+  if (product) {
+    if (product.price_cents === 0) return 'https://schema.org/InStock'
+    if (String(product.status).trim().toLowerCase().startsWith('for sale')) {
       return 'https://schema.org/InStock'
+    }
+    return 'https://schema.org/OutOfStock'
+  }
+  switch (m.status) {
     case 'parked':
     case 'retired':
       return 'https://schema.org/Discontinued'
@@ -68,11 +81,10 @@ function availability(m) {
   }
 }
 
-export function productNode(m) {
+export function productNode(m, catalog) {
   const p = m.pricing || {}
   const isSellable = p.model === 'paid' || p.model === 'freemium'
   const isApp = Boolean(m.category && /software|app|platform|saas|tool/i.test(m.category))
-  const avail = availability(m)
   const offers = []
   if (Array.isArray(p.plans)) {
     for (const plan of p.plans) {
@@ -82,7 +94,7 @@ export function productNode(m) {
         name: plan.name,
         price: plan.price,
         priceCurrency: plan.currency || p.currency || 'EUR',
-        availability: avail,
+        availability: availability(m, plan.name, catalog),
         url: m.surfaces?.pricing ? abs(m, m.surfaces.pricing) : m.canonical,
         description: plan.limits || plan.includes?.join('; '),
       })
@@ -92,7 +104,7 @@ export function productNode(m) {
       '@type': 'Offer',
       price: p.fromPrice,
       priceCurrency: p.currency || 'EUR',
-      availability: avail,
+      availability: availability(m, undefined, catalog),
       url: m.surfaces?.pricing ? abs(m, m.surfaces.pricing) : m.canonical,
     })
   }
@@ -123,8 +135,8 @@ export function faqNode(m) {
   }
 }
 
-export function jsonLdGraph(m) {
-  const graph = [organizationNode(m), websiteNode(m), productNode(m), faqNode(m)]
+export function jsonLdGraph(m, catalog) {
+  const graph = [organizationNode(m), websiteNode(m), productNode(m, catalog), faqNode(m)]
   return { '@context': 'https://schema.org', '@graph': clean(graph) }
 }
 

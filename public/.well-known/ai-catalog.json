@@ -34,11 +34,11 @@
       "description": "Plans, limits and prices as text."
     },
     {
-      "type": "application/json",
+      "type": "text/html",
       "rel": "structured-data",
-      "href": "https://www.agenticincome.ai/",
+      "href": "https://www.agenticincome.ai/offers",
       "title": "schema.org JSON-LD",
-      "description": "Organization, WebSite, Product/Offer and FAQ nodes embedded in the homepage."
+      "description": "Organization, WebSite, Product/Offer and FAQ nodes embedded in the offers page."
     },
     {
       "type": "application/mcp+json",

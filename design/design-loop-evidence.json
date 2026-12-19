@@ -667,5 +667,26 @@
       "author": "Codex (maker): PR-body verification record and the original entry.",
       "recorder": "opencode (GLM), 2026-11-29: independent route/capture verification and this recording, made during cross-harness review of PR 193."
     }
+  },
+  "partner_economics_bars": {
+    "verified": "2026-11-28",
+    "route": "/",
+    "surface": "protected: homepage (evolve)",
+    "source": "components/economics/PartnerBars.tsx",
+    "review": "Claude CLI, different provider: PASS with findings; seller-set/default rejection, duration-vs-rate up-to, and the design contract files are addressed in this commit.",
+    "checks": [
+      {
+        "name": "measurement",
+        "result": "Served HTML, tags stripped: 1251 -> 1279 words, 7 -> 35 svg elements, 179 -> 37 words per visual."
+      },
+      {
+        "name": "responsive",
+        "result": "Local build at 1440, 768 and 375; no horizontal overflow at any width. The table keeps its 820px minimum and scroll region."
+      },
+      {
+        "name": "honesty",
+        "result": "A commission track draws only for a verified single plain percentage. Flat, seller-set, platform-default, tiered and up-to rates stay hollow. Cookie windows past 120 days are capped and marked."
+      }
+    ]
   }
 }

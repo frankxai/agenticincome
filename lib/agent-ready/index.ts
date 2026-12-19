@@ -278,40 +278,72 @@ export function buildLlmsTxt(config: SiteConfig): string {
 const BLOCK =
   /<\/?(div|section|article|main|header|footer|aside|nav|figure|figcaption|li|ul|ol|table|tr|td|th|blockquote|pre|form|fieldset|label|button|p|h[1-6]|br|hr)[^>]*>/gi;
 
+const NAMED_ENTITIES: Record<string, string> = {
+  nbsp: ' ',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+};
+
+/** Single-pass entity decode: never re-scans replacement text, so double-unescaping is impossible. */
 function decodeEntities(s: string): string {
-  return s
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>')
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&#x([0-9a-f]+);/gi, (_: string, h: string) => String.fromCodePoint(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_: string, d: string) => String.fromCodePoint(Number(d)));
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]*);/gi, (match: string, raw: string) => {
+    const key = raw.toLowerCase();
+    if (key.startsWith('#x')) {
+      const code = parseInt(key.slice(2), 16);
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : match;
+    }
+    if (key.startsWith('#')) {
+      const code = parseInt(key.slice(1), 10);
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : match;
+    }
+    return NAMED_ENTITIES[key] ?? match;
+  });
+}
+
+function stripTags(input: string, replacement = ''): string {
+  let out = input;
+  for (let pass = 0; pass < 8; pass++) {
+    const before = out;
+    out = out.replace(/<[^>]*>/g, replacement);
+    if (out === before) break;
+  }
+  return out;
+}
+
+function escapeAngles(input: string): string {
+  return input.replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 export function htmlToMarkdown(html: string, opts: { title?: string | null; url?: string | null } = {}): string {
   if (!html) return '';
   const { title = null, url = null } = opts;
 
-  let s = html
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<(script|style|noscript|svg|iframe|template|head)[\s\S]*?<\/\1>/gi, '')
-    .replace(/<(script|style|noscript|svg|iframe|meta|link)[^>]*\/?>/gi, '');
+  let s = html;
+  for (let pass = 0; pass < 8; pass++) {
+    const before = s;
+    s = s
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<(script|style|noscript|svg|iframe|template|head)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+      .replace(/<(script|style|noscript|svg|iframe|meta|link)\b[^>]*>/gi, '');
+    if (s === before) break;
+  }
 
   // Preserve multiline code blocks as fenced markdown before tag stripping.
   const codeBlocks: string[] = [];
   s = s.replace(
     /<pre[^>]*>\s*(?:<code[^>]*>)?([\s\S]*?)(?:<\/code>)?\s*<\/pre>/gi,
     (_: string, inner: string) => {
-      const text = decodeEntities(inner.replace(/<[^>]+>/g, '')).replace(/^\n+|\n+$/g, '');
+      const text = escapeAngles(decodeEntities(stripTags(inner))).replace(/^\n+|\n+$/g, '');
       codeBlocks.push(text);
       return `\n\nSTARLIGHTCODEBLOCK${codeBlocks.length - 1}TOKEN\n\n`;
     },
   );
 
   s = s.replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, (_: string, lvl: string, inner: string) => {
-    const text = decodeEntities(inner.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    const text = decodeEntities(stripTags(inner, ' ')).replace(/\s+/g, ' ').trim();
     if (!text) return '\n';
     const level = Math.min(6, Number(lvl) + (title ? 1 : 0));
     return `\n\n${'#'.repeat(level)} ${text}\n\n`;
@@ -338,7 +370,7 @@ export function htmlToMarkdown(html: string, opts: { title?: string | null; url?
   });
 
   s = s.replace(/<a\s[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_: string, href: string, inner: string) => {
-    const text = decodeEntities(inner.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    const text = decodeEntities(stripTags(inner, ' ')).replace(/\s+/g, ' ').trim();
     if (!text) return '';
     if (/^(javascript:|#)/i.test(href)) return text;
     let resolved = href;
@@ -364,6 +396,8 @@ export function htmlToMarkdown(html: string, opts: { title?: string | null; url?
     .replace(/ *\n */g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
+
+  s = escapeAngles(s);
 
   s = s.replace(/STARLIGHTCODEBLOCK(\d+)TOKEN/g, (_: string, index: string) => {
     const code = codeBlocks[Number(index)] ?? '';

@@ -1,4 +1,5 @@
 import { htmlToMarkdown, resolveAgentTarget } from '@/lib/agent-ready'
+import { site } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
 
@@ -56,8 +57,10 @@ function notFound(request: Request, path: string) {
 export async function GET(request: Request, { params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug } = await params
   const url = new URL(request.url)
-  const target = resolveAgentTarget(url.origin, slug, url.search)
-  if (!target) {
+  // Fetch the canonical site origin, never a host derived from the incoming request.
+  const siteOrigin = new URL(site.url).origin
+  const target = resolveAgentTarget(siteOrigin, slug, url.search)
+  if (!target || target.origin !== siteOrigin) {
     return markdown('# Bad request\n\nThe requested path is not a valid page address.\n', 400)
   }
   const path = target.pathname === '/' ? '/' : target.pathname.replace(/\/+$/, '')

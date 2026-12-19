@@ -90,7 +90,7 @@ test('agent-md fetches same-origin HTML manually and returns public markdown', a
   assert.equal(res.headers.get('cache-control'), 'public, max-age=300')
   assert.equal(seen.url, 'https://www.agenticincome.ai/offers/blueprint?ref=agent')
   assert.equal(seen.init.redirect, 'manual')
-  assert.match(body, /```\nconst a = 1;\nif \(a < 2\) \{\}\n```/)
+  assert.match(body, /```\nconst a = 1;\nif \(a &lt; 2\) \{\}\n```/)
   assert.match(body, /\[Next\]\(https:\/\/www\.agenticincome\.ai\/offers\/next\)/)
   assert.match(body, /!\[X\]\(https:\/\/www\.agenticincome\.ai\/x\.png\)/)
 })
@@ -141,3 +141,4 @@ test('MCP JSON-RPC uses the configured tool catalog', () => {
   const listed = handleJsonRpc(config, { jsonrpc: '2.0', id: 1, method: 'tools/list' })[0]
   assert.deepEqual(listed.result.tools.map((t) => t.name), manifest.mcp.tools.map((t) => t.name))
 })
+

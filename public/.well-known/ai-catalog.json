@@ -1,0 +1,63 @@
+{
+  "schema": "https://agentready.org/spec/ai-catalog/v1",
+  "name": "Agentic Income",
+  "canonical": "https://www.agenticincome.ai",
+  "description": "Operating kits and a live MCP server for building income systems with agent teams, with dated claims and no revenue promises.",
+  "owner": "Starlight Intelligence Systems",
+  "resources": [
+    {
+      "type": "text/html",
+      "rel": "homepage",
+      "href": "https://www.agenticincome.ai/",
+      "title": "Agentic Income",
+      "description": "Operating kits and a live MCP server for building income systems with agent teams, with dated claims and no revenue promises."
+    },
+    {
+      "type": "text/plain",
+      "rel": "llms-txt",
+      "href": "https://www.agenticincome.ai/llms.txt",
+      "title": "Agentic Income llms.txt",
+      "description": "Curated index of the pages an agent should read."
+    },
+    {
+      "type": "text/html",
+      "rel": "docs",
+      "href": "https://www.agenticincome.ai/offers",
+      "title": "Agentic Income documentation",
+      "description": "Agentic Income is a working operating system for building income with AI agent teams: playbooks, partner economics, working code, and a live MCP server your own agents can query. It ships a free start"
+    },
+    {
+      "type": "text/html",
+      "rel": "pricing",
+      "href": "https://www.agenticincome.ai/offers",
+      "title": "Pricing",
+      "description": "Plans, limits and prices as text."
+    },
+    {
+      "type": "application/json",
+      "rel": "structured-data",
+      "href": "https://www.agenticincome.ai/",
+      "title": "schema.org JSON-LD",
+      "description": "Organization, WebSite, Product/Offer and FAQ nodes embedded in the homepage."
+    },
+    {
+      "type": "application/mcp+json",
+      "rel": "mcp",
+      "href": "https://www.agenticincome.ai/api/mcp",
+      "title": "MCP endpoint",
+      "description": "Auth: none"
+    },
+    {
+      "type": "application/xml",
+      "rel": "sitemap",
+      "href": "https://www.agenticincome.ai/sitemap.xml",
+      "title": "Sitemap",
+      "description": "Every published page."
+    }
+  ],
+  "policies": {
+    "robots": "https://www.agenticincome.ai/robots.txt",
+    "training": "allow",
+    "contact": "frank@frankx.ai"
+  }
+}

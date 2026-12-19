@@ -5,6 +5,7 @@ import { baseOpenGraph } from '@/lib/open-graph'
 import { checkoutPath, checkoutUrl, offers, type OfferStage } from '@/lib/offers'
 import { PACK_MANIFESTS } from '@/lib/pack-manifests'
 import { CheckoutLink } from '@/components/CheckoutLink'
+import { AxAnswerBlock } from '@/components/ax/AxAnswerBlock'
 import { OperatorFitCheck } from '@/components/OperatorFitCheck'
 import { PolarCheckoutButton } from '@/components/PolarCheckoutButton'
 import { isCheckoutLive } from '@/lib/polar'
@@ -70,6 +71,10 @@ export default function Offers() {
             Browse all {offers.length} offers
           </a>
         </div>
+      </section>
+
+      <section className="mt-10 max-w-4xl" aria-label="Machine-readable offer summary">
+        <AxAnswerBlock />
       </section>
 
       <section className="mt-8 grid gap-4 rounded-2xl border border-border bg-surface/70 p-5 md:grid-cols-[1fr_auto] md:items-center">

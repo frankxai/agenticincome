@@ -1,0 +1,135 @@
+{
+  "id": "agenticincome",
+  "canonical": "https://www.agenticincome.ai",
+  "name": "Agentic Income",
+  "brand": "Income",
+  "category": "agent software and operating kits",
+  "status": "live",
+  "oneLiner": "Operating kits and a live MCP server for building income systems with agent teams, with dated claims and no revenue promises.",
+  "audience": "solo builders and operators building an income system with AI agents, part-time or full-time",
+  "entity": {
+    "legalName": "Starlight Intelligence Systems",
+    "founder": "Frank Riemer",
+    "location": "Amsterdam, NL",
+    "email": "frank@frankx.ai",
+    "sameAs": [
+      "https://github.com/frankxai",
+      "https://www.linkedin.com/in/frankxai"
+    ]
+  },
+  "pricing": {
+    "model": "freemium",
+    "currency": "USD",
+    "freeTier": true,
+    "plans": [
+      {
+        "name": "Income Flywheel Starter Kit",
+        "price": 0,
+        "period": "once",
+        "limits": "First loop: category, inspectable comparison, recurring payer, email capture. Delivered on-site"
+      },
+      {
+        "name": "Vibe OS Pack",
+        "price": 24,
+        "period": "once",
+        "limits": "Three Claude Code skills and four portable workflows"
+      },
+      {
+        "name": "Focused skill packs",
+        "price": 39,
+        "period": "once",
+        "limits": "Ceiling of the $24-$39 band; each pack publishes its PRODUCT.md spec before checkout"
+      },
+      {
+        "name": "Income Architecture Blueprint",
+        "price": 67,
+        "period": "once",
+        "limits": "Four markdown operating kits for solo builders"
+      }
+    ],
+    "note": "Every paid pack publishes its scope specification before checkout, and free delivery is live on-site."
+  },
+  "answer": {
+    "what": "Agentic Income is a working operating system for building income with AI agent teams: playbooks, partner economics, working code, and a live MCP server your own agents can query. It ships a free starter kit that works in 30 minutes, then focused skill packs, then scoped implementation. Claims are dated and sourced and it does not promise income.",
+    "who": "Solo builders who can spend 8 hours a week or more on an income system and want the evidence behind each claim.",
+    "notFor": "Anyone looking for guaranteed income, done-for-you traffic, or affiliate placement without disclosure.",
+    "start": [
+      "Open the free Income Flywheel Starter Kit; delivery is live on-site, no account.",
+      "Run the 60-second fit check to match a starting kit to your weekly hours.",
+      "Read the PRODUCT.md scope specification of any pack before buying it.",
+      "Query the MCP server at /api/mcp with an agent to draft an offer experiment."
+    ],
+    "limits": [
+      "No income is promised or guaranteed anywhere on the site.",
+      "Partner commissions are disclosed per program from a verified registry.",
+      "Checkout runs through Polar; some packs are gated and expose scope before access."
+    ],
+    "setupTime": "First loop in about 30 minutes with the free starter kit.",
+    "requirements": [
+      "A browser",
+      "An MCP-capable agent for the server tools"
+    ]
+  },
+  "surfaces": {
+    "docs": "/offers",
+    "pricing": "/offers",
+    "blog": "/blog"
+  },
+  "agent": {
+    "mcp": "https://www.agenticincome.ai/api/mcp",
+    "auth": "none",
+    "actions": [
+      "draft_offer_experiment — Create one portable OfferBrief.v1 from a redacted source observation",
+      "list_income_models — The three operator income models with honest economics",
+      "get_income_model — One income model in full, including the playbook to read first",
+      "search_partner_programs — Search the verified AI-tool partner program registry",
+      "get_partner_program — Full record for one partner program by slug, with verification date",
+      "list_products — Product availability and purchasable status through Polar checkout",
+      "fit_check — Which income model fits your hours, budget, audience and code skills",
+      "get_playbook — Playbook content by slug, including the free starter kit",
+      "describe_income_graph_schema — The IncomeGraph.v1 vocabulary, node types and legal edges",
+      "get_reference_income_graph — An illustrative request-to-quote IncomeGraph with an untested hypothesis",
+      "review_income_graph — Run the workbench over an IncomeGraph: structure, economics and adversarial checks",
+      "draft_income_graph — Turn a plain-text business thesis into the smallest well-formed IncomeGraph",
+      "draft_income_system_manifest — Project an IncomeGraph into a draft IncomeSystem.v1 manifest",
+      "export_income_system_tasks — Export installable operating tasks, gates and cadences for an IncomeGraph",
+      "search_digital_economies — Query sourced platform and marketplace rows from the Economy Vault",
+      "list_supply_costs — Sourced unit costs and transaction fee rows from the supply chain",
+      "calculate_unit_margin — Compute unit gross margin from sourced supply and fee rows"
+    ]
+  },
+  "links": [
+    {
+      "href": "/offers",
+      "title": "Offers",
+      "description": "All eight offers with scope specifications and prices.",
+      "group": "Buy"
+    },
+    {
+      "href": "/blog",
+      "title": "Research",
+      "description": "Dated, sourced analysis of income models and partner economics.",
+      "group": "Read"
+    },
+    {
+      "href": "/trust",
+      "title": "Trust standard",
+      "description": "What claims must carry, and what is never promised.",
+      "group": "Read"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much does Agentic Income cost?",
+      "a": "The Income Flywheel Starter Kit is free and delivered on-site. Focused skill packs cost between $24 and $39, and the Income Architecture Blueprint is $67 one-time."
+    },
+    {
+      "q": "Does Agentic Income guarantee income?",
+      "a": "No. No income is promised or guaranteed; claims are dated and sourced, and every partner commission is disclosed."
+    },
+    {
+      "q": "Can an agent use it without a browser?",
+      "a": "Yes. The MCP server at https://www.agenticincome.ai/api/mcp exposes 17 tools over JSON-RPC with no auth, including income-graph drafting and margin calculation."
+    }
+  ]
+}

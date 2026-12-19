@@ -41,3 +41,16 @@ For visual work, inspect desktop, mobile, and reduced-motion output and validate
 - Use Vercel native Git integration only.
 - Push one coherent branch and verify one preview deployment.
 - Never promote to production or mutate domains without explicit approval.
+
+## Skill spine
+
+Four owned skills are canonical. Read on demand, never inlined.
+
+- `ambition` - sizes the work before any work starts.
+- `spec-spine` - the only spec entry point; acceptance criteria a stranger can check.
+- `outside-judge` - the only authority on done; rung 1 (reading the diff) is not evidence.
+- `agent-loop` - PLAN -> BUILD -> VERIFY -> RECORD with a state file at `.loop/<slug>.md`.
+
+Ambition raises the standard, not the permissions. Money, credentials, publish and delete stay with Frank. Merge follows whatever this
+repository's own contract says: where it grants an autonomous merge, route it through
+`skills/merge-steward/SKILL.md`; where it does not, escalate.

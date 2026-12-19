@@ -161,7 +161,7 @@ export default function Offers() {
                           {!isFree && !checkoutReady ? (
                             <TrackedLink href={`/offers/${offer.slug}`} className="cta text-center"
                               event={isScoped ? 'implementation_request_clicked' : 'owned_offer_clicked'}
-                              payload={{ source: 'offers-index', tool: offer.slug }}>
+                              payload={isScoped ? { source: 'offers-index' } : { source: 'offers-index', tool: offer.slug }}>
                               {isScoped ? 'Review the project scope' : 'View preview and free kit'}
                             </TrackedLink>
                           ) : polarLive ? (

@@ -47,3 +47,7 @@ test('extra hours never improve contribution and floor preserves the target',()=
  assert.ok((stress.floor-1)*(100-target)<stress.direct*100)
  }
 })
+test('public scope copy follows the customer language contract',()=>{
+ const copy=[...Object.values(models).flatMap(m=>[m.action,m.test,m.exclude,m.proof]),...Object.values(stacks).flatMap(s=>[s[0],s[2]]),buyerDraft(start()),report(start())].join('\n')
+ assert.doesNotMatch(copy,/\b(queue|swarm|harness|operator|internal tier|environment|coordination)\b/i)
+})

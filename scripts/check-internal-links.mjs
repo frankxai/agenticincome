@@ -12,6 +12,7 @@ const MDX_EXT = '.mdx'
 
 const knownRoutes = new Set([
   '/', '/blog', '/start', '/tools', '/offers', '/trust', '/delivery/starter-kit', '/delivery/blueprint', '/delivery/private-intel',
+  '/llms.txt', '/.well-known/ai-catalog.json',
 ])
 
 function walk(dir, acc = []) {

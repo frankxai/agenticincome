@@ -210,3 +210,7 @@ planning prompt once a brief exists. The page gives a synthetic missing-address
 and duplicate-request example before the reader enters data. No visual assets or
 animation are required. Inspect the filled, empty and copy states at phone, tablet
 and desktop widths.
+
+## Business Architect · Pricing a fixed-fee pilot · 2026-12-15
+
+The declining contribution line uses the project’s actual assumptions. A data table and plain-language verdict remain available independently of the SVG. On phones a compact link displays the result above the editor. No new media budget or animation. Keyboard access and reduced motion retain the same actions.

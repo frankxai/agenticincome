@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Architect · Agentic Income</title>
+<meta name="description" content="Design an automation offer, check the fee against revisions and export a scope for your client.">
+<link rel="stylesheet" href="./architect.css"></head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="https://www.agenticincome.ai"><i aria-hidden="true"></i>Agentic Income</a><nav aria-label="Resources"><a href="https://www.agenticincome.ai/workbench/offer-brief">Offer brief</a><a href="https://www.agenticincome.ai/offers">Store</a><a href="./radar.html" id="research">Research ↗</a></nav></div></header>
+<main class="wrap">
+<div class="intro"><div><div class="meta">Business Architect &nbsp; / &nbsp; Automation services</div><h1>What should you <em>quote?</em></h1>
+<p>Price one workflow. Allow for rework. Take a clear scope back to the buyer.</p></div>
+<div class="tools"><button id="open">My projects</button><button id="save" class="solid">Save locally</button></div></div>
+<div class="rail"><span id="state" role="status">Illustrative project · Changes stay in this tab until saved.</span><button id="fresh">+ New project</button></div>
+<div id="error" role="alert"></div>
+<noscript>Enable JavaScript for the calculator or <a href="https://www.agenticincome.ai/downloads/agentic-income-starter-kit.md">open the free kit</a>.</noscript>
+<section class="desk" aria-label="Project editor">
+<a class="jump" href="#results" id="summary"></a>
+<div class="paper">
+<nav class="steps" aria-label="Workspace"><button data-step="0" aria-pressed="true">01 &nbsp; Scope</button><button data-step="1">02 &nbsp; Price</button><button data-step="2">03 &nbsp; Deliver</button></nav>
+<form id="inputs" autocomplete="off"></form>
+<div class="foot"><button id="back">Back</button><button id="next" class="dark">Set the fee →</button></div></div>
+<aside aria-label="Live economics"><div class="panel" id="results" tabindex="-1"></div>
+<div class="downloads"><button id="view">Review client draft ↗</button><button id="report">Export plan ↓</button></div></aside>
+</section>
+<section class="more"><div><div class="meta">Free resources</div><h2>Bring the next piece of evidence.</h2></div>
+<a href="https://www.agenticincome.ai/downloads/agentic-income-starter-kit.md">Get the starter kit ↓</a>
+<a href="https://www.agenticincome.ai/offers">Check current offers ↗</a></section>
+<footer>All amounts in euros before tax. Estimates exclude payment fees unless you include them in costs. No external actions or model calls. Use anonymised examples on a private device.</footer>
+</main>
+<dialog id="dialog" aria-labelledby="heading"><div class="bar"><h2 id="heading"></h2><button id="close" aria-label="Close dialog">Close</button></div><div id="body"></div></dialog>
+<script type="module" src="./architect.mjs"></script>
+</body></html>

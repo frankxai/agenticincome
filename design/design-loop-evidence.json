@@ -1,4 +1,20 @@
 {
+  "singularity_20261215": {
+    "date": "2026-12-15",
+    "route": "/architect.html",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "decision": "Preview only",
+    "alternatives": [
+      "Landing page with lead capture deferred until consent and fulfilment work",
+      "Conversational intake deferred until authenticated budgeted runtime",
+      "Selected editable cost sheet with live stress case"
+    ],
+    "reference": "Existing site and product pack. No imported artwork or third-party assets.",
+    "preview": "https://income-lab-preview-1215.frankxai.workers.dev/architect.html",
+    "version": "c186ba5e-c141-45b0-a1b5-3c8c158ddf11",
+    "evidence": "Isolated Cloudflare preview with same-origin test handoff. Playwright at 320, 390, 768, 1440. Reduced motion at <=768. 23 checks per viewport across the pair. Browser session test events are synthetic. Initial transition showed mixed versions on reload twice, stable rerun passed. Keep the original JSON backup through a downgrade. Version 1 omits revision wording.",
+    "pending": "Owner review, independent visual check, full Next CI, canonical preview, end-to-end live distribution, production authorization."
+  },
   "app_builder_cost": {
     "date": "2026-11-29",
     "route": "/workbench/app-builder-cost",

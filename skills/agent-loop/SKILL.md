@@ -58,7 +58,9 @@ The loop stops when any of these is true:
    reserves; where it does not, merge stays with Frank.
 4. **The next action is ambiguous.** Stop. An ambiguous `next:` is a PLAN failure, and continuing
    makes it worse.
-5. **Two consecutive units produced no change in the judge's output.** That is spinning. Stop.
+5. **Two consecutive failed attempts on the same unit produced no change in the judge's output.**
+   That is spinning. Stop. A unit that passed its judge is progress even when its judge prints the
+   same text as another passing unit.
 
 ## Escalation boundary
 

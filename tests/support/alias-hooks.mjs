@@ -2,7 +2,7 @@
 // under plain `node --test`, trying the extensions Next would.
 // Load it with `import './support/alias.mjs'` before importing app/ code.
 import { readFileSync, statSync } from 'node:fs'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'node:path'
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..')
@@ -20,7 +20,7 @@ export async function resolve(specifier, context, nextResolve) {
   }
   // Shared packages import siblings without an extension, as bundlers allow (lib/demand-capture/handler.ts).
   if (specifier.startsWith('.') && !/\.[cm]?[jt]sx?$|\.json$/.test(specifier) && context.parentURL?.startsWith('file:')) {
-    const base = path.resolve(path.dirname(new URL(context.parentURL).pathname), specifier)
+    const base = path.resolve(path.dirname(fileURLToPath(context.parentURL)), specifier)
     for (const ext of ['.ts', '.tsx', '/index.ts']) {
       if (statSync(base + ext, { throwIfNoEntry: false })?.isFile()) return nextResolve(pathToFileURL(base + ext).href, context)
     }

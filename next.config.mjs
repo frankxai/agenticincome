@@ -40,7 +40,10 @@ const nextConfig = {
     return [
       {
         source: '/(.*)',
-        headers: [{ key: 'Content-Security-Policy', value: CONTENT_SECURITY_POLICY }],
+        headers: [
+          { key: 'Content-Security-Policy', value: CONTENT_SECURITY_POLICY },
+          { key: 'Vary', value: 'Accept' },
+        ],
       },
     ]
   },

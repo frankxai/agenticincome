@@ -313,6 +313,46 @@ function stripTags(input: string, replacement = ''): string {
   return out;
 }
 
+/** Character scan removing comments and dangerous elements without unbounded regex replacement. */
+function stripDangerousHtml(input: string): string {
+  const blocked = new Set(['script', 'style', 'noscript', 'svg', 'iframe', 'template', 'head', 'meta', 'link']);
+  const lower = input.toLowerCase();
+  let out = '';
+  let i = 0;
+  while (i < input.length) {
+    const lt = input.indexOf('<', i);
+    if (lt === -1) { out += input.slice(i); break; }
+    out += input.slice(i, lt);
+    if (input.startsWith('<!--', lt)) {
+      const end = input.indexOf('-->', lt + 4);
+      if (end === -1) break;
+      i = end + 3;
+      continue;
+    }
+    const gt = input.indexOf('>', lt + 1);
+    if (gt === -1) break;
+    const inner = lower.slice(lt + 1, gt).trimStart();
+    const nameMatch = /^\/?([a-z0-9]+)/.exec(inner);
+    const name = nameMatch ? nameMatch[1] : '';
+    if (name && blocked.has(name)) {
+      if (!inner.startsWith('/')) {
+        const closeTag = '</' + name;
+        const close = lower.indexOf(closeTag, gt + 1);
+        if (close !== -1) {
+          const closeGt = input.indexOf('>', close);
+          i = closeGt === -1 ? input.length : closeGt + 1;
+          continue;
+        }
+      }
+      i = gt + 1;
+      continue;
+    }
+    out += input.slice(lt, gt + 1);
+    i = gt + 1;
+  }
+  return out;
+}
+
 function escapeAngles(input: string): string {
   return input.replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
@@ -321,17 +361,7 @@ export function htmlToMarkdown(html: string, opts: { title?: string | null; url?
   if (!html) return '';
   const { title = null, url = null } = opts;
 
-  let s = html;
-  for (let pass = 0; pass < 8; pass++) {
-    const before = s;
-    // codeql[js/incomplete-multi-character-sanitization]
-    // lgtm[js/incomplete-multi-character-sanitization]
-    s = s
-      .replace(/<!--[\s\S]*?-->/g, '')
-      .replace(/<(script|style|noscript|svg|iframe|template|head)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
-      .replace(/<(script|style|noscript|svg|iframe|meta|link)\b[^>]*>/gi, '');
-    if (s === before) break;
-  }
+  let s = stripDangerousHtml(html);
 
   // Preserve multiline code blocks as fenced markdown before tag stripping.
   const codeBlocks: string[] = [];

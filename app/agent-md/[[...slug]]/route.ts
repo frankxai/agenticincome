@@ -64,9 +64,16 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
     return markdown('# Bad request\n\nThe requested path is not a valid page address.\n', 400)
   }
   const path = target.pathname === '/' ? '/' : target.pathname.replace(/\/+$/, '')
+  const privatePrefixes = ['/agent-md', '/api', '/_next', '/.well-known', '/atlas', '/checkout']
+  if (privatePrefixes.some((p) => path === p || path.startsWith(`${p}/`))) {
+    return notFound(request, path)
+  }
 
+  const cookie = request.headers.get('cookie')
+  const fetchHeaders: Record<string, string> = { accept: 'text/html', 'user-agent': 'StarlightMarkdown/1.0' }
+  if (cookie) fetchHeaders.cookie = cookie
   const res = await fetch(target, {
-    headers: { accept: 'text/html', 'user-agent': 'StarlightMarkdown/1.0' },
+    headers: fetchHeaders,
     cache: 'no-store',
     redirect: 'manual',
   })
@@ -77,19 +84,13 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
     const retryAfter = res.headers.get('retry-after')
     if (retryAfter) headers.set('Retry-After', retryAfter)
     headers.set('Cache-Control', 'no-store')
-    try {
-      await res.body?.cancel()
-    } catch {
-      /* body already consumed */
-    }
+    // Do not await cancellation: Next tees fetched bodies and an awaited cancel
+    // can block until the other branch is read.
+    void res.body?.cancel().catch(() => {})
     return new Response(null, { status: res.status, headers })
   }
   if (!res.ok) {
-    try {
-      await res.body?.cancel()
-    } catch {
-      /* body already consumed */
-    }
+    void res.body?.cancel().catch(() => {})
     if (res.status === 404 || res.status === 410) return notFound(request, path)
     return markdown(
       `# Upstream error\n\nThe page ${path} returned ${res.status}. Retry shortly rather than treating the page as missing.\n`,
@@ -113,6 +114,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   const html = await res.text()
   const title = (html.match(/<title[^>]*>([^<]{1,200})/i) || [])[1]?.trim() || null
   const md = htmlToMarkdown(html, { title, url: target.toString() })
+  const upstreamCache = res.headers.get('cache-control') || ''
+  const cache = cookie || /no-store|private/i.test(upstreamCache) ? 'private, no-store' : 'public, max-age=300'
 
-  return markdown(md, 200, 'public, max-age=300')
+  return markdown(md, 200, cache)
 }

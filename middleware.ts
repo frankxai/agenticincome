@@ -50,6 +50,8 @@ export function middleware(request: NextRequest) {
     !pathname.startsWith('/api') &&
     !pathname.startsWith('/agent-md') &&
     !pathname.startsWith('/.well-known') &&
+    !pathname.startsWith('/atlas') &&
+    !pathname.startsWith('/checkout') &&
     !/\.[a-z0-9]{2,5}$/i.test(pathname)
 
   if (eligible && acceptsMarkdown(accept)) {

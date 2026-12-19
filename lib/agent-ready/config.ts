@@ -1,4 +1,5 @@
 import type { SiteConfig } from './index'
+import { isCheckoutLive } from '../polar'
 
 /**
  * Site config for agent-ready. Fields marked _generated are seeds from
@@ -36,42 +37,42 @@ const config: SiteConfig = {
     {
       "id": "blueprint",
       "name": "Agentic Income Blueprint",
-      "state": "waitlist",
+      "state": isCheckoutLive('blueprint') ? 'live' : 'waitlist',
       "priceBand": "$67",
       "url": "/offers/blueprint"
     },
     {
       "id": "claims-guard-pack",
       "name": "Claims Guard Pack",
-      "state": "waitlist",
+      "state": isCheckoutLive('claims-guard-pack') ? 'live' : 'waitlist',
       "priceBand": "$39",
       "url": "/offers/claims-guard-pack"
     },
     {
       "id": "abos-pack-bundle",
       "name": "Agentic Business OS Pack Bundle",
-      "state": "waitlist",
+      "state": isCheckoutLive('abos-pack-bundle') ? 'live' : 'waitlist',
       "priceBand": "$99",
       "url": "/offers/abos-pack-bundle"
     },
     {
       "id": "vibe-os-pack",
       "name": "Vibe OS Pack",
-      "state": "waitlist",
+      "state": isCheckoutLive('vibe-os-pack') ? 'live' : 'waitlist',
       "priceBand": "$24",
       "url": "/offers/vibe-os-pack"
     },
     {
       "id": "agent-team-pro",
       "name": "Agent Team Pro",
-      "state": "waitlist",
+      "state": isCheckoutLive('agent-team-pro') ? 'live' : 'waitlist',
       "priceBand": "$129",
       "url": "/offers/agent-team-pro"
     },
     {
       "id": "private-intel",
       "name": "Private Intel",
-      "state": "waitlist",
+      "state": isCheckoutLive('private-intel') ? 'live' : 'waitlist',
       "priceBand": "$19/mo",
       "url": "/offers/private-intel"
     }

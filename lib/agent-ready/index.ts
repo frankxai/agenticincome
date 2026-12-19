@@ -372,7 +372,7 @@ export function htmlToMarkdown(html: string, opts: { title?: string | null; url?
   s = s.replace(/<a\s[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_: string, href: string, inner: string) => {
     const text = decodeEntities(stripTags(inner, ' ')).replace(/\s+/g, ' ').trim();
     if (!text) return '';
-    if (/^(javascript:|#)/i.test(href)) return text;
+    if (/^javascript:/i.test(href)) return text;
     let resolved = href;
     if (url) {
       try {

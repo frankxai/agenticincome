@@ -116,6 +116,32 @@ test('agent-md passes redirects, non-HTML responses and upstream failures throug
   assert.match(await res.text(), /Upstream error/)
 })
 
+test('agent-md returns without awaiting a hanging body cancel', async () => {
+  globalThis.fetch = async () => ({
+    status: 404,
+    ok: false,
+    headers: new Headers({ 'content-type': 'text/html' }),
+    body: { cancel: () => new Promise(() => {}) },
+  })
+  const res = await route.GET(new Request('https://www.agenticincome.ai/agent-md/missing'), params(['missing']))
+  assert.equal(res.status, 404)
+})
+
+test('agent-md refuses internal namespaces before fetching', async () => {
+  let calls = 0
+  globalThis.fetch = async () => { calls += 1; return new Response('<html></html>', { status: 200 }) }
+  for (const slug of [['agent-md', 'x'], ['api', 'mcp'], ['atlas'], ['checkout', 'success']]) {
+    const res = await route.GET(new Request('https://www.agenticincome.ai/agent-md/x'), params(slug))
+    assert.equal(res.status, 404, slug.join('/'))
+  }
+  assert.equal(calls, 0)
+})
+
+test('fragment links resolve to the canonical page URL', () => {
+  const md = htmlToMarkdown('<p><a href="#waitlist">Waitlist</a></p>', { url: 'https://www.agenticincome.ai/offers/blueprint' })
+  assert.match(md, /\[Waitlist\]\(https:\/\/www\.agenticincome\.ai\/offers\/blueprint#waitlist\)/)
+})
+
 test('agent-md 404 keeps discovery links and noindex', async () => {
   globalThis.fetch = async () => new Response('<html>missing</html>', { status: 404 })
   const res = await route.GET(new Request('https://www.agenticincome.ai/agent-md/missing'), params(['missing']))

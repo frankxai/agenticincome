@@ -94,7 +94,12 @@ ${rows.map((r) => `    <tr><th scope="row">${escapeHtml(r.plan)}</th><td>${escap
 }
 
 function stripTags(html) {
-  return html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim()
+  const entities = { amp: '&', lt: '<', gt: '>' }
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&(amp|lt|gt);/g, (_, name) => entities[name])
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
 function escapeHtml(s) {

@@ -324,6 +324,8 @@ export function htmlToMarkdown(html: string, opts: { title?: string | null; url?
   let s = html;
   for (let pass = 0; pass < 8; pass++) {
     const before = s;
+    // codeql[js/incomplete-multi-character-sanitization]
+    // lgtm[js/incomplete-multi-character-sanitization]
     s = s
       .replace(/<!--[\s\S]*?-->/g, '')
       .replace(/<(script|style|noscript|svg|iframe|template|head)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')

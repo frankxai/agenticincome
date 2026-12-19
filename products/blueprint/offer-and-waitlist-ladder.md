@@ -101,16 +101,24 @@ export type OfferRecord = {
 ```typescript
 const SALE_PREFIX = 'for sale'
 
+function checkoutReleased(): boolean {
+  const release = process.env.CHECKOUT_RELEASE?.trim().toLowerCase()
+  const sandbox = process.env.POLAR_SERVER?.trim().toLowerCase() === 'sandbox'
+  return (release === 'sandbox' && sandbox) || (release === 'live' && !sandbox)
+}
+
 export function checkoutState(offer: OfferRecord): 'open' | 'request-access' {
+  if (!checkoutReleased()) return 'request-access'
   const status = offer.status.trim().toLowerCase()
   if (!status.startsWith(SALE_PREFIX)) return 'request-access'
+  if (!process.env.POLAR_ACCESS_TOKEN?.trim()) return 'request-access'
   if (!offer.checkout.envKey || !process.env[offer.checkout.envKey]?.trim()) return 'request-access'
   if (offer.price_cents <= 0) return 'request-access'
   return 'open'
 }
 ```
 
-`'request-access'` is the only value the fallback field accepts, and it is the only branch this function can return when anything is missing. There is no third state and no fail-open default.
+`'request-access'` is the only value the fallback field accepts, and it is the only branch this function can return when anything is missing. There is no third state and no fail-open default. It applies the same `CHECKOUT_RELEASE` / `POLAR_SERVER` release approval and the same `POLAR_ACCESS_TOKEN` plus product-ID credential checks as the companion handler in `polar-fulfillment-checklist.md`, so unsetting the release switch closes the CTA as well as checkout.
 
 ### Matching `products/catalog.json` entry
 

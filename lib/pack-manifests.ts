@@ -203,7 +203,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
     "previewMode": "deliverable-files",
     "archiveName": "agentic-income-operating-desk-v3",
     "totalFilesLabel": "7 delivered files",
-    "totalSizeLabel": "68.5 KB",
+    "totalSizeLabel": "69.1 KB",
     "licenseShort": "Personal commercial license",
     "plateSvg": "/images/products/plate-blueprint.svg",
     "skipIf": "Skip this if you want video lectures, a chat community, private consulting, or guaranteed earnings predictions. Every financial table inside is a labeled scenario with named assumptions.",
@@ -325,11 +325,11 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "products/blueprint/offer-and-waitlist-ladder.md",
         "diskPath": "products/blueprint/offer-and-waitlist-ladder.md",
-        "bytes": 11237,
-        "sizeLabel": "11.0 KB",
+        "bytes": 11900,
+        "sizeLabel": "11.6 KB",
         "kind": "markdown",
         "badge": "Offer ladder & schema",
-        "totalLines": 158,
+        "totalLines": 166,
         "excerpt": [
           "# Offer and waitlist ladder: one schema, one threshold set, one price band",
           "",

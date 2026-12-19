@@ -54,9 +54,9 @@
       "filename": "offer-and-waitlist-ladder.md",
       "format": "markdown",
       "role": "4-stage offer and waitlist ladder ($0 entry, $24-$129 self-serve, $19/mo continuity) with one offer schema, one decision table, and one price band",
-      "bytes": 11237,
-      "lines": 158,
-      "sha256": "a1888548b516b9dd59713ba6a6430a1d028a392a65fe2812c6fab3cd412f92ba"
+      "bytes": 11900,
+      "lines": 166,
+      "sha256": "d0d6b65a8922d247c1895302de8284682651170df184cccf42c51a5ba27322ef"
     },
     {
       "path": "products/blueprint/polar-fulfillment-checklist.md",

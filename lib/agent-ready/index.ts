@@ -73,7 +73,7 @@ export type Manifest = {
   inference: { model: string; hosted: boolean; scope: string[]; note: string };
   mcp: { endpoint: string; transport: string; protocol: string; tools: Tool[]; readOnly: boolean };
   offers: Array<Required<Pick<Offer, 'id' | 'name'>> & { state: string; priceBand: string; url: string; note: string | null }>;
-  api: { llms: string; aiPlugin: string; health: string; sitemap: string };
+  api: { llms: string; aiPlugin?: string; health?: string; sitemap: string };
   surfaces: Record<string, string>;
   disclosures: string[];
   contact: string | null;
@@ -86,6 +86,36 @@ const baseOf = (config: SiteConfig): string => config.canonical.replace(/\/$/, '
 
 const absolute = (base: string, url: string): string =>
   url.startsWith('http') ? url : `${base}${url.startsWith('/') ? '' : '/'}${url}`;
+
+/**
+ * Build the same-origin URL for a markdown request from catch-all slug segments.
+ * Returns null for any traversal or protocol-relative attempt, so a caller must
+ * never fetch. Constructed strictly from the request origin with encoded segments.
+ */
+export function resolveAgentTarget(origin: string, slug: string[] | undefined, search = ''): URL | null {
+  let base: URL;
+  try {
+    base = new URL(origin);
+  } catch {
+    return null;
+  }
+  const segments = slug ?? [];
+  for (const segment of segments) {
+    if (
+      typeof segment !== 'string' ||
+      !segment ||
+      segment === '.' ||
+      segment === '..' ||
+      /[\/\\\u0000-\u001f]/.test(segment)
+    ) {
+      return null;
+    }
+  }
+  const target = new URL(base.origin);
+  target.pathname = '/' + segments.map((segment) => encodeURIComponent(segment)).join('/');
+  target.search = search;
+  return target.origin === base.origin ? target : null;
+}
 
 /* --------------------------------------------------------------- discovery */
 
@@ -175,8 +205,6 @@ export function buildManifest(config: SiteConfig, extras: Record<string, unknown
 
     api: {
       llms: `${base}/llms.txt`,
-      aiPlugin: `${base}/.well-known/ai-plugin.json`,
-      health: `${base}/api/health`,
       sitemap: `${base}/sitemap.xml`,
     },
 
@@ -271,6 +299,17 @@ export function htmlToMarkdown(html: string, opts: { title?: string | null; url?
     .replace(/<(script|style|noscript|svg|iframe|template|head)[\s\S]*?<\/\1>/gi, '')
     .replace(/<(script|style|noscript|svg|iframe|meta|link)[^>]*\/?>/gi, '');
 
+  // Preserve multiline code blocks as fenced markdown before tag stripping.
+  const codeBlocks: string[] = [];
+  s = s.replace(
+    /<pre[^>]*>\s*(?:<code[^>]*>)?([\s\S]*?)(?:<\/code>)?\s*<\/pre>/gi,
+    (_: string, inner: string) => {
+      const text = decodeEntities(inner.replace(/<[^>]+>/g, '')).replace(/^\n+|\n+$/g, '');
+      codeBlocks.push(text);
+      return `\n\nSTARLIGHTCODEBLOCK${codeBlocks.length - 1}TOKEN\n\n`;
+    },
+  );
+
   s = s.replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, (_: string, lvl: string, inner: string) => {
     const text = decodeEntities(inner.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
     if (!text) return '\n';
@@ -278,15 +317,41 @@ export function htmlToMarkdown(html: string, opts: { title?: string | null; url?
     return `\n\n${'#'.repeat(level)} ${text}\n\n`;
   });
 
+  // Convert images before anchors so an image nested inside a link keeps its
+  // destination (`[![alt](src)](href)`).
+  s = s.replace(/<img\b[^>]*>/gi, (tag: string) => {
+    const alt = decodeEntities((tag.match(/\balt=["']([^"']*)["']/i) || [])[1] || '');
+    const rawSrc =
+      (tag.match(/\bsrc=["']([^"']+)["']/i) || [])[1] ||
+      (tag.match(/\bdata-src=["']([^"']+)["']/i) || [])[1] ||
+      '';
+    if (!rawSrc || /^data:/i.test(rawSrc)) return alt;
+    let resolved = decodeEntities(rawSrc);
+    if (url) {
+      try {
+        resolved = new URL(resolved, url).toString();
+      } catch {
+        /* keep the original attribute when it cannot be resolved */
+      }
+    }
+    return `![${alt}](${resolved})`;
+  });
+
   s = s.replace(/<a\s[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_: string, href: string, inner: string) => {
     const text = decodeEntities(inner.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
     if (!text) return '';
     if (/^(javascript:|#)/i.test(href)) return text;
-    return `[${text}](${href})`;
+    let resolved = href;
+    if (url) {
+      try {
+        resolved = new URL(href, url).toString();
+      } catch {
+        resolved = href;
+      }
+    }
+    return `[${text}](${resolved})`;
   });
 
-  s = s.replace(/<img\s[^>]*alt=["']([^"']+)["'][^>]*>/gi, '![$1]');
-  s = s.replace(/<img[^>]*>/gi, '');
   s = s.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_: string, inner: string) => `\n- ${inner.replace(/\s+/g, ' ').trim()}`);
   s = s.replace(/<(strong|b)[^>]*>([\s\S]*?)<\/\1>/gi, '**$2**');
   s = s.replace(/<(em|i)[^>]*>([\s\S]*?)<\/\1>/gi, '*$2*');
@@ -299,6 +364,12 @@ export function htmlToMarkdown(html: string, opts: { title?: string | null; url?
     .replace(/ *\n */g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
+
+  s = s.replace(/STARLIGHTCODEBLOCK(\d+)TOKEN/g, (_: string, index: string) => {
+    const code = codeBlocks[Number(index)] ?? '';
+    const fence = code.includes('```') ? '~~~' : '```';
+    return `${fence}\n${code}\n${fence}`;
+  });
 
   const header = [title ? `# ${title}` : '', url ? `Source: ${url}` : ''].filter(Boolean).join('\n\n');
   const body =
@@ -317,7 +388,7 @@ const asText = (v: unknown): ToolResult => ({
   content: [{ type: 'text', text: typeof v === 'string' ? v : JSON.stringify(v, null, 2) }],
 });
 
-type RpcRequest = { jsonrpc?: string; id?: string | number | null; method?: string; params?: Record<string, any> };
+type RpcRequest = { jsonrpc?: string; id?: string | number | null; method?: string; params?: Record<string, unknown> };
 type RpcResponse = Record<string, unknown>;
 type Handler = (args: Record<string, unknown>) => ToolResult;
 
@@ -413,7 +484,7 @@ export function handleJsonRpc(
         if (!name) return fail(-32602, 'Missing tool name', id);
         if (!toolNames.includes(name)) return fail(-32602, `Unknown tool: ${name}. Available: ${toolNames.join(', ')}`, id);
         try {
-          const result = handlers[name](params?.arguments || {});
+          const result = handlers[name]((params?.arguments || {}) as Record<string, unknown>);
           return respond({ ...result, isError: false }, id);
         } catch (err) {
           return respond({ ...asText(`Tool failed: ${(err as Error).message}`), isError: true }, id);

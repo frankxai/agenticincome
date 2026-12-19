@@ -1,4 +1,12 @@
 {
+  "offers_starter_sprint": {
+    "date": "2026-12-17",
+    "route": "/offers",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline": "PR #231 e33cf3f",
+    "candidate": "Native five-step kit preview and free delivery. No new identity assets.",
+    "verification": "Two-route Next.js 16.4.5 fixture built and type checked. Local HTTP 200 on offers, delivery and Markdown. 2144 bytes, SHA-256 3193b31a39041a0fbbed174709f53c3f5c005c413d5c82cb4051554854a234c9. Full repo, preview and human acceptance pending."
+  },
   "offer_access_20261215": {
     "date": "2026-12-15",
     "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",

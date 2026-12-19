@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { payingPrograms } from '@/lib/affiliate'
+import { TrackedLink } from '@/components/TrackedLink'
 import { TrackOnView } from '@/components/TrackOnView'
 
 export const metadata: Metadata = {
@@ -31,11 +32,12 @@ export default function StarterKitDelivery() {
             Use this to build the first loop: one comparison, one honest recommendation, one recurring-payer route, and one owned-audience capture.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href="/downloads/agentic-income-starter-kit.md" className="cta" download>
-              Download markdown kit
-            </a>
+            <TrackedLink href="/downloads/agentic-income-starter-kit.md" className="cta" download
+              event="unpaid_route_clicked" payload={{ source: 'starter-download', tool: 'starter-kit' }}>
+              Download Markdown kit
+            </TrackedLink>
             <Link href="/offers/blueprint" className="cta-secondary">
-              Upgrade to Blueprint
+              Preview the Blueprint
             </Link>
           </div>
         </div>

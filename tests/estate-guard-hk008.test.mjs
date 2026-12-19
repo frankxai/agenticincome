@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 
-import { isRelativeHookCommand } from '../.claude/ci/estate-guard-scan.mjs';
+import { isRelativeHookCommand, scanRepo } from '../.claude/ci/estate-guard-scan.mjs';
 
 // HK008: a hook command whose .claude/hooks/ path depends on the working
 // directory breaks after any `cd`. Anchored forms must pass; relative ones flag.
@@ -42,6 +46,10 @@ const RELATIVE = [
   'cd /repo && python3 .claude/hooks/x.py',
   'python3 "$CLAUDE_PROJECT_DIR"/.claude/hooks/a.py; python3 .claude/hooks/b.py',
   'python3 $CLAUDE_PROJECT_DIRX/.claude/hooks/x.py',
+  "python3 '$CLAUDE_PROJECT_DIR/.claude/hooks/x.py'",
+  'python3 "~/.claude/hooks/x.py"',
+  'python3 \\$CLAUDE_PROJECT_DIR/.claude/hooks/x.py',
+  'python3 \\~/.claude/hooks/x.py',
 ];
 
 for (const cmd of ANCHORED) {
@@ -50,3 +58,24 @@ for (const cmd of ANCHORED) {
 for (const cmd of RELATIVE) {
   test(`HK008 relative: ${cmd}`, () => assert.equal(isRelativeHookCommand(cmd), true));
 }
+
+test('HK008 scans an ignored local settings file', () => {
+  const root = mkdtempSync(path.join(tmpdir(), 'agenticincome-hk008-'));
+  try {
+    execFileSync('git', ['init', '-q'], { cwd: root });
+    mkdirSync(path.join(root, '.claude'), { recursive: true });
+    writeFileSync(path.join(root, '.gitignore'), '.claude/settings.local.json\n');
+    writeFileSync(
+      path.join(root, '.claude/settings.local.json'),
+      JSON.stringify({
+        hooks: {
+          PreToolUse: [{ hooks: [{ type: 'command', command: 'python3 .claude/hooks/estate-guard-gate.py' }] }],
+        },
+      }),
+    );
+    const report = scanRepo(root);
+    assert.ok(report.findings.some((f) => f.rule === 'HK008' && f.file === '.claude/settings.local.json'));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

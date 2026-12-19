@@ -607,6 +607,21 @@ def _normalized_command(cmd: str) -> str | None:
     return ";".join(cleaned)
 
 
+# Shell reserved words that can precede a simple command inside a compound
+# command. `{ xargs rm ...; }` still runs xargs first; the group opener is not
+# the command word, so skip these prefixes before classifying the command.
+COMPOUND_PREFIXES = {"{", "}", "!", "if", "then", "elif", "else", "fi", "while", "until", "do", "done", "for", "select", "case", "esac", "function", "time"}
+
+
+def _command_words(segment: str) -> list[tuple[str, str]] | None:
+    """Words of a simple command after stripping wrappers and compound prefixes."""
+    words = _words(_strip_wrappers(segment).strip())
+    while words and words[0][1] in COMPOUND_PREFIXES:
+        rest = " ".join(raw for raw, _ in words[1:])
+        words = _words(_strip_wrappers(rest).strip())
+    return words
+
+
 def _xargs_driven_delete(normalized: str) -> bool:
     """True if a simple command runs xargs on a delete tool.
 
@@ -616,8 +631,13 @@ def _xargs_driven_delete(normalized: str) -> bool:
     -rf /tmp/scratch` deletes ./project although every written operand is
     scratch. Any such invocation removes the exception (fail closed).
     """
-    for segment in normalized.split(";"):
-        words = _words(_strip_wrappers(segment).strip())
+    segments = _split_segments(normalized)
+    if segments is None:
+        return True
+    for segment in segments:
+        words = _command_words(segment)
+        if words is None:
+            return True
         if not words:
             continue
         command = words[0][1]

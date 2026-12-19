@@ -175,6 +175,8 @@ const XARGS_FED = [
   `${RM}/tmp/scratch; ls | "xargs" ${RD} -rf /tmp/scratch`,
   `${RM}/tmp/scratch; ls | env xargs ${RD} -rf /tmp/scratch`,
   `${RM}/tmp/scratch; ls | xargs -I{} ${RD} -rf /tmp/{}`,
+  `${RM}/tmp/scratch; printf '%s\\n' ./project | { xargs ${RD} -rf /tmp/scratch; }`,
+  `${RM}/tmp/scratch; printf './project;' | xargs -d ';' ${RD} -rf /tmp/scratch`,
 ];
 
 for (const command of XARGS_FED) {

@@ -135,23 +135,41 @@ function loadConfig(root, explicit) {
 // ------------------------------------------------------------------- rules
 // Every rule: { id, severity, title, fix }. Findings reference the id.
 
+// Characters that lose their shell meaning when quoted or escaped. A quoted
+// `$CLAUDE_PROJECT_DIR`, `$HOME` or `~` is a literal path, not an anchor.
+const LITERAL_ANCHOR = '\u0001';
+
 // Split a hook command into shell words with quotes removed. Unquoted
 // whitespace and ; & | < > separate words; parens and backticks stay inside the
 // word, so `$(pwd)/.claude/hooks/x` remains one word that starts with `$(`.
+// Literal `$`/`~` characters are prefixed with LITERAL_ANCHOR so ANCHORED only
+// accepts expansions the shell will actually perform.
 function shellWords(cmd) {
   const words = [];
   let cur = '', inWord = false, quote = null;
   for (let i = 0; i < cmd.length; i++) {
     const c = cmd[i];
-    if (quote === "'") { if (c === "'") quote = null; else cur += c; continue; }
+    if (quote === "'") {
+      if (c === "'") quote = null;
+      else cur += (c === '$' || c === '~') ? LITERAL_ANCHOR + c : c;
+      continue;
+    }
     if (quote === '"') {
       if (c === '"') quote = null;
-      else if (c === '\\' && i + 1 < cmd.length && '"\\$`'.includes(cmd[i + 1])) cur += cmd[++i];
+      else if (c === '\\' && i + 1 < cmd.length && '"\\$`'.includes(cmd[i + 1])) {
+        const next = cmd[++i];
+        cur += next === '$' ? LITERAL_ANCHOR + next : next;
+      } else if (c === '~') cur += LITERAL_ANCHOR + c;
       else cur += c;
       continue;
     }
     if (c === "'" || c === '"') { quote = c; inWord = true; continue; }
-    if (c === '\\' && i + 1 < cmd.length) { cur += cmd[++i]; inWord = true; continue; }
+    if (c === '\\' && i + 1 < cmd.length) {
+      const next = cmd[++i];
+      cur += (next === '$' || next === '~') ? LITERAL_ANCHOR + next : next;
+      inWord = true;
+      continue;
+    }
     if (/[\s;&|<>]/.test(c)) { if (inWord) words.push(cur); cur = ''; inWord = false; continue; }
     cur += c; inWord = true;
   }
@@ -303,6 +321,10 @@ export function scanRepo(root, opts = {}) {
   const lines = (txt) => txt.split(/\r?\n/);
 
   const files = listFiles(root).filter((f) => !matchesAny(f, ignoreRe));
+  // HK008 also covers an ignored .claude/settings.local.json, which git ls-files
+  // omits because of --exclude-standard. It still executes hooks on this machine.
+  const localSettings = '.claude/settings.local.json';
+  if (fs.existsSync(path.join(root, localSettings)) && !files.includes(localSettings)) files.push(localSettings);
   stats.files = files.length;
   const isDiscussion = (f) => matchesAny(f, discussionRe);
   const gitRepo = fs.existsSync(path.join(root, '.git'));

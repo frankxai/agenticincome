@@ -53,6 +53,51 @@ export const PACKS = {
       'node products/claims-guard-pack/payload/scripts/claims-guard.mjs products/claims-guard-pack/payload/fixtures/failing-launch-page.md --strict',
     ],
   },
+  'vibe-os-pack': {
+    name: 'Vibe OS Pack',
+    version: 'snapshot-dcc76c9',
+    license: 'FSL-1.1-ALv2',
+    upstream: {
+      repo: 'https://github.com/frankxai/vibe-os',
+      path: '.',
+      commit: 'dcc76c975f2ad03a64734a3f60e3ad046679792d',
+    },
+    archiveName: 'vibe-os-pack.zip',
+    payloadDir: 'products/vibe-os-pack/payload',
+    releaseDir: 'products/vibe-os-pack/release',
+    manifestPath: 'products/vibe-os-pack/MANIFEST.json',
+    patches: [],
+    verification: [
+      'node scripts/package-pack.mjs --check',
+      'python3 -B products/vibe-os-pack/payload/tools/vibe-prompt-generator.py --state deep_focus --json',
+      'python3 -B -c "import ast,sys,pathlib; [ast.parse(p.read_text(encoding=\'utf-8\')) for p in pathlib.Path(\'products/vibe-os-pack/payload/tools\').glob(\'*.py\')]"',
+    ],
+  },
+  'abos-pack-bundle': {
+    name: 'Agentic Business OS Pack Bundle',
+    version: '0.2.0',
+    license: 'MIT',
+    upstream: {
+      repo: 'https://github.com/frankxai/agentic-business-os',
+      path: 'packs',
+      commit: 'ba404c30d0d3aff49586a1257b2e441f005aaf6e',
+    },
+    archiveName: 'abos-pack-bundle-v0.2.0.zip',
+    payloadDir: 'products/abos-pack-bundle/payload',
+    releaseDir: 'products/abos-pack-bundle/release',
+    manifestPath: 'products/abos-pack-bundle/MANIFEST.json',
+    patches: [
+      'claims-guard-pack/scripts/claims-guard.mjs: carries the same two fixes as the standalone Claims Guard Pack (readable-copy affiliate disclosure check; nonzero exit when no supported files are found).',
+      'claims-guard-pack/tests/claims-guard.test.mjs: regression tests for both fixes.',
+      'MANIFEST.json: regenerated with payload/scripts/abos-check.mjs --build-manifest after the two patches so the bundle verifier passes.',
+    ],
+    verification: [
+      'node scripts/package-pack.mjs --check',
+      'node products/abos-pack-bundle/payload/scripts/abos-check.mjs --verify-manifest',
+      'node --test products/abos-pack-bundle/payload/tests/bundle.test.mjs',
+      'node --test products/abos-pack-bundle/payload/claims-guard-pack/tests/claims-guard.test.mjs',
+    ],
+  },
 }
 
 const DOS_TIME = 0
@@ -240,7 +285,7 @@ function main(argv) {
         failed += 1
         for (const failure of result.failures) console.error(`[FAIL] ${id}: ${failure}`)
       } else {
-        console.log(`[OK] ${id} v${result.cfg.version} ${result.manifest.archive.name} entries=${result.manifest.fileCount} sha256=${result.manifest.archive.sha256}`)
+        console.log(`[OK] ${id} version ${result.cfg.version} ${result.manifest.archive.name} entries=${result.manifest.fileCount} sha256=${result.manifest.archive.sha256}`)
       }
     }
     process.exit(failed > 0 ? 1 : 0)
@@ -254,7 +299,7 @@ function main(argv) {
     const archiveAbs = path.join(root, ...manifest.archive.path.split('/'))
     writeFileSync(archiveAbs, archive)
     writeFileSync(manifestAbs, serialize(manifest), 'utf8')
-    console.log(`built ${id} v${cfg.version}: ${manifest.archive.path} (${archive.length} bytes, ${manifest.fileCount} files, sha256=${manifest.archive.sha256})`)
+    console.log(`built ${id} version ${cfg.version}: ${manifest.archive.path} (${archive.length} bytes, ${manifest.fileCount} files, sha256=${manifest.archive.sha256})`)
     console.log(`wrote ${cfg.manifestPath}`)
   }
 }

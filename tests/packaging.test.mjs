@@ -6,17 +6,13 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 
-import { walkFiles } from '../scripts/package-pack.mjs'
+import { PACKS, walkFiles } from '../scripts/package-pack.mjs'
 
 const root = process.cwd()
 const read = (rel) => readFileSync(path.join(root, rel))
 const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex')
-
-const ZIP_REL = 'products/claims-guard-pack/release/claims-guard-pack-v0.2.0.zip'
-const PAYLOAD_DIR = 'products/claims-guard-pack/payload'
-const MANIFEST = JSON.parse(read('products/claims-guard-pack/MANIFEST.json').toString('utf8'))
+const PYTHON = process.platform === 'win32' ? 'python' : 'python3'
 const CATALOG = JSON.parse(read('products/catalog.json').toString('utf8'))
-const CLAIMS = CATALOG.products.find((product) => product.id === 'claims-guard-pack')
 
 /** Read entry names from the zip central directory and confirm each local header agrees. */
 function listZipEntries(buffer) {
@@ -57,73 +53,142 @@ test('payload traversal handles directories nested more than one level deep', ()
   }
 })
 
-test('claims-guard-pack is packaged v0.2.0 with a deterministic zip and SHA-256 manifest', () => {
-  assert.ok(existsSync(path.join(root, ZIP_REL)), `missing archive ${ZIP_REL}`)
-  const archive = read(ZIP_REL)
+for (const [id, cfg] of Object.entries(PACKS)) {
+  test(`${id}: archive, manifest, payload, and catalog entry agree while checkout stays gated`, () => {
+    const manifest = JSON.parse(read(cfg.manifestPath).toString('utf8'))
+    assert.equal(manifest.schema, 'agenticincome.pack-manifest.v1')
+    assert.equal(manifest.productId, id)
+    assert.equal(manifest.version, cfg.version)
+    assert.equal(manifest.license, cfg.license)
+    assert.equal(manifest.upstream.repo, cfg.upstream.repo)
+    assert.equal(manifest.upstream.path, cfg.upstream.path)
+    assert.match(manifest.upstream.commit, /^[0-9a-f]{40}$/)
+    assert.equal(manifest.archive.name, cfg.archiveName)
+    assert.equal(manifest.payloadPatches.length, cfg.patches.length, `${id}: patch documentation drift`)
 
-  assert.equal(MANIFEST.schema, 'agenticincome.pack-manifest.v1')
-  assert.equal(MANIFEST.productId, 'claims-guard-pack')
-  assert.equal(MANIFEST.version, '0.2.0')
-  assert.equal(MANIFEST.license, 'MIT')
-  assert.equal(MANIFEST.upstream.repo, 'https://github.com/frankxai/agentic-business-os')
-  assert.equal(MANIFEST.upstream.path, 'packs/claims-guard-pack')
-  assert.match(MANIFEST.upstream.commit, /^[0-9a-f]{40}$/)
-  assert.equal(MANIFEST.archive.path, ZIP_REL)
-  assert.equal(MANIFEST.archive.name, 'claims-guard-pack-v0.2.0.zip')
-  assert.equal(MANIFEST.archive.bytes, archive.length)
-  assert.equal(MANIFEST.archive.sha256, sha256(archive))
-  assert.equal(MANIFEST.payloadPatches.length, 2, 'payload patches must be recorded in the manifest')
-  assert.match(MANIFEST.payloadPatches.join(' '), /affiliate/i)
-  assert.match(MANIFEST.payloadPatches.join(' '), /no_supported_files/)
+    assert.ok(existsSync(path.join(root, manifest.archive.path)), `missing archive ${manifest.archive.path}`)
+    const archive = read(manifest.archive.path)
+    assert.equal(manifest.archive.bytes, archive.length)
+    assert.equal(manifest.archive.sha256, sha256(archive))
+    assert.equal(manifest.fileCount, manifest.files.length)
 
-  const names = listZipEntries(archive)
-  assert.equal(names.length, 8)
-  assert.equal(MANIFEST.fileCount, 8)
-  assert.deepEqual([...names].sort(), MANIFEST.files.map((file) => file.path).sort())
+    const names = listZipEntries(archive)
+    assert.equal(names.length, manifest.files.length)
+    assert.deepEqual([...names].sort(), manifest.files.map((file) => file.path).sort())
+    const payloadFiles = walkFiles(path.join(root, cfg.payloadDir))
+    assert.deepEqual([...payloadFiles].sort(), manifest.files.map((file) => file.path).sort(), 'every payload file must be listed')
 
-  for (const file of MANIFEST.files) {
-    const payload = read(path.join(PAYLOAD_DIR, file.path))
-    assert.equal(file.bytes, payload.length, `${file.path}: byte count mismatch`)
-    assert.equal(file.sha256, sha256(payload), `${file.path}: SHA-256 mismatch`)
+    for (const file of manifest.files) {
+      const payload = read(path.join(cfg.payloadDir, file.path))
+      assert.equal(file.bytes, payload.length, `${file.path}: byte count mismatch`)
+      assert.equal(file.sha256, sha256(payload), `${file.path}: SHA-256 mismatch`)
+    }
+
+    const entry = CATALOG.products.find((product) => product.id === id)
+    assert.ok(entry, `${id} missing from products/catalog.json`)
+    assert.deepEqual(entry.delivery.files, [manifest.archive.path])
+    assert.equal(entry.delivery.path, `/delivery/${id}`)
+    assert.equal(entry.status.toLowerCase().startsWith('for sale'), false, `${id} must remain gated until Polar upload`)
+    assert.ok(entry.status.startsWith('packaged'), `unexpected catalog status: ${entry.status}`)
+
+    execFileSync(process.execPath, ['scripts/package-pack.mjs', '--check', id], { cwd: root, stdio: 'pipe' })
+  })
+}
+
+test('packaged catalog prices stay one-time and Vibe OS is described with its real license', () => {
+  const prices = { 'claims-guard-pack': 3900, 'vibe-os-pack': 2400, 'abos-pack-bundle': 9900 }
+  for (const [id, cents] of Object.entries(prices)) {
+    const entry = CATALOG.products.find((product) => product.id === id)
+    assert.equal(entry.price_cents, cents, `${id} price changed`)
+    assert.equal(entry.interval, null, `${id} should be one-time`)
   }
 
-  execFileSync(process.execPath, ['scripts/package-pack.mjs', '--check'], { cwd: root, stdio: 'pipe' })
+  const vibe = CATALOG.products.find((product) => product.id === 'vibe-os-pack')
+  assert.match(vibe.license, /FSL-1\.1-ALv2/)
+  assert.equal(/\bMIT\b/.test(`${vibe.license} ${vibe.description}`), false, 'vibe-os-pack must not be described as MIT')
+
+  const offers = read('lib/offers.ts').toString('utf8')
+  const start = offers.indexOf("slug: 'vibe-os-pack'")
+  const end = offers.indexOf("slug: 'claims-guard-pack'")
+  assert.ok(start >= 0 && end > start, 'vibe-os-pack offer block not found')
+  const vibeOffer = offers.slice(start, end)
+  assert.match(vibeOffer, /FSL-1\.1-ALv2/, 'vibe offer copy must state the real license')
+  assert.equal(/\bMIT\b/.test(vibeOffer), false, 'vibe offer copy must not claim MIT')
+  assert.equal(vibeOffer.includes('state_to_prompt.py'), false, 'vibe offer copy must not name a file absent from the archive')
+
+  const vibeSpec = read('products/vibe-os-pack/PRODUCT.md').toString('utf8')
+  assert.match(vibeSpec, /FSL-1\.1-ALv2/)
+  assert.equal(vibeSpec.includes('Public MIT source'), false)
+  assert.equal(vibeSpec.includes('state_to_prompt.py'), false)
+  assert.equal(vibeSpec.includes('session-state-designer'), false)
 })
 
-test('claims-guard-pack catalog entry is catalog-ready and stays gated until Polar upload', () => {
-  assert.ok(CLAIMS, 'claims-guard-pack missing from products/catalog.json')
-  assert.equal(CLAIMS.price_cents, 3900)
-  assert.equal(CLAIMS.interval, null)
-  assert.deepEqual(CLAIMS.delivery.files, [ZIP_REL])
-  assert.equal(CLAIMS.delivery.path, '/delivery/claims-guard-pack')
-  assert.equal(
-    CLAIMS.status.toLowerCase().startsWith('for sale'),
-    false,
-    'claims-guard-pack must remain gated until the Polar product and file upload exist',
-  )
-  assert.ok(CLAIMS.status.startsWith('packaged v0.2.0'), `unexpected catalog status: ${CLAIMS.status}`)
-})
-
-test('packaged claims-guard payload runs its own tests and both fixtures', () => {
-  const payloadTests = spawnSync(
-    process.execPath,
-    ['--test', '--test-force-exit', `${PAYLOAD_DIR}/tests/claims-guard.test.mjs`],
-    { cwd: root, encoding: 'utf8' },
-  )
-  assert.equal(payloadTests.status, 0, payloadTests.stdout + payloadTests.stderr)
-
-  const cli = `${PAYLOAD_DIR}/scripts/claims-guard.mjs`
-  const clean = spawnSync(process.execPath, [cli, `${PAYLOAD_DIR}/fixtures/clean-launch-page.md`, '--strict'], {
+test('claims-guard-pack payload passes its own suite and both fixtures', () => {
+  const payload = 'products/claims-guard-pack/payload'
+  const payloadTests = spawnSync(process.execPath, ['--test', '--test-force-exit', `${payload}/tests/claims-guard.test.mjs`], {
     cwd: root,
     encoding: 'utf8',
   })
+  assert.equal(payloadTests.status, 0, payloadTests.stdout + payloadTests.stderr)
+
+  const cli = `${payload}/scripts/claims-guard.mjs`
+  const clean = spawnSync(process.execPath, [cli, `${payload}/fixtures/clean-launch-page.md`, '--strict'], { cwd: root, encoding: 'utf8' })
   assert.equal(clean.status, 0, clean.stdout + clean.stderr)
   assert.match(clean.stdout, /Composite verdict: PASS/)
 
-  const failing = spawnSync(process.execPath, [cli, `${PAYLOAD_DIR}/fixtures/failing-launch-page.md`, '--strict'], {
+  const failing = spawnSync(process.execPath, [cli, `${payload}/fixtures/failing-launch-page.md`, '--strict'], { cwd: root, encoding: 'utf8' })
+  assert.equal(failing.status, 1, failing.stdout + failing.stderr)
+  assert.match(failing.stdout, /Composite verdict: FAIL/)
+})
+
+test('abos-pack-bundle payload verifies its manifest and passes bundle and claims tests', () => {
+  const payload = 'products/abos-pack-bundle/payload'
+  const verify = spawnSync(process.execPath, [`${payload}/scripts/abos-check.mjs`, '--verify-manifest'], { cwd: root, encoding: 'utf8' })
+  assert.equal(verify.status, 0, verify.stdout + verify.stderr)
+  assert.match(verify.stdout, /PASS: 22\/22 pack files verified \(v0\.2\.0\)/)
+
+  const bundleTests = spawnSync(process.execPath, ['--test', '--test-force-exit', `${payload}/tests/bundle.test.mjs`], {
     cwd: root,
     encoding: 'utf8',
   })
-  assert.equal(failing.status, 1, failing.stdout + failing.stderr)
-  assert.match(failing.stdout, /Composite verdict: FAIL/)
+  assert.equal(bundleTests.status, 0, bundleTests.stdout + bundleTests.stderr)
+
+  const claimsTests = spawnSync(
+    process.execPath,
+    ['--test', '--test-force-exit', `${payload}/claims-guard-pack/tests/claims-guard.test.mjs`],
+    { cwd: root, encoding: 'utf8' },
+  )
+  assert.equal(claimsTests.status, 0, claimsTests.stdout + claimsTests.stderr)
+})
+
+test('vibe-os-pack payload parses, runs the prompt generator, and ships the FSL license files', () => {
+  const payload = 'products/vibe-os-pack/payload'
+  for (const name of ['LICENSE', 'LICENSING.md', 'NOTICE', 'PRODUCT.md', 'README.md', 'requirements.txt']) {
+    assert.ok(existsSync(path.join(root, payload, name)), `${name} missing from the Vibe OS payload`)
+  }
+  assert.match(read(`${payload}/LICENSING.md`).toString('utf8'), /FSL-1\.1-ALv2/)
+
+  const syntax = spawnSync(
+    PYTHON,
+    [
+      '-B',
+      '-c',
+      "import ast,pathlib,sys\nfor p in pathlib.Path(sys.argv[1]).glob('*.py'):\n    ast.parse(p.read_text(encoding='utf-8'))\n",
+      path.join(root, payload, 'tools'),
+    ],
+    { cwd: root, encoding: 'utf8' },
+  )
+  assert.equal(syntax.status, 0, syntax.stdout + syntax.stderr)
+
+  const run = spawnSync(
+    PYTHON,
+    ['-B', path.join(root, payload, 'tools', 'vibe-prompt-generator.py'), '--state', 'deep_focus', '--json'],
+    { cwd: root, encoding: 'utf8' },
+  )
+  assert.equal(run.status, 0, run.stderr)
+  const prompt = JSON.parse(run.stdout)
+  assert.equal(prompt.state, 'Deep Focus')
+  assert.equal(prompt.bpm, 90)
+  assert.equal(typeof prompt.music_prompt, 'string')
+  assert.match(prompt.music_prompt, /90 BPM/)
 })

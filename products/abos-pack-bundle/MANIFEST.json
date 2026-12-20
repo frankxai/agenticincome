@@ -1,0 +1,149 @@
+{
+  "schema": "agenticincome.pack-manifest.v1",
+  "productId": "abos-pack-bundle",
+  "name": "Agentic Business OS Pack Bundle",
+  "version": "0.2.0",
+  "license": "MIT",
+  "upstream": {
+    "repo": "https://github.com/frankxai/agentic-business-os",
+    "path": "packs",
+    "commit": "ba404c30d0d3aff49586a1257b2e441f005aaf6e"
+  },
+  "payloadPatches": [
+    "claims-guard-pack/scripts/claims-guard.mjs: carries the same two fixes as the standalone Claims Guard Pack (readable-copy affiliate disclosure check; nonzero exit when no supported files are found).",
+    "claims-guard-pack/tests/claims-guard.test.mjs: regression tests for both fixes.",
+    "MANIFEST.json: regenerated with payload/scripts/abos-check.mjs --build-manifest after the two patches so the bundle verifier passes."
+  ],
+  "archive": {
+    "name": "abos-pack-bundle-v0.2.0.zip",
+    "path": "products/abos-pack-bundle/release/abos-pack-bundle-v0.2.0.zip",
+    "bytes": 58760,
+    "sha256": "a5a7ca392e0166ff4168ed10e8c18852b49f5470e6037b457f7757c16fd5d45e"
+  },
+  "fileCount": 23,
+  "files": [
+    {
+      "path": "MANIFEST.json",
+      "bytes": 4325,
+      "sha256": "d1ebf8128f1d6c8a997dd44e544141b9257fc4de75270269ecb9cd4e72b269ae"
+    },
+    {
+      "path": "PRODUCT-BUNDLE.md",
+      "bytes": 2853,
+      "sha256": "518629e75565460b38bb28a55710693b0e605b5d5f33797119b9238d2bd92bf4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2050,
+      "sha256": "b91fa944ac5b0d4ce48cfbd28970cfba1adf18637e153cf2371e8e6a53028019"
+    },
+    {
+      "path": "business-intelligence-pack/SKILL.md",
+      "bytes": 2277,
+      "sha256": "bfcf9192052b2785b6b436c815285e42633a5e4222887297c7f018554f575331"
+    },
+    {
+      "path": "business-intelligence-pack/manifest.json",
+      "bytes": 324,
+      "sha256": "71ab0822bcd807e0dc5a79f6fc6400697671e8bd79f186a649544526e5db5b71"
+    },
+    {
+      "path": "business-intelligence-pack/scripts/bi-vault.mjs",
+      "bytes": 2985,
+      "sha256": "8f4ae5b9fee94eb17a73199869b38f1639357173c7e43dd4ce371d43b19079cf"
+    },
+    {
+      "path": "claims-guard-pack/PRODUCT.md",
+      "bytes": 2830,
+      "sha256": "f3fe69a091f3002184ed185b1595c8c49a6b5a2fc39e16d887b61bd1f8f7a888"
+    },
+    {
+      "path": "claims-guard-pack/SKILL.md",
+      "bytes": 3288,
+      "sha256": "ecc0a1626f2ac6c654758ed9a9e81703108a196e2cb7db8dc5addb3c53894103"
+    },
+    {
+      "path": "claims-guard-pack/ci/claims-guard.yml",
+      "bytes": 448,
+      "sha256": "10131234384cdc3614692dacbccd8494b54e8ba7835ace46322aa99835849fe4"
+    },
+    {
+      "path": "claims-guard-pack/fixtures/clean-launch-page.md",
+      "bytes": 612,
+      "sha256": "3e97b82c1ee1e13926275f0c9977b030bd4fd41b191f0806cc9829206d8e24bc"
+    },
+    {
+      "path": "claims-guard-pack/fixtures/failing-launch-page.md",
+      "bytes": 406,
+      "sha256": "a3417101fdce93603cd699748ee34bb20048f3871a4dd44833da40b7dbe53daa"
+    },
+    {
+      "path": "claims-guard-pack/manifest.json",
+      "bytes": 489,
+      "sha256": "e38e8202db89ed0ddaf3add5fe4689521bff1cba0feeb36d44344eca964c13de"
+    },
+    {
+      "path": "claims-guard-pack/scripts/claims-guard.mjs",
+      "bytes": 8958,
+      "sha256": "cbb87df0b79ac7f3835bddd94089035265113c7fe0b1b8790c9de97524923d52"
+    },
+    {
+      "path": "claims-guard-pack/tests/claims-guard.test.mjs",
+      "bytes": 3645,
+      "sha256": "257037e85868783c0d8c4c048e7697a7f18dce9a82d74c8cae7c95752da3850e"
+    },
+    {
+      "path": "design-contract-pack/SKILL.md",
+      "bytes": 2781,
+      "sha256": "da51fdca2f55e0c6741b488334b0de595c24ff6c7dcbc9f3113346aa6a060124"
+    },
+    {
+      "path": "design-contract-pack/manifest.json",
+      "bytes": 337,
+      "sha256": "7d595bd8110c937268cda8dc6807c93c331ae349c39641e6342ce145b1ec3a63"
+    },
+    {
+      "path": "design-contract-pack/scripts/check-design-contract.mjs",
+      "bytes": 2896,
+      "sha256": "d5a1392d2f387a1b80f0dc155ee2764a9a9697b531bf00020b7bf88b2c9459be"
+    },
+    {
+      "path": "registry.json",
+      "bytes": 1585,
+      "sha256": "aa86786e1e4c3dad5cc92818b623aa33883c3a025e870158cec16cbe36691bd5"
+    },
+    {
+      "path": "scripts/abos-check.mjs",
+      "bytes": 4005,
+      "sha256": "f1881bb3c5a1d7a1264ad556062426c6f607de33482c3b851d884b453f3939ac"
+    },
+    {
+      "path": "tests/bundle.test.mjs",
+      "bytes": 2897,
+      "sha256": "3b43733f75c436411925579b005ceba471b4d2d45882b836b26288631759919e"
+    },
+    {
+      "path": "weekly-rhythm-pack/SKILL.md",
+      "bytes": 2265,
+      "sha256": "3dc0111a9b092ebdd0ca06a78b182d17ffc93aef427556a492919974730a3d72"
+    },
+    {
+      "path": "weekly-rhythm-pack/manifest.json",
+      "bytes": 322,
+      "sha256": "8c863f146e1c2e73e7187537b9b0d002498fe1e2c8b3be9bb22da8a477124a1b"
+    },
+    {
+      "path": "weekly-rhythm-pack/scripts/weekly-rhythm.mjs",
+      "bytes": 2928,
+      "sha256": "0085af126001105ae2b7dde3aa955ee192ffdc1c7b52d730af3c19ff4fe7d4a4"
+    }
+  ],
+  "deterministic": "Entries sorted by path, stored uncompressed, fixed 1980-01-01 DOS timestamp, no extra fields.",
+  "generatedBy": "scripts/package-pack.mjs",
+  "verification": [
+    "node scripts/package-pack.mjs --check",
+    "node products/abos-pack-bundle/payload/scripts/abos-check.mjs --verify-manifest",
+    "node --test products/abos-pack-bundle/payload/tests/bundle.test.mjs",
+    "node --test products/abos-pack-bundle/payload/claims-guard-pack/tests/claims-guard.test.mjs"
+  ]
+}

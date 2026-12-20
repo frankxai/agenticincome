@@ -1,22 +1,37 @@
-# Vibe OS Pack · Product Specification
+# Vibe OS Pack - Product Specification
 
 - **Product ID:** `vibe-os-pack`
+- **Version:** snapshot `dcc76c9` (upstream commit `dcc76c975f2ad03a64734a3f60e3ad046679792d`)
 - **Price:** `$24` one-time (packaged edition; checkout gated pending Polar upload)
-- **Upstream Source:** `github.com/frankxai/vibe-os` (MIT licensed)
+- **Upstream Source:** `github.com/frankxai/vibe-os` (FSL-1.1-ALv2; read `LICENSE`, `LICENSING.md` and `NOTICE` inside the archive)
 - **Delivery Path:** `/delivery/vibe-os-pack`
+- **Packaged Archive:** `products/vibe-os-pack/release/vibe-os-pack.zip` (22 files)
+- **Checksums:** `products/vibe-os-pack/MANIFEST.json` (per-file and archive SHA-256)
 
-## Included Package Tree
+## Included Files (exactly the archived payload)
 
-- `skills/suno-prompt-architect/SKILL.md`: Structured prompt engineering for Suno v4 (`BPM`, key, arrangement metatags, vocal clarity fixes).
-- `skills/session-state-designer/SKILL.md`: Maps target work states (deep focus, sprint, decompression) to tempo, harmonic density, and instrumentation.
-- `skills/catalog-release-qc/SKILL.md`: Pre-release loudness, stem naming, and metadata checklist.
-- `tools/state_to_prompt.py`: Deterministic CLI generator turning session parameters into reproducible prompt strings.
-- `tools/stem_mixer.py` & `tools/tone_layer.py`: Local Python utilities for subtle ambient bed and tone layering.
-- `docs/state-change-whitepaper.md`: Research-cited notes on acoustic tempo, distraction reduction, and listening routines.
-- `examples/focus-session-run.md` & `examples/release-prep-run.md`: Two end-to-end worked transcripts.
+- `skills/vibe-os-master.md`: The state-change system: state library, parameter mappings, workflow.
+- `skills/suno-ai-mastery.md`: Suno v4.5+ platform techniques and prompt engineering.
+- `skills/suno-prompt-architect.md`: Advanced Suno prompt construction for cinematic tracks.
+- `tools/vibe-prompt-generator.py`: CLI that turns a target state into an AI-music prompt (`--state`, `--with-lyrics`, `--json`, `--list`).
+- `tools/vibe-os-mixer.py`, `tools/frequency-generator-pro.py`, `tools/frequency-generator.py`: Local audio utilities for tone, binaural-beat and mix layering (require `numpy`).
+- `docs/`: Seven research and reference documents, including the state-change whitepaper, music-psychology and frequency research, production guide, quick reference and verification report.
+- `examples/`: Two end-to-end session scripts.
+- `requirements.txt`, `README.md`, `PRODUCT.md`, `LICENSE`, `LICENSING.md`, `NOTICE`.
+
+## License (important)
+
+Vibe OS original source code is licensed under **FSL-1.1-ALv2** (Functional Source License 1.1, ALv2 Future License), not MIT. The license permits non-competing use, modification and redistribution; each version converts to Apache-2.0 two years after publication. `LICENSING.md` and `NOTICE` inside the archive list reserved material (canon, curriculum, editorial content, product copy, brand assets, media and generated outputs) and third-party notices. Earlier releases published under MIT remain under MIT.
+
+## Verification (run from the repository root)
+
+```bash
+node scripts/package-pack.mjs --check
+python3 -B products/vibe-os-pack/payload/tools/vibe-prompt-generator.py --state deep_focus --json
+```
 
 ## Important Boundaries & Who Should Skip This
 
-- **Not medical or therapeutic software:** The documentation cites published acoustic literature for creative study; no health or clinical outcomes are claimed.
-- **Requires your own generation account:** Audio generation runs on your own Suno or local synth setup.
-- **Public MIT source:** You can assemble the raw files yourself from `frankxai/vibe-os` for free; buy this `$24` archive only if you want the versioned, checksummed single-download bundle with quickstart examples.
+- **Not medical or therapeutic software:** The documentation cites published acoustic research for creative study; no health or clinical outcomes are claimed.
+- **Requires your own generation account:** Audio generation runs on your own Suno or similar account, or local synthesis. The mixer and frequency tools require Python with `numpy`.
+- **Public source:** The raw files are public in `frankxai/vibe-os` under FSL-1.1-ALv2. Buy this `$24` archive only if you want the snapshot, checksummed single download with the manifest.

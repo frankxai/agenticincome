@@ -181,10 +181,10 @@ const manifests = {
   'vibe-os-pack': {
     slug: 'vibe-os-pack',
     previewMode: 'product-specification',
-    archiveName: 'products/vibe-os-pack/PRODUCT.md',
-    totalFilesLabel: 'Product specification · MIT source in frankxai/vibe-os',
-    totalSizeLabel: `${vibeFiles[0].sizeLabel} spec`,
-    licenseShort: 'MIT source · Packaged edition',
+    archiveName: 'vibe-os-pack.zip',
+    totalFilesLabel: 'Packaged archive: 22 files · SHA-256 manifest',
+    totalSizeLabel: 'snapshot dcc76c9',
+    licenseShort: 'FSL-1.1-ALv2 · Packaged snapshot',
     plateSvg: '/images/products/plate-vibe-os-pack.svg',
     skipIf:
       'Skip this if you want medical or therapeutic claims, do not use Suno or local audio scripts, or prefer cloning frankxai/vibe-os from GitHub yourself for free.',
@@ -223,9 +223,9 @@ const manifests = {
   'abos-pack-bundle': {
     slug: 'abos-pack-bundle',
     previewMode: 'product-specification',
-    archiveName: 'products/abos-pack-bundle/PRODUCT.md',
-    totalFilesLabel: 'Bundle specification · 4 MIT packs in frankxai/agentic-business-os',
-    totalSizeLabel: `${abosFiles[0].sizeLabel} spec`,
+    archiveName: 'abos-pack-bundle-v0.2.0.zip',
+    totalFilesLabel: 'Packaged archive: 23 files · SHA-256 manifest',
+    totalSizeLabel: 'v0.2.0 packaged release',
     licenseShort: 'MIT source · Packaged bundle',
     plateSvg: '/images/products/plate-abos-pack-bundle.svg',
     skipIf:

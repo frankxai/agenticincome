@@ -20,9 +20,15 @@ export function checkWeeklyNote(text, filename = 'weekly.md') {
   }
 
   const isReview = /\breview\b/i.test(filename) || /##\s+.*(?:What moved|Shipped|Stalled|Learned)/im.test(normalized)
-  const items = normalized
-    .split('\n')
-    .filter((l) => /^\s*(?:[-*]|\d+\.)\s+(?:\[[ xX]\]\s+)?\S/.test(l))
+  // Only top-level bullets are outcomes; indented lines attach evidence/rationale to their parent.
+  const items = []
+  for (const line of normalized.split('\n')) {
+    if (/^(?:[-*]|\d+\.)\s+(?:\[[ xX]\]\s+)?\S/.test(line)) {
+      items.push(line)
+    } else if (/^\s+\S/.test(line) && items.length > 0) {
+      items[items.length - 1] = `${items[items.length - 1]} ${line.trim()}`
+    }
+  }
 
   if (!isReview) {
     if (items.length === 0) errors.push(`${filename}: Monday plan must list 1 to 3 concrete outcomes`)

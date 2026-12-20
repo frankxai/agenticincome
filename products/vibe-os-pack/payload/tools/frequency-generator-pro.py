@@ -306,6 +306,17 @@ def normalize(audio: np.ndarray, target_db: float = -0.1) -> np.ndarray:
     return audio
 
 
+def pack_24bit_pcm(samples: np.ndarray) -> bytes:
+    """Pack signed integer samples as little-endian 24-bit PCM without per-sample allocations."""
+    ints = np.asarray(samples, dtype=np.int32)
+    unsigned = (ints & 0xFFFFFF).astype(np.uint32)
+    out = np.empty((unsigned.size, 3), dtype=np.uint8)
+    out[:, 0] = unsigned & 0xFF
+    out[:, 1] = (unsigned >> 8) & 0xFF
+    out[:, 2] = (unsigned >> 16) & 0xFF
+    return out.tobytes()
+
+
 def save_wav(audio: np.ndarray, filename: str, config: AudioConfig, stereo: bool = False,
              left: Optional[np.ndarray] = None, right: Optional[np.ndarray] = None):
     """Save audio with specified quality settings."""
@@ -335,11 +346,11 @@ def save_wav(audio: np.ndarray, filename: str, config: AudioConfig, stereo: bool
                 stereo_data = np.empty(left_int.size * 2, dtype=np.int32)
                 stereo_data[0::2] = left_int
                 stereo_data[1::2] = right_int
-                # Pack as 24-bit
-                packed = b''.join(struct.pack('<i', s)[0:3] for s in stereo_data)
+                # Pack as 24-bit (vectorized)
+                packed = pack_24bit_pcm(stereo_data)
             else:
                 audio_int = (np.clip(audio, -1, 1) * 8388607).astype(np.int32)
-                packed = b''.join(struct.pack('<i', s)[0:3] for s in audio_int)
+                packed = pack_24bit_pcm(audio_int)
             wav_file.setframerate(config.sample_rate)
             wav_file.writeframes(packed)
         else:
@@ -359,7 +370,7 @@ def save_wav(audio: np.ndarray, filename: str, config: AudioConfig, stereo: bool
                     stereo_data = np.empty(left_int.size * 2, dtype=np.int32)
                     stereo_data[0::2] = left_int
                     stereo_data[1::2] = right_int
-                    packed = b''.join(struct.pack('<i', s)[0:3] for s in stereo_data)
+                    packed = pack_24bit_pcm(stereo_data)
                     wav_file.writeframes(packed)
                 else:
                     stereo_data = np.empty(left_int.size * 2, dtype=np.int16)
@@ -369,7 +380,7 @@ def save_wav(audio: np.ndarray, filename: str, config: AudioConfig, stereo: bool
             else:
                 if config.bit_depth == 24:
                     audio_int = (np.clip(audio, -1, 1) * max_val).astype(np.int32)
-                    packed = b''.join(struct.pack('<i', s)[0:3] for s in audio_int)
+                    packed = pack_24bit_pcm(audio_int)
                     wav_file.writeframes(packed)
                 else:
                     audio_int = (np.clip(audio, -1, 1) * max_val).astype(np.int16)

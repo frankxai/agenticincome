@@ -123,6 +123,22 @@ test('bi-vault rejects impossible calendar dates instead of skipping freshness',
   assert.match(bad.errors.join(' '), /invalid calendar date 2026-13-01/)
 })
 
+test('weekly-rhythm counts top-level outcomes and attaches nested evidence', () => {
+  const plan = [
+    '# Week 50 Plan',
+    '- Ship the pack',
+    '  - done when: tests pass',
+    '- Publish the notes',
+    '  - evidence: PR link',
+    '- Review the metrics',
+    '  - done when: dashboard updated',
+  ].join('\n')
+  const report = checkWeeklyNote(plan, '2026-W50-plan.md')
+  assert.equal(report.itemCount, 3)
+  assert.equal(report.ok, true)
+  assert.equal(report.warnings.length, 0)
+})
+
 test('weekly-rhythm validates Friday reflection sections instead of incidental keywords', () => {
   const incomplete = '# Week 50 Review\n## What moved\nShipped customer-facing fixes.\n## What stalled\nNo blockers.'
   const report = checkWeeklyNote(incomplete, '2026-W50-review.md')

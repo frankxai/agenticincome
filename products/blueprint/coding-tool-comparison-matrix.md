@@ -1,18 +1,20 @@
-# Model and coding-tool comparison matrix and publishable page template
+# Coding-tool vendor-pricing and capability comparison, plus a publishable page template
 
 > **Part of the Agentic Income Operating Desk Blueprint v3.0 · Personal commercial license.**
 
 AI coding tools are one of the highest-intent comparison categories for technical builders, and they also expose the biggest trap in affiliate publishing: **the four leading tools have zero public cash affiliate programs**. Listicles that rank inferior wrappers first just to collect a bounty lose technical readers immediately.
 
 This file gives you two working assets:
-1. A **primary-sourced benchmark matrix** across **Claude Code, OpenAI Codex, Google Gemini CLI, and Cursor** (plus **OpenCode** as the open-source multi-provider benchmark), verified as of September 2026.
-2. A **copy-pasteable Markdown/MDX comparison page template** with weighted scoring, inline FTC and EU disclosures, and a workflow-specific upgrade bridge.
+1. A **dated vendor-pricing and capability comparison** across **Claude Code, OpenAI Codex, Google Gemini CLI, and Cursor** (plus **OpenCode** as the open-source multi-provider baseline), primary-sourced as of 2026-09-28. It is a pricing and capability summary, not a benchmark: no tool in it has been run on the rubric below, and it ships no scores.
+2. A **copy-pasteable Markdown/MDX comparison page template** with the weighted scoring rubric, inline FTC disclosures, and a workflow-specific upgrade bridge. The scoring and the benchmark run are yours to execute and publish.
 
 ---
 
-## 1. Sourced AI coding-tool matrix (verified as of September 2026)
+## 1. Dated vendor-pricing and capability comparison (as of 2026-09-28)
 
 *Verification note: Prices, licenses, install paths, and partner terms below were checked against official vendor documentation as of September 28, 2026. Re-verify each vendor URL before publishing your own dated comparison.*
+
+*Scope note: this table records what each vendor publishes about price, license, surface, and partner terms. It contains no hands-on benchmark output, no token spend, and no 1-to-5 scores. The rubric in Section 2 is the instrument you run yourself; nothing in this file substitutes for it.*
 
 | Criterion | Claude Code (Anthropic) | Codex CLI & App (OpenAI) | Gemini CLI (Google) | Cursor (Anysphere) | OpenCode (Anomaly · OSS slot) |
 |---|---|---|---|---|---|
@@ -62,6 +64,8 @@ Weighted Score (out of 5.00) =
 
 Copy this template into `content/comparisons/<slug>.mdx` for every new comparison route. Keep every section in order so readers see the answer, the disclosure, and the criteria above the fold.
 
+**Before you publish: strip every bracketed placeholder.** Every `[...]` in the block below is a slot you must fill with your own tested observation, dated source, or real URL, and every `[X.XX / 5.00]` score is a deliberate blank, not a result. A page published with any bracket still in it is a fabricated comparison. Search the rendered page for `[` and for `X.XX` before you ship.
+
 ```markdown
 ---
 title: "[Tool A] vs [Tool B] vs [Tool C]: hands-on comparison for [specific workflow]"
@@ -87,9 +91,9 @@ category: "[coding-tools | voice | video | automation | creator-stack]"
 
 | Tool | Best for | Entry price (as of [Month Year]) | License / portability | Weighted score | Official pricing source |
 |---|---|---|---|---|---|
-| **[Tool A]** | [Specific buyer job] | [$X/mo] | [MIT / Apache-2.0 / Proprietary] | [4.45 / 5.00] | [Vendor pricing URL] |
-| **[Tool B]** | [Specific buyer job] | [$Y/mo] | [MIT / Apache-2.0 / Proprietary] | [4.20 / 5.00] | [Vendor pricing URL] |
-| **[OSS Non-Affiliate Slot]** | [BYOK / self-hosted builders] | [Free CLI + API usage] | [MIT / Apache-2.0] | [4.05 / 5.00] | [GitHub / docs URL] |
+| **[Tool A]** | [Specific buyer job] | [$X/mo] | [MIT / Apache-2.0 / Proprietary] | [X.XX / 5.00] | [Vendor pricing URL] |
+| **[Tool B]** | [Specific buyer job] | [$Y/mo] | [MIT / Apache-2.0 / Proprietary] | [X.XX / 5.00] | [Vendor pricing URL] |
+| **[OSS Non-Affiliate Slot]** | [BYOK / self-hosted builders] | [Free CLI + API usage] | [MIT / Apache-2.0] | [X.XX / 5.00] | [GitHub / docs URL] |
 
 ## Why [Winner] won this specific workflow
 
@@ -115,12 +119,14 @@ category: "[coding-tools | voice | video | automation | creator-stack]"
 
 ## Next step: grab the workflow checklist
 
-Download the free **[Workflow Checklist Name]** (`/delivery/starter-kit`) to run this benchmark on your own repository in 30 minutes, or inspect the **[Related Paid Pack Name]** (`/offers/[slug]`) if you want our pre-built configurations and verification tests.
+Download the free **[Workflow Checklist Name]** (`[YOUR-DELIVERY-PATH]`) to run this benchmark on your own repository in 30 minutes, or inspect the **[Related Paid Pack Name]** (`/offers/[your-offer-slug]`) if you want our pre-built configurations and verification tests.
 ```
+
+> **Template check before publish:** every `[...]` slot above must be filled, every `[X.XX / 5.00]` must be replaced with a score you can show the arithmetic for, and the two links must point at paths that exist on your own domain. The paths in this block are placeholders, not routes we ship.
 
 ---
 
-## 4. Inline disclosure snippets (FTC 16 CFR Part 255 & EU AI Act Art. 50)
+## 4. Inline disclosure snippets (FTC 16 CFR Part 255) and AI-assistance methodology note
 
 Place the matching disclosure **above the first comparison table or outbound tool link** so a reader never clicks before knowing the commercial relationship.
 
@@ -136,7 +142,7 @@ Place the matching disclosure **above the first comparison table or outbound too
 > **Editorial note:** None of the external tools compared on this page pays us a referral commission. We fund this research through our own self-serve digital packs and blueprints on `/offers`. Pricing and product facts were verified against official vendor documentation on YYYY-MM-DD.
 ```
 
-### Snippet C: AI-assisted research & drafting provenance note (EU AI Act Art. 50 readiness)
+### Snippet C: AI-assisted research and drafting methodology note (editorial, not a regulatory disclosure)
 
 ```markdown
 > **Methodology & AI provenance:** Benchmark tasks were executed and verified by [Author Name] on YYYY-MM-DD. AI coding tools assisted with table formatting and link checking; every score, command output, price check, and final recommendation was human-verified before publication.

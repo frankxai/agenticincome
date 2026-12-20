@@ -416,6 +416,19 @@ def print_research_info():
     print("  - Gamma/attention: https://www.nature.com/articles/s41598-025-88517-z")
 
 
+def apply_noise_to_stereo(left: np.ndarray, right: np.ndarray, noise_type: str, noise_level: float,
+                          duration: float, sample_rate: int) -> Tuple[np.ndarray, np.ndarray]:
+    """Layer pink or brown background noise on a stereo pair when requested."""
+    if noise_type == "none":
+        return left, right
+    noise_func = generate_pink_noise if noise_type == "pink" else generate_brown_noise
+    noise = noise_func(duration, sample_rate)
+    length = min(len(left), len(right), len(noise))
+    mixed_left = (1 - noise_level) * left[:length] + noise_level * noise[:length]
+    mixed_right = (1 - noise_level) * right[:length] + noise_level * noise[:length]
+    return mixed_left, mixed_right
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Frequency Generator Pro - Professional-Grade Hz Tone Generator",
@@ -451,8 +464,8 @@ Examples:
     parser.add_argument("--solfeggio", "-s", type=int, choices=list(SOLFEGGIO.keys()),
                         help="Generate specific solfeggio frequency")
 
-    parser.add_argument("--duration", "-d", type=float, default=300,
-                        help="Duration in seconds (default: 300 = 5 min)")
+    parser.add_argument("--duration", "-d", type=float, default=None,
+                        help="Duration in seconds (default: 300 = 5 min; session presets use their own duration unless this is set)")
     parser.add_argument("--output", "-o", type=str, default="output.wav",
                         help="Output filename")
     parser.add_argument("--quality", "-q", choices=["standard", "high", "pro"],
@@ -491,10 +504,16 @@ Examples:
     quality = AudioQuality(args.quality)
     config = QUALITY_CONFIGS[quality]
 
+    # Remember whether --duration was passed explicitly; session presets keep their own
+    # duration only when the caller did not override it.
+    requested_duration = args.duration
+    if args.duration is None:
+        args.duration = 300
+
     # Generate based on mode
     if args.preset:
         preset = SESSION_PRESETS[args.preset]
-        duration = preset.get("duration", args.duration)
+        duration = requested_duration if requested_duration is not None else preset.get("duration", args.duration)
 
         print(f"\nGenerating preset: {args.preset}")
         print(f"  {preset['description']}")
@@ -504,6 +523,7 @@ Examples:
                 preset["carrier"], preset["beat"], duration,
                 config.sample_rate, preset.get("harmonics", False)
             )
+            left, right = apply_noise_to_stereo(left, right, args.noise, args.noise_level, duration, config.sample_rate)
             save_wav(None, args.output, config, stereo=True, left=left, right=right)
 
         elif preset["type"] == "layered":
@@ -521,6 +541,7 @@ Examples:
             # Mix: base tone + binaural (stereo)
             left = 0.6 * base + 0.4 * left_bin
             right = 0.6 * base + 0.4 * right_bin
+            left, right = apply_noise_to_stereo(left, right, args.noise, args.noise_level, duration, config.sample_rate)
 
             save_wav(None, args.output, config, stereo=True, left=left, right=right)
 
@@ -535,6 +556,7 @@ Examples:
             preset["carrier"], preset["optimal"], args.duration,
             config.sample_rate, args.harmonics
         )
+        left, right = apply_noise_to_stereo(left, right, args.noise, args.noise_level, args.duration, config.sample_rate)
         save_wav(None, args.output, config, stereo=True, left=left, right=right)
 
     elif args.binaural_custom:
@@ -544,13 +566,7 @@ Examples:
         print(f"  Left ear: {carrier} Hz | Right ear: {carrier + beat} Hz")
 
         left, right = generate_binaural(carrier, beat, args.duration, config.sample_rate, args.harmonics)
-
-        # Add noise if requested
-        if args.noise != "none":
-            noise_func = generate_pink_noise if args.noise == "pink" else generate_brown_noise
-            noise = noise_func(args.duration, config.sample_rate)
-            left = (1 - args.noise_level) * left + args.noise_level * noise
-            right = (1 - args.noise_level) * right + args.noise_level * noise
+        left, right = apply_noise_to_stereo(left, right, args.noise, args.noise_level, args.duration, config.sample_rate)
 
         save_wav(None, args.output, config, stereo=True, left=left, right=right)
 

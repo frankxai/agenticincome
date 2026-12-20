@@ -45,6 +45,7 @@ export const PACKS = {
     patches: [
       'scripts/claims-guard.mjs: undisclosed-affiliate check reads readable copy only, so referral query strings such as ?affiliate= no longer count as a disclosure (regression test added).',
       'scripts/claims-guard.mjs: the CLI exits 2 with error no_supported_files when a target yields no .md, .mdx, or .txt files (regression test added).',
+      'scripts/claims-guard.mjs: Gate 2 counts only external source URLs or named source markers as citations, so relative navigation links like [started](/signup) no longer satisfy the citation gate (regression test added).',
     ],
     verification: [
       'node scripts/package-pack.mjs --check',
@@ -69,7 +70,7 @@ export const PACKS = {
     patches: [
       'tools/vibe-os-mixer.py: passes stereo music arrays to mix_audio unchanged instead of flattening to the left channel, and decodes 8-bit PCM WAV as unsigned samples while reserving int32 handling for 4-byte PCM.',
       'tools/vibe-prompt-generator.py: reuses the key selected for the music prompt in the returned key field so JSON and prompt agree, and implements the advertised --custom mode (--bpm, --key, --mood) with valid help examples.',
-      'tools/frequency-generator-pro.py: generate_binaural accepts and forwards the selected harmonics profile (none, warm, bright, natural) instead of hard-coding warm.',
+      'tools/frequency-generator-pro.py: generate_binaural accepts and forwards the selected harmonics profile (none, warm, bright, natural) instead of hard-coding warm; explicit --duration overrides session preset durations; --noise layers pink or brown noise on named and preset binaural and layered outputs.',
     ],
     verification: [
       'node scripts/package-pack.mjs --check',
@@ -91,8 +92,8 @@ export const PACKS = {
     releaseDir: 'products/abos-pack-bundle/release',
     manifestPath: 'products/abos-pack-bundle/MANIFEST.json',
     patches: [
-      'claims-guard-pack/scripts/claims-guard.mjs: carries the two standalone Claims Guard fixes (readable-copy affiliate disclosure check; exit 2 when no supported files are found).',
-      'claims-guard-pack/tests/claims-guard.test.mjs: regression tests for the two Claims Guard fixes.',
+      'claims-guard-pack/scripts/claims-guard.mjs: carries the standalone Claims Guard fixes (readable-copy affiliate disclosure check; exit 2 when no supported files are found; Gate 2 citations require an external source URL or named source marker).',
+      'claims-guard-pack/tests/claims-guard.test.mjs: regression tests for the standalone Claims Guard fixes including the citation-gate navigation-link case.',
       'business-intelligence-pack/scripts/bi-vault.mjs: parses --max-age-days (space or = form), forwards the threshold to checkDecisionRecord, exits 2 with no_supported_files when no records are found, and rejects impossible calendar dates as validation errors instead of bypassing freshness.',
       'tests/bundle.test.mjs: CLI regression tests for --max-age-days parsing, the empty-directory fail-closed behavior, and invalid calendar dates.',
       'MANIFEST.json: regenerated with payload/scripts/abos-check.mjs --build-manifest after the patches so the bundle verifier passes.',

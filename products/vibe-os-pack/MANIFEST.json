@@ -12,13 +12,13 @@
   "payloadPatches": [
     "tools/vibe-os-mixer.py: passes stereo music arrays to mix_audio unchanged instead of flattening to the left channel, and decodes 8-bit PCM WAV as unsigned samples while reserving int32 handling for 4-byte PCM.",
     "tools/vibe-prompt-generator.py: reuses the key selected for the music prompt in the returned key field so JSON and prompt agree, and implements the advertised --custom mode (--bpm, --key, --mood) with valid help examples.",
-    "tools/frequency-generator-pro.py: generate_binaural accepts and forwards the selected harmonics profile (none, warm, bright, natural) instead of hard-coding warm."
+    "tools/frequency-generator-pro.py: generate_binaural accepts and forwards the selected harmonics profile (none, warm, bright, natural) instead of hard-coding warm; explicit --duration overrides session preset durations; --noise layers pink or brown noise on named and preset binaural and layered outputs."
   ],
   "archive": {
     "name": "vibe-os-pack.zip",
     "path": "products/vibe-os-pack/release/vibe-os-pack.zip",
-    "bytes": 209196,
-    "sha256": "c7db7766def2ddcae5b1d0464aa4740d4fae89a621682f155494ffca4a812411"
+    "bytes": 210380,
+    "sha256": "55b3af932a90c7e35acafb0e0589fe2a23181cc5f9c639918fc531ae370d0b8d"
   },
   "fileCount": 22,
   "files": [
@@ -114,8 +114,8 @@
     },
     {
       "path": "tools/frequency-generator-pro.py",
-      "bytes": 24540,
-      "sha256": "dad4f91067737807ce68444642201662ba516fcc9e188d1577c634255ea2e917"
+      "bytes": 25724,
+      "sha256": "721c3788a4592c0c13dd3f550b7fc61d632eb5cfff61ca74ba7b76b20af47a81"
     },
     {
       "path": "tools/frequency-generator.py",

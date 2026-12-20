@@ -61,6 +61,24 @@ test('referral URL query strings do not count as an affiliate disclosure', () =>
   assert.equal(clearRules.includes('undisclosed-affiliate'), false, 'readable disclosure copy must clear the finding')
 })
 
+test('navigation links do not satisfy the citation gate for a statistic', () => {
+  const sample = ['# Build faster', 'Our tool is 50% faster. Get [started](/signup).'].join('\n')
+  const report = auditCopy(sample, 'nav-link.md')
+  const rules = report.gates.citations.findings.map((f) => f.rule)
+  assert.ok(rules.includes('uncited-statistic'), 'a relative CTA link must not count as a citation')
+
+  const sourced = [
+    '# Build faster',
+    'Our tool is 50% faster ([benchmark](https://example.com/benchmark)). Get [started](/signup).',
+  ].join('\n')
+  const cleared = auditCopy(sourced, 'sourced.md')
+  assert.equal(
+    cleared.gates.citations.findings.some((f) => f.rule === 'uncited-statistic'),
+    false,
+    'an external source URL must still clear the citation gate',
+  )
+})
+
 test('the CLI exits nonzero when a directory contains no supported files', () => {
   const dir = mkdtempSync(path.join(os.tmpdir(), 'claims-guard-empty-'))
   try {

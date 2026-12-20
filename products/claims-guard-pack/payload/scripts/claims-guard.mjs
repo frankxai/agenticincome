@@ -63,7 +63,9 @@ function collectMarkdownFiles(targets) {
 
 function hasCitationInSection(line, nextLine = '') {
   const combined = `${line} ${nextLine}`
-  return /https?:\/\/|\[[^\]]+\]\([^)]+\)|\b(source:|according to|study|measured \d{4})/i.test(combined)
+  // A citation must point outside the page or name a source. Relative navigation
+  // links such as [started](/signup) are not supporting evidence for a statistic.
+  return /https?:\/\/|\b(source:|according to|study|measured \d{4})/i.test(combined)
 }
 
 export function auditCopy(text, label = 'input.md') {

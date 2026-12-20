@@ -107,6 +107,43 @@ export const PACKS = {
       'node --test products/abos-pack-bundle/payload/claims-guard-pack/tests/claims-guard.test.mjs',
     ],
   },
+  'private-intel': {
+    name: 'Private Intel',
+    version: '2026-06',
+    license: 'Personal subscription',
+    upstream: {
+      repo: 'https://github.com/frankxai/agenticincome',
+      path: 'products/private-intel',
+      commit: 'ad0e443f0002d2e9d3f1e8f90126f71e12107fa9',
+    },
+    archiveName: 'private-intel-2026-06-BRIEF.zip',
+    payloadDir: 'products/private-intel/payload',
+    releaseDir: 'products/private-intel/release',
+    manifestPath: 'products/private-intel/MANIFEST.json',
+    patches: [],
+    verification: [
+      'node scripts/package-pack.mjs --check',
+    ],
+  },
+  'agent-team-pro': {
+    name: 'Agent Team Pro',
+    version: '0.1.0',
+    license: 'Personal license + 12 months updates',
+    upstream: {
+      repo: 'https://github.com/frankxai/agenticincome',
+      path: 'products/agent-team-pro/payload',
+      commit: 'ad0e443f0002d2e9d3f1e8f90126f71e12107fa9',
+    },
+    archiveName: 'agent-team-pro-v0.1.0.zip',
+    payloadDir: 'products/agent-team-pro/payload',
+    releaseDir: 'products/agent-team-pro/release',
+    manifestPath: 'products/agent-team-pro/MANIFEST.json',
+    patches: [],
+    verification: [
+      'node scripts/package-pack.mjs --check',
+      'node --test tests/packaging.test.mjs',
+    ],
+  },
 }
 
 const DOS_TIME = 0

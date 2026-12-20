@@ -196,7 +196,7 @@ const manifests = {
     slug: 'claims-guard-pack',
     previewMode: 'product-specification',
     archiveName: 'claims-guard-pack-v0.2.0.zip',
-    totalFilesLabel: 'Packaged archive: 8 files · SHA-256 manifest',
+    totalFilesLabel: 'Packaged archive: 9 files · SHA-256 manifest',
     totalSizeLabel: 'v0.2.0 packaged release',
     licenseShort: 'MIT source · Packaged edition',
     plateSvg: '/images/products/plate-claims-guard-pack.svg',
@@ -237,9 +237,9 @@ const manifests = {
   'agent-team-pro': {
     slug: 'agent-team-pro',
     previewMode: 'product-specification',
-    archiveName: 'products/agent-team-pro/PRODUCT.md',
-    totalFilesLabel: 'Roadmap specification · payload in assembly',
-    totalSizeLabel: `${teamFiles[0].sizeLabel} spec`,
+    archiveName: 'agent-team-pro-v0.1.0.zip',
+    totalFilesLabel: 'Packaged archive: 9 files · SHA-256 manifest',
+    totalSizeLabel: 'v0.1.0 packaged release',
     licenseShort: 'Personal license + 12 mo updates',
     plateSvg: '/images/products/plate-agent-team-pro.svg',
     skipIf:

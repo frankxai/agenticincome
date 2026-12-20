@@ -1,0 +1,73 @@
+{
+  "schema": "agenticincome.pack-manifest.v1",
+  "productId": "agent-team-pro",
+  "name": "Agent Team Pro",
+  "version": "0.1.0",
+  "license": "Personal license + 12 months updates",
+  "upstream": {
+    "repo": "https://github.com/frankxai/agenticincome",
+    "path": "products/agent-team-pro/payload",
+    "commit": "ad0e443f0002d2e9d3f1e8f90126f71e12107fa9"
+  },
+  "payloadPatches": [],
+  "archive": {
+    "name": "agent-team-pro-v0.1.0.zip",
+    "path": "products/agent-team-pro/release/agent-team-pro-v0.1.0.zip",
+    "bytes": 9665,
+    "sha256": "2243518b0882afc26d24545ed34b67a3d28d4198a4733386e90dfadae71a82f0"
+  },
+  "fileCount": 9,
+  "files": [
+    {
+      "path": "00-README.md",
+      "bytes": 1905,
+      "sha256": "c56ee40b5439fdfd0e112970b0bbcea52283e1b9fc960c28e09d8710fc0e9a93"
+    },
+    {
+      "path": "agents/maker.md",
+      "bytes": 642,
+      "sha256": "052fe79a35f885d418b045a2cc9ffa9bea9eb89a017d5650a365831d3d067481"
+    },
+    {
+      "path": "agents/orchestrator.md",
+      "bytes": 906,
+      "sha256": "1d15cce7932557e4a029fba531f26091137f71b2b73d8d3225fbb24226ec108b"
+    },
+    {
+      "path": "agents/reviewer.md",
+      "bytes": 762,
+      "sha256": "2903876ae1c331fbf355e5cb946948a9377efabed6000128e9de0b802ca7d344"
+    },
+    {
+      "path": "agents/verifier.md",
+      "bytes": 682,
+      "sha256": "6cc939be938c0b48517f7d7c14f664e08b1627d11163e812b08258ddbe034b76"
+    },
+    {
+      "path": "evals/evidence-ladder.md",
+      "bytes": 791,
+      "sha256": "8fd76ef574f6d9e41539b805ec60b10fa7cb47d0361fd54b0e316b7617301389"
+    },
+    {
+      "path": "evals/review-rubric.md",
+      "bytes": 936,
+      "sha256": "27adc0d6756e6ba046be9835751400264edeabd85debb3a690511400a4ab411d"
+    },
+    {
+      "path": "loops/daily-shipping-loop.md",
+      "bytes": 737,
+      "sha256": "bd9a473138f454c47e1ecdff1734796194d1b339f4d27e19692f695ae33ad9b7"
+    },
+    {
+      "path": "workflows/plan-build-verify-record.md",
+      "bytes": 1206,
+      "sha256": "a09a1c3273f4a5d7156d2f7a9cc0071539cddbf29f9c7a1ba0e183e760a328e4"
+    }
+  ],
+  "deterministic": "Entries sorted by path, stored uncompressed, fixed 1980-01-01 DOS timestamp, no extra fields.",
+  "generatedBy": "scripts/package-pack.mjs",
+  "verification": [
+    "node scripts/package-pack.mjs --check",
+    "node --test tests/packaging.test.mjs"
+  ]
+}

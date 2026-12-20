@@ -47,13 +47,13 @@
       "name": "Agent Team Pro",
       "price_cents": 12900,
       "interval": null,
-      "status": "payload not assembled — not for sale",
+      "status": "packaged v0.1.0 - checkout gated pending Polar product and file upload",
       "description": "The premium delivery crew: advanced agent definitions, fulfillment workflows, and operating loops that extend the free /ai pack into a full production system, with 12 months of updates included. Built from the same machinery that runs this business; no outcomes are promised, machinery is.",
       "delivery": {
         "type": "polar-files+private-repo",
         "path": "/delivery/agent-team-pro",
         "files": [
-          "products/agent-team-pro/ (payload to be assembled — see _note; target: agents/, workflows/, loops/, 00-README.md)"
+          "products/agent-team-pro/release/agent-team-pro-v0.1.0.zip"
         ]
       },
       "license": "Personal license — purchased copies are for the buyer's own business. Not for resale or redistribution. Includes 12 months of updates via license key."
@@ -63,13 +63,13 @@
       "name": "Private Intel",
       "price_cents": 1900,
       "interval": "month",
-      "status": "built — checkout gated pending Polar product and file upload",
+      "status": "packaged sample issue 2026-06 - checkout gated pending Polar product and file upload",
       "description": "A monthly operator briefing: payer-term drift from the verified registry, landscape changes that affect income machinery, audit notes, and a priority watchlist. Factual and dated — intelligence, not hype.",
       "delivery": {
         "type": "polar-files+email",
         "path": "/delivery/private-intel",
         "files": [
-          "products/private-intel/<YYYY-MM>-BRIEF.md (monthly)"
+          "products/private-intel/release/private-intel-2026-06-BRIEF.zip"
         ]
       },
       "license": "Personal subscription — briefs are for the subscriber's own use. Not for resale or redistribution. Access ends with the subscription."

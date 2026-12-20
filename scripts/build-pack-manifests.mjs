@@ -77,12 +77,18 @@ const blueprintBadges = {
   'products/blueprint/recurring-payer-catalog.csv': `${blueprintPreviewRecords}-row CSV sample`,
   'products/blueprint/offer-and-waitlist-ladder.md': 'Offer ladder & schema',
   'products/blueprint/polar-fulfillment-checklist.md': 'Polar gate checklist',
+  'products/blueprint/scripts/verify-manifest.mjs': 'SHA-256 CLI',
+  'products/blueprint/scripts/claims-audit.mjs': 'Claims linter CLI',
+  'products/blueprint/scripts/catalog-check.mjs': 'Catalog check CLI',
+  'products/blueprint/scripts/offer-economics.mjs': 'Offer economics CLI',
+  'products/blueprint/reference/single-rail-checkout.ts': 'Checkout guard TS',
   'products/blueprint/MANIFEST.json': 'SHA-256 manifest',
 }
 
 function inferKind(diskPath) {
   if (diskPath.endsWith('.csv')) return 'csv'
   if (diskPath.endsWith('.json')) return 'json'
+  if (diskPath.endsWith('.mjs') || diskPath.endsWith('.ts')) return 'script'
   return 'markdown'
 }
 
@@ -209,7 +215,7 @@ const manifests = {
   blueprint: {
     slug: 'blueprint',
     previewMode: 'deliverable-files',
-    archiveName: 'agentic-income-operating-desk-v3',
+    archiveName: 'agentic-income-operating-desk-v4',
     totalFilesLabel: `${blueprintFiles.length} delivered files`,
     totalSizeLabel: formatSize(blueprintTotalBytes),
     licenseShort: 'Personal commercial license',
@@ -217,7 +223,7 @@ const manifests = {
     skipIf:
       'Skip this if you want video lectures, a chat community, private consulting, or guaranteed earnings predictions. Every financial table inside is a labeled scenario with named assumptions.',
     buyIf:
-      'Pick this when you want the complete 7-file operating desk: git workspace and cadence, dated coding-tool comparison matrix, 12-row recurring-payer CSV, 4-stage offer ladder, and fail-closed Polar.sh checklist.',
+      'Pick this when you want the complete 12-file runnable operating desk: git workspace and cadence, dated coding-tool comparison matrix, 19-row creator and cloud/GPU recurring-payer CSV, 5 CLI/TypeScript tools, 4-stage offer ladder, and fail-closed Polar.sh checklist.',
     files: blueprintFiles,
   },
   'abos-pack-bundle': {

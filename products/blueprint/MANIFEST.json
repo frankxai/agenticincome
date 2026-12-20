@@ -1,26 +1,26 @@
 {
   "schemaVersion": "1.0.0",
   "productId": "blueprint",
-  "archiveName": "agentic-income-operating-desk-v3",
+  "archiveName": "agentic-income-operating-desk-v4",
   "title": "Agentic Income Operating Desk Blueprint",
-  "version": "3.0.0",
-  "releasedAt": "2026-11-03",
+  "version": "4.1.0",
+  "releasedAt": "2026-12-06",
   "priceCents": 6700,
   "currency": "USD",
   "merchantOfRecord": "polar.sh",
   "refundPolicy": "30-day no-questions refund via Polar.sh receipt reply",
   "license": "Personal commercial license for buyer-owned business repositories and workflows; no resale or public redistribution.",
   "companionPublicRepo": "https://github.com/frankxai/agentic-income-skills",
-  "manifestSelfNote": "MANIFEST.json records SHA-256 digests for all 6 peer deliverables in this archive.",
+  "manifestSelfNote": "MANIFEST.json records SHA-256 digests for all 11 peer deliverables in this archive.",
   "files": [
     {
       "path": "products/blueprint/00-README.md",
       "filename": "00-README.md",
       "format": "markdown",
-      "role": "60-minute install sequence, SHA-256 verification snippet, and license boundaries",
-      "bytes": 5602,
-      "lines": 75,
-      "sha256": "a6997ccadb94d49c92b7244e5f2ecd186617a0cefcaa4ca6cf7f94034e02b60f"
+      "role": "60-minute install sequence, CLI quickstart, and license boundaries",
+      "bytes": 6793,
+      "lines": 83,
+      "sha256": "1a515d145f9f46259fae193c2184f26220a50df9a6e1d5b18827c45bd5caaf10"
     },
     {
       "path": "products/blueprint/operating-desk-architecture.md",
@@ -44,16 +44,16 @@
       "path": "products/blueprint/recurring-payer-catalog.csv",
       "filename": "recurring-payer-catalog.csv",
       "format": "csv",
-      "role": "12-row verified partner ledger with commission terms, cookie windows, primary source URLs, and non-affiliate alternatives",
-      "bytes": 4073,
-      "lines": 13,
-      "sha256": "7f43b4ae863ae78eac768217dd49786456a5256fca407b7a1546cdc07c4e0882"
+      "role": "19-row verified creator, cloud, GPU, and observability partner ledger with commission terms, cookie windows, primary source URLs, and non-affiliate alternatives",
+      "bytes": 6269,
+      "lines": 20,
+      "sha256": "c157f4874b445759c851561d52940480ef1bbcee6408ea962457954650beb19a"
     },
     {
       "path": "products/blueprint/offer-and-waitlist-ladder.md",
       "filename": "offer-and-waitlist-ladder.md",
       "format": "markdown",
-      "role": "4-stage offer and waitlist ladder from $0 starter to $19-$149 self-serve packs with TypeScript/JSON schema",
+      "role": "4-stage offer and waitlist ladder from  starter to - self-serve packs with TypeScript/JSON schema",
       "bytes": 7017,
       "lines": 108,
       "sha256": "543ef325ca6863ebc1f45996055f65aa27deed5408426ed68e1b91eb83f77aa9"
@@ -66,6 +66,51 @@
       "bytes": 8388,
       "lines": 87,
       "sha256": "4b17faba412be000ca97923d3438ad267cb65c2ffa0551ecdcec075b6c1ea860"
+    },
+    {
+      "path": "products/blueprint/scripts/verify-manifest.mjs",
+      "filename": "scripts/verify-manifest.mjs",
+      "format": "script",
+      "role": "Zero-dependency SHA-256, byte-size, line-count, and LF integrity verifier for the Operating Desk",
+      "bytes": 4080,
+      "lines": 114,
+      "sha256": "c9005b14335cefb6594d2da31850af860a0593a717485cb99d1d0a037376cc59"
+    },
+    {
+      "path": "products/blueprint/scripts/claims-audit.mjs",
+      "filename": "scripts/claims-audit.mjs",
+      "format": "script",
+      "role": "Pre-publish FTC and EU Digital Fairness editorial linter for comparisons and offer pages",
+      "bytes": 4807,
+      "lines": 132,
+      "sha256": "98391b606bd25126cc22ba313fb70e3bfea192a23a1ab7487fcf7b7b3f96823b"
+    },
+    {
+      "path": "products/blueprint/scripts/catalog-check.mjs",
+      "filename": "scripts/catalog-check.mjs",
+      "format": "script",
+      "role": "CSV schema validator, staleness auditor, actionability classifier, and programs.json compiler",
+      "bytes": 5343,
+      "lines": 136,
+      "sha256": "80b0435ffd21ddb342c0580f073aeef511cf5b98f8c41d2f6ba11fd175997fdc"
+    },
+    {
+      "path": "products/blueprint/scripts/offer-economics.mjs",
+      "filename": "scripts/offer-economics.mjs",
+      "format": "script",
+      "role": "Fail-closed offer unit-economics, break-even order volume, and illustrative sensitivity scenario CLI",
+      "bytes": 4967,
+      "lines": 131,
+      "sha256": "814a6e60c74ef6e9132bb158cc68c23c06ce8817fcdd62e7e5be9d86b5a85150"
+    },
+    {
+      "path": "products/blueprint/reference/single-rail-checkout.ts",
+      "filename": "reference/single-rail-checkout.ts",
+      "format": "script",
+      "role": "Drop-in fail-closed single-rail checkout resolver enforcing Polar API vs. external URL mutual exclusion",
+      "bytes": 3013,
+      "lines": 91,
+      "sha256": "bfe82cb38fe87fcf3bbed3567e573f28973df0cdedee48f9a75b5f984c5b4cca"
     }
   ]
 }

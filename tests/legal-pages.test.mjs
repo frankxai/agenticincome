@@ -25,8 +25,9 @@ test('terms and refund pages state publisher identity and the 30-day refund poli
     assert.ok(source.includes('Frank Riemer'), `${file}: publisher name missing`)
     assert.ok(source.includes('Starlight Intelligence'), `${file}: publisher business missing`)
     assert.ok(source.includes('Dutch eenmanszaak'), `${file}: legal form missing`)
+    const imprintHref = 'https://www.frankx.ai/legal/imprint'
     assert.ok(
-      hrefsIn(source).includes('https://www.frankx.ai/legal/imprint'),
+      hrefsIn(source).some((href) => href === imprintHref),
       `${file}: business imprint link missing`,
     )
     assert.ok(source.includes('frank@frankx.ai'), `${file}: support email missing`)
@@ -39,7 +40,11 @@ test('terms and refund pages state publisher identity and the 30-day refund poli
   assert.ok(terms.includes("alternates: { canonical: '/terms' }"), 'terms canonical metadata missing')
   assert.ok(refund.includes("alternates: { canonical: '/refund' }"), 'refund canonical metadata missing')
   assert.ok(refund.includes('30-day no-questions refund'), 'refund page must state the 30-day no-questions policy')
-  assert.equal(hostsIn(hrefsIn(refund)).includes('github.com'), false, 'refund page should not link source repos')
+  assert.equal(
+    hostsIn(hrefsIn(refund)).some((host) => host === 'github.com'),
+    false,
+    'refund page should not link source repos',
+  )
 })
 
 test('refund policy is one number across catalog, trust page, and offer copy', () => {

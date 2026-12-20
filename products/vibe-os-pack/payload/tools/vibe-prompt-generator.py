@@ -484,6 +484,30 @@ Style: {random.choice(state.music_styles)}"""
         return f"Instrumental - no lyrics (optimal for {state.name})"
 
 
+def generate_custom_prompt(bpm: Optional[int] = None, key: Optional[str] = None, mood: Optional[str] = None) -> dict:
+    """Generate a prompt from explicit custom parameters."""
+    custom_bpm = bpm if isinstance(bpm, int) and bpm > 0 else 100
+    custom_key = key.strip() if isinstance(key, str) and key.strip() else "C Major"
+    custom_mood = mood.strip() if isinstance(mood, str) and mood.strip() else "uplifting"
+    music_prompt = ", ".join([
+        custom_mood,
+        f"{custom_bpm} BPM",
+        custom_key,
+        "clear instrumentation",
+        "no harsh noise",
+    ])
+    return {
+        "state": "Custom",
+        "description": f"Custom prompt: {custom_mood}",
+        "music_prompt": music_prompt,
+        "lyrics_prompt": None,
+        "bpm": custom_bpm,
+        "key": custom_key,
+        "frequency_pairing": None,
+        "recommended_duration": "3-10 minutes",
+    }
+
+
 def generate_full_prompt(state: VibeState, include_lyrics: bool = True) -> dict:
     """Generate complete prompt package."""
 
@@ -545,13 +569,13 @@ def main():
         epilog="""
 Examples:
   # Get prompt for a specific state
-  python vibe-prompt-generator.py --state focus
+  python vibe-prompt-generator.py --state deep_focus
 
   # State with lyrics
   python vibe-prompt-generator.py --state confidence --with-lyrics
 
-  # State transition (anxious to calm)
-  python vibe-prompt-generator.py --from anxious --to calm
+  # State transition (relaxation to confidence)
+  python vibe-prompt-generator.py --from relaxation --to confidence
 
   # List all available states
   python vibe-prompt-generator.py --list
@@ -581,6 +605,24 @@ Available States:
 
     if args.list:
         list_states()
+        return
+
+    if args.custom:
+        result = generate_custom_prompt(args.bpm, args.key, args.mood)
+
+        if args.json:
+            print(json.dumps(result, indent=2))
+        else:
+            print(f"\n{'='*60}")
+            print("VIBE: CUSTOM")
+            print(f"{'='*60}")
+            print(f"\n{result['description']}\n")
+            print("--- SUNO/HAILUO PROMPT ---")
+            print(result['music_prompt'])
+            print("\n--- PARAMETERS ---")
+            print(f"BPM: {result['bpm']}")
+            print(f"Key: {result['key']}")
+            print(f"{'='*60}\n")
         return
 
     if args.state:

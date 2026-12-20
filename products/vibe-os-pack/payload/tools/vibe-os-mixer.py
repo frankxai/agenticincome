@@ -148,7 +148,10 @@ def read_audio_file(filepath: str) -> Tuple[np.ndarray, int, int]:
 
         raw = wav.readframes(n_frames)
 
-        if sample_width == 2:
+        if sample_width == 1:
+            # 8-bit PCM is unsigned, centered on 128
+            audio = (np.frombuffer(raw, dtype=np.uint8).astype(np.float64) - 128.0) / 128.0
+        elif sample_width == 2:
             audio = np.frombuffer(raw, dtype=np.int16).astype(np.float64)
             audio /= 32768.0
         elif sample_width == 3:
@@ -157,9 +160,11 @@ def read_audio_file(filepath: str) -> Tuple[np.ndarray, int, int]:
             for i in range(n_frames * channels):
                 audio[i] = int.from_bytes(raw[i*3:(i+1)*3], 'little', signed=True)
             audio /= 8388608.0
-        else:
+        elif sample_width == 4:
             audio = np.frombuffer(raw, dtype=np.int32).astype(np.float64)
             audio /= 2147483648.0
+        else:
+            raise ValueError(f"Unsupported WAV sample width: {sample_width} bytes")
 
         # Reshape for stereo
         if channels == 2:

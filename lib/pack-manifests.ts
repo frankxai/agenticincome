@@ -117,8 +117,8 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "products/vibe-os-pack/PRODUCT.md",
         "diskPath": "products/vibe-os-pack/PRODUCT.md",
-        "bytes": 3216,
-        "sizeLabel": "3.1 KB",
+        "bytes": 3379,
+        "sizeLabel": "3.3 KB",
         "kind": "markdown",
         "badge": "Package spec",
         "totalLines": 38,
@@ -132,7 +132,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "- **Delivery Path:** `/delivery/vibe-os-pack`",
           "- **Packaged Archive:** `products/vibe-os-pack/release/vibe-os-pack.zip` (22 files)",
           "- **Checksums:** `products/vibe-os-pack/MANIFEST.json` (per-file and archive SHA-256)",
-          "- **Payload patches:** two documented fixes over the pinned upstream snapshot, listed under `payloadPatches` in `MANIFEST.json`: `tools/vibe-os-mixer.py` passes stereo music to `mix_audio` without flattening it to the left channel, and `tools/vibe-prompt-generator.py` reuses the key chosen for the prompt in the returned parameters.",
+          "- **Payload patches:** three documented fix groups over the pinned upstream snapshot, listed under `payloadPatches` in `MANIFEST.json`: `tools/vibe-os-mixer.py` preserves stereo channels, decodes 8-bit PCM WAV correctly and rejects unsupported widths; `tools/vibe-prompt-generator.py` reuses the key chosen for the prompt in the returned parameters and implements the advertised `--custom` mode; `tools/frequency-generator-pro.py` forwards the selected harmonics profile into binaural generation.",
           "",
           "## Included Files (exactly the archived payload)",
           "",
@@ -437,7 +437,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "products/abos-pack-bundle/PRODUCT.md",
         "diskPath": "products/abos-pack-bundle/PRODUCT.md",
-        "bytes": 3068,
+        "bytes": 3119,
         "sizeLabel": "3.0 KB",
         "kind": "markdown",
         "badge": "Bundle spec",

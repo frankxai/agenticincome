@@ -12,9 +12,9 @@
     },
     {
       "filename": "business-intelligence-pack/scripts/bi-vault.mjs",
-      "bytes": 3905,
-      "lines": 104,
-      "sha256": "f18b97dc3f0a0688e8e5ec4074b2adad8a8e9ab8e0aebbfc100d2967b0927537"
+      "bytes": 4283,
+      "lines": 112,
+      "sha256": "cd7eac5bda77835afbd7b1978f5110e2d6ca7abccd1e01492bb3935937514909"
     },
     {
       "filename": "business-intelligence-pack/SKILL.md",
@@ -114,9 +114,9 @@
     },
     {
       "filename": "tests/bundle.test.mjs",
-      "bytes": 4838,
-      "lines": 115,
-      "sha256": "f14876d4b91c81d8bffce8c107b44e09a28cb73e4713449956772ee9f0993b23"
+      "bytes": 5185,
+      "lines": 124,
+      "sha256": "99e56e066d18a5caa8a0f25d5c128b671cb48b6cf5400aaad8ca740618287451"
     },
     {
       "filename": "weekly-rhythm-pack/manifest.json",

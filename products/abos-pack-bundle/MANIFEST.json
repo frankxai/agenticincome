@@ -12,22 +12,22 @@
   "payloadPatches": [
     "claims-guard-pack/scripts/claims-guard.mjs: carries the two standalone Claims Guard fixes (readable-copy affiliate disclosure check; exit 2 when no supported files are found).",
     "claims-guard-pack/tests/claims-guard.test.mjs: regression tests for the two Claims Guard fixes.",
-    "business-intelligence-pack/scripts/bi-vault.mjs: parses --max-age-days (space or = form), forwards the threshold to checkDecisionRecord, and exits 2 with no_supported_files when no records are found.",
-    "tests/bundle.test.mjs: CLI regression tests for --max-age-days parsing and the empty-directory fail-closed behavior.",
+    "business-intelligence-pack/scripts/bi-vault.mjs: parses --max-age-days (space or = form), forwards the threshold to checkDecisionRecord, exits 2 with no_supported_files when no records are found, and rejects impossible calendar dates as validation errors instead of bypassing freshness.",
+    "tests/bundle.test.mjs: CLI regression tests for --max-age-days parsing, the empty-directory fail-closed behavior, and invalid calendar dates.",
     "MANIFEST.json: regenerated with payload/scripts/abos-check.mjs --build-manifest after the patches so the bundle verifier passes."
   ],
   "archive": {
     "name": "abos-pack-bundle-v0.2.0.zip",
     "path": "products/abos-pack-bundle/release/abos-pack-bundle-v0.2.0.zip",
-    "bytes": 61623,
-    "sha256": "70910ddf3d18ac4e259be0d816ce7979348f358f22488d3656fd965c2522a790"
+    "bytes": 62348,
+    "sha256": "af59b2e1a388fa262235953f0ff189b8aba23546da18e900295a9f478761f6d9"
   },
   "fileCount": 23,
   "files": [
     {
       "path": "MANIFEST.json",
       "bytes": 4327,
-      "sha256": "8b27e8c251356bcca48f7cfd25f6019ef601d55935651d8a07da37b2464ff7a1"
+      "sha256": "9963a89e525366b1115c2566d507cf63047684f72f13705fb9516af268ce2d26"
     },
     {
       "path": "PRODUCT-BUNDLE.md",
@@ -51,8 +51,8 @@
     },
     {
       "path": "business-intelligence-pack/scripts/bi-vault.mjs",
-      "bytes": 3905,
-      "sha256": "f18b97dc3f0a0688e8e5ec4074b2adad8a8e9ab8e0aebbfc100d2967b0927537"
+      "bytes": 4283,
+      "sha256": "cd7eac5bda77835afbd7b1978f5110e2d6ca7abccd1e01492bb3935937514909"
     },
     {
       "path": "claims-guard-pack/PRODUCT.md",
@@ -121,8 +121,8 @@
     },
     {
       "path": "tests/bundle.test.mjs",
-      "bytes": 4838,
-      "sha256": "f14876d4b91c81d8bffce8c107b44e09a28cb73e4713449956772ee9f0993b23"
+      "bytes": 5185,
+      "sha256": "99e56e066d18a5caa8a0f25d5c128b671cb48b6cf5400aaad8ca740618287451"
     },
     {
       "path": "weekly-rhythm-pack/SKILL.md",

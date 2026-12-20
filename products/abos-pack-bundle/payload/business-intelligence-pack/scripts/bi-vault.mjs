@@ -22,9 +22,17 @@ export function checkDecisionRecord(text, filename = 'decision.md', asOfIso = ne
   if (!dateMatch) {
     errors.push(`${filename}: missing absolute YYYY-MM-DD date`)
   } else {
-    const ageDays = Math.floor((new Date(asOfIso).getTime() - new Date(dateMatch[1]).getTime()) / 86_400_000)
-    if (ageDays > maxAgeDays) {
-      warnings.push(`${filename}: entry dated ${dateMatch[1]} is ${ageDays}d old (>${maxAgeDays}d review threshold)`)
+    const [year, month, day] = dateMatch[1].split('-').map(Number)
+    const parsed = new Date(Date.UTC(year, month - 1, day))
+    const validCalendarDate =
+      parsed.getUTCFullYear() === year && parsed.getUTCMonth() === month - 1 && parsed.getUTCDate() === day
+    if (!validCalendarDate) {
+      errors.push(`${filename}: invalid calendar date ${dateMatch[1]}`)
+    } else {
+      const ageDays = Math.floor((new Date(asOfIso).getTime() - parsed.getTime()) / 86_400_000)
+      if (ageDays > maxAgeDays) {
+        warnings.push(`${filename}: entry dated ${dateMatch[1]} is ${ageDays}d old (>${maxAgeDays}d review threshold)`)
+      }
     }
   }
 

@@ -113,3 +113,12 @@ test('bi-vault CLI fails closed when no decision records are found', () => {
     rmSync(dir, { recursive: true, force: true })
   }
 })
+
+test('bi-vault rejects impossible calendar dates instead of skipping freshness', () => {
+  const bad = checkDecisionRecord(
+    '# 0003 - Bad date\n**Date:** 2026-13-01\n\n## Decision\nDo a thing.\n\n## Why\nBecause.\n',
+    '0003.md',
+  )
+  assert.equal(bad.ok, false)
+  assert.match(bad.errors.join(' '), /invalid calendar date 2026-13-01/)
+})

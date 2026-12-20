@@ -208,7 +208,23 @@ test('vibe-os-pack payload parses, runs the prompt generator, and ships the FSL 
   })
   assert.equal(keyRun.status, 0, keyRun.stdout + keyRun.stderr)
 
+  const customRun = spawnSync(
+    PYTHON,
+    ['-B', path.join(root, payload, 'tools', 'vibe-prompt-generator.py'), '--custom', '--bpm', '120', '--key', 'D Major', '--mood', 'triumphant', '--json'],
+    { cwd: root, encoding: 'utf8' },
+  )
+  assert.equal(customRun.status, 0, customRun.stderr)
+  const custom = JSON.parse(customRun.stdout)
+  assert.equal(custom.bpm, 120)
+  assert.equal(custom.key, 'D Major')
+  assert.match(custom.music_prompt, /120 BPM/)
+  assert.match(custom.music_prompt, /triumphant/)
+
   const mixerSource = read(`${payload}/tools/vibe-os-mixer.py`).toString('utf8')
   assert.equal(mixerSource.includes('music[:, 0]'), false, 'mixer must not flatten stereo music to the left channel')
   assert.match(mixerSource, /mix_audio\(music, freq_left, freq_right/)
+  assert.match(mixerSource, /sample_width == 1/, 'mixer must decode 8-bit PCM explicitly')
+  const freqSource = read(`${payload}/tools/frequency-generator-pro.py`).toString('utf8')
+  assert.match(freqSource, /args\.harmonics\s*\n?\s*\)/, 'binaural generators must forward the selected harmonics profile')
+  assert.equal(freqSource.includes('use_harmonics'), false, 'harmonics profile must not be reduced to a boolean')
 })

@@ -235,9 +235,12 @@ def generate_brown_noise(duration: float, sample_rate: int) -> np.ndarray:
 
 
 def generate_binaural(base_freq: float, beat_freq: float, duration: float,
-                      sample_rate: int, harmonics: bool = False) -> Tuple[np.ndarray, np.ndarray]:
+                      sample_rate: int, harmonics: str | bool = "none") -> Tuple[np.ndarray, np.ndarray]:
     """
     Generate binaural beat with optional harmonics.
+
+    `harmonics` accepts a profile name ("none", "warm", "bright", "natural")
+    or a legacy boolean (True -> "warm", False -> "none").
 
     Research shows:
     - Lower carrier tones (200-400 Hz) work well for entrainment
@@ -245,10 +248,11 @@ def generate_binaural(base_freq: float, beat_freq: float, duration: float,
     """
     left_freq = base_freq
     right_freq = base_freq + beat_freq
+    profile = harmonics if isinstance(harmonics, str) else ("warm" if harmonics else "none")
 
-    if harmonics:
-        left = generate_with_harmonics(left_freq, duration, sample_rate, "warm")
-        right = generate_with_harmonics(right_freq, duration, sample_rate, "warm")
+    if profile != "none":
+        left = generate_with_harmonics(left_freq, duration, sample_rate, profile)
+        right = generate_with_harmonics(right_freq, duration, sample_rate, profile)
     else:
         left = generate_sine(left_freq, duration, sample_rate)
         right = generate_sine(right_freq, duration, sample_rate)
@@ -527,10 +531,9 @@ Examples:
         print(f"  Beat: {preset['optimal']} Hz")
         print(f"  Effect: {preset['effect']}")
 
-        use_harmonics = args.harmonics != "none"
         left, right = generate_binaural(
             preset["carrier"], preset["optimal"], args.duration,
-            config.sample_rate, use_harmonics
+            config.sample_rate, args.harmonics
         )
         save_wav(None, args.output, config, stereo=True, left=left, right=right)
 
@@ -540,8 +543,7 @@ Examples:
         print(f"  Carrier: {carrier} Hz | Beat: {beat} Hz")
         print(f"  Left ear: {carrier} Hz | Right ear: {carrier + beat} Hz")
 
-        use_harmonics = args.harmonics != "none"
-        left, right = generate_binaural(carrier, beat, args.duration, config.sample_rate, use_harmonics)
+        left, right = generate_binaural(carrier, beat, args.duration, config.sample_rate, args.harmonics)
 
         # Add noise if requested
         if args.noise != "none":

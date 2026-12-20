@@ -15,7 +15,8 @@
     "llmsTxt": "https://www.agenticincome.ai/llms.txt",
     "llmsFullTxt": "https://www.agenticincome.ai/llms-full.txt",
     "agentsMd": "https://www.agenticincome.ai/agents.md",
-    "openApi": "https://www.agenticincome.ai/economics.openapi.json"
+    "openApi": "https://www.agenticincome.ai/economics.openapi.json",
+    "gateCatalog": "https://www.agenticincome.ai/api/gates"
   },
   "publicRoutes": [
     "/",

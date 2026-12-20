@@ -422,11 +422,12 @@ STATE_TRANSITIONS = {
 # PROMPT GENERATION
 # ============================================================================
 
-def generate_suno_prompt(state: VibeState, include_lyrics: bool = True) -> str:
+def generate_suno_prompt(state: VibeState, include_lyrics: bool = True, key: Optional[str] = None) -> str:
     """Generate optimized Suno/Hailuo prompt for a state."""
 
-    # Select random elements from the state
-    key = random.choice(state.keys)
+    # Select random elements from the state (reuse a caller-selected key so JSON and prompt agree)
+    if key is None:
+        key = random.choice(state.keys)
     style = random.choice(state.music_styles)
     instruments = random.sample(state.instruments, min(3, len(state.instruments)))
 
@@ -486,7 +487,8 @@ Style: {random.choice(state.music_styles)}"""
 def generate_full_prompt(state: VibeState, include_lyrics: bool = True) -> dict:
     """Generate complete prompt package."""
 
-    music_prompt = generate_suno_prompt(state, include_lyrics)
+    key = random.choice(state.keys)
+    music_prompt = generate_suno_prompt(state, include_lyrics, key=key)
     lyrics_prompt = generate_lyrics_prompt(state) if include_lyrics else None
 
     # Frequency pairing recommendation
@@ -507,7 +509,7 @@ def generate_full_prompt(state: VibeState, include_lyrics: bool = True) -> dict:
         "music_prompt": music_prompt,
         "lyrics_prompt": lyrics_prompt,
         "bpm": state.optimal_bpm,
-        "key": random.choice(state.keys),
+        "key": key,
         "frequency_pairing": freq_info,
         "recommended_duration": "3-10 minutes"
     }

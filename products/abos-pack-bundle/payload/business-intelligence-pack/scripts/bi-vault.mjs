@@ -44,9 +44,25 @@ function isMain() {
 if (isMain()) {
   const args = process.argv.slice(2)
   const asJson = args.includes('--json')
-  const targets = args.filter((a) => !a.startsWith('--'))
+  const targets = []
+  let maxAgeDays = 90
+  for (let i = 0; i < args.length; i += 1) {
+    const arg = args[i]
+    if (arg === '--json') continue
+    if (arg === '--max-age-days' || arg.startsWith('--max-age-days=')) {
+      const raw = arg === '--max-age-days' ? args[++i] : arg.slice('--max-age-days='.length)
+      if (!/^\d+$/.test(raw ?? '')) {
+        process.stderr.write('--max-age-days requires a non-negative integer\n')
+        process.exit(2)
+      }
+      maxAgeDays = Number(raw)
+      continue
+    }
+    if (arg.startsWith('--')) continue
+    targets.push(arg)
+  }
   if (targets.length === 0) {
-    process.stderr.write('Usage: node scripts/bi-vault.mjs <file-or-dir...> [--json]\n')
+    process.stderr.write('Usage: node scripts/bi-vault.mjs <file-or-dir...> [--max-age-days 90] [--json]\n')
     process.exit(2)
   }
 
@@ -62,7 +78,17 @@ if (isMain()) {
     }
   }
 
-  const results = files.map((f) => checkDecisionRecord(readFileSync(f, 'utf8'), path.basename(f)))
+  if (files.length === 0) {
+    if (asJson) {
+      process.stdout.write(JSON.stringify({ ok: false, checked: 0, error: 'no_supported_files', results: [] }, null, 2) + '\n')
+    } else {
+      process.stderr.write('No decision records found (.md). Nothing was audited.\n')
+    }
+    process.exit(2)
+  }
+
+  const today = new Date().toISOString().slice(0, 10)
+  const results = files.map((f) => checkDecisionRecord(readFileSync(f, 'utf8'), path.basename(f), today, maxAgeDays))
   const ok = results.every((r) => r.ok)
 
   if (asJson) {

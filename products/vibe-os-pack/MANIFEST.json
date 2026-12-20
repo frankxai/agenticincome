@@ -9,12 +9,15 @@
     "path": ".",
     "commit": "dcc76c975f2ad03a64734a3f60e3ad046679792d"
   },
-  "payloadPatches": [],
+  "payloadPatches": [
+    "tools/vibe-os-mixer.py: passes stereo music arrays to mix_audio unchanged instead of flattening to the left channel.",
+    "tools/vibe-prompt-generator.py: reuses the key selected for the music prompt in the returned key field so JSON and prompt agree."
+  ],
   "archive": {
     "name": "vibe-os-pack.zip",
     "path": "products/vibe-os-pack/release/vibe-os-pack.zip",
-    "bytes": 207210,
-    "sha256": "4412fe25dbabe8413d531becacb742bb4c5a06e46cc5f68014b5ae6db2506a22"
+    "bytes": 207242,
+    "sha256": "7764b18feda14480f4bca27d61bcde91052c3e223c081830e47fd98979633aae"
   },
   "fileCount": 22,
   "files": [
@@ -120,13 +123,13 @@
     },
     {
       "path": "tools/vibe-os-mixer.py",
-      "bytes": 17958,
-      "sha256": "130d865d3e1947e7e5995e127314fb5da5b5ec173821f72f3d57f95aeb0cbf75"
+      "bytes": 17861,
+      "sha256": "f71f529c73b3f9f19570e5578672a048c52b27d7a7ecac34b96baebcfad72260"
     },
     {
       "path": "tools/vibe-prompt-generator.py",
-      "bytes": 23278,
-      "sha256": "8415ebb1989aa2694ed126b53159d7c01d2d6b4c839db268453605ac0b8bbdec"
+      "bytes": 23407,
+      "sha256": "242a1a872353a9e559e356561dc0ecc7e1b56226f7464c000716b24ed13362b0"
     }
   ],
   "deterministic": "Entries sorted by path, stored uncompressed, fixed 1980-01-01 DOS timestamp, no extra fields.",

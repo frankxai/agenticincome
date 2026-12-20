@@ -191,4 +191,24 @@ test('vibe-os-pack payload parses, runs the prompt generator, and ships the FSL 
   assert.equal(prompt.bpm, 90)
   assert.equal(typeof prompt.music_prompt, 'string')
   assert.match(prompt.music_prompt, /90 BPM/)
+
+  const keyCheck = [
+    'import importlib.util, random, sys',
+    'spec = importlib.util.spec_from_file_location("vibe_prompt_generator", sys.argv[1])',
+    'mod = importlib.util.module_from_spec(spec)',
+    'spec.loader.exec_module(mod)',
+    'for seed in range(12):',
+    '    random.seed(seed)',
+    '    result = mod.generate_full_prompt(mod.VIBE_STATES["deep_focus"])',
+    '    assert result["key"] in result["music_prompt"], (seed, result["key"], result["music_prompt"])',
+  ].join('\n')
+  const keyRun = spawnSync(PYTHON, ['-B', '-c', keyCheck, path.join(root, payload, 'tools', 'vibe-prompt-generator.py')], {
+    cwd: root,
+    encoding: 'utf8',
+  })
+  assert.equal(keyRun.status, 0, keyRun.stdout + keyRun.stderr)
+
+  const mixerSource = read(`${payload}/tools/vibe-os-mixer.py`).toString('utf8')
+  assert.equal(mixerSource.includes('music[:, 0]'), false, 'mixer must not flatten stereo music to the left channel')
+  assert.match(mixerSource, /mix_audio\(music, freq_left, freq_right/)
 })

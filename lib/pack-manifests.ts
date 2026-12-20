@@ -117,11 +117,11 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "products/vibe-os-pack/PRODUCT.md",
         "diskPath": "products/vibe-os-pack/PRODUCT.md",
-        "bytes": 2882,
-        "sizeLabel": "2.8 KB",
+        "bytes": 3216,
+        "sizeLabel": "3.1 KB",
         "kind": "markdown",
         "badge": "Package spec",
-        "totalLines": 37,
+        "totalLines": 38,
         "excerpt": [
           "# Vibe OS Pack - Product Specification",
           "",
@@ -132,6 +132,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "- **Delivery Path:** `/delivery/vibe-os-pack`",
           "- **Packaged Archive:** `products/vibe-os-pack/release/vibe-os-pack.zip` (22 files)",
           "- **Checksums:** `products/vibe-os-pack/MANIFEST.json` (per-file and archive SHA-256)",
+          "- **Payload patches:** two documented fixes over the pinned upstream snapshot, listed under `payloadPatches` in `MANIFEST.json`: `tools/vibe-os-mixer.py` passes stereo music to `mix_audio` without flattening it to the left channel, and `tools/vibe-prompt-generator.py` reuses the key chosen for the prompt in the returned parameters.",
           "",
           "## Included Files (exactly the archived payload)",
           "",
@@ -143,8 +144,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "- `docs/`: Seven research and reference documents, including the state-change whitepaper, music-psychology and frequency research, production guide, quick reference and verification report.",
           "- `examples/`: Two end-to-end session scripts.",
           "- `requirements.txt`, `README.md`, `PRODUCT.md`, `LICENSE`, `LICENSING.md`, `NOTICE`.",
-          "",
-          "## License (important)"
+          ""
         ]
       }
     ]
@@ -437,8 +437,8 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "products/abos-pack-bundle/PRODUCT.md",
         "diskPath": "products/abos-pack-bundle/PRODUCT.md",
-        "bytes": 2821,
-        "sizeLabel": "2.8 KB",
+        "bytes": 3068,
+        "sizeLabel": "3.0 KB",
         "kind": "markdown",
         "badge": "Bundle spec",
         "totalLines": 34,

@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 
@@ -70,4 +73,43 @@ test('abos-check verifies packs/MANIFEST.json integrity cleanly', () => {
   const report = verifyManifest(path.resolve(import.meta.dirname, '..', 'MANIFEST.json'))
   assert.equal(report.ok, true, JSON.stringify(report.results.filter((r) => !r.ok)))
   assert.ok(report.checked >= 18)
+})
+
+test('bi-vault CLI consumes --max-age-days instead of treating its value as a file target', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'bi-vault-age-'))
+  try {
+    writeFileSync(
+      path.join(dir, '0001-old.md'),
+      '# 0001 - Old decision\n**Date:** 2020-01-01\n\n## Decision\nRoute tax through the provider.\n\n## Why\nKeeps records tidy.\n',
+      'utf8',
+    )
+    const cli = path.resolve(import.meta.dirname, '../business-intelligence-pack/scripts/bi-vault.mjs')
+    const spaced = spawnSync(process.execPath, [cli, dir, '--max-age-days', '1', '--json'], { encoding: 'utf8' })
+    assert.equal(spaced.status, 0, spaced.stderr)
+    const parsed = JSON.parse(spaced.stdout)
+    assert.equal(parsed.ok, true)
+    assert.equal(parsed.checked, 1)
+    assert.match(parsed.results[0].warnings.join(' '), />1d review threshold/)
+
+    const equals = spawnSync(process.execPath, [cli, dir, '--max-age-days=1', '--json'], { encoding: 'utf8' })
+    assert.equal(equals.status, 0, equals.stderr)
+    assert.match(JSON.parse(equals.stdout).results[0].warnings.join(' '), />1d review threshold/)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('bi-vault CLI fails closed when no decision records are found', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'bi-vault-empty-'))
+  try {
+    const cli = path.resolve(import.meta.dirname, '../business-intelligence-pack/scripts/bi-vault.mjs')
+    const result = spawnSync(process.execPath, [cli, dir, '--json'], { encoding: 'utf8' })
+    assert.equal(result.status, 2)
+    const payload = JSON.parse(result.stdout)
+    assert.equal(payload.ok, false)
+    assert.equal(payload.checked, 0)
+    assert.equal(payload.error, 'no_supported_files')
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
 })

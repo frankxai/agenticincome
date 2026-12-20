@@ -7,6 +7,7 @@
 - **Delivery Path:** `/delivery/vibe-os-pack`
 - **Packaged Archive:** `products/vibe-os-pack/release/vibe-os-pack.zip` (22 files)
 - **Checksums:** `products/vibe-os-pack/MANIFEST.json` (per-file and archive SHA-256)
+- **Payload patches:** two documented fixes over the pinned upstream snapshot, listed under `payloadPatches` in `MANIFEST.json`: `tools/vibe-os-mixer.py` passes stereo music to `mix_audio` without flattening it to the left channel, and `tools/vibe-prompt-generator.py` reuses the key chosen for the prompt in the returned parameters.
 
 ## Included Files (exactly the archived payload)
 

@@ -66,7 +66,10 @@ export const PACKS = {
     payloadDir: 'products/vibe-os-pack/payload',
     releaseDir: 'products/vibe-os-pack/release',
     manifestPath: 'products/vibe-os-pack/MANIFEST.json',
-    patches: [],
+    patches: [
+      'tools/vibe-os-mixer.py: passes stereo music arrays to mix_audio unchanged instead of flattening to the left channel.',
+      'tools/vibe-prompt-generator.py: reuses the key selected for the music prompt in the returned key field so JSON and prompt agree.',
+    ],
     verification: [
       'node scripts/package-pack.mjs --check',
       'python3 -B products/vibe-os-pack/payload/tools/vibe-prompt-generator.py --state deep_focus --json',
@@ -87,9 +90,11 @@ export const PACKS = {
     releaseDir: 'products/abos-pack-bundle/release',
     manifestPath: 'products/abos-pack-bundle/MANIFEST.json',
     patches: [
-      'claims-guard-pack/scripts/claims-guard.mjs: carries the same two fixes as the standalone Claims Guard Pack (readable-copy affiliate disclosure check; nonzero exit when no supported files are found).',
-      'claims-guard-pack/tests/claims-guard.test.mjs: regression tests for both fixes.',
-      'MANIFEST.json: regenerated with payload/scripts/abos-check.mjs --build-manifest after the two patches so the bundle verifier passes.',
+      'claims-guard-pack/scripts/claims-guard.mjs: carries the two standalone Claims Guard fixes (readable-copy affiliate disclosure check; exit 2 when no supported files are found).',
+      'claims-guard-pack/tests/claims-guard.test.mjs: regression tests for the two Claims Guard fixes.',
+      'business-intelligence-pack/scripts/bi-vault.mjs: parses --max-age-days (space or = form), forwards the threshold to checkDecisionRecord, and exits 2 with no_supported_files when no records are found.',
+      'tests/bundle.test.mjs: CLI regression tests for --max-age-days parsing and the empty-directory fail-closed behavior.',
+      'MANIFEST.json: regenerated with payload/scripts/abos-check.mjs --build-manifest after the patches so the bundle verifier passes.',
     ],
     verification: [
       'node scripts/package-pack.mjs --check',

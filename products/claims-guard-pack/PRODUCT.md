@@ -7,6 +7,7 @@
 - **Delivery Path:** `/delivery/claims-guard-pack`
 - **Packaged Archive:** `products/claims-guard-pack/release/claims-guard-pack-v0.2.0.zip` (8 files)
 - **Checksums:** `products/claims-guard-pack/MANIFEST.json` (per-file and archive SHA-256)
+- **Payload patches:** two documented fixes over the pinned upstream commit, listed under `payloadPatches` in `MANIFEST.json`: the affiliate-disclosure check reads readable copy only (referral query strings no longer count as a disclosure), and the CLI exits `2` with `no_supported_files` when a target yields no supported files. Both carry regression tests in `tests/claims-guard.test.mjs`.
 
 ## Five Verification Gates Inside the Pack
 

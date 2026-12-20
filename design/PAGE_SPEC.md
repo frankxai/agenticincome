@@ -239,3 +239,13 @@ Build → reference desk → create a browser-local brief → inspect and copy a
 planning prompt. The prompt requests a node plan, approval boundary, recovery path
 and synthetic acceptance cases. The public reference contract and n8n documentation
 appear beside the artifact. Sales and delivery commitments remain with the reviewer.
+
+## Terms and refund policy pages - 20 December 2026
+
+Surface: `/terms` (`app/terms/page.tsx`) and `/refund` (`app/refund/page.tsx`), with legal links added to the shared footer (`components/Footer.tsx`), the offer-page aside (`app/offers/[slug]/page.tsx`), and `app/sitemap.ts`. The `products/catalog.json` and `lib/offers.ts` edits in the same pull request touch the homepage and offer-pages protected surfaces and carry their own Surface change briefs.
+
+Audience: a buyer or prospective buyer checking who sells the product, what the licence permits, and how the 30-day refund works before paying.
+
+Conversion: remove legal ambiguity before checkout. `/terms` names the publisher (Frank Riemer, proprietor of Starlight Intelligence, a Dutch eenmanszaak in Amsterdam), links the business imprint, names Polar.sh as merchant of record, and states delivery, licence, acceptable use, privacy, limits and contact. `/refund` states the 30-day no-questions refund, how to request it, how Polar.sh pays it, subscription terms, and the closed-checkout and free boundary.
+
+Scene order: the same quiet document layout as `/privacy` and `/trust`: kicker, one H1, a lead paragraph in large muted type, then one bordered band of plain-language sections with H2 headings and inline underlined links. No new components, tokens, images, fonts, client JavaScript, or motion. The footer gains Terms and Refunds links in the operating-system row; the offer aside groups Trust, Terms, and Refund policy in one row.

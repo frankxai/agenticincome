@@ -74,7 +74,13 @@ export function auditCopy(text, label = 'input.md') {
   const gate4 = []
   const gate5 = []
 
-  const lowerText = text.toLowerCase()
+  // Referral URLs carry words such as "affiliate" in their query string. A
+  // disclosure must appear in readable copy, so remove link destinations and
+  // bare URLs before looking for it.
+  const readableText = text
+    .replace(/\]\([^)]*\)/g, ']')
+    .replace(/https?:\/\/[^\s)>]+/g, ' ')
+    .toLowerCase()
   const words = text.trim().split(/\s+/).filter(Boolean).length || 1
   const emDashCount = (text.match(/\u2014/g) || []).length
   const emDashPer200 = (emDashCount / words) * 200
@@ -122,7 +128,7 @@ export function auditCopy(text, label = 'input.md') {
     const urg = line.match(URGENCY_RX)
     if (urg) gate4.push({ line: lineNo, rule: 'fake-urgency', match: urg[0] })
     if (NOT_JUST_RX.test(line)) gate4.push({ line: lineNo, rule: 'contrasting-formula', match: line.trim().slice(0, 80) })
-    if (AFFILIATE_QUERY_RX.test(line) && !lowerText.includes('affiliate') && !lowerText.includes('commission')) {
+    if (AFFILIATE_QUERY_RX.test(line) && !readableText.includes('affiliate') && !readableText.includes('commission')) {
       gate4.push({ line: lineNo, rule: 'undisclosed-affiliate', match: 'referral query parameter without disclosure' })
     }
   }
@@ -175,6 +181,16 @@ if (isMain()) {
   }
 
   const files = collectMarkdownFiles(paths)
+
+  if (files.length === 0) {
+    if (asJson) {
+      process.stdout.write(JSON.stringify({ ok: false, strict, checked: 0, reports: [], error: 'no_supported_files' }, null, 2) + '\n')
+    } else {
+      process.stderr.write('No supported files found (.md, .mdx, .txt). Nothing was audited.\n')
+    }
+    process.exit(2)
+  }
+
   const reports = files.map((filePath) => {
     const content = readFileSync(filePath, 'utf8')
     return auditCopy(content, path.relative(process.cwd(), filePath) || filePath)

@@ -210,3 +210,7 @@ planning prompt once a brief exists. The page gives a synthetic missing-address
 and duplicate-request example before the reader enters data. No visual assets or
 animation are required. Inspect the filled, empty and copy states at phone, tablet
 and desktop widths.
+
+## Terms and refund policy pages - 20 December 2026
+
+Same quiet legal-document composition as `/privacy` and `/trust`: obsidian page background, one sans-serif H1 ("Clear terms before you buy." on `/terms`, "30 days. No questions." on `/refund`), muted lead paragraph, then one max-w-3xl column of sections separated by the existing band spacing. Links are underlined inline anchors. The only buttons are the existing `cta-secondary` links where a reader can open the disclosure, privacy, trust, refund, or terms route. No imagery, motion, or new identity assets. On phones the column collapses to the page padding, and nothing depends on JavaScript or motion. Reduced motion changes nothing because nothing moves.

@@ -5,6 +5,15 @@ import test from 'node:test'
 
 const root = process.cwd()
 const read = (rel) => readFileSync(path.join(root, rel), 'utf8')
+const hrefsIn = (source) => [...source.matchAll(/href="([^"]+)"/g)].map((match) => match[1])
+const hostsIn = (hrefs) =>
+  hrefs.flatMap((href) => {
+    try {
+      return [new URL(href).host]
+    } catch {
+      return []
+    }
+  })
 
 test('terms and refund pages state publisher identity and the 30-day refund policy', () => {
   const pages = [
@@ -16,7 +25,10 @@ test('terms and refund pages state publisher identity and the 30-day refund poli
     assert.ok(source.includes('Frank Riemer'), `${file}: publisher name missing`)
     assert.ok(source.includes('Starlight Intelligence'), `${file}: publisher business missing`)
     assert.ok(source.includes('Dutch eenmanszaak'), `${file}: legal form missing`)
-    assert.ok(source.includes('https://www.frankx.ai/legal/imprint'), `${file}: business imprint link missing`)
+    assert.ok(
+      hrefsIn(source).includes('https://www.frankx.ai/legal/imprint'),
+      `${file}: business imprint link missing`,
+    )
     assert.ok(source.includes('frank@frankx.ai'), `${file}: support email missing`)
     assert.ok(source.includes('Polar.sh'), `${file}: merchant of record missing`)
     assert.equal(source.includes('\u2014'), false, `${file}: contains a forbidden em-dash`)
@@ -27,7 +39,7 @@ test('terms and refund pages state publisher identity and the 30-day refund poli
   assert.ok(terms.includes("alternates: { canonical: '/terms' }"), 'terms canonical metadata missing')
   assert.ok(refund.includes("alternates: { canonical: '/refund' }"), 'refund canonical metadata missing')
   assert.ok(refund.includes('30-day no-questions refund'), 'refund page must state the 30-day no-questions policy')
-  assert.ok(refund.includes('https://github.com') === false, 'refund page should not link source repos')
+  assert.equal(hostsIn(hrefsIn(refund)).includes('github.com'), false, 'refund page should not link source repos')
 })
 
 test('refund policy is one number across catalog, trust page, and offer copy', () => {

@@ -163,11 +163,11 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "products/claims-guard-pack/PRODUCT.md",
         "diskPath": "products/claims-guard-pack/PRODUCT.md",
-        "bytes": 2985,
-        "sizeLabel": "2.9 KB",
+        "bytes": 3377,
+        "sizeLabel": "3.3 KB",
         "kind": "markdown",
         "badge": "Package spec",
-        "totalLines": 40,
+        "totalLines": 41,
         "excerpt": [
           "# Claims Guard Pack - Product Specification",
           "",
@@ -178,6 +178,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "- **Delivery Path:** `/delivery/claims-guard-pack`",
           "- **Packaged Archive:** `products/claims-guard-pack/release/claims-guard-pack-v0.2.0.zip` (8 files)",
           "- **Checksums:** `products/claims-guard-pack/MANIFEST.json` (per-file and archive SHA-256)",
+          "- **Payload patches:** two documented fixes over the pinned upstream commit, listed under `payloadPatches` in `MANIFEST.json`: the affiliate-disclosure check reads readable copy only (referral query strings no longer count as a disclosure), and the CLI exits `2` with `no_supported_files` when a target yields no supported files. Both carry regression tests in `tests/claims-guard.test.mjs`.",
           "",
           "## Five Verification Gates Inside the Pack",
           "",
@@ -192,8 +193,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "- `SKILL.md`: Drop-in skill file for Claude Code, Codex, OpenCode, Grok, and Cursor, with the five-gate procedure and claims-profile setup.",
           "- `scripts/claims-guard.mjs`: Zero-dependency CLI (`--strict`, `--json`, exit code `0`/`1`).",
           "- `fixtures/clean-launch-page.md` and `fixtures/failing-launch-page.md`: Deterministic passing and failing samples that exercise all five gates.",
-          "- `ci/claims-guard.yml`: Ready-to-copy GitHub Actions workflow gate.",
-          "- `tests/claims-guard.test.mjs`: `node --test` suite covering the five gates."
+          "- `ci/claims-guard.yml`: Ready-to-copy GitHub Actions workflow gate."
         ]
       }
     ]

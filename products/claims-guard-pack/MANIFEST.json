@@ -9,11 +9,15 @@
     "path": "packs/claims-guard-pack",
     "commit": "ba404c30d0d3aff49586a1257b2e441f005aaf6e"
   },
+  "payloadPatches": [
+    "scripts/claims-guard.mjs: undisclosed-affiliate check reads readable copy only, so referral query strings such as ?affiliate= no longer count as a disclosure (regression test added).",
+    "scripts/claims-guard.mjs: the CLI exits 2 with error no_supported_files when a target yields no .md, .mdx, or .txt files (regression test added)."
+  ],
   "archive": {
     "name": "claims-guard-pack-v0.2.0.zip",
     "path": "products/claims-guard-pack/release/claims-guard-pack-v0.2.0.zip",
-    "bytes": 19458,
-    "sha256": "2320615d31bb468657fbb4efb2cb53e52ed586611542d98f36e7e075bd0d27f6"
+    "bytes": 21628,
+    "sha256": "1981c7d8dab1c9bf6c8bf681ac014a4bc75d0cdec7d9f93ef28b2184b155dcbd"
   },
   "fileCount": 8,
   "files": [
@@ -49,13 +53,13 @@
     },
     {
       "path": "scripts/claims-guard.mjs",
-      "bytes": 8352,
-      "sha256": "1ae9bf22298ab765b36e98e0d8af5f3c0fd087f19bc8d8383e487b3388670879"
+      "bytes": 8958,
+      "sha256": "cbb87df0b79ac7f3835bddd94089035265113c7fe0b1b8790c9de97524923d52"
     },
     {
       "path": "tests/claims-guard.test.mjs",
-      "bytes": 2081,
-      "sha256": "d37e27658b402a47b27937664665328e50079a7e317a6c2a2f7ab39b4ab549ea"
+      "bytes": 3645,
+      "sha256": "257037e85868783c0d8c4c048e7697a7f18dce9a82d74c8cae7c95752da3850e"
     }
   ],
   "deterministic": "Entries sorted by path, stored uncompressed, fixed 1980-01-01 DOS timestamp, no extra fields.",

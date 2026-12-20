@@ -42,6 +42,10 @@ export const PACKS = {
     payloadDir: 'products/claims-guard-pack/payload',
     releaseDir: 'products/claims-guard-pack/release',
     manifestPath: 'products/claims-guard-pack/MANIFEST.json',
+    patches: [
+      'scripts/claims-guard.mjs: undisclosed-affiliate check reads readable copy only, so referral query strings such as ?affiliate= no longer count as a disclosure (regression test added).',
+      'scripts/claims-guard.mjs: the CLI exits 2 with error no_supported_files when a target yields no .md, .mdx, or .txt files (regression test added).',
+    ],
     verification: [
       'node scripts/package-pack.mjs --check',
       'node --test products/claims-guard-pack/payload/tests/claims-guard.test.mjs',
@@ -74,11 +78,11 @@ function sha256(buffer) {
   return createHash('sha256').update(buffer).digest('hex')
 }
 
-function walkFiles(dir, prefix = '') {
+export function walkFiles(dir, prefix = '') {
   const out = []
   for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
     const rel = prefix ? `${prefix}/${entry.name}` : entry.name
-    const abs = path.join(dir, ...rel.split('/'))
+    const abs = path.join(dir, entry.name)
     if (entry.isDirectory()) out.push(...walkFiles(abs, rel))
     else if (entry.isFile()) out.push(rel)
   }
@@ -169,6 +173,7 @@ export function computePack(id) {
     version: cfg.version,
     license: cfg.license,
     upstream: cfg.upstream,
+    payloadPatches: cfg.patches ?? [],
     archive: {
       name: cfg.archiveName,
       path: `${cfg.releaseDir}/${cfg.archiveName}`,

@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
+
+import { walkFiles } from '../scripts/package-pack.mjs'
 
 const root = process.cwd()
 const read = (rel) => readFileSync(path.join(root, rel))
@@ -42,6 +45,18 @@ function listZipEntries(buffer) {
   return names
 }
 
+test('payload traversal handles directories nested more than one level deep', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'package-pack-walk-'))
+  try {
+    mkdirSync(path.join(dir, 'docs', 'examples'), { recursive: true })
+    writeFileSync(path.join(dir, 'docs', 'examples', 'sample.md'), '# Sample\n', 'utf8')
+    writeFileSync(path.join(dir, 'ROOT.md'), '# Root\n', 'utf8')
+    assert.deepEqual(walkFiles(dir), ['ROOT.md', 'docs/examples/sample.md'])
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 test('claims-guard-pack is packaged v0.2.0 with a deterministic zip and SHA-256 manifest', () => {
   assert.ok(existsSync(path.join(root, ZIP_REL)), `missing archive ${ZIP_REL}`)
   const archive = read(ZIP_REL)
@@ -57,6 +72,9 @@ test('claims-guard-pack is packaged v0.2.0 with a deterministic zip and SHA-256 
   assert.equal(MANIFEST.archive.name, 'claims-guard-pack-v0.2.0.zip')
   assert.equal(MANIFEST.archive.bytes, archive.length)
   assert.equal(MANIFEST.archive.sha256, sha256(archive))
+  assert.equal(MANIFEST.payloadPatches.length, 2, 'payload patches must be recorded in the manifest')
+  assert.match(MANIFEST.payloadPatches.join(' '), /affiliate/i)
+  assert.match(MANIFEST.payloadPatches.join(' '), /no_supported_files/)
 
   const names = listZipEntries(archive)
   assert.equal(names.length, 8)

@@ -21,6 +21,11 @@ export const metadata: Metadata = {
   description:
     'Turn a customer observation into a costed offer and one market test. Keep the evidence and the editable brief, or scope an agent implementation.',
   alternates: { canonical: '/' },
+  verification: {
+    other: {
+      'business-profile-verification': '1SaSa2IS5Yn9oqJu-Mz8d0JbQLNMZ0mruHjSLMS7eTg',
+    },
+  },
   openGraph: { url: '/' },
 }
 

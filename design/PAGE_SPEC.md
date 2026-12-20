@@ -245,3 +245,11 @@ appear beside the artifact. Sales and delivery commitments remain with the revie
 /architect.html
 
 A consultant can change a delayed workflow estimate, review the target price, export a scope without internal figures and reopen a project to compare real delivery. No inference, server storage, outbound tools or customer commitments.
+
+## Freedom Engine email capture refresh — 2026-12-07
+
+Surface: `components/EmailCapture.tsx` shared across `/start`, `/offers/*`, and `/delivery/*`.
+
+- **Job & Copy:** Aligns the shared email capture banner with the estate **Freedom Engine** dispatch identity (`Biweekly teardowns of AI tool margins, open product stacks, and inspectable solo-operator systems`), replacing apologetic opt-in disclaimers while leaving `/challenge` capture-free per the 18 November truth repair.
+- **Availability Contract:** Retains the `/api/subscribe` mode probe (`checking` -> `webhook` | `manual_email` | `unwired` | `unavailable`), `/delivery/starter-kit` direct fallback on paused/unavailable intake, and `<noscript>` link.
+- **Accessibility & Touch Targets:** Preserves `min-h-[44px]` (`py-3`) on both the email `<input>` and submit `<button>` plus `focus-visible:outline-2` (`#10b981` accent) rings per `DESIGN.md`.

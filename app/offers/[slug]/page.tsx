@@ -141,9 +141,17 @@ export default async function OfferDetail({ params }: OfferPageProps) {
                   ? 'Secure payment provider checkout is connected.'
                   : 'Explore the preview below. Current access options are at the end of this page.'}
             </div>
-            <Link href="/trust" className="mt-4 inline-flex text-xs font-semibold text-accent">
-              Trust, support, and refunds
-            </Link>
+            <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold">
+              <Link href="/trust" className="text-accent">
+                Trust, support, and refunds
+              </Link>
+              <Link href="/terms" className="text-muted hover:text-accent">
+                Terms
+              </Link>
+              <Link href="/refund" className="text-muted hover:text-accent">
+                Refund policy
+              </Link>
+            </div>
           </div>
         </aside>
       </section>

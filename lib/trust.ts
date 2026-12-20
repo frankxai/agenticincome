@@ -21,7 +21,7 @@ export const supportPolicies = [
   ['Starter Kit', 'Self-serve, free, delivered instantly on-site.'],
   ['Blueprint', 'Template-level support and update notes. No private implementation consulting at this tier.'],
   ['Private Intel', 'Monthly brief access, catalog updates, and private Q&A windows.'],
-  ['Refunds', 'Paid products use provider receipts. Blueprint has a 7-day review window when the walkthrough/support has not been used. Membership renewals are cancellable through the provider.'],
+  ['Refunds', 'Paid one-time products carry a 30-day no-questions refund through the merchant of record: reply to your receipt within 30 days for a full refund. Subscriptions can be cancelled at any time and the first month is refunded on request.'],
 ]
 
 export const checkoutReadiness = [

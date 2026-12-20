@@ -1,0 +1,69 @@
+{
+  "schema": "agenticincome.pack-manifest.v1",
+  "productId": "claims-guard-pack",
+  "name": "Claims Guard Pack",
+  "version": "0.2.0",
+  "license": "MIT",
+  "upstream": {
+    "repo": "https://github.com/frankxai/agentic-business-os",
+    "path": "packs/claims-guard-pack",
+    "commit": "ba404c30d0d3aff49586a1257b2e441f005aaf6e"
+  },
+  "archive": {
+    "name": "claims-guard-pack-v0.2.0.zip",
+    "path": "products/claims-guard-pack/release/claims-guard-pack-v0.2.0.zip",
+    "bytes": 19458,
+    "sha256": "2320615d31bb468657fbb4efb2cb53e52ed586611542d98f36e7e075bd0d27f6"
+  },
+  "fileCount": 8,
+  "files": [
+    {
+      "path": "PRODUCT.md",
+      "bytes": 2830,
+      "sha256": "f3fe69a091f3002184ed185b1595c8c49a6b5a2fc39e16d887b61bd1f8f7a888"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 3288,
+      "sha256": "ecc0a1626f2ac6c654758ed9a9e81703108a196e2cb7db8dc5addb3c53894103"
+    },
+    {
+      "path": "ci/claims-guard.yml",
+      "bytes": 448,
+      "sha256": "10131234384cdc3614692dacbccd8494b54e8ba7835ace46322aa99835849fe4"
+    },
+    {
+      "path": "fixtures/clean-launch-page.md",
+      "bytes": 612,
+      "sha256": "3e97b82c1ee1e13926275f0c9977b030bd4fd41b191f0806cc9829206d8e24bc"
+    },
+    {
+      "path": "fixtures/failing-launch-page.md",
+      "bytes": 406,
+      "sha256": "a3417101fdce93603cd699748ee34bb20048f3871a4dd44833da40b7dbe53daa"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 489,
+      "sha256": "e38e8202db89ed0ddaf3add5fe4689521bff1cba0feeb36d44344eca964c13de"
+    },
+    {
+      "path": "scripts/claims-guard.mjs",
+      "bytes": 8352,
+      "sha256": "1ae9bf22298ab765b36e98e0d8af5f3c0fd087f19bc8d8383e487b3388670879"
+    },
+    {
+      "path": "tests/claims-guard.test.mjs",
+      "bytes": 2081,
+      "sha256": "d37e27658b402a47b27937664665328e50079a7e317a6c2a2f7ab39b4ab549ea"
+    }
+  ],
+  "deterministic": "Entries sorted by path, stored uncompressed, fixed 1980-01-01 DOS timestamp, no extra fields.",
+  "generatedBy": "scripts/package-pack.mjs",
+  "verification": [
+    "node scripts/package-pack.mjs --check",
+    "node --test products/claims-guard-pack/payload/tests/claims-guard.test.mjs",
+    "node products/claims-guard-pack/payload/scripts/claims-guard.mjs products/claims-guard-pack/payload/fixtures/clean-launch-page.md --strict",
+    "node products/claims-guard-pack/payload/scripts/claims-guard.mjs products/claims-guard-pack/payload/fixtures/failing-launch-page.md --strict"
+  ]
+}

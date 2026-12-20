@@ -79,13 +79,13 @@
       "name": "Claims Guard Pack",
       "price_cents": 3900,
       "interval": null,
-      "status": "built in frankxai/agentic-business-os — checkout gated pending packaged zip, Polar product, and file upload",
-      "description": "The pre-publish gate from the Agentic Business OS: one skill that audits business copy through five gates — regulated claim language (zero-tolerance), citations, brand voice, AI-slop, structure — and returns pass/warn/fail with specific corrections. Uploads into any Claude.ai project or repo. The source is MIT and public on GitHub; this is the packaged, versioned edition. Not legal advice and not exclusive content — see the pack's PRODUCT.md.",
+      "status": "packaged v0.2.0 - checkout gated pending Polar product and file upload",
+      "description": "The pre-publish gate from the Agentic Business OS: one skill that audits business copy through five gates - regulated claim language (zero-tolerance), citations, brand voice, AI-slop, structure - and returns pass/warn/fail with specific corrections. Package includes the SKILL.md procedure, a zero-dependency CLI, passing and failing fixtures, a workflow gate, and tests. Source is MIT and public on GitHub; this is the packaged, versioned edition. Not legal advice and not exclusive content - see the pack's PRODUCT.md.",
       "delivery": {
         "type": "polar-files",
         "path": "/delivery/claims-guard-pack",
         "files": [
-          "claims-guard-pack-v0.1.0.zip (assembled at packaging time from packs/claims-guard-pack/ in frankxai/agentic-business-os: SKILL.md + manifest.json + PRODUCT.md)"
+          "products/claims-guard-pack/release/claims-guard-pack-v0.2.0.zip"
         ]
       },
       "license": "Underlying source is MIT-licensed and public (github.com/frankxai/agentic-business-os); the purchase is the packaged edition and MIT terms apply."

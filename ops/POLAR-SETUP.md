@@ -61,6 +61,7 @@ Products → (product) → Benefits → **File Downloads** benefit:
 - `blueprint`: upload the four files listed in catalog.json `delivery.files` (zip them as `income-architecture-blueprint-v2.zip` AND attach the four .md files individually — buyers on mobile want single files).
 - `agent-team-pro`: payload not yet assembled (catalog `_note`). Blocker: assemble `products/agent-team-pro/` payload first. Do not put the product live until the upload exists — the site's request-access fallback handles the interim honestly.
 - `private-intel`: upload the current month's brief (`products/private-intel/2026-06-BRIEF.md`, then `ops/brief/`-derived member editions monthly); ongoing delivery is "new file added monthly" + email.
+- `claims-guard-pack`: upload `products/claims-guard-pack/release/claims-guard-pack-v0.2.0.zip` (8 files; SHA-256 in `products/claims-guard-pack/MANIFEST.json`). Rebuild or verify with `node scripts/package-pack.mjs` and `node scripts/package-pack.mjs --check`.
 
 **Repo-privacy rule (from catalog.json `_note`):** before this repo ever goes public, paid payloads (`products/blueprint/*.md` except a public README stub, `products/private-intel/*`, future `products/agent-team-pro/*`) must move to Polar file delivery or a private repo. Add this to the open-sourcing checklist.
 

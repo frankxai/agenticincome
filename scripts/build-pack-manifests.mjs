@@ -195,9 +195,9 @@ const manifests = {
   'claims-guard-pack': {
     slug: 'claims-guard-pack',
     previewMode: 'product-specification',
-    archiveName: 'products/claims-guard-pack/PRODUCT.md',
-    totalFilesLabel: 'Product specification · MIT source in frankxai/agentic-business-os',
-    totalSizeLabel: `${claimsFiles[0].sizeLabel} spec`,
+    archiveName: 'claims-guard-pack-v0.2.0.zip',
+    totalFilesLabel: 'Packaged archive: 8 files · SHA-256 manifest',
+    totalSizeLabel: 'v0.2.0 packaged release',
     licenseShort: 'MIT source · Packaged edition',
     plateSvg: '/images/products/plate-claims-guard-pack.svg',
     skipIf:

@@ -135,10 +135,11 @@ export const offers: Offer[] = [
     audience: 'Solo founders, technical writers, and comparison publishers who ship commercial pages and want a deterministic pre-publish checklist.',
     firstWin: 'Run the 5-gate audit on one live landing page or comparison draft and resolve every hard-fail line with concrete rewrites.',
     deliverables: [
-      'Five-gate SKILL.md audit specification',
-      'Zero-tolerance regulated-claim and income-promise checklist',
-      'FTC and EU material-connection disclosure patterns',
-      'Versioned manifest.json for Claude Code, Codex, and Claude Projects',
+      'Five-gate SKILL.md audit procedure with a claims-profile setup interview',
+      'Zero-dependency CLI (scripts/claims-guard.mjs) with --strict and --json output',
+      'Passing and failing launch-page fixtures that exercise all five gates',
+      'Ready-to-copy GitHub Actions workflow gate (ci/claims-guard.yml)',
+      'Deterministic node:test suite (tests/claims-guard.test.mjs) and versioned manifest.json',
       'PRODUCT.md scope and non-legal-advice boundary contract',
     ],
     outcomes: [
@@ -155,7 +156,7 @@ export const offers: Offer[] = [
     support: 'Self-serve skill pack with install instructions for Claude.ai Projects and CLI coding tools.',
     upgradePath: 'Included inside the 4-pack Agentic Business OS Pack Bundle ($99) alongside memory, design, and weekly review skills.',
     deliveryPath: '/offers/claims-guard-pack#request-access',
-    checkoutOutcome: 'Checkout stays gated until the packaged v0.1.0 zip is attached on Polar. Request access below for launch notification.',
+    checkoutOutcome: 'Checkout stays gated until the packaged v0.2.0 archive is attached on Polar. Request access below for launch notification.',
     refundPolicy: 'When checkout opens: 30-day no-questions refund via Polar.sh.',
     receiptInstruction: 'No payment is taken today. When Polar checkout opens, your receipt includes direct zip delivery.',
     checkout: {

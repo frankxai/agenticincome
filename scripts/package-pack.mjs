@@ -1,0 +1,259 @@
+#!/usr/bin/env node
+/**
+ * Deterministic packager for cross-repo packs whose source is MIT-licensed and
+ * public in a sibling repository.
+ *
+ * For every configured pack it reads the vendored payload tree under
+ * products/<id>/payload/ and writes:
+ *
+ *   products/<id>/release/<archiveName>   stored (uncompressed) zip, entries
+ *                                         sorted by path, fixed 1980-01-01
+ *                                         timestamp, no extra fields
+ *   products/<id>/MANIFEST.json           per-file bytes + SHA-256, archive
+ *                                         bytes + SHA-256, upstream commit
+ *
+ * Usage:
+ *   node scripts/package-pack.mjs                 build every configured pack
+ *   node scripts/package-pack.mjs <pack-id>       build one pack
+ *   node scripts/package-pack.mjs --check         verify manifests, payloads,
+ *                                                 and the committed archive bytes
+ *
+ * Zero dependencies: only node: builtins, so CI and any laptop can rebuild.
+ */
+
+import { createHash } from 'node:crypto'
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+
+export const PACKS = {
+  'claims-guard-pack': {
+    name: 'Claims Guard Pack',
+    version: '0.2.0',
+    license: 'MIT',
+    upstream: {
+      repo: 'https://github.com/frankxai/agentic-business-os',
+      path: 'packs/claims-guard-pack',
+      commit: 'ba404c30d0d3aff49586a1257b2e441f005aaf6e',
+    },
+    archiveName: 'claims-guard-pack-v0.2.0.zip',
+    payloadDir: 'products/claims-guard-pack/payload',
+    releaseDir: 'products/claims-guard-pack/release',
+    manifestPath: 'products/claims-guard-pack/MANIFEST.json',
+    verification: [
+      'node scripts/package-pack.mjs --check',
+      'node --test products/claims-guard-pack/payload/tests/claims-guard.test.mjs',
+      'node products/claims-guard-pack/payload/scripts/claims-guard.mjs products/claims-guard-pack/payload/fixtures/clean-launch-page.md --strict',
+      'node products/claims-guard-pack/payload/scripts/claims-guard.mjs products/claims-guard-pack/payload/fixtures/failing-launch-page.md --strict',
+    ],
+  },
+}
+
+const DOS_TIME = 0
+const DOS_DATE = 0x0021 // 1980-01-01
+
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256)
+  for (let n = 0; n < 256; n++) {
+    let c = n
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1
+    table[n] = c >>> 0
+  }
+  return table
+})()
+
+function crc32(buffer) {
+  let crc = 0xffffffff
+  for (let i = 0; i < buffer.length; i++) crc = CRC_TABLE[(crc ^ buffer[i]) & 0xff] ^ (crc >>> 8)
+  return (crc ^ 0xffffffff) >>> 0
+}
+
+function sha256(buffer) {
+  return createHash('sha256').update(buffer).digest('hex')
+}
+
+function walkFiles(dir, prefix = '') {
+  const out = []
+  for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name
+    const abs = path.join(dir, ...rel.split('/'))
+    if (entry.isDirectory()) out.push(...walkFiles(abs, rel))
+    else if (entry.isFile()) out.push(rel)
+  }
+  return out
+}
+
+/** Build a deterministic stored ZIP archive from [{ path, data }]. */
+export function buildStoredZip(entries) {
+  const sorted = [...entries].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))
+  const localParts = []
+  const centralParts = []
+  let offset = 0
+
+  for (const entry of sorted) {
+    const name = Buffer.from(entry.path, 'utf8')
+    const data = entry.data
+    const crc = crc32(data)
+
+    const local = Buffer.alloc(30)
+    local.writeUInt32LE(0x04034b50, 0)
+    local.writeUInt16LE(20, 4)
+    local.writeUInt16LE(0x0800, 6) // UTF-8 names
+    local.writeUInt16LE(0, 8) // stored
+    local.writeUInt16LE(DOS_TIME, 10)
+    local.writeUInt16LE(DOS_DATE, 12)
+    local.writeUInt32LE(crc, 14)
+    local.writeUInt32LE(data.length, 18)
+    local.writeUInt32LE(data.length, 22)
+    local.writeUInt16LE(name.length, 26)
+    local.writeUInt16LE(0, 28)
+
+    const central = Buffer.alloc(46)
+    central.writeUInt32LE(0x02014b50, 0)
+    central.writeUInt16LE(20, 4)
+    central.writeUInt16LE(20, 6)
+    central.writeUInt16LE(0x0800, 8)
+    central.writeUInt16LE(0, 10)
+    central.writeUInt16LE(DOS_TIME, 12)
+    central.writeUInt16LE(DOS_DATE, 14)
+    central.writeUInt32LE(crc, 16)
+    central.writeUInt32LE(data.length, 20)
+    central.writeUInt32LE(data.length, 24)
+    central.writeUInt16LE(name.length, 28)
+    central.writeUInt16LE(0, 30)
+    central.writeUInt16LE(0, 32)
+    central.writeUInt16LE(0, 34)
+    central.writeUInt16LE(0, 36)
+    central.writeUInt32LE(0, 38)
+    central.writeUInt32LE(offset, 42)
+
+    localParts.push(local, name, data)
+    centralParts.push(central, name)
+    offset += local.length + name.length + data.length
+  }
+
+  const centralSize = centralParts.reduce((sum, part) => sum + part.length, 0)
+  const eocd = Buffer.alloc(22)
+  eocd.writeUInt32LE(0x06054b50, 0)
+  eocd.writeUInt16LE(0, 4)
+  eocd.writeUInt16LE(0, 6)
+  eocd.writeUInt16LE(sorted.length, 8)
+  eocd.writeUInt16LE(sorted.length, 10)
+  eocd.writeUInt32LE(centralSize, 12)
+  eocd.writeUInt32LE(offset, 16)
+  eocd.writeUInt16LE(0, 20)
+
+  return Buffer.concat([...localParts, ...centralParts, eocd])
+}
+
+export function computePack(id) {
+  const cfg = PACKS[id]
+  if (!cfg) throw new Error(`Unknown pack: ${id}`)
+  const payloadAbs = path.join(root, ...cfg.payloadDir.split('/'))
+  if (!existsSync(payloadAbs)) throw new Error(`Payload directory missing: ${cfg.payloadDir}`)
+
+  const relFiles = walkFiles(payloadAbs)
+  if (relFiles.length === 0) throw new Error(`Payload directory is empty: ${cfg.payloadDir}`)
+
+  const entries = relFiles.map((rel) => ({
+    path: rel,
+    data: readFileSync(path.join(payloadAbs, ...rel.split('/'))),
+  }))
+  const archive = buildStoredZip(entries)
+  const manifest = {
+    schema: 'agenticincome.pack-manifest.v1',
+    productId: id,
+    name: cfg.name,
+    version: cfg.version,
+    license: cfg.license,
+    upstream: cfg.upstream,
+    archive: {
+      name: cfg.archiveName,
+      path: `${cfg.releaseDir}/${cfg.archiveName}`,
+      bytes: archive.length,
+      sha256: sha256(archive),
+    },
+    fileCount: entries.length,
+    files: entries.map((entry) => ({
+      path: entry.path,
+      bytes: entry.data.length,
+      sha256: sha256(entry.data),
+    })),
+    deterministic: 'Entries sorted by path, stored uncompressed, fixed 1980-01-01 DOS timestamp, no extra fields.',
+    generatedBy: 'scripts/package-pack.mjs',
+    verification: cfg.verification,
+  }
+  return { cfg, archive, manifest }
+}
+
+function serialize(manifest) {
+  return `${JSON.stringify(manifest, null, 2)}\n`
+}
+
+export function verifyPack(id) {
+  const failures = []
+  const { cfg, archive, manifest } = computePack(id)
+  const manifestAbs = path.join(root, ...cfg.manifestPath.split('/'))
+  const archiveAbs = path.join(root, ...manifest.archive.path.split('/'))
+
+  if (!existsSync(manifestAbs)) failures.push(`missing manifest: ${cfg.manifestPath}`)
+  else {
+    const expected = serialize(manifest)
+    const actual = readFileSync(manifestAbs, 'utf8').replace(/\r\n/g, '\n')
+    if (actual !== expected) failures.push(`manifest out of date: ${cfg.manifestPath} (re-run node scripts/package-pack.mjs ${id})`)
+  }
+  if (!existsSync(archiveAbs)) failures.push(`missing archive: ${manifest.archive.path}`)
+  else {
+    const actualArchive = readFileSync(archiveAbs)
+    if (sha256(actualArchive) !== manifest.archive.sha256) {
+      failures.push(`archive sha256 mismatch: ${manifest.archive.path} (on disk ${sha256(actualArchive)}, expected ${manifest.archive.sha256})`)
+    }
+    if (!actualArchive.equals(archive)) {
+      failures.push(`archive bytes differ from a deterministic rebuild: ${manifest.archive.path}`)
+    }
+  }
+  return { id, cfg, manifest, failures }
+}
+
+function main(argv) {
+  const check = argv.includes('--check')
+  const ids = argv.filter((arg) => !arg.startsWith('--'))
+  const targetIds = ids.length > 0 ? ids : Object.keys(PACKS)
+
+  if (targetIds.some((id) => !PACKS[id])) {
+    console.error(`Unknown pack id. Known: ${Object.keys(PACKS).join(', ')}`)
+    process.exit(2)
+  }
+
+  if (check) {
+    let failed = 0
+    for (const id of targetIds) {
+      const result = verifyPack(id)
+      if (result.failures.length > 0) {
+        failed += 1
+        for (const failure of result.failures) console.error(`[FAIL] ${id}: ${failure}`)
+      } else {
+        console.log(`[OK] ${id} v${result.cfg.version} ${result.manifest.archive.name} entries=${result.manifest.fileCount} sha256=${result.manifest.archive.sha256}`)
+      }
+    }
+    process.exit(failed > 0 ? 1 : 0)
+  }
+
+  for (const id of targetIds) {
+    const { cfg, archive, manifest } = computePack(id)
+    const releaseAbs = path.join(root, ...cfg.releaseDir.split('/'))
+    const manifestAbs = path.join(root, ...cfg.manifestPath.split('/'))
+    mkdirSync(releaseAbs, { recursive: true })
+    const archiveAbs = path.join(root, ...manifest.archive.path.split('/'))
+    writeFileSync(archiveAbs, archive)
+    writeFileSync(manifestAbs, serialize(manifest), 'utf8')
+    console.log(`built ${id} v${cfg.version}: ${manifest.archive.path} (${archive.length} bytes, ${manifest.fileCount} files, sha256=${manifest.archive.sha256})`)
+    console.log(`wrote ${cfg.manifestPath}`)
+  }
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main(process.argv.slice(2))
+}

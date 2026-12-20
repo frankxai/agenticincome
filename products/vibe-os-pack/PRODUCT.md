@@ -7,7 +7,7 @@
 - **Delivery Path:** `/delivery/vibe-os-pack`
 - **Packaged Archive:** `products/vibe-os-pack/release/vibe-os-pack.zip` (22 files)
 - **Checksums:** `products/vibe-os-pack/MANIFEST.json` (per-file and archive SHA-256)
-- **Payload patches:** three documented fix groups over the pinned upstream snapshot, listed under `payloadPatches` in `MANIFEST.json`: `scripts/claims-guard.mjs` reads disclosure text from readable copy, exits 2 when no supported files are found, and accepts only external source URLs or named source markers as citations; `tools/vibe-os-mixer.py` preserves stereo channels, decodes 8-bit PCM WAV correctly and rejects unsupported widths; `tools/vibe-prompt-generator.py` reuses the selected key and implements the advertised `--custom` mode; `tools/frequency-generator-pro.py` forwards the selected harmonics profile, honors explicit `--duration` overrides for presets, and layers requested noise on named and preset binaural output.
+- **Payload patches:** documented fix groups over the pinned upstream snapshot, listed under `payloadPatches` in `MANIFEST.json`: `tools/vibe-os-mixer.py` preserves stereo channels, decodes 8-bit PCM WAV correctly, rejects unsupported widths and removes the temporary converted WAV after MP3 decoding; `tools/vibe-prompt-generator.py` reuses the key chosen for the prompt in the returned parameters and implements the advertised `--custom` mode; `tools/frequency-generator-pro.py` forwards the selected harmonics profile, honors explicit `--duration` overrides for presets, and layers requested noise on named and preset binaural output; `tools/frequency-generator.py` forwards `--amplitude` to the solfeggio-sequence and chakra helpers.
 
 ## Included Files (exactly the archived payload)
 

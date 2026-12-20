@@ -227,4 +227,8 @@ test('vibe-os-pack payload parses, runs the prompt generator, and ships the FSL 
   const freqSource = read(`${payload}/tools/frequency-generator-pro.py`).toString('utf8')
   assert.match(freqSource, /args\.harmonics\s*\n?\s*\)/, 'binaural generators must forward the selected harmonics profile')
   assert.equal(freqSource.includes('use_harmonics'), false, 'harmonics profile must not be reduced to a boolean')
+  const simpleFreqSource = read(`${payload}/tools/frequency-generator.py`).toString('utf8')
+  assert.match(simpleFreqSource, /generate_solfeggio_sequence\(args\.duration, amplitude=args\.amplitude\)/)
+  assert.match(simpleFreqSource, /generate_chakra_meditation\(args\.duration, args\.output, amplitude=args\.amplitude\)/)
+  assert.match(mixerSource, /finally:/, 'mixer must clean up converted temporary WAV files')
 })

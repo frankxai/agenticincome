@@ -32,9 +32,22 @@ export function checkWeeklyNote(text, filename = 'weekly.md') {
       warnings.push(`${filename}: ${missingEvidence.length} item(s) lack an explicit done-when condition or evidence link`)
     }
   } else {
-    const hasMoved = /(?:moved|shipped)/i.test(normalized)
-    const hasStalled = /(?:stalled|blocker)/i.test(normalized)
-    const hasLearned = /(?:learned|market|customer)/i.test(normalized)
+    const sections = {}
+    const headings = [...normalized.matchAll(/^##\s+(.+?)\s*$/gm)]
+    for (let i = 0; i < headings.length; i += 1) {
+      const title = headings[i][1].toLowerCase()
+      const start = headings[i].index + headings[i][0].length
+      const end = i + 1 < headings.length ? headings[i + 1].index : normalized.length
+      sections[title] = normalized.slice(start, end).trim()
+    }
+    const sectionBody = (pattern) =>
+      Object.entries(sections)
+        .filter(([title, body]) => pattern.test(title) && body.length > 0)
+        .map(([, body]) => body)
+        .join('\n')
+    const hasMoved = sectionBody(/(?:what\s+moved|shipped|moved)/i).length > 0
+    const hasStalled = sectionBody(/(?:what\s+stalled|stalled|blocker)/i).length > 0
+    const hasLearned = sectionBody(/(?:what\s+we\s+learned|learned|learning)/i).length > 0
     if (!hasMoved) errors.push(`${filename}: Friday review missing "what moved / shipped" section`)
     if (!hasStalled) errors.push(`${filename}: Friday review missing "what stalled / blocker" section`)
     if (!hasLearned) errors.push(`${filename}: Friday review missing "what we learned" section`)

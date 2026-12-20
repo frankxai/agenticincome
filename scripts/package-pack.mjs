@@ -68,9 +68,10 @@ export const PACKS = {
     releaseDir: 'products/vibe-os-pack/release',
     manifestPath: 'products/vibe-os-pack/MANIFEST.json',
     patches: [
-      'tools/vibe-os-mixer.py: passes stereo music arrays to mix_audio unchanged instead of flattening to the left channel, and decodes 8-bit PCM WAV as unsigned samples while reserving int32 handling for 4-byte PCM.',
+      'tools/vibe-os-mixer.py: passes stereo music arrays to mix_audio unchanged instead of flattening to the left channel, decodes 8-bit PCM WAV as unsigned samples while reserving int32 handling for 4-byte PCM, and removes the temporary WAV after MP3 conversion on both success and failure.',
       'tools/vibe-prompt-generator.py: reuses the key selected for the music prompt in the returned key field so JSON and prompt agree, and implements the advertised --custom mode (--bpm, --key, --mood) with valid help examples.',
       'tools/frequency-generator-pro.py: generate_binaural accepts and forwards the selected harmonics profile (none, warm, bright, natural) instead of hard-coding warm; explicit --duration overrides session preset durations; --noise layers pink or brown noise on named and preset binaural and layered outputs.',
+      'tools/frequency-generator.py: the --solfeggio all and --chakra sequence helpers forward the requested --amplitude to every generated tone.',
     ],
     verification: [
       'node scripts/package-pack.mjs --check',
@@ -95,7 +96,8 @@ export const PACKS = {
       'claims-guard-pack/scripts/claims-guard.mjs: carries the standalone Claims Guard fixes (readable-copy affiliate disclosure check; exit 2 when no supported files are found; Gate 2 citations require an external source URL or named source marker).',
       'claims-guard-pack/tests/claims-guard.test.mjs: regression tests for the standalone Claims Guard fixes including the citation-gate navigation-link case.',
       'business-intelligence-pack/scripts/bi-vault.mjs: parses --max-age-days (space or = form), forwards the threshold to checkDecisionRecord, exits 2 with no_supported_files when no records are found, and rejects impossible calendar dates as validation errors instead of bypassing freshness.',
-      'tests/bundle.test.mjs: CLI regression tests for --max-age-days parsing, the empty-directory fail-closed behavior, and invalid calendar dates.',
+      'tests/bundle.test.mjs: CLI regression tests for --max-age-days parsing, the empty-directory fail-closed behavior, invalid calendar dates, and Friday-review section validation.',
+      'weekly-rhythm-pack/scripts/weekly-rhythm.mjs: Friday review validation reads the moved, stalled and learned sections independently so incidental keywords in other sections cannot satisfy missing reflections.',
       'MANIFEST.json: regenerated with payload/scripts/abos-check.mjs --build-manifest after the patches so the bundle verifier passes.',
     ],
     verification: [

@@ -121,25 +121,8 @@ def db_to_amplitude(db: float) -> float:
     return 10 ** (db / 20)
 
 
-def read_audio_file(filepath: str) -> Tuple[np.ndarray, int, int]:
-    """
-    Read audio file (WAV or MP3) and return numpy array.
-    Returns: (audio_data, sample_rate, channels)
-    """
-    # Check if file is MP3, convert if necessary
-    if filepath.lower().endswith('.mp3'):
-        # Convert MP3 to WAV using ffmpeg
-        temp_wav = tempfile.mktemp(suffix='.wav')
-        try:
-            subprocess.run([
-                'ffmpeg', '-i', filepath, '-acodec', 'pcm_s16le',
-                '-ar', '48000', '-ac', '2', '-y', temp_wav
-            ], check=True, capture_output=True)
-            filepath = temp_wav
-        except subprocess.CalledProcessError as e:
-            print(f"Error converting MP3: {e}")
-            raise
-
+def _read_wav_file(filepath: str) -> Tuple[np.ndarray, int, int]:
+    """Decode a WAV file (8/16/24/32-bit PCM) into a float64 numpy array."""
     with wave.open(filepath, 'r') as wav:
         sample_rate = wav.getframerate()
         channels = wav.getnchannels()
@@ -171,6 +154,36 @@ def read_audio_file(filepath: str) -> Tuple[np.ndarray, int, int]:
             audio = audio.reshape(-1, 2)
 
         return audio, sample_rate, channels
+
+
+def read_audio_file(filepath: str) -> Tuple[np.ndarray, int, int]:
+    """
+    Read audio file (WAV or MP3) and return numpy array.
+    Returns: (audio_data, sample_rate, channels)
+    """
+    temp_wav = None
+    # Check if file is MP3, convert if necessary
+    if filepath.lower().endswith('.mp3'):
+        # Convert MP3 to WAV using ffmpeg
+        temp_wav = tempfile.mktemp(suffix='.wav')
+        try:
+            subprocess.run([
+                'ffmpeg', '-i', filepath, '-acodec', 'pcm_s16le',
+                '-ar', '48000', '-ac', '2', '-y', temp_wav
+            ], check=True, capture_output=True)
+        except subprocess.CalledProcessError as e:
+            if os.path.exists(temp_wav):
+                os.remove(temp_wav)
+            print(f"Error converting MP3: {e}")
+            raise
+        filepath = temp_wav
+
+    try:
+        return _read_wav_file(filepath)
+    finally:
+        # Always remove the converted temporary WAV, whether decoding succeeds or fails
+        if temp_wav and os.path.exists(temp_wav):
+            os.remove(temp_wav)
 
 
 def generate_binaural_beat(duration: float, base_freq: float, beat_freq: float,

@@ -13,21 +13,22 @@
     "claims-guard-pack/scripts/claims-guard.mjs: carries the standalone Claims Guard fixes (readable-copy affiliate disclosure check; exit 2 when no supported files are found; Gate 2 citations require an external source URL or named source marker).",
     "claims-guard-pack/tests/claims-guard.test.mjs: regression tests for the standalone Claims Guard fixes including the citation-gate navigation-link case.",
     "business-intelligence-pack/scripts/bi-vault.mjs: parses --max-age-days (space or = form), forwards the threshold to checkDecisionRecord, exits 2 with no_supported_files when no records are found, and rejects impossible calendar dates as validation errors instead of bypassing freshness.",
-    "tests/bundle.test.mjs: CLI regression tests for --max-age-days parsing, the empty-directory fail-closed behavior, and invalid calendar dates.",
+    "tests/bundle.test.mjs: CLI regression tests for --max-age-days parsing, the empty-directory fail-closed behavior, invalid calendar dates, and Friday-review section validation.",
+    "weekly-rhythm-pack/scripts/weekly-rhythm.mjs: Friday review validation reads the moved, stalled and learned sections independently so incidental keywords in other sections cannot satisfy missing reflections.",
     "MANIFEST.json: regenerated with payload/scripts/abos-check.mjs --build-manifest after the patches so the bundle verifier passes."
   ],
   "archive": {
     "name": "abos-pack-bundle-v0.2.0.zip",
     "path": "products/abos-pack-bundle/release/abos-pack-bundle-v0.2.0.zip",
-    "bytes": 63282,
-    "sha256": "59324b031821321ebca9b3f88eb5d6b2a5c2fcbae96b08bc5a7ef35a139bd9fe"
+    "bytes": 64584,
+    "sha256": "aa518e8690cd6af344b6bcf14a05bd47f1361d78adc9b8b71940cde18e138849"
   },
   "fileCount": 23,
   "files": [
     {
       "path": "MANIFEST.json",
       "bytes": 4327,
-      "sha256": "dd0849abf752139cf91a3e66b6fae7249de7bb6c2bfb624eb0c86973a48d4313"
+      "sha256": "df3077beea5003f471dd69ec5519ebe02a0f05a37c14a3637c380620035161bc"
     },
     {
       "path": "PRODUCT-BUNDLE.md",
@@ -121,8 +122,8 @@
     },
     {
       "path": "tests/bundle.test.mjs",
-      "bytes": 5185,
-      "sha256": "99e56e066d18a5caa8a0f25d5c128b671cb48b6cf5400aaad8ca740618287451"
+      "bytes": 5824,
+      "sha256": "f4b191d37fc4ad9d3f1641d114ea3af548664ace288dd7804aa037a2cd384256"
     },
     {
       "path": "weekly-rhythm-pack/SKILL.md",
@@ -136,8 +137,8 @@
     },
     {
       "path": "weekly-rhythm-pack/scripts/weekly-rhythm.mjs",
-      "bytes": 2928,
-      "sha256": "0085af126001105ae2b7dde3aa955ee192ffdc1c7b52d730af3c19ff4fe7d4a4"
+      "bytes": 3591,
+      "sha256": "406911fdf348a58c11f0985d78898e5fc8425d1d24d2b03cba22cfaa0965205f"
     }
   ],
   "deterministic": "Entries sorted by path, stored uncompressed, fixed 1980-01-01 DOS timestamp, no extra fields.",

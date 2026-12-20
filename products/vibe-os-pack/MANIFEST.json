@@ -10,15 +10,16 @@
     "commit": "dcc76c975f2ad03a64734a3f60e3ad046679792d"
   },
   "payloadPatches": [
-    "tools/vibe-os-mixer.py: passes stereo music arrays to mix_audio unchanged instead of flattening to the left channel, and decodes 8-bit PCM WAV as unsigned samples while reserving int32 handling for 4-byte PCM.",
+    "tools/vibe-os-mixer.py: passes stereo music arrays to mix_audio unchanged instead of flattening to the left channel, decodes 8-bit PCM WAV as unsigned samples while reserving int32 handling for 4-byte PCM, and removes the temporary WAV after MP3 conversion on both success and failure.",
     "tools/vibe-prompt-generator.py: reuses the key selected for the music prompt in the returned key field so JSON and prompt agree, and implements the advertised --custom mode (--bpm, --key, --mood) with valid help examples.",
-    "tools/frequency-generator-pro.py: generate_binaural accepts and forwards the selected harmonics profile (none, warm, bright, natural) instead of hard-coding warm; explicit --duration overrides session preset durations; --noise layers pink or brown noise on named and preset binaural and layered outputs."
+    "tools/frequency-generator-pro.py: generate_binaural accepts and forwards the selected harmonics profile (none, warm, bright, natural) instead of hard-coding warm; explicit --duration overrides session preset durations; --noise layers pink or brown noise on named and preset binaural and layered outputs.",
+    "tools/frequency-generator.py: the --solfeggio all and --chakra sequence helpers forward the requested --amplitude to every generated tone."
   ],
   "archive": {
     "name": "vibe-os-pack.zip",
     "path": "products/vibe-os-pack/release/vibe-os-pack.zip",
-    "bytes": 210380,
-    "sha256": "55b3af932a90c7e35acafb0e0589fe2a23181cc5f9c639918fc531ae370d0b8d"
+    "bytes": 210992,
+    "sha256": "fa435cdd7f8f748acccc90caa60b741682ad5fd6ef67595de6437b8212b5fb55"
   },
   "fileCount": 22,
   "files": [
@@ -119,13 +120,13 @@
     },
     {
       "path": "tools/frequency-generator.py",
-      "bytes": 11277,
-      "sha256": "70c1a0af6218032cf3bad31cd777aaf81a585d8927370f55fec32ae1b90a9337"
+      "bytes": 11419,
+      "sha256": "6dd63e42b25e2ed9ef92722dd8898d0dcc65fe861a0c60ab237b2f5d2076a0b2"
     },
     {
       "path": "tools/vibe-os-mixer.py",
-      "bytes": 18154,
-      "sha256": "c313104f71122809f63ba7a6390389e9674f0e90f203bc198e9644cad372cf7e"
+      "bytes": 18624,
+      "sha256": "32c9e1f26615b617471a0419a1e37833ceb60805518caecc1d86a8fe19a09571"
     },
     {
       "path": "tools/vibe-prompt-generator.py",

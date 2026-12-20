@@ -157,25 +157,25 @@ def save_stereo_wav(left: np.ndarray, right: np.ndarray, filename: str, sample_r
     print(f"Saved: {filename}")
 
 
-def generate_solfeggio_sequence(duration_per_freq: float = 30, output_dir: str = ".") -> List[str]:
+def generate_solfeggio_sequence(duration_per_freq: float = 30, output_dir: str = ".", amplitude: float = 0.5) -> List[str]:
     """Generate all solfeggio frequencies as separate files."""
     files = []
     for freq, description in SOLFEGGIO_FREQUENCIES.items():
         filename = os.path.join(output_dir, f"solfeggio_{freq}hz.wav")
-        audio = generate_sine_wave(freq, duration_per_freq)
+        audio = generate_sine_wave(freq, duration_per_freq, amplitude=amplitude)
         save_mono_wav(audio, filename)
         print(f"  {freq} Hz - {description}")
         files.append(filename)
     return files
 
 
-def generate_chakra_meditation(duration_per_chakra: float = 60, output_file: str = "chakra_meditation.wav"):
+def generate_chakra_meditation(duration_per_chakra: float = 60, output_file: str = "chakra_meditation.wav", amplitude: float = 0.5):
     """Generate a full chakra meditation sequence (root to crown)."""
     chakra_sequence = [396, 417, 528, 639, 741, 852, 963]
 
     full_audio = np.array([])
     for freq in chakra_sequence:
-        audio = generate_sine_wave(freq, duration_per_chakra)
+        audio = generate_sine_wave(freq, duration_per_chakra, amplitude=amplitude)
         audio = apply_fade(audio, fade_duration=3.0)
         full_audio = np.concatenate([full_audio, audio])
 
@@ -269,7 +269,7 @@ Traditional associations (not established effects):
     elif args.solfeggio:
         if args.solfeggio == "all":
             print("Generating all solfeggio frequencies...")
-            generate_solfeggio_sequence(args.duration)
+            generate_solfeggio_sequence(args.duration, amplitude=args.amplitude)
         else:
             freq = int(args.solfeggio)
             print(f"Generating solfeggio {freq} Hz - {SOLFEGGIO_FREQUENCIES[freq]}...")
@@ -278,7 +278,7 @@ Traditional associations (not established effects):
 
     elif args.chakra:
         print("Generating full chakra meditation sequence...")
-        generate_chakra_meditation(args.duration, args.output)
+        generate_chakra_meditation(args.duration, args.output, amplitude=args.amplitude)
 
     else:
         parser.print_help()

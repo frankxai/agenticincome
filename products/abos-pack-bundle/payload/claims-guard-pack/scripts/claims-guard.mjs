@@ -63,9 +63,23 @@ function collectMarkdownFiles(targets) {
 
 function hasCitationInSection(line, nextLine = '') {
   const combined = `${line} ${nextLine}`
+  // Referral links are promotion, not evidence; drop those rows before looking for a source.
+  const evidenceText = combined
+    .split('\n')
+    .filter((row) => !AFFILIATE_QUERY_RX.test(row))
+    .join('\n')
   // A citation must point outside the page or name a source. Relative navigation
   // links such as [started](/signup) are not supporting evidence for a statistic.
-  return /https?:\/\/|\b(source:|according to|study|measured \d{4})/i.test(combined)
+  return /https?:\/\/|\b(source:|according to|study|measured \d{4})/i.test(evidenceText)
+}
+
+/** Return the full Markdown section (heading to next heading) containing `index`. */
+function sectionTextAt(lines, index) {
+  let start = index
+  while (start > 0 && !/^#{1,6}\s/.test(lines[start - 1])) start -= 1
+  let end = index + 1
+  while (end < lines.length && !/^#{1,6}\s/.test(lines[end])) end += 1
+  return lines.slice(start, end).join('\n')
 }
 
 export function auditCopy(text, label = 'input.md') {
@@ -109,7 +123,7 @@ export function auditCopy(text, label = 'input.md') {
     }
 
     // Gate 2: Citations
-    if (UNEXPLAINED_STAT_RX.test(line) && !hasCitationInSection(line, nextLine)) {
+    if (UNEXPLAINED_STAT_RX.test(line) && !hasCitationInSection(sectionTextAt(lines, i))) {
       const m = line.match(UNEXPLAINED_STAT_RX)
       gate2.push({ line: lineNo, rule: 'uncited-statistic', match: m[0], hint: 'Add primary source URL or dated measurement in the same section.' })
     }

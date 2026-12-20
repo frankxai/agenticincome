@@ -17,7 +17,7 @@ export function auditDesignContractPair(designText, tasteText) {
   if (!designText || !designText.trim()) {
     errors.push('design.md is empty or missing')
   } else {
-    const hasHex = /#[0-9a-fA-F]{3,8}\b/.test(designText)
+    const hasHex = /#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/.test(designText)
     const hasHeading = /^#\s+\S/m.test(designText)
     if (!hasHeading) errors.push('design.md must include a top-level title heading')
     if (!hasHex) errors.push('design.md must pin at least one explicit hex color token (#RRGGBB)')

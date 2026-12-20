@@ -79,6 +79,35 @@ test('navigation links do not satisfy the citation gate for a statistic', () => 
   )
 })
 
+test('citations anywhere in the same section count even after a blank line', () => {
+  const sample = [
+    '# Benchmarks',
+    'Our tool is 50% faster.',
+    '',
+    'Source: [Benchmark results](https://example.com/benchmarks).',
+  ].join('\n')
+  const report = auditCopy(sample, 'section-cite.md')
+  assert.equal(
+    report.gates.citations.findings.some((f) => f.rule === 'uncited-statistic'),
+    false,
+    'a source later in the same section must clear the statistic',
+  )
+
+  const otherSection = [
+    '# Benchmarks',
+    'Our tool is 50% faster.',
+    '',
+    '## Pricing',
+    'See [pricing](https://example.com/pricing).',
+  ].join('\n')
+  const splitReport = auditCopy(otherSection, 'other-section.md')
+  assert.equal(
+    splitReport.gates.citations.findings.some((f) => f.rule === 'uncited-statistic'),
+    true,
+    'a link under another heading must not count for the statistic section',
+  )
+})
+
 test('the CLI exits nonzero when a directory contains no supported files', () => {
   const dir = mkdtempSync(path.join(os.tmpdir(), 'claims-guard-empty-'))
   try {

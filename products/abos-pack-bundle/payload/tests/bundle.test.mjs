@@ -114,6 +114,19 @@ test('bi-vault CLI fails closed when no decision records are found', () => {
   }
 })
 
+test('design-contract accepts only valid three, four, six or eight digit hex colors', () => {
+  const taste = '# Taste\n## What we refuse\nNo clutter.'
+  for (const bad of ['#12345', '#1234567']) {
+    const report = auditDesignContractPair(`# Studio\n- Accent: ${bad}`, taste)
+    assert.equal(report.ok, false, `${bad} must be rejected`)
+    assert.match(report.errors.join(' '), /hex color token/)
+  }
+  for (const good of ['#fff', '#ffff', '#123456', '#12345678']) {
+    const report = auditDesignContractPair(`# Studio\n- Accent: ${good}\n- Surface: #0a0a0b`, taste)
+    assert.equal(report.ok, true, `${good} should be accepted: ${JSON.stringify(report.errors)}`)
+  }
+})
+
 test('bi-vault rejects impossible calendar dates instead of skipping freshness', () => {
   const bad = checkDecisionRecord(
     '# 0003 - Bad date\n**Date:** 2026-13-01\n\n## Decision\nDo a thing.\n\n## Why\nBecause.\n',

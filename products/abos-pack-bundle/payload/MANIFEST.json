@@ -54,9 +54,9 @@
     },
     {
       "filename": "claims-guard-pack/scripts/claims-guard.mjs",
-      "bytes": 9103,
-      "lines": 217,
-      "sha256": "62b8f8e0baf9b653c232c75063dd650518ebccd458b1bca4cca091f6250c8a96"
+      "bytes": 9682,
+      "lines": 231,
+      "sha256": "a20a53582cc6005389dadb695f78f3eb1c5b63a8be239d7c0fdfeb7086fa634a"
     },
     {
       "filename": "claims-guard-pack/SKILL.md",
@@ -66,9 +66,9 @@
     },
     {
       "filename": "claims-guard-pack/tests/claims-guard.test.mjs",
-      "bytes": 4434,
-      "lines": 98,
-      "sha256": "bbce86f2dda4862b3767d0b2357690ec2e30261fb47606a3ffbeba950a122abe"
+      "bytes": 5345,
+      "lines": 127,
+      "sha256": "7708e3184290934ea9e4c28f394444c4c4b8a584b245dd62cf4b569c64cb8e47"
     },
     {
       "filename": "design-contract-pack/manifest.json",
@@ -78,9 +78,9 @@
     },
     {
       "filename": "design-contract-pack/scripts/check-design-contract.mjs",
-      "bytes": 2896,
+      "bytes": 2943,
       "lines": 73,
-      "sha256": "d5a1392d2f387a1b80f0dc155ee2764a9a9697b531bf00020b7bf88b2c9459be"
+      "sha256": "ee1d779e76afa21decbac5d2f770034d0862514b6cf9c554e588544a9aaf280e"
     },
     {
       "filename": "design-contract-pack/SKILL.md",
@@ -114,9 +114,9 @@
     },
     {
       "filename": "tests/bundle.test.mjs",
-      "bytes": 6643,
-      "lines": 162,
-      "sha256": "5f3d3636926951796a54247d880ad7a613a790dbf777dfff020df0220e021c0e"
+      "bytes": 7321,
+      "lines": 175,
+      "sha256": "3b22bfea4646e12f12fb90206bd528a8e787df82d9958cd188beb37b658b103a"
     },
     {
       "filename": "weekly-rhythm-pack/manifest.json",

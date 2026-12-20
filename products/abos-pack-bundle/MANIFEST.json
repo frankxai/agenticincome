@@ -20,15 +20,15 @@
   "archive": {
     "name": "abos-pack-bundle-v0.2.0.zip",
     "path": "products/abos-pack-bundle/release/abos-pack-bundle-v0.2.0.zip",
-    "bytes": 65697,
-    "sha256": "5072b8abf78156085334f19c3a28a6dce10f1bf87ea895e58cdfec68161611e6"
+    "bytes": 67913,
+    "sha256": "98fd4dcfa7ce7b754c545c2099664794adb94943f8a9e9a9d34a66b23155e9d4"
   },
   "fileCount": 23,
   "files": [
     {
       "path": "MANIFEST.json",
-      "bytes": 4327,
-      "sha256": "1ac6bdc821cd253b2ed862d9a5c27f96567488fd9498bc906ddd1eb5fe44f1de"
+      "bytes": 4328,
+      "sha256": "efbc299758c5078bdd61fa91a0261e2fcd7603d3af4dcc520f2e28b62ff810d2"
     },
     {
       "path": "PRODUCT-BUNDLE.md",
@@ -87,13 +87,13 @@
     },
     {
       "path": "claims-guard-pack/scripts/claims-guard.mjs",
-      "bytes": 9103,
-      "sha256": "62b8f8e0baf9b653c232c75063dd650518ebccd458b1bca4cca091f6250c8a96"
+      "bytes": 9682,
+      "sha256": "a20a53582cc6005389dadb695f78f3eb1c5b63a8be239d7c0fdfeb7086fa634a"
     },
     {
       "path": "claims-guard-pack/tests/claims-guard.test.mjs",
-      "bytes": 4434,
-      "sha256": "bbce86f2dda4862b3767d0b2357690ec2e30261fb47606a3ffbeba950a122abe"
+      "bytes": 5345,
+      "sha256": "7708e3184290934ea9e4c28f394444c4c4b8a584b245dd62cf4b569c64cb8e47"
     },
     {
       "path": "design-contract-pack/SKILL.md",
@@ -107,8 +107,8 @@
     },
     {
       "path": "design-contract-pack/scripts/check-design-contract.mjs",
-      "bytes": 2896,
-      "sha256": "d5a1392d2f387a1b80f0dc155ee2764a9a9697b531bf00020b7bf88b2c9459be"
+      "bytes": 2943,
+      "sha256": "ee1d779e76afa21decbac5d2f770034d0862514b6cf9c554e588544a9aaf280e"
     },
     {
       "path": "registry.json",
@@ -122,8 +122,8 @@
     },
     {
       "path": "tests/bundle.test.mjs",
-      "bytes": 6643,
-      "sha256": "5f3d3636926951796a54247d880ad7a613a790dbf777dfff020df0220e021c0e"
+      "bytes": 7321,
+      "sha256": "3b22bfea4646e12f12fb90206bd528a8e787df82d9958cd188beb37b658b103a"
     },
     {
       "path": "weekly-rhythm-pack/SKILL.md",

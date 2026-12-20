@@ -17,8 +17,8 @@
   "archive": {
     "name": "claims-guard-pack-v0.2.0.zip",
     "path": "products/claims-guard-pack/release/claims-guard-pack-v0.2.0.zip",
-    "bytes": 22562,
-    "sha256": "1c625e5cc84363225c461c2a6b7c2b6c59fd5a04d50c8fd2ee2df38a2e3c1807"
+    "bytes": 24052,
+    "sha256": "1f44f18ac99ef96780930450f29f1c539f29f042e173dcaa2e10cbfa60b78a7c"
   },
   "fileCount": 8,
   "files": [
@@ -54,13 +54,13 @@
     },
     {
       "path": "scripts/claims-guard.mjs",
-      "bytes": 9103,
-      "sha256": "62b8f8e0baf9b653c232c75063dd650518ebccd458b1bca4cca091f6250c8a96"
+      "bytes": 9682,
+      "sha256": "a20a53582cc6005389dadb695f78f3eb1c5b63a8be239d7c0fdfeb7086fa634a"
     },
     {
       "path": "tests/claims-guard.test.mjs",
-      "bytes": 4434,
-      "sha256": "bbce86f2dda4862b3767d0b2357690ec2e30261fb47606a3ffbeba950a122abe"
+      "bytes": 5345,
+      "sha256": "7708e3184290934ea9e4c28f394444c4c4b8a584b245dd62cf4b569c64cb8e47"
     }
   ],
   "deterministic": "Entries sorted by path, stored uncompressed, fixed 1980-01-01 DOS timestamp, no extra fields.",

@@ -20,15 +20,15 @@
   "archive": {
     "name": "abos-pack-bundle-v0.2.0.zip",
     "path": "products/abos-pack-bundle/release/abos-pack-bundle-v0.2.0.zip",
-    "bytes": 65356,
-    "sha256": "cfbc3fb846e9d5162d1f471065cfc1b7249f936e4e1dc7d28f97ce1d446c5aed"
+    "bytes": 65697,
+    "sha256": "5072b8abf78156085334f19c3a28a6dce10f1bf87ea895e58cdfec68161611e6"
   },
   "fileCount": 23,
   "files": [
     {
       "path": "MANIFEST.json",
       "bytes": 4327,
-      "sha256": "5182ff9a2039cdeae4c61ce004ba3c463f4bfb0c9c65cf288fb4b4a4a8a2f728"
+      "sha256": "1ac6bdc821cd253b2ed862d9a5c27f96567488fd9498bc906ddd1eb5fe44f1de"
     },
     {
       "path": "PRODUCT-BUNDLE.md",
@@ -122,8 +122,8 @@
     },
     {
       "path": "tests/bundle.test.mjs",
-      "bytes": 6316,
-      "sha256": "85bfa7f06d95eac16ee2cd344131e5c33a235500312abce7283d0f68aabd6a49"
+      "bytes": 6643,
+      "sha256": "5f3d3636926951796a54247d880ad7a613a790dbf777dfff020df0220e021c0e"
     },
     {
       "path": "weekly-rhythm-pack/SKILL.md",
@@ -137,8 +137,8 @@
     },
     {
       "path": "weekly-rhythm-pack/scripts/weekly-rhythm.mjs",
-      "bytes": 3871,
-      "sha256": "c123f1a51ee442a1ba5b3296016789324c34841118bfa4923e125472dc224688"
+      "bytes": 3885,
+      "sha256": "2ebf379d2cbd6b48674ff2e98c76e3151c4e9d08a871971c4dc4fc69706839d7"
     }
   ],
   "deterministic": "Entries sorted by path, stored uncompressed, fixed 1980-01-01 DOS timestamp, no extra fields.",

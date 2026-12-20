@@ -53,7 +53,7 @@ export function checkWeeklyNote(text, filename = 'weekly.md') {
         .join('\n')
     const hasMoved = sectionBody(/(?:what\s+moved|shipped|moved)/i).length > 0
     const hasStalled = sectionBody(/(?:what\s+stalled|stalled|blocker)/i).length > 0
-    const hasLearned = sectionBody(/(?:what\s+we\s+learned|learned|learning)/i).length > 0
+    const hasLearned = sectionBody(/(?:what\s+(?:we|did\s+you)\s+learn|learn(?:ed|ing|t)?)/i).length > 0
     if (!hasMoved) errors.push(`${filename}: Friday review missing "what moved / shipped" section`)
     if (!hasStalled) errors.push(`${filename}: Friday review missing "what stalled / blocker" section`)
     if (!hasLearned) errors.push(`${filename}: Friday review missing "what we learned" section`)

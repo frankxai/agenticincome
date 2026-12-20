@@ -148,4 +148,15 @@ test('weekly-rhythm validates Friday reflection sections instead of incidental k
 
   const complete = '# Week 50 Review\n## What moved\nShipped a verified fix.\n## Stalled\nNone.\n## What we learned\nBuyers want evidence.'
   assert.equal(checkWeeklyNote(complete, '2026-W50-review.md').ok, true)
+
+  const documented = [
+    '# Week 51 Review',
+    '## What moved',
+    'Shipped a verified fix.',
+    '## What stalled',
+    'Waiting on review.',
+    '## What did you learn about the customer or market?',
+    'Buyers want evidence.',
+  ].join('\n')
+  assert.equal(checkWeeklyNote(documented, '2026-W51-review.md').ok, true)
 })

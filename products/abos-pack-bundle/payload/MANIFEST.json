@@ -114,9 +114,9 @@
     },
     {
       "filename": "tests/bundle.test.mjs",
-      "bytes": 6316,
-      "lines": 151,
-      "sha256": "85bfa7f06d95eac16ee2cd344131e5c33a235500312abce7283d0f68aabd6a49"
+      "bytes": 6643,
+      "lines": 162,
+      "sha256": "5f3d3636926951796a54247d880ad7a613a790dbf777dfff020df0220e021c0e"
     },
     {
       "filename": "weekly-rhythm-pack/manifest.json",
@@ -126,9 +126,9 @@
     },
     {
       "filename": "weekly-rhythm-pack/scripts/weekly-rhythm.mjs",
-      "bytes": 3871,
+      "bytes": 3885,
       "lines": 86,
-      "sha256": "c123f1a51ee442a1ba5b3296016789324c34841118bfa4923e125472dc224688"
+      "sha256": "2ebf379d2cbd6b48674ff2e98c76e3151c4e9d08a871971c4dc4fc69706839d7"
     },
     {
       "filename": "weekly-rhythm-pack/SKILL.md",

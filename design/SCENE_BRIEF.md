@@ -210,3 +210,10 @@ planning prompt once a brief exists. The page gives a synthetic missing-address
 and duplicate-request example before the reader enters data. No visual assets or
 animation are required. Inspect the filled, empty and copy states at phone, tablet
 and desktop widths.
+
+## Freedom Engine email capture — 2026-12-07
+
+- **Static frame:** Replaces the boxed card container with a calm centered hairline band (`border-y border-border py-10`), mono `Agentic Income · Dispatch` kicker, and crisp emerald submit CTA on obsidian canvas (`#05060a`).
+- **Touch targets & focus:** Both the email `<input>` and submit `<button>` enforce `min-h-[44px]` (`py-3`) on mobile with `2px` emerald `:focus-visible` outlines (`DESIGN.md` §5).
+- **Motion & reduced motion:** Static DOM across states (`checking`, `unwired`/`unavailable`, `webhook`, `manual_email`, `receipt`, `<noscript>`) with `150ms` hover opacity only; all controls and fallback links remain visible at rest under `prefers-reduced-motion: reduce`.
+- **Assets:** No new images, icons, or client dependencies added.

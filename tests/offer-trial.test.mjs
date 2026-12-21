@@ -57,6 +57,6 @@ test('Blueprint deliverables cover the preview inventory without unconfirmed cou
   const items = getOffer('blueprint').deliverables
   const files = PACK_MANIFESTS.blueprint.files
   assert.equal(items.length, 7)
-  assert.deepEqual(items.map(item => item.split(' • ')[0]).sort(), files.map(file => file.path.split('/').pop()).sort())
+  assert.deepEqual(items.map(item => item.split(': ')[0]).sort(), files.map(file => file.path.split('/').pop()).sort())
   assert.doesNotMatch(items.join(' '), /60-minute|12-row|3-gate|12-point/)
 })

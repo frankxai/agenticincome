@@ -34,7 +34,7 @@ test('every offer in lib/offers.ts has a disk-verified PACK_MANIFESTS entry and 
 
     for (const file of manifest.files) {
       if (file.previewPath) {
-        // Privately delivered file: the payload is not in the repo. Counts come from
+        // Privately delivered file: the payload is not in the current tree. Counts come from
         // the recorded hash manifest and the excerpt from the committed preview.
         const recorded = paidHashes.get(file.diskPath)
         assert.ok(recorded, `manifest "${slug}" private file has no paid-hashes.json record: ${file.diskPath}`)

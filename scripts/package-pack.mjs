@@ -70,7 +70,7 @@ export const PACKS = {
     patches: [
       'tools/vibe-os-mixer.py: passes stereo music arrays to mix_audio unchanged instead of flattening to the left channel, decodes 8-bit PCM WAV as unsigned samples while reserving int32 handling for 4-byte PCM, and removes the temporary WAV after MP3 conversion on both success and failure.',
       'tools/vibe-prompt-generator.py: reuses the key selected for the music prompt in the returned key field so JSON and prompt agree, and implements the advertised --custom mode (--bpm, --key, --mood) with valid help examples.',
-      'tools/frequency-generator-pro.py: generate_binaural accepts and forwards the selected harmonics profile (none, warm, bright, natural) instead of hard-coding warm; explicit --duration overrides session preset durations; --noise layers pink or brown noise on named and preset binaural and layered outputs; 24-bit PCM is packed vectorized through pack_24bit_pcm instead of per-sample byte joins.',
+      'tools/frequency-generator-pro.py: generate_binaural accepts and forwards the selected harmonics profile (none, warm, bright, natural) instead of hard-coding warm; explicit --duration overrides session preset durations; --noise layers pink or brown noise on named, preset, solfeggio, and isochronic outputs; 24-bit PCM is packed vectorized through pack_24bit_pcm instead of per-sample byte joins.',
       'tools/frequency-generator.py: the --solfeggio all and --chakra sequence helpers forward the requested --amplitude to every generated tone.',
     ],
     verification: [

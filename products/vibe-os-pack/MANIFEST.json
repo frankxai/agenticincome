@@ -12,14 +12,14 @@
   "payloadPatches": [
     "tools/vibe-os-mixer.py: passes stereo music arrays to mix_audio unchanged instead of flattening to the left channel, decodes 8-bit PCM WAV as unsigned samples while reserving int32 handling for 4-byte PCM, and removes the temporary WAV after MP3 conversion on both success and failure.",
     "tools/vibe-prompt-generator.py: reuses the key selected for the music prompt in the returned key field so JSON and prompt agree, and implements the advertised --custom mode (--bpm, --key, --mood) with valid help examples.",
-    "tools/frequency-generator-pro.py: generate_binaural accepts and forwards the selected harmonics profile (none, warm, bright, natural) instead of hard-coding warm; explicit --duration overrides session preset durations; --noise layers pink or brown noise on named and preset binaural and layered outputs; 24-bit PCM is packed vectorized through pack_24bit_pcm instead of per-sample byte joins.",
+    "tools/frequency-generator-pro.py: generate_binaural accepts and forwards the selected harmonics profile (none, warm, bright, natural) instead of hard-coding warm; explicit --duration overrides session preset durations; --noise layers pink or brown noise on named, preset, solfeggio, and isochronic outputs; 24-bit PCM is packed vectorized through pack_24bit_pcm instead of per-sample byte joins.",
     "tools/frequency-generator.py: the --solfeggio all and --chakra sequence helpers forward the requested --amplitude to every generated tone."
   ],
   "archive": {
     "name": "vibe-os-pack.zip",
     "path": "products/vibe-os-pack/release/vibe-os-pack.zip",
-    "bytes": 211328,
-    "sha256": "b835066db73f4e37908aa2de150df24aa62134975f71bf096e194ecb4d853850"
+    "bytes": 212314,
+    "sha256": "f4204e0fbc248e7abc8adb39ee0e01bffd8e3ccf1dd76b245efdd71987b3be0e"
   },
   "fileCount": 22,
   "files": [
@@ -115,8 +115,8 @@
     },
     {
       "path": "tools/frequency-generator-pro.py",
-      "bytes": 26060,
-      "sha256": "66a7d4b8ab056668f5882528bf6a570983f3e72240494f81f34824b3c7c1c11d"
+      "bytes": 27046,
+      "sha256": "78189847571b7fef0daf071a6db63d69c49cbdf4a2526877ceb78af8c3f92c8d"
     },
     {
       "path": "tools/frequency-generator.py",

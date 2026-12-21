@@ -440,6 +440,17 @@ def apply_noise_to_stereo(left: np.ndarray, right: np.ndarray, noise_type: str, 
     return mixed_left, mixed_right
 
 
+def apply_noise_to_mono(audio: np.ndarray, noise_type: str, noise_level: float,
+                        duration: float, sample_rate: int) -> np.ndarray:
+    """Layer pink or brown background noise on a mono signal when requested."""
+    if noise_type == "none":
+        return audio
+    noise_func = generate_pink_noise if noise_type == "pink" else generate_brown_noise
+    noise = noise_func(duration, sample_rate)
+    length = min(len(audio), len(noise))
+    return (1 - noise_level) * audio[:length] + noise_level * noise[:length]
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Frequency Generator Pro - Professional-Grade Hz Tone Generator",
@@ -610,12 +621,19 @@ Examples:
         else:
             audio = generate_sine(args.solfeggio, args.duration, config.sample_rate)
 
+        if args.noise != "none":
+            audio = apply_noise_to_mono(audio, args.noise, args.noise_level, args.duration, config.sample_rate)
+            print(f"  With {args.noise} noise at {args.noise_level*100:.0f}%")
+
         save_wav(audio, args.output, config)
 
     elif args.isochronic:
         freq, pulse = args.isochronic
         print(f"\nGenerating isochronic tone: {freq} Hz at {pulse} Hz pulse")
         audio = generate_isochronic(freq, pulse, args.duration, config.sample_rate)
+        if args.noise != "none":
+            audio = apply_noise_to_mono(audio, args.noise, args.noise_level, args.duration, config.sample_rate)
+            print(f"  With {args.noise} noise at {args.noise_level*100:.0f}%")
         save_wav(audio, args.output, config)
 
     else:

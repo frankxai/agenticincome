@@ -28,7 +28,7 @@
     },
     {
       "type": "application/json",
-      "rel": "mcp-server-card",
+      "rel": "mcp-manifest",
       "href": "https://www.agenticincome.ai/.well-known/mcp.json",
       "title": "MCP manifest",
       "description": "Streamable HTTP MCP endpoint metadata and the 17 registered tool names."
@@ -81,6 +81,13 @@
       "href": "https://www.agenticincome.ai/offers",
       "title": "schema.org JSON-LD",
       "description": "Organization, WebSite, Product/Offer and FAQ nodes embedded in the offers page."
+    },
+    {
+      "type": "application/json",
+      "rel": "mcp-server-card",
+      "href": "https://www.agenticincome.ai/.well-known/mcp/server-card.json",
+      "title": "MCP server card",
+      "description": "Tools this site exposes to an agent."
     },
     {
       "type": "application/mcp+json",

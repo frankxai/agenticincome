@@ -15,7 +15,7 @@ Not for: Anyone looking for guaranteed income, done-for-you traffic, or affiliat
 
 ## Price
 
-Free tier available. Income Flywheel Starter Kit $0/once (First loop: category, inspectable comparison, recurring payer, email capture. Delivered on-site). Vibe OS Pack $24/once (Three Claude Code skills and four portable workflows). Focused skill packs $39/once (Ceiling of the $24-$39 band; each pack publishes its PRODUCT.md spec before checkout). Income Architecture Blueprint $67/once (Four markdown operating kits for solo builders). Every paid pack publishes its scope specification before checkout, and free delivery is live on-site.
+Free tier available. Income Flywheel Starter Kit Free (The first loop: pick a category, structure an inspectable comparison, route a recurring payer, and capture an owned subscriber. Delivered on-site.). Vibe OS Pack $24 one-time (Three Claude Code skills and four Python audio utilities for translating target focus or creative states into structured Suno prompts and local tone layers.). Claims Guard Pack $39 one-time (One pre-publish skill that audits landing pages, comparison posts, and offer copy across five gates: regulated claims, citations, brand voice, AI-slop tells, and structure.). Agentic Income Blueprint $67 one-time (The complete 7-file operating desk: repository workspace and cadence, coding-tool comparison matrix and page template, verified recurring-payer CSV, 4-stage offer ladder, and fail-closed Polar.sh fulfillment checklist.). Agentic Business OS Pack Bundle $99 one-time (All four Agentic Business OS skill packs in one versioned archive: Claims Guard, Business Intelligence, Design Contract, and Weekly Rhythm.). Agent Team Pro $129 one-time (Multi-agent role specifications, bounded loop contracts, and independent reviewer gates extending the public skill pack into a multi-branch build workflow. Payload in assembly; checkout disabled.). Private Intel $19/mo (Monthly research briefings tracking affiliate commission diffs, sunset notices, new recurring AI programs, and comparison niches worth testing.). Revenue System Implementation Sprint Scoped proposal (A focused engagement to audit one workflow, design the offer architecture, implement the customer path on an isolated git branch, and hand over a verified preview.). Every paid offer publishes its scope specification before checkout; paid checkout is currently gated and the free Starter Kit is delivered on-site.
 
 ## How to start
 
@@ -29,11 +29,12 @@ Free tier available. Income Flywheel Starter Kit $0/once (First loop: category, 
 
 - No income is promised or guaranteed anywhere on the site.
 - Partner commissions are disclosed per program from a verified registry.
-- Checkout runs through Polar; some packs are gated and expose scope before access.
+- Checkout runs through Polar; paid offers are gated and expose scope before access.
 
 ## Act on this site
 
 - MCP server: https://www.agenticincome.ai/api/mcp
+- MCP server card: https://www.agenticincome.ai/.well-known/mcp/server-card.json
 - Auth: none
 - Actions: draft_offer_experiment — Create one portable OfferBrief.v1 from a redacted source observation, list_income_models — The three operator income models with honest economics, get_income_model — One income model in full, including the playbook to read first, search_partner_programs — Search the verified AI-tool partner program registry, get_partner_program — Full record for one partner program by slug, with verification date, list_products — Product availability and purchasable status through Polar checkout, fit_check — Which income model fits your hours, budget, audience and code skills, get_playbook — Playbook content by slug, including the free starter kit, describe_income_graph_schema — The IncomeGraph.v1 vocabulary, node types and legal edges, get_reference_income_graph — An illustrative request-to-quote IncomeGraph with an untested hypothesis, review_income_graph — Run the workbench over an IncomeGraph: structure, economics and adversarial checks, draft_income_graph — Turn a plain-text business thesis into the smallest well-formed IncomeGraph, draft_income_system_manifest — Project an IncomeGraph into a draft IncomeSystem.v1 manifest, export_income_system_tasks — Export installable operating tasks, gates and cadences for an IncomeGraph, search_digital_economies — Query sourced platform and marketplace rows from the Economy Vault, list_supply_costs — Sourced unit costs and transaction fee rows from the supply chain, calculate_unit_margin — Compute unit gross margin from sourced supply and fee rows
 
@@ -50,7 +51,7 @@ Free tier available. Income Flywheel Starter Kit $0/once (First loop: category, 
 
 ### How much does Agentic Income cost?
 
-The Income Flywheel Starter Kit is free and delivered on-site. Focused skill packs cost between $24 and $39, and the Income Architecture Blueprint is $67 one-time.
+The Income Flywheel Starter Kit is free and delivered on-site. Paid offers are Vibe OS Pack $24, Claims Guard Pack $39, Agentic Income Blueprint $67, Agentic Business OS Pack Bundle $99, and Agent Team Pro $129 (one-time each); Private Intel is $19/mo; Revenue System Implementation Sprint is a scoped proposal. Paid checkout is currently gated.
 
 ### Does Agentic Income guarantee income?
 

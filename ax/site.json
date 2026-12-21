@@ -26,28 +26,52 @@
         "name": "Income Flywheel Starter Kit",
         "price": 0,
         "period": "once",
-        "limits": "First loop: category, inspectable comparison, recurring payer, email capture. Delivered on-site"
+        "limits": "The first loop: pick a category, structure an inspectable comparison, route a recurring payer, and capture an owned subscriber. Delivered on-site."
       },
       {
         "name": "Vibe OS Pack",
         "price": 24,
         "period": "once",
-        "limits": "Three Claude Code skills and four portable workflows"
+        "limits": "Three Claude Code skills and four Python audio utilities for translating target focus or creative states into structured Suno prompts and local tone layers."
       },
       {
-        "name": "Focused skill packs",
+        "name": "Claims Guard Pack",
         "price": 39,
         "period": "once",
-        "limits": "Ceiling of the $24-$39 band; each pack publishes its PRODUCT.md spec before checkout"
+        "limits": "One pre-publish skill that audits landing pages, comparison posts, and offer copy across five gates: regulated claims, citations, brand voice, AI-slop tells, and structure."
       },
       {
-        "name": "Income Architecture Blueprint",
+        "name": "Agentic Income Blueprint",
         "price": 67,
         "period": "once",
-        "limits": "Four markdown operating kits for solo builders"
+        "limits": "The complete 7-file operating desk: repository workspace and cadence, coding-tool comparison matrix and page template, verified recurring-payer CSV, 4-stage offer ladder, and fail-closed Polar.sh fulfillment checklist."
+      },
+      {
+        "name": "Agentic Business OS Pack Bundle",
+        "price": 99,
+        "period": "once",
+        "limits": "All four Agentic Business OS skill packs in one versioned archive: Claims Guard, Business Intelligence, Design Contract, and Weekly Rhythm."
+      },
+      {
+        "name": "Agent Team Pro",
+        "price": 129,
+        "period": "once",
+        "limits": "Multi-agent role specifications, bounded loop contracts, and independent reviewer gates extending the public skill pack into a multi-branch build workflow. Payload in assembly; checkout disabled."
+      },
+      {
+        "name": "Private Intel",
+        "price": 19,
+        "period": "month",
+        "limits": "Monthly research briefings tracking affiliate commission diffs, sunset notices, new recurring AI programs, and comparison niches worth testing."
+      },
+      {
+        "name": "Revenue System Implementation Sprint",
+        "price": null,
+        "priceNote": "Scoped proposal",
+        "limits": "A focused engagement to audit one workflow, design the offer architecture, implement the customer path on an isolated git branch, and hand over a verified preview."
       }
     ],
-    "note": "Every paid pack publishes its scope specification before checkout, and free delivery is live on-site."
+    "note": "Every paid offer publishes its scope specification before checkout; paid checkout is currently gated and the free Starter Kit is delivered on-site."
   },
   "answer": {
     "what": "Agentic Income is a working operating system for building income with AI agent teams: playbooks, partner economics, working code, and a live MCP server your own agents can query. It ships a free starter kit that works in 30 minutes, then focused skill packs, then scoped implementation. Claims are dated and sourced and it does not promise income.",
@@ -62,7 +86,7 @@
     "limits": [
       "No income is promised or guaranteed anywhere on the site.",
       "Partner commissions are disclosed per program from a verified registry.",
-      "Checkout runs through Polar; some packs are gated and expose scope before access."
+      "Checkout runs through Polar; paid offers are gated and expose scope before access."
     ],
     "setupTime": "First loop in about 30 minutes with the free starter kit.",
     "requirements": [
@@ -89,7 +113,7 @@
       },
       {
         "type": "application/json",
-        "rel": "mcp-server-card",
+        "rel": "mcp-manifest",
         "href": "/.well-known/mcp.json",
         "title": "MCP manifest",
         "description": "Streamable HTTP MCP endpoint metadata and the 17 registered tool names."
@@ -141,7 +165,8 @@
       "search_digital_economies — Query sourced platform and marketplace rows from the Economy Vault",
       "list_supply_costs — Sourced unit costs and transaction fee rows from the supply chain",
       "calculate_unit_margin — Compute unit gross margin from sourced supply and fee rows"
-    ]
+    ],
+    "serverCard": "/.well-known/mcp/server-card.json"
   },
   "links": [
     {
@@ -166,7 +191,7 @@
   "faq": [
     {
       "q": "How much does Agentic Income cost?",
-      "a": "The Income Flywheel Starter Kit is free and delivered on-site. Focused skill packs cost between $24 and $39, and the Income Architecture Blueprint is $67 one-time."
+      "a": "The Income Flywheel Starter Kit is free and delivered on-site. Paid offers are Vibe OS Pack $24, Claims Guard Pack $39, Agentic Income Blueprint $67, Agentic Business OS Pack Bundle $99, and Agent Team Pro $129 (one-time each); Private Intel is $19/mo; Revenue System Implementation Sprint is a scoped proposal. Paid checkout is currently gated."
     },
     {
       "q": "Does Agentic Income guarantee income?",

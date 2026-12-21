@@ -1,4 +1,3 @@
-'use client'
 import { AX_ANSWER_HTML, AX_JSONLD } from './ax-data'
 
 /**

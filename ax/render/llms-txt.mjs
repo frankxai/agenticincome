@@ -7,6 +7,7 @@
  */
 
 const SYM = { EUR: '€', USD: '$', GBP: '£' }
+const PERIOD = { month: '/mo', year: '/yr', once: ' one-time', seat: '/seat', day: '/day' }
 
 /**
  * One price, one currency. The plan's own currency wins over the manifest default:
@@ -34,9 +35,12 @@ function priceLine(manifest) {
   if (p.freeTier && plans.some((x) => x.price === 0)) parts.push('Free tier available')
   if (plans.length) {
     for (const plan of plans) {
-      if (plan.price == null) continue
+      let price
+      if (plan.price === 0) price = 'Free'
+      else if (plan.price == null) price = plan.priceNote || 'Quoted'
+      else price = `${money(plan.price, plan.currency || p.currency)}${plan.period ? PERIOD[plan.period] || `/${plan.period}` : ''}`
       parts.push(
-        `${plan.name} ${money(plan.price, plan.currency || p.currency)}${plan.period ? `/${plan.period}` : ''}${plan.limits ? ` (${plan.limits})` : ''}`,
+        `${plan.name} ${price}${plan.limits ? ` (${plan.limits})` : ''}`,
       )
     }
   } else if (p.fromPrice != null) {
@@ -89,7 +93,10 @@ export function renderLlmsTxt(manifest) {
     out.push('## Act on this site')
     out.push('')
     if (m.agent.mcp) out.push(`- MCP server: ${m.agent.mcp}`)
-    if (m.agent.serverCard) out.push(`- MCP server card: ${m.agent.serverCard}`)
+    if (m.agent.serverCard) {
+      const card = /^https?:/.test(m.agent.serverCard) ? m.agent.serverCard : `${m.canonical}${m.agent.serverCard.startsWith('/') ? '' : '/'}${m.agent.serverCard}`
+      out.push(`- MCP server card: ${card}`)
+    }
     if (m.agent.cli) out.push(`- CLI: ${m.agent.cli}`)
     if (m.agent.openapi) out.push(`- OpenAPI: ${m.agent.openapi}`)
     out.push(`- Auth: ${m.agent.auth || 'none'}`)

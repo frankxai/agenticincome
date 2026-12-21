@@ -55,7 +55,7 @@
           "priceCurrency": "USD",
           "availability": "https://schema.org/InStock",
           "url": "https://www.agenticincome.ai/offers",
-          "description": "First loop: category, inspectable comparison, recurring payer, email capture. Delivered on-site"
+          "description": "The first loop: pick a category, structure an inspectable comparison, route a recurring payer, and capture an owned subscriber. Delivered on-site."
         },
         {
           "@type": "Offer",
@@ -64,25 +64,52 @@
           "priceCurrency": "USD",
           "availability": "https://schema.org/OutOfStock",
           "url": "https://www.agenticincome.ai/offers",
-          "description": "Three Claude Code skills and four portable workflows"
+          "description": "Three Claude Code skills and four Python audio utilities for translating target focus or creative states into structured Suno prompts and local tone layers."
         },
         {
           "@type": "Offer",
-          "name": "Focused skill packs",
+          "name": "Claims Guard Pack",
           "price": 39,
           "priceCurrency": "USD",
-          "availability": "https://schema.org/PreOrder",
+          "availability": "https://schema.org/OutOfStock",
           "url": "https://www.agenticincome.ai/offers",
-          "description": "Ceiling of the $24-$39 band; each pack publishes its PRODUCT.md spec before checkout"
+          "description": "One pre-publish skill that audits landing pages, comparison posts, and offer copy across five gates: regulated claims, citations, brand voice, AI-slop tells, and structure."
         },
         {
           "@type": "Offer",
-          "name": "Income Architecture Blueprint",
+          "name": "Agentic Income Blueprint",
           "price": 67,
           "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
+          "availability": "https://schema.org/OutOfStock",
           "url": "https://www.agenticincome.ai/offers",
-          "description": "Four markdown operating kits for solo builders"
+          "description": "The complete 7-file operating desk: repository workspace and cadence, coding-tool comparison matrix and page template, verified recurring-payer CSV, 4-stage offer ladder, and fail-closed Polar.sh fulfillment checklist."
+        },
+        {
+          "@type": "Offer",
+          "name": "Agentic Business OS Pack Bundle",
+          "price": 99,
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/OutOfStock",
+          "url": "https://www.agenticincome.ai/offers",
+          "description": "All four Agentic Business OS skill packs in one versioned archive: Claims Guard, Business Intelligence, Design Contract, and Weekly Rhythm."
+        },
+        {
+          "@type": "Offer",
+          "name": "Agent Team Pro",
+          "price": 129,
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/OutOfStock",
+          "url": "https://www.agenticincome.ai/offers",
+          "description": "Multi-agent role specifications, bounded loop contracts, and independent reviewer gates extending the public skill pack into a multi-branch build workflow. Payload in assembly; checkout disabled."
+        },
+        {
+          "@type": "Offer",
+          "name": "Private Intel",
+          "price": 19,
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/OutOfStock",
+          "url": "https://www.agenticincome.ai/offers",
+          "description": "Monthly research briefings tracking affiliate commission diffs, sunset notices, new recurring AI programs, and comparison niches worth testing."
         }
       ]
     },
@@ -95,7 +122,7 @@
           "name": "How much does Agentic Income cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Income Flywheel Starter Kit is free and delivered on-site. Focused skill packs cost between $24 and $39, and the Income Architecture Blueprint is $67 one-time."
+            "text": "The Income Flywheel Starter Kit is free and delivered on-site. Paid offers are Vibe OS Pack $24, Claims Guard Pack $39, Agentic Income Blueprint $67, Agentic Business OS Pack Bundle $99, and Agent Team Pro $129 (one-time each); Private Intel is $19/mo; Revenue System Implementation Sprint is a scoped proposal. Paid checkout is currently gated."
           }
         },
         {

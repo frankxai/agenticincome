@@ -20,7 +20,7 @@ export function pricingFacts(m) {
   const fmt = (plan) => {
     if (plan.price === 0) return 'Free'
     const sym = plan.currency ? SYM[plan.currency] || '' : baseSym
-    return plan.price == null ? 'Quoted' : `${sym}${plan.price}${plan.period ? PERIOD[plan.period] || `/${plan.period}` : ''}`
+    return plan.price == null ? (plan.priceNote || 'Quoted') : `${sym}${plan.price}${plan.period ? PERIOD[plan.period] || `/${plan.period}` : ''}`
   }
   if (p.model === 'free') rows.push({ plan: 'Everything', price: 'Free', limits: p.note || 'No account required.' })
   if (p.model === 'none') rows.push({ plan: '—', price: 'Not sold here', limits: p.note || 'This surface publishes information only.' })

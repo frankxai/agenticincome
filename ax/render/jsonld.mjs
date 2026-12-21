@@ -55,7 +55,7 @@ export function websiteNode(m) {
 const CATALOG_PLAN_IDS = {
   'Income Flywheel Starter Kit': 'starter-kit',
   'Vibe OS Pack': 'vibe-os-pack',
-  'Income Architecture Blueprint': 'blueprint',
+  'Agentic Income Blueprint': 'blueprint',
   'Private Intel': 'private-intel',
   'Claims Guard Pack': 'claims-guard-pack',
   'Agentic Business OS Pack Bundle': 'abos-pack-bundle',
@@ -67,9 +67,10 @@ function availability(m, planName, catalog) {
   const product = catalog?.products?.find((item) => item.id === catalogId)
   if (product) {
     if (product.price_cents === 0) return 'https://schema.org/InStock'
-    if (String(product.status).trim().toLowerCase().startsWith('for sale')) {
-      return 'https://schema.org/InStock'
-    }
+    // Paid checkout is fail-closed: catalog status alone is not enough — it
+    // also needs Polar credentials and CHECKOUT_RELEASE, which this static
+    // manifest cannot observe. Paid offers are therefore never advertised as
+    // InStock here; only the free Starter Kit is available today.
     return 'https://schema.org/OutOfStock'
   }
   switch (m.status) {

@@ -53,6 +53,7 @@
             "properties": {
               "name": { "type": "string" },
               "price": { "type": ["number", "null"] },
+              "priceNote": { "type": "string" },
               "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
               "period": { "enum": ["month", "year", "once", "seat", "day"] },
               "limits": { "type": "string" },

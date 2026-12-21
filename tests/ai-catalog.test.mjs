@@ -22,6 +22,7 @@ const servedBy = {
   '/offers': 'app/offers/page.tsx',
   '/.well-known/agent.json': 'public/.well-known/agent.json',
   '/.well-known/mcp.json': 'public/.well-known/mcp.json',
+  '/.well-known/mcp/server-card.json': 'public/.well-known/mcp/server-card.json',
   '/api/mcp': 'app/api/mcp/route.ts',
   '/economics.openapi.json': 'public/economics.openapi.json',
   '/agents.md': 'public/agents.md',
@@ -61,7 +62,8 @@ test('catalog links to the live MCP, OpenAPI and discovery surfaces consistently
   const byRel = Object.fromEntries(catalog.resources.filter((r) => r.rel !== 'structured-data').map((r) => [r.rel, r]))
 
   assert.equal(byRel['agent-discovery'].href, `${ORIGIN}/.well-known/agent.json`)
-  assert.equal(byRel['mcp-server-card'].href, `${ORIGIN}/.well-known/mcp.json`)
+  assert.equal(byRel['mcp-manifest'].href, `${ORIGIN}/.well-known/mcp.json`)
+  assert.equal(byRel['mcp-server-card'].href, `${ORIGIN}/.well-known/mcp/server-card.json`)
   assert.equal(byRel.mcp.href, mcp.endpoint)
   assert.equal(byRel.mcp.href, agent.mcp.endpoint)
   assert.equal(byRel['service-desc'].href, `${ORIGIN}/economics.openapi.json`)

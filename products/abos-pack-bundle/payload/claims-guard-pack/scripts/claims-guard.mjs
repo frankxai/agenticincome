@@ -107,7 +107,6 @@ export function auditCopy(text, label = 'input.md') {
 
   for (let i = 0; i < lines.length; i += 1) {
     const line = lines[i]
-    const nextLine = lines[i + 1] || ''
     const lineNo = i + 1
 
     if (/^#\s+\S/.test(line.trim())) hasH1 = true

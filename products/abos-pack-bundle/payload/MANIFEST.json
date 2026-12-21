@@ -54,9 +54,9 @@
     },
     {
       "filename": "claims-guard-pack/scripts/claims-guard.mjs",
-      "bytes": 9763,
-      "lines": 233,
-      "sha256": "3bb2144fcabcd8fad9316c9c9b995cfed68df7a95436db8253b97a37c5cd5a64"
+      "bytes": 9723,
+      "lines": 232,
+      "sha256": "3a88e80fadd53ad4cff367e35359aeaeb075eedfd3c927bd3ced23083e9dbbd7"
     },
     {
       "filename": "claims-guard-pack/SKILL.md",

@@ -20,15 +20,15 @@
   "archive": {
     "name": "abos-pack-bundle-v0.2.0.zip",
     "path": "products/abos-pack-bundle/release/abos-pack-bundle-v0.2.0.zip",
-    "bytes": 68476,
-    "sha256": "c390645ba7738d8369f50c0418d758b39aa917110d2b790d29e6545cf68275d7"
+    "bytes": 68436,
+    "sha256": "7aa8461c45693abeffbc224471ba217e384693165bd03569f24f462cde4cc0c3"
   },
   "fileCount": 23,
   "files": [
     {
       "path": "MANIFEST.json",
       "bytes": 4328,
-      "sha256": "970a490e2e8987837ffcfb9cd8c56f76b4dc8661320fa6d59276e7e23ccb7d12"
+      "sha256": "3c95cc64a9644307bb89350cf01f19083bc2ce376c7c426bddaec2efd0131390"
     },
     {
       "path": "PRODUCT-BUNDLE.md",
@@ -87,8 +87,8 @@
     },
     {
       "path": "claims-guard-pack/scripts/claims-guard.mjs",
-      "bytes": 9763,
-      "sha256": "3bb2144fcabcd8fad9316c9c9b995cfed68df7a95436db8253b97a37c5cd5a64"
+      "bytes": 9723,
+      "sha256": "3a88e80fadd53ad4cff367e35359aeaeb075eedfd3c927bd3ced23083e9dbbd7"
     },
     {
       "path": "claims-guard-pack/tests/claims-guard.test.mjs",

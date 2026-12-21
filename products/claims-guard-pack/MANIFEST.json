@@ -17,8 +17,8 @@
   "archive": {
     "name": "claims-guard-pack-v0.2.0.zip",
     "path": "products/claims-guard-pack/release/claims-guard-pack-v0.2.0.zip",
-    "bytes": 24615,
-    "sha256": "c494a76191ddae11ffec2fcd712193fb612116902f3a8dbd30baaa0cba124a4e"
+    "bytes": 24575,
+    "sha256": "199168f2d16b4738c92dd5f015c70ad70ce5ed26a5c95e46eb6172e328b4c692"
   },
   "fileCount": 8,
   "files": [
@@ -54,8 +54,8 @@
     },
     {
       "path": "scripts/claims-guard.mjs",
-      "bytes": 9763,
-      "sha256": "3bb2144fcabcd8fad9316c9c9b995cfed68df7a95436db8253b97a37c5cd5a64"
+      "bytes": 9723,
+      "sha256": "3a88e80fadd53ad4cff367e35359aeaeb075eedfd3c927bd3ced23083e9dbbd7"
     },
     {
       "path": "tests/claims-guard.test.mjs",

@@ -87,7 +87,7 @@ function inferKind(diskPath) {
 }
 
 // The paid Blueprint files are delivered privately (Polar file downloads) and are
-// not in this repository. Each item is built from a committed leading-line preview
+// not in the current tree. Each item is built from a committed leading-line preview
 // plus the recorded byte/line counts in products/blueprint/paid-hashes.json.
 const BLUEPRINT_PREVIEW_MAX_LINES = 20
 const BLUEPRINT_PREVIEW_MAX_RATIO = 0.4

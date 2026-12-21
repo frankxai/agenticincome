@@ -22,6 +22,7 @@ test('every offer in lib/offers.ts has a disk-verified PACK_MANIFESTS entry and 
   const offersSrc = read('lib/offers.ts')
   const manifests = loadManifests()
   const catalog = JSON.parse(read('products/catalog.json'))
+  const paidHashes = new Map(JSON.parse(read('products/blueprint/paid-hashes.json')).files.map((f) => [f.path, f]))
 
   const offerSlugs = [...offersSrc.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1])
   assert.equal(offerSlugs.length, 8, 'expected all 8 catalog + sprint offers in lib/offers.ts')
@@ -32,6 +33,20 @@ test('every offer in lib/offers.ts has a disk-verified PACK_MANIFESTS entry and 
     assert.ok(manifest.files.length >= 1, `manifest "${slug}" must expose at least 1 real file`)
 
     for (const file of manifest.files) {
+      if (file.previewPath) {
+        // Privately delivered file: the payload is not in the repo. Counts come from
+        // the recorded hash manifest and the excerpt from the committed preview.
+        const recorded = paidHashes.get(file.diskPath)
+        assert.ok(recorded, `manifest "${slug}" private file has no paid-hashes.json record: ${file.diskPath}`)
+        assert.equal(file.bytes, recorded.bytes, `${file.diskPath} byte count mismatch vs paid-hashes.json`)
+        assert.equal(file.totalLines, recorded.lines, `${file.diskPath} line count mismatch vs paid-hashes.json`)
+        const previewAbs = path.join(root, file.previewPath)
+        assert.ok(existsSync(previewAbs), `manifest "${slug}" references missing preview file: ${file.previewPath}`)
+        const previewLines = readFileSync(previewAbs, 'utf8').replace(/\r\n/g, '\n').split('\n')
+        if (previewLines.length > 1 && previewLines[previewLines.length - 1] === '') previewLines.pop()
+        assert.deepEqual(file.excerpt, previewLines, `${file.previewPath} excerpt must match the committed preview verbatim`)
+        continue
+      }
       const abs = path.join(root, file.diskPath)
       assert.ok(existsSync(abs), `manifest "${slug}" references missing disk file: ${file.diskPath}`)
       const actualBytes = statSync(abs).size

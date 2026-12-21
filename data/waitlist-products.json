@@ -1,5 +1,6 @@
 {
   "_provenance": "Single row copied from starlight-command graph/products.graph.json at origin/main a82575575f26f9c80df02a8b6ca3a6419a376aab (agentic-income). Only the fields the waitlist handler reads. The estate registry stays the source of truth; change the row there first.",
+  "_blueprintAlignment": "This file has no Blueprint row. Its one row is the site-wide agentic-income waitlist, kept at stage concept as copied from the estate registry. The Blueprint's own state lives in products/catalog.json (built - private file delivery pending a Polar test purchase; checkout closed) and /offers/blueprint says Purchases are currently closed. ownerConfirmed stays false until Frank confirms list ownership. See docs/ops/KNOWLEDGE-BASE-ALIGNMENT-2026-12-21.md.",
   "products": [
     {
       "id": "agentic-income",

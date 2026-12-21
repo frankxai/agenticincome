@@ -36,11 +36,13 @@
         "properties": {
           "sourceTitle": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 160
           },
           "sourceUrl": {
             "type": "string",
-            "format": "uri"
+            "maxLength": 2048,
+            "pattern": "^https://"
           },
           "sourceDate": {
             "type": "string",
@@ -48,38 +50,46 @@
           },
           "excerpt": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 2400
           },
           "buyer": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 360
           },
           "offer": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 800
           },
           "currency": {
             "type": "string",
             "enum": [
+              "EUR",
               "USD",
-              "EUR"
+              "GBP"
             ]
           },
           "unitPrice": {
             "type": "number",
-            "minimum": 0
+            "minimum": 0,
+            "maximum": 1000000
           },
           "unitCost": {
             "type": "number",
-            "minimum": 0
+            "minimum": 0,
+            "maximum": 1000000
           },
           "experiment": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 800
           },
           "successCriterion": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 480
           }
         }
       }
@@ -371,6 +381,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "takeRateFrom": {
+            "type": "string"
           }
         }
       }

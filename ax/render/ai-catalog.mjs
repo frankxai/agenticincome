@@ -16,7 +16,11 @@ export function renderAiCatalog(manifest) {
     ...(m.agent?.discoveryResources || []).map((resource) => ({ ...resource, href: abs(m, resource.href) })),
   ]
   if (m.surfaces?.docs) {
-    resources.push({ type: 'text/html', rel: 'docs', href: abs(m, m.surfaces.docs), title: `${m.name} documentation`, description: m.answer.what.slice(0, 200) })
+    const what = String(m.answer.what)
+    const docsDescription = what.length <= 200
+      ? what
+      : `${what.slice(0, 199).replace(/\s+\S*$/, '').trimEnd()}…`
+    resources.push({ type: 'text/html', rel: 'docs', href: abs(m, m.surfaces.docs), title: `${m.name} documentation`, description: docsDescription })
   }
   if (m.surfaces?.pricing) {
     resources.push({ type: 'text/html', rel: 'pricing', href: abs(m, m.surfaces.pricing), title: 'Pricing', description: 'Plans, limits and prices as text.' })
@@ -53,7 +57,7 @@ export function renderAiCatalog(manifest) {
     policies: {
       robots: `${m.canonical}/robots.txt`,
       training: m.policy?.training || 'allow',
-      contact: m.entity?.email || null,
+      contact: m.entity?.email ? (/^[a-z][a-z0-9+.-]*:/i.test(m.entity.email) ? m.entity.email : `mailto:${m.entity.email}`) : null,
     },
   }
 }

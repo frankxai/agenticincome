@@ -17,17 +17,17 @@ const TOOL_INPUT_SCHEMAS = {
     additionalProperties: false,
     required: ['sourceTitle', 'sourceDate', 'excerpt', 'buyer', 'offer', 'currency', 'unitPrice', 'unitCost', 'experiment', 'successCriterion'],
     properties: {
-      sourceTitle: { type: 'string', minLength: 1 },
-      sourceUrl: { type: 'string', format: 'uri' },
+      sourceTitle: { type: 'string', minLength: 1, maxLength: 160 },
+      sourceUrl: { type: 'string', maxLength: 2048, pattern: '^https://' },
       sourceDate: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' },
-      excerpt: { type: 'string', minLength: 1 },
-      buyer: { type: 'string', minLength: 1 },
-      offer: { type: 'string', minLength: 1 },
-      currency: { type: 'string', enum: ['USD', 'EUR'] },
-      unitPrice: { type: 'number', minimum: 0 },
-      unitCost: { type: 'number', minimum: 0 },
-      experiment: { type: 'string', minLength: 1 },
-      successCriterion: { type: 'string', minLength: 1 },
+      excerpt: { type: 'string', minLength: 1, maxLength: 2400 },
+      buyer: { type: 'string', minLength: 1, maxLength: 360 },
+      offer: { type: 'string', minLength: 1, maxLength: 800 },
+      currency: { type: 'string', enum: ['EUR', 'USD', 'GBP'] },
+      unitPrice: { type: 'number', minimum: 0, maximum: 1000000 },
+      unitCost: { type: 'number', minimum: 0, maximum: 1000000 },
+      experiment: { type: 'string', minLength: 1, maxLength: 800 },
+      successCriterion: { type: 'string', minLength: 1, maxLength: 480 },
     },
   },
   list_income_models: NO_ARGS,
@@ -45,25 +45,27 @@ const TOOL_INPUT_SCHEMAS = {
   export_income_system_tasks: { type: 'object', additionalProperties: false, required: ['graph'], properties: { graph: { type: 'object' } } },
   search_digital_economies: { type: 'object', additionalProperties: false, properties: { sector: { type: 'string' }, query: { type: 'string' }, confirmedOnly: { type: 'boolean' } } },
   list_supply_costs: { type: 'object', additionalProperties: false, properties: { category: { type: 'string' }, confirmedOnly: { type: 'boolean' } } },
-  calculate_unit_margin: { type: 'object', additionalProperties: false, required: ['priceUsd'], properties: { priceUsd: { type: 'number', exclusiveMinimum: 0 }, costLines: { type: 'array', items: { type: 'object', required: ['supplyId', 'quantity'], properties: { supplyId: { type: 'string' }, quantity: { type: 'number', exclusiveMinimum: 0 } } } }, feeSupplyIds: { type: 'array', items: { type: 'string' } } } },
+  calculate_unit_margin: { type: 'object', additionalProperties: false, required: ['priceUsd'], properties: { priceUsd: { type: 'number', exclusiveMinimum: 0 }, costLines: { type: 'array', items: { type: 'object', required: ['supplyId', 'quantity'], properties: { supplyId: { type: 'string' }, quantity: { type: 'number', exclusiveMinimum: 0 } } } }, feeSupplyIds: { type: 'array', items: { type: 'string' } }, takeRateFrom: { type: 'string' } } },
 }
 
 export function renderServerCard(m) {
   const a = m.agent || {}
   if (!a.actions?.length) return null
-  const descriptions = new Map()
+  const declared = new Map()
   for (const action of a.actions) {
     const name = action.trim().split(/\s+/)[0]
     if (!Object.hasOwn(TOOL_INPUT_SCHEMAS, name)) {
       throw new Error(`MCP server card: no input schema declared for tool "${name}"`)
     }
-    descriptions.set(name, action.trim().slice(name.length).replace(/^\s*[—-]\s*/, '').trim())
+    declared.set(name, action)
   }
-  const tools = Object.entries(TOOL_INPUT_SCHEMAS).map(([name, inputSchema]) => ({
-    name,
-    description: descriptions.get(name) || `${name} on ${m.name}`,
-    inputSchema,
-  }))
+  const tools = Object.entries(TOOL_INPUT_SCHEMAS)
+    .filter(([name]) => declared.has(name))
+    .map(([name, inputSchema]) => {
+      const action = declared.get(name)
+      const description = action.slice(name.length).replace(/^\s*[—-]\s*/, '').trim()
+      return { name, description: description || `${name} on ${m.name}`, inputSchema }
+    })
   return {
     schemaVersion: '2025-06-18',
     protocolVersion: '2025-06-18',

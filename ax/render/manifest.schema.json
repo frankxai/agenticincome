@@ -19,7 +19,7 @@
     "audience": { "type": "string", "minLength": 10 },
     "category": { "type": "string" },
     "status": {
-      "enum": ["live", "waitlist", "coming-soon", "parked", "retired"]
+      "enum": ["live", "waitlist", "prelaunch", "coming-soon", "development", "paused", "parked", "retired"]
     },
     "brand": { "type": "string" },
     "entity": {

@@ -6,10 +6,38 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { renderLlmsTxt, llmsLinkTags, renderAiCatalog, jsonLdGraph, answerBlock, answerDataModule, renderServerCard } from '../ax/render/index.mjs'
+import { offers } from '../lib/offers.ts'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const m = JSON.parse(readFileSync(join(ROOT, 'ax', 'site.json'), 'utf8'))
 const catalog = JSON.parse(readFileSync(join(ROOT, 'products', 'catalog.json'), 'utf8'))
+
+// lib/offers.ts is the single source of truth for offer names and prices.
+// ax/site.json mirrors them for the AX manifest; fail closed on any drift.
+function assertPlansMatchOffers(manifest) {
+  const plans = manifest.pricing?.plans || []
+  const problems = []
+  if (plans.length !== offers.length) {
+    problems.push(`plan count ${plans.length} != ${offers.length} offers`)
+  }
+  for (const offer of offers) {
+    const plan = plans.find((item) => item.name === offer.title)
+    if (!plan) {
+      problems.push(`missing offer "${offer.title}"`)
+      continue
+    }
+    const displayed = plan.price === 0
+      ? 'Free'
+      : plan.price == null
+        ? plan.priceNote
+        : plan.period === 'month' ? `$${plan.price}/mo` : `$${plan.price}`
+    if (displayed !== offer.price) {
+      problems.push(`${offer.title}: "${displayed}" != "${offer.price}"`)
+    }
+  }
+  if (problems.length) throw new Error(`AX pricing drift vs lib/offers.ts: ${problems.join('; ')}`)
+}
+assertPlansMatchOffers(m)
 const check = process.argv.includes('--check')
 const card = renderServerCard(m)
 const targets = {

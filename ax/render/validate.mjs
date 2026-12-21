@@ -30,7 +30,7 @@ export function validateManifest(m, { file = m?.id } = {}) {
   }
   // An unlisted status silently becomes "PreOrder" in JSON-LD and "no checkout"
   // in llms.txt. Unknown values are what let a parked site advertise offers.
-  const STATUSES = ['live', 'waitlist', 'prelaunch', 'development', 'paused', 'parked', 'retired']
+  const STATUSES = ['live', 'waitlist', 'prelaunch', 'coming-soon', 'development', 'paused', 'parked', 'retired']
   if (m.status && !STATUSES.includes(m.status)) {
     err('status', `unknown status "${m.status}"; use one of ${STATUSES.join(', ')}`)
   }

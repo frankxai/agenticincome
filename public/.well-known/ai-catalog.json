@@ -66,7 +66,7 @@
       "rel": "docs",
       "href": "https://www.agenticincome.ai/offers",
       "title": "Agentic Income documentation",
-      "description": "Agentic Income is a working operating system for building income with AI agent teams: playbooks, partner economics, working code, and a live MCP server your own agents can query. It ships a free start"
+      "description": "Agentic Income is a working operating system for building income with AI agent teams: playbooks, partner economics, working code, and a live MCP server your own agents can query. It ships a free…"
     },
     {
       "type": "text/html",
@@ -107,6 +107,6 @@
   "policies": {
     "robots": "https://www.agenticincome.ai/robots.txt",
     "training": "allow",
-    "contact": "frank@frankx.ai"
+    "contact": "mailto:frank@frankx.ai"
   }
 }

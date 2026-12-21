@@ -1,0 +1,31 @@
+v24.22.3
+1ae9bf22298ab765b36e98e0d8af5f3c0fd087f19bc8d8383e487b3388670879  claims-guard.mjs
+
+# Claims Report: fail.md
+Composite verdict: FAIL
+  - regulatedClaims: FAIL (1 finding(s))
+      L2 [financial-guarantee] Guaranteed income
+  - citations: PASS (0 finding(s))
+  - brandVoice: PASS (0 finding(s))
+  - aiSlopAndTrust: WARN (1 finding(s))
+      L3 [undisclosed-affiliate] referral query parameter without disclosure
+  - structure: PASS (0 finding(s))
+fail.md status=1
+
+# Claims Report: missed.md
+Composite verdict: PASS
+  - regulatedClaims: PASS (0 finding(s))
+  - citations: PASS (0 finding(s))
+  - brandVoice: PASS (0 finding(s))
+  - aiSlopAndTrust: PASS (0 finding(s))
+  - structure: PASS (0 finding(s))
+missed.md status=0
+
+# Claims Report: fixed.md
+Composite verdict: PASS
+  - regulatedClaims: PASS (0 finding(s))
+  - citations: PASS (0 finding(s))
+  - brandVoice: PASS (0 finding(s))
+  - aiSlopAndTrust: PASS (0 finding(s))
+  - structure: PASS (0 finding(s))
+fixed.md status=0

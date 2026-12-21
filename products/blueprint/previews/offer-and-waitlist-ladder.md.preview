@@ -1,0 +1,20 @@
+# Offer and waitlist ladder: one schema, one threshold set, one price band
+
+> **Part of the Agentic Income Operating Desk Blueprint v3.0 · Personal commercial license.**
+
+A self-serve ladder has four rungs, and most ladders break in the same two places: the price band drifts between the page, the table, and the checkout, and the build-or-cut decision is written twice with different numbers. This file keeps one offer schema, one threshold set, and one price band, and it validates every paid rung against a real waitlist before you package anything.
+
+---
+
+## 1. The four-stage self-serve offer ladder
+
+Design your ladder so every rung solves the exact bottleneck created by completing the previous rung:
+
+| Stage | Price band | Buyer job | What ships | Access & validation gate |
+|---|---|---|---|---|
+| **Stage 01 · Entry (`entry`)** | `Free ($0)` | Complete one concrete 30-minute win and verify your teaching quality firsthand | Direct on-site Markdown checklist, starter template, or open-source MIT CLI | Live on-site from Day 1; zero login wall required to read or download |
+| **Stage 02 · Focused pack (`pack`)** | `$24 to $39` | Automate or audit one narrow, recurring task without assembling files from scratch | Single-purpose skill pack, script utility, or pre-publish audit checklist (`PRODUCT.md` + `.zip`) | Gated `#request-access` waitlist until 10+ qualified requests land in a 30-day window (decision table in Section 2) |
+| **Stage 03 · Operating system (`system`)** | `$67 to $129` | Install the complete multi-file desk, templates, CSV ledgers, and verification runbooks | Versioned multi-file blueprint or 4-pack governance bundle with `MANIFEST.json` SHA-256 digests | Inspectable file tree before purchase (byte sizes, line counts, and a partial sample of each file) + 30-day no-questions Polar.sh refund |
+| **Stage 04 · Continuity & sprints (`continuity`)** | `$19/mo` or `Scoped proposal` | Stay current on monthly partner/pricing diffs, or get a workflow implemented on an isolated git branch | Monthly dated `YYYY-MM-BRIEF.md` report, or a milestone-gated repository sprint (`scope-first`) | Continuity gated until 3 sample briefs exist; sprints take zero on-site payment before written scope |
+
+### Why `$24 to $129` is the one-time self-serve band

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "productId": "blueprint",
+  "archiveName": "agentic-income-operating-desk-v3",
+  "title": "Agentic Income Operating Desk Blueprint",
+  "version": "3.0.1",
+  "releasedAt": "2026-11-29",
+  "priceCents": 6700,
+  "currency": "USD",
+  "merchantOfRecord": "polar.sh",
+  "refundPolicy": "30-day no-questions refund via Polar.sh receipt reply",
+  "license": "Personal commercial license for buyer-owned business repositories and workflows; no resale or public redistribution.",
+  "companionPublicRepo": "https://github.com/frankxai/agentic-income-skills",
+  "manifestSelfNote": "MANIFEST.json records SHA-256 digests for all 6 peer deliverables in this archive.",
+  "files": [
+    {
+      "path": "products/blueprint/00-README.md",
+      "filename": "00-README.md",
+      "format": "markdown",
+      "role": "60-minute install sequence, SHA-256 verification snippet, partner ledger data dictionary, and license boundaries",

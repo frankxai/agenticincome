@@ -176,15 +176,63 @@
       "group": "Buy"
     },
     {
+      "href": "/mcp",
+      "title": "MCP guide",
+      "description": "Connect an agent to the live MCP server at /api/mcp.",
+      "group": "Act"
+    },
+    {
+      "href": "/llms-full.txt",
+      "title": "Expanded agent guide",
+      "description": "Full section detail, tool boundaries and disclosure rules.",
+      "group": "Act"
+    },
+    {
+      "href": "/agents.md",
+      "title": "Agent operating guide",
+      "description": "Safe-use rules, live discovery pointers and product boundaries for agents.",
+      "group": "Act"
+    },
+    {
+      "href": "/economics.openapi.json",
+      "title": "Public economics OpenAPI",
+      "description": "OpenAPI 3.1 contract for the public /api/v1/economics dataset endpoint.",
+      "group": "Act"
+    },
+    {
+      "href": "/workbench/offer-brief",
+      "title": "Offer-brief workbench",
+      "description": "Edit a costed OfferBrief.v1 locally or export Markdown.",
+      "group": "Act"
+    },
+    {
       "href": "/blog",
       "title": "Research",
       "description": "Dated, sourced analysis of income models and partner economics.",
       "group": "Read"
     },
     {
+      "href": "/blog/pricing-ai-work",
+      "title": "Pricing AI work research",
+      "description": "Source observations and illustrative EUR assumptions.",
+      "group": "Read"
+    },
+    {
+      "href": "/workbench/quote-review",
+      "title": "Quote-review calculator",
+      "description": "Human calculator for the worked quote-review pilot.",
+      "group": "Read"
+    },
+    {
       "href": "/trust",
       "title": "Trust standard",
       "description": "What claims must carry, and what is never promised.",
+      "group": "Read"
+    },
+    {
+      "href": "/disclosure",
+      "title": "Affiliate disclosure",
+      "description": "How partner links and commissions are disclosed.",
       "group": "Read"
     }
   ],

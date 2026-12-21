@@ -132,7 +132,7 @@ export function renderLlmsTxt(manifest) {
   }
 
   out.push('---')
-  out.push(`Generated from packages/ax/sites/${m.id}.json. Facts on ${m.canonical} are authoritative; this file only indexes them.`)
+  out.push(`Generated from ax/site.json. Facts on ${m.canonical} are authoritative; this file only indexes them.`)
   return out.join('\n') + '\n'
 }
 

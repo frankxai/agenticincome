@@ -6,7 +6,6 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { renderLlmsTxt, llmsLinkTags, renderAiCatalog, jsonLdGraph, answerBlock, answerDataModule, renderServerCard } from '../ax/render/index.mjs'
-import { offers } from '../lib/offers.ts'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const m = JSON.parse(readFileSync(join(ROOT, 'ax', 'site.json'), 'utf8'))
@@ -14,6 +13,15 @@ const catalog = JSON.parse(readFileSync(join(ROOT, 'products', 'catalog.json'), 
 
 // lib/offers.ts is the single source of truth for offer names and prices.
 // ax/site.json mirrors them for the AX manifest; fail closed on any drift.
+// Read the literal title/shortTitle/price fields as text so plain Node needs no TS loader.
+function readOffersSource() {
+  const src = readFileSync(join(ROOT, 'lib', 'offers.ts'), 'utf8')
+  const offers = [...src.matchAll(/title:\s*'([^']+)',\s*\n\s*shortTitle:\s*'[^']*',\s*\n\s*price:\s*'([^']+)'/g)]
+    .map(([, title, price]) => ({ title, price }))
+  if (!offers.length) throw new Error('Could not read offers from lib/offers.ts')
+  return offers
+}
+const offers = readOffersSource()
 function assertPlansMatchOffers(manifest) {
   const plans = manifest.pricing?.plans || []
   const problems = []

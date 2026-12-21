@@ -89,16 +89,16 @@ export function productNode(m, catalog) {
   const offers = []
   if (Array.isArray(p.plans)) {
     for (const plan of p.plans) {
-      if (plan.price == null) continue
-      offers.push({
+      const offer = {
         '@type': 'Offer',
         name: plan.name,
-        price: plan.price,
-        priceCurrency: plan.currency || p.currency || 'EUR',
+        price: plan.price ?? undefined,
+        priceCurrency: plan.price == null ? undefined : plan.currency || p.currency || 'EUR',
         availability: availability(m, plan.name, catalog),
         url: m.surfaces?.pricing ? abs(m, m.surfaces.pricing) : m.canonical,
-        description: plan.limits || plan.includes?.join('; '),
-      })
+        description: plan.priceNote ? `${plan.priceNote}. ${plan.limits || ''}`.trim() : plan.limits || plan.includes?.join('; '),
+      }
+      offers.push(offer)
     }
   } else if (p.fromPrice != null) {
     offers.push({

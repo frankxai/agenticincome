@@ -110,6 +110,13 @@
           "availability": "https://schema.org/OutOfStock",
           "url": "https://www.agenticincome.ai/offers",
           "description": "Monthly research briefings tracking affiliate commission diffs, sunset notices, new recurring AI programs, and comparison niches worth testing."
+        },
+        {
+          "@type": "Offer",
+          "name": "Revenue System Implementation Sprint",
+          "availability": "https://schema.org/OutOfStock",
+          "url": "https://www.agenticincome.ai/offers",
+          "description": "Scoped proposal. A focused engagement to audit one workflow, design the offer architecture, implement the customer path on an isolated git branch, and hand over a verified preview."
         }
       ]
     },

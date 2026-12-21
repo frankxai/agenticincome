@@ -26,8 +26,10 @@ test('public/agents.md documents MCP discovery and fail-closed checkout boundari
   assert.doesNotMatch(md, /(sk-[a-z0-9]{10,}|ghp_[a-z0-9]{10,})/i)
 })
 
-test('llms.txt and JSON-LD offers match lib/offers.ts', async () => {
-  const { offers } = await import('../lib/offers.ts')
+test('llms.txt and JSON-LD offers match lib/offers.ts', () => {
+  const offers = [...read('lib/offers.ts').matchAll(/title:\s*'([^']+)',\s*\n\s*shortTitle:\s*'[^']*',\s*\n\s*price:\s*'([^']+)'/g)]
+    .map(([, title, price]) => ({ title, price }))
+  assert.equal(offers.length, 8, 'expected eight offers in lib/offers.ts')
   const site = JSON.parse(read('ax/site.json'))
   const llms = read('public/llms.txt')
   const jsonld = JSON.parse(read('ax/jsonld.json'))
@@ -60,7 +62,9 @@ test('llms.txt and JSON-LD offers match lib/offers.ts', async () => {
   )
 
   const product = jsonld['@graph'].find((node) => node['@type'] === 'SoftwareApplication')
-  assert.equal(product.offers.length, offers.filter((offer) => offer.price !== 'Scoped proposal').length)
+  assert.equal(product.offers.length, offers.length)
+  const sprint = product.offers.find((offer) => offer.name === 'Revenue System Implementation Sprint')
+  assert.ok(sprint && sprint.description.includes('Scoped proposal'))
   for (const offer of product.offers) {
     assert.equal(
       offer.availability,

@@ -42,10 +42,21 @@ Free tier available. Income Flywheel Starter Kit Free (The first loop: pick a ca
 
 - [Offers](https://www.agenticincome.ai/offers): All eight offers with scope specifications and prices.
 
+## Act
+
+- [MCP guide](https://www.agenticincome.ai/mcp): Connect an agent to the live MCP server at /api/mcp.
+- [Expanded agent guide](https://www.agenticincome.ai/llms-full.txt): Full section detail, tool boundaries and disclosure rules.
+- [Agent operating guide](https://www.agenticincome.ai/agents.md): Safe-use rules, live discovery pointers and product boundaries for agents.
+- [Public economics OpenAPI](https://www.agenticincome.ai/economics.openapi.json): OpenAPI 3.1 contract for the public /api/v1/economics dataset endpoint.
+- [Offer-brief workbench](https://www.agenticincome.ai/workbench/offer-brief): Edit a costed OfferBrief.v1 locally or export Markdown.
+
 ## Read
 
 - [Research](https://www.agenticincome.ai/blog): Dated, sourced analysis of income models and partner economics.
+- [Pricing AI work research](https://www.agenticincome.ai/blog/pricing-ai-work): Source observations and illustrative EUR assumptions.
+- [Quote-review calculator](https://www.agenticincome.ai/workbench/quote-review): Human calculator for the worked quote-review pilot.
 - [Trust standard](https://www.agenticincome.ai/trust): What claims must carry, and what is never promised.
+- [Affiliate disclosure](https://www.agenticincome.ai/disclosure): How partner links and commissions are disclosed.
 
 ## Questions this site answers
 
@@ -62,4 +73,4 @@ No. No income is promised or guaranteed; claims are dated and sourced, and every
 Yes. The MCP server at https://www.agenticincome.ai/api/mcp exposes 17 tools over JSON-RPC with no auth, including income-graph drafting and margin calculation.
 
 ---
-Generated from packages/ax/sites/agenticincome.json. Facts on https://www.agenticincome.ai are authoritative; this file only indexes them.
+Generated from ax/site.json. Facts on https://www.agenticincome.ai are authoritative; this file only indexes them.

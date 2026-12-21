@@ -10,6 +10,7 @@ Agentic Income is an operator workbench for testing income offers, reviewing par
 - MCP endpoint (`streamable-http`, 17 read/draft tools): `https://www.agenticincome.ai/api/mcp`
 - MCP manifest: `https://www.agenticincome.ai/.well-known/mcp.json`
 - Agent discovery manifest: `https://www.agenticincome.ai/.well-known/agent.json`
+- AI catalog: `https://www.agenticincome.ai/.well-known/ai-catalog.json`
 - Compact guide: `https://www.agenticincome.ai/llms.txt`
 - Expanded guide: `https://www.agenticincome.ai/llms-full.txt`
 - OpenAPI contract: `https://www.agenticincome.ai/economics.openapi.json`

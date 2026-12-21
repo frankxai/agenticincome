@@ -163,6 +163,7 @@ test('recurring-payer-catalog.csv enforces primary sources, verification dates, 
     'verified_at',
     'primary_source_url',
     'drift_risk_note',
+    'actionability',
   ])
 
   for (let i = 1; i < lines.length; i += 1) {
@@ -182,6 +183,21 @@ test('recurring-payer-catalog.csv enforces primary sources, verification dates, 
         `row ${i} (${row.slug}) column "${col}" starts with a spreadsheet formula-injection prefix`,
       )
     }
+  }
+
+  // Typed columns: cookie_days is an integer or the explicit unknown convention,
+  // actionability is a closed enum derived only from the other cells in its own row.
+  for (let i = 1; i < lines.length; i += 1) {
+    const row = Object.fromEntries(header.map((col, idx) => [col, parseCsvLine(lines[i])[idx]]))
+    assert.match(row.cookie_days, /^(\d+|unknown)$/, `row ${i} (${row.slug}) cookie_days must be integer days or "unknown"`)
+    assert.match(row.actionability, /^(enroll|watch|skip)$/, `row ${i} (${row.slug}) actionability must be enroll, watch, or skip`)
+
+    const expected = row.program_status === 'closed-to-new'
+      ? 'skip'
+      : row.recurring_window === 'one-time' || row.cookie_days === 'unknown'
+        ? 'watch'
+        : 'enroll'
+    assert.equal(row.actionability, expected, `row ${i} (${row.slug}) actionability must follow the documented derivation`)
   }
 })
 
@@ -387,5 +403,30 @@ test('future file reads default to protection and all protected authored samples
   } finally {
     assert.equal(path.dirname(path.resolve(temp)), tempBase)
     rmSync(temp, { recursive: true, force: true })
+  }
+})
+
+test('recurring-payer-catalog.csv enum cells all appear in the 00-README.md data dictionary enum sets', () => {
+  const readme = read('products/blueprint/00-README.md')
+  const documentedValues = (column) => {
+    const row = readme.split('\n').find((line) => line.startsWith('| `' + column + '` | enum |'))
+    assert.ok(row, '00-README.md data dictionary has no enum row for ' + column)
+    // Notes in parentheses explain a value; they are not values.
+    const cell = row.split('|')[3].replace(/\([^)]*\)/g, '')
+    const values = [...cell.matchAll(/`([^`]+)`/g)].map((m) => m[1])
+    assert.ok(values.length >= 2, 'data dictionary enum for ' + column + ' lists fewer than two values')
+    return new Set(values)
+  }
+
+  const lines = read('products/blueprint/recurring-payer-catalog.csv').trimEnd().split('\n')
+  const header = parseCsvLine(lines[0])
+  for (const column of ['category', 'program_status', 'recurring_window', 'network', 'actionability']) {
+    const allowed = documentedValues(column)
+    const idx = header.indexOf(column)
+    assert.ok(idx >= 0, 'CSV header is missing ' + column)
+    for (let i = 1; i < lines.length; i += 1) {
+      const value = parseCsvLine(lines[i])[idx]
+      assert.ok(allowed.has(value), 'row ' + i + ' ' + column + ' "' + value + '" is not in the documented enum')
+    }
   }
 })

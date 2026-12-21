@@ -20,6 +20,48 @@
       "description": "Curated index of the pages an agent should read."
     },
     {
+      "type": "application/json",
+      "rel": "agent-discovery",
+      "href": "https://www.agenticincome.ai/.well-known/agent.json",
+      "title": "Agent discovery manifest",
+      "description": "Machine-readable entry points, public routes and action boundaries for agents."
+    },
+    {
+      "type": "application/json",
+      "rel": "mcp-server-card",
+      "href": "https://www.agenticincome.ai/.well-known/mcp.json",
+      "title": "MCP manifest",
+      "description": "Streamable HTTP MCP endpoint metadata and the 17 registered tool names."
+    },
+    {
+      "type": "application/vnd.oai.openapi+json",
+      "rel": "service-desc",
+      "href": "https://www.agenticincome.ai/economics.openapi.json",
+      "title": "Public economics OpenAPI",
+      "description": "OpenAPI 3.1 contract for the public /api/v1/economics dataset endpoint."
+    },
+    {
+      "type": "text/markdown",
+      "rel": "agents-md",
+      "href": "https://www.agenticincome.ai/agents.md",
+      "title": "Agent operating guide",
+      "description": "Safe-use rules, live discovery pointers and product boundaries for agents."
+    },
+    {
+      "type": "text/plain",
+      "rel": "llms-full-txt",
+      "href": "https://www.agenticincome.ai/llms-full.txt",
+      "title": "Agentic Income llms-full.txt",
+      "description": "Expanded agent guide with dated product and economics detail."
+    },
+    {
+      "type": "application/json",
+      "rel": "gate-catalog",
+      "href": "https://www.agenticincome.ai/api/gates",
+      "title": "Gate catalog",
+      "description": "Machine-readable product gate catalog with entry conditions and verifiable completion criteria."
+    },
+    {
       "type": "text/html",
       "rel": "docs",
       "href": "https://www.agenticincome.ai/offers",
@@ -45,7 +87,7 @@
       "rel": "mcp",
       "href": "https://www.agenticincome.ai/api/mcp",
       "title": "MCP endpoint",
-      "description": "Auth: none"
+      "description": "Auth: none. Streamable HTTP endpoint with read and draft tools; payments, external sends and program signups remain human-gated."
     },
     {
       "type": "application/xml",

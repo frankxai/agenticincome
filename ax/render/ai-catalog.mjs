@@ -13,6 +13,7 @@ export function renderAiCatalog(manifest) {
   const resources = [
     { type: 'text/html', rel: 'homepage', href: `${m.canonical}/`, title: m.name, description: m.oneLiner },
     { type: 'text/plain', rel: 'llms-txt', href: `${m.canonical}/llms.txt`, title: `${m.name} llms.txt`, description: 'Curated index of the pages an agent should read.' },
+    ...(m.agent?.discoveryResources || []).map((resource) => ({ ...resource, href: abs(m, resource.href) })),
   ]
   if (m.surfaces?.docs) {
     resources.push({ type: 'text/html', rel: 'docs', href: abs(m, m.surfaces.docs), title: `${m.name} documentation`, description: m.answer.what.slice(0, 200) })
@@ -27,7 +28,7 @@ export function renderAiCatalog(manifest) {
     resources.push({ type: 'application/json', rel: 'mcp-server-card', href: abs(m, agent.serverCard), title: 'MCP server card', description: 'Tools this site exposes to an agent.' })
   }
   if (agent.mcp) {
-    resources.push({ type: 'application/mcp+json', rel: 'mcp', href: abs(m, agent.mcp), title: 'MCP endpoint', description: `Auth: ${agent.auth || 'none'}` })
+    resources.push({ type: 'application/mcp+json', rel: 'mcp', href: abs(m, agent.mcp), title: 'MCP endpoint', description: agent.mcpDescription || `Auth: ${agent.auth || 'none'}` })
   }
   if (agent.openapi) {
     resources.push({ type: 'application/vnd.oai.openapi+json', rel: 'service-desc', href: abs(m, agent.openapi), title: 'OpenAPI', description: 'Machine-readable API contract.' })

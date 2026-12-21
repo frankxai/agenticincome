@@ -1,0 +1,20 @@
+# Operating desk architecture and daily-to-weekly cadence
+
+> **Part of the Agentic Income Operating Desk Blueprint v3.0 · Personal commercial license.**
+
+A publishing and product business fails in one of two predictable ways: either it ships unverified listicles that erode reader trust, or it builds checkout infrastructure for months before testing whether anyone wants the underlying artifact. The operating desk prevents both failure modes by keeping research, comparison pages, partner verification, email capture, and product specifications in one version-controlled repository.
+
+---
+
+## 1. Repository workspace layout
+
+Keep every commercial claim, partner rate, comparison rubric, and product file in plain text inside git. Do not split your source of truth across untraceable spreadsheets and chat threads.
+
+```text
+your-property-repo/
+├── content/
+│   └── comparisons/               # Dated MDX/Markdown comparison pages
+│       └── claude-code-vs-codex.mdx
+├── data/
+│   ├── programs.json              # Verified partner ledger (derived from recurring-payer-catalog.csv)
+│   └── offers.json                # Offer ladder state (status, price_cents, deliverables)

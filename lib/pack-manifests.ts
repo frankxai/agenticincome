@@ -8,6 +8,7 @@ export type PackFileItem = {
   sizeLabel: string
   kind: 'markdown' | 'skill' | 'json' | 'script' | 'csv'
   badge: string
+  previewPath?: string
   totalLines: number
   excerpt: string[]
 }
@@ -212,6 +213,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "products/blueprint/00-README.md",
         "diskPath": "products/blueprint/00-README.md",
+        "previewPath": "products/blueprint/previews/00-README.md.preview",
         "bytes": 9168,
         "sizeLabel": "9.0 KB",
         "kind": "markdown",
@@ -237,14 +239,13 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "",
           "## Package file map (install in order)",
           "",
-          "| Step | File | Format | Job |",
-          "|---|---|---|---|",
-          "| `01` | `00-README.md` | Markdown | 60-minute install sequence, integrity verification, and license boundaries |"
+          "| Step | File | Format | Job |"
         ]
       },
       {
         "path": "products/blueprint/operating-desk-architecture.md",
         "diskPath": "products/blueprint/operating-desk-architecture.md",
+        "previewPath": "products/blueprint/previews/operating-desk-architecture.md.preview",
         "bytes": 12385,
         "sizeLabel": "12.1 KB",
         "kind": "markdown",
@@ -270,14 +271,13 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "│       └── claude-code-vs-codex.mdx",
           "├── data/",
           "│   ├── programs.json              # Verified partner ledger (derived from recurring-payer-catalog.csv)",
-          "│   └── offers.json                # Offer ladder state (status, price_cents, deliverables)",
-          "├── products/",
-          "│   ├── catalog.json               # Fail-closed Polar checkout gate (\"status\" field)"
+          "│   └── offers.json                # Offer ladder state (status, price_cents, deliverables)"
         ]
       },
       {
         "path": "products/blueprint/coding-tool-comparison-matrix.md",
         "diskPath": "products/blueprint/coding-tool-comparison-matrix.md",
+        "previewPath": "products/blueprint/previews/coding-tool-comparison-matrix.md.preview",
         "bytes": 12989,
         "sizeLabel": "12.7 KB",
         "kind": "markdown",
@@ -303,14 +303,13 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "*Scope note: this table records what each vendor publishes about price, license, surface, and partner terms. It contains no hands-on benchmark output, no token spend, and no 1-to-5 scores. The rubric in Section 2 is the instrument you run yourself; nothing in this file substitutes for it.*",
           "",
           "| Criterion | Claude Code (Anthropic) | Codex CLI & App (OpenAI) | Gemini CLI (Google) | Cursor (Anysphere) | OpenCode (Anomaly · OSS slot) |",
-          "|---|---|---|---|---|---|",
-          "| **Primary surface** | Terminal-first agent + IDE bridges | Local Rust CLI + IDE extension + cloud/desktop | Terminal CLI (`@google/gemini-cli`) | Full AI-native code editor (VS Code fork) | Terminal TUI/CLI (`anomalyco/opencode`) |",
-          "| **Source license** | Proprietary client; plugin spec public | Open source (`Apache-2.0`, `openai/codex`) | Open source (`Apache-2.0`, `google-gemini/gemini-cli`) | Proprietary editor | Open source (`opencode.ai`) |"
+          "|---|---|---|---|---|---|"
         ]
       },
       {
         "path": "products/blueprint/recurring-payer-catalog.csv",
         "diskPath": "products/blueprint/recurring-payer-catalog.csv",
+        "previewPath": "products/blueprint/previews/recurring-payer-catalog.sample.csv",
         "bytes": 4126,
         "sizeLabel": "4.0 KB",
         "kind": "csv",
@@ -325,6 +324,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "products/blueprint/offer-and-waitlist-ladder.md",
         "diskPath": "products/blueprint/offer-and-waitlist-ladder.md",
+        "previewPath": "products/blueprint/previews/offer-and-waitlist-ladder.md.preview",
         "bytes": 11900,
         "sizeLabel": "11.6 KB",
         "kind": "markdown",
@@ -350,14 +350,13 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "| **Stage 03 · Operating system (`system`)** | `$67 to $129` | Install the complete multi-file desk, templates, CSV ledgers, and verification runbooks | Versioned multi-file blueprint or 4-pack governance bundle with `MANIFEST.json` SHA-256 digests | Inspectable file tree before purchase (byte sizes, line counts, and a partial sample of each file) + 30-day no-questions Polar.sh refund |",
           "| **Stage 04 · Continuity & sprints (`continuity`)** | `$19/mo` or `Scoped proposal` | Stay current on monthly partner/pricing diffs, or get a workflow implemented on an isolated git branch | Monthly dated `YYYY-MM-BRIEF.md` report, or a milestone-gated repository sprint (`scope-first`) | Continuity gated until 3 sample briefs exist; sprints take zero on-site payment before written scope |",
           "",
-          "### Why `$24 to $129` is the one-time self-serve band",
-          "",
-          "Every one-time rung above sits inside `$24 to $129`, and that band is the only one this file states."
+          "### Why `$24 to $129` is the one-time self-serve band"
         ]
       },
       {
         "path": "products/blueprint/polar-fulfillment-checklist.md",
         "diskPath": "products/blueprint/polar-fulfillment-checklist.md",
+        "previewPath": "products/blueprint/previews/polar-fulfillment-checklist.md.preview",
         "bytes": 16951,
         "sizeLabel": "16.6 KB",
         "kind": "markdown",
@@ -383,14 +382,13 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "| `[YOUR-CATALOG-FILE]` | The JSON file that holds your product records |",
           "| `[YOUR-RUNBOOK-PATH]` | Where you keep your own rehearsal receipts |",
           "",
-          "Section 6 works one real product through the whole checklist, clearly marked, so you can see what a filled-in version looks like. Everything outside Section 6 is the template.",
-          "",
-          "---"
+          "Section 6 works one real product through the whole checklist, clearly marked, so you can see what a filled-in version looks like. Everything outside Section 6 is the template."
         ]
       },
       {
         "path": "products/blueprint/MANIFEST.json",
         "diskPath": "products/blueprint/MANIFEST.json",
+        "previewPath": "products/blueprint/previews/MANIFEST.json.preview",
         "bytes": 3277,
         "sizeLabel": "3.2 KB",
         "kind": "json",
@@ -416,9 +414,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "      \"path\": \"products/blueprint/00-README.md\",",
           "      \"filename\": \"00-README.md\",",
           "      \"format\": \"markdown\",",
-          "      \"role\": \"60-minute install sequence, SHA-256 verification snippet, partner ledger data dictionary, and license boundaries\",",
-          "      \"bytes\": 9168,",
-          "      \"lines\": 107,"
+          "      \"role\": \"60-minute install sequence, SHA-256 verification snippet, partner ledger data dictionary, and license boundaries\","
         ]
       }
     ]

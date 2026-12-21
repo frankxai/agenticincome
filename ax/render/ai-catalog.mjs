@@ -25,7 +25,7 @@ export function renderAiCatalog(manifest) {
   if (m.surfaces?.pricing) {
     resources.push({ type: 'text/html', rel: 'pricing', href: abs(m, m.surfaces.pricing), title: 'Pricing', description: 'Plans, limits and prices as text.' })
   }
-  resources.push({ type: 'text/html', rel: 'structured-data', href: `${m.canonical}/offers`, title: 'schema.org JSON-LD', description: 'Organization, WebSite, Product/Offer and FAQ nodes embedded in the offers page.' })
+  resources.push({ type: 'text/html', rel: 'structured-data', href: `${m.canonical}/offers`, title: 'schema.org JSON-LD', description: 'Product/Offer and FAQ nodes embedded in the offers page, alongside the site-wide Organization/WebSite JSON-LD in the root layout.' })
 
   const agent = m.agent || {}
   if (agent.serverCard) {

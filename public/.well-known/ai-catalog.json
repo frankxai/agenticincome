@@ -3,7 +3,7 @@
   "name": "Agentic Income",
   "canonical": "https://www.agenticincome.ai",
   "description": "Operating kits and a live MCP server for building income systems with agent teams, with dated claims and no revenue promises.",
-  "owner": "Starlight Intelligence Systems",
+  "owner": "Frank Riemer",
   "resources": [
     {
       "type": "text/html",
@@ -80,7 +80,7 @@
       "rel": "structured-data",
       "href": "https://www.agenticincome.ai/offers",
       "title": "schema.org JSON-LD",
-      "description": "Organization, WebSite, Product/Offer and FAQ nodes embedded in the offers page."
+      "description": "Product/Offer and FAQ nodes embedded in the offers page, alongside the site-wide Organization/WebSite JSON-LD in the root layout."
     },
     {
       "type": "application/json",

@@ -25,14 +25,42 @@ const PAYLOAD_PATHS = [
   'products/blueprint/polar-fulfillment-checklist.md',
   'products/blueprint/MANIFEST.json',
 ]
-const PINNED_PAID_DIGESTS = {
-  "products/blueprint/00-README.md": "85c3ab866585653e92a4788cdefddf8cb95ed37802d53e6cbc4b114da9bd9a09",
-  "products/blueprint/operating-desk-architecture.md": "466c38e95d78eb1d203fdd577067a85c7a9360f52ef0ee312c5cb1492f50bd98",
-  "products/blueprint/coding-tool-comparison-matrix.md": "cb77a1c22adbd5b4ed30e6661bc8dfff5646da5af0a0e469ec9a0c7115f4e9b0",
-  "products/blueprint/recurring-payer-catalog.csv": "777e62c4f9f0e63c9cf02a2737ac9169fbf3f579adaa7c3807e15015cbd78c3d",
-  "products/blueprint/offer-and-waitlist-ladder.md": "d0d6b65a8922d247c1895302de8284682651170df184cccf42c51a5ba27322ef",
-  "products/blueprint/polar-fulfillment-checklist.md": "875acc49dc9fa04dbcd0935bd7ce7215dae5cb96722171ec8b137c28577ad833",
-  "products/blueprint/MANIFEST.json": "763e7bf1f5feede0f1ff77ab459bd7988e247581f84fbefb1ce4272b5fdbd508"
+const PINNED_PAID_FILES = {
+  "products/blueprint/00-README.md": {
+    "sha256": "85c3ab866585653e92a4788cdefddf8cb95ed37802d53e6cbc4b114da9bd9a09",
+    "bytes": 9168,
+    "lines": 107
+  },
+  "products/blueprint/operating-desk-architecture.md": {
+    "sha256": "466c38e95d78eb1d203fdd577067a85c7a9360f52ef0ee312c5cb1492f50bd98",
+    "bytes": 12385,
+    "lines": 179
+  },
+  "products/blueprint/coding-tool-comparison-matrix.md": {
+    "sha256": "cb77a1c22adbd5b4ed30e6661bc8dfff5646da5af0a0e469ec9a0c7115f4e9b0",
+    "bytes": 12989,
+    "lines": 149
+  },
+  "products/blueprint/recurring-payer-catalog.csv": {
+    "sha256": "777e62c4f9f0e63c9cf02a2737ac9169fbf3f579adaa7c3807e15015cbd78c3d",
+    "bytes": 4126,
+    "lines": 13
+  },
+  "products/blueprint/offer-and-waitlist-ladder.md": {
+    "sha256": "d0d6b65a8922d247c1895302de8284682651170df184cccf42c51a5ba27322ef",
+    "bytes": 11900,
+    "lines": 166
+  },
+  "products/blueprint/polar-fulfillment-checklist.md": {
+    "sha256": "875acc49dc9fa04dbcd0935bd7ce7215dae5cb96722171ec8b137c28577ad833",
+    "bytes": 16951,
+    "lines": 218
+  },
+  "products/blueprint/MANIFEST.json": {
+    "sha256": "763e7bf1f5feede0f1ff77ab459bd7988e247581f84fbefb1ce4272b5fdbd508",
+    "bytes": 3277,
+    "lines": 71
+  }
 }
 const HASHES_PATH = 'products/blueprint/paid-hashes.json'
 const LEAK_SCAN_SKIP_DIRS = new Set(['node_modules', '.git', '.next'])
@@ -333,13 +361,22 @@ test('(e) generic protected reads default to protection and refuse complete, hea
   })
 })
 
-test('(f) recorded paid digests match the pinned list, so the hash file cannot be edited to widen a preview', () => {
-  const recorded = Object.fromEntries(JSON.parse(read(HASHES_PATH)).files.map((f) => [f.path, f.sha256]))
-  assert.deepEqual(recorded, PINNED_PAID_DIGESTS)
+test('(f) recorded digest, byte count and line count match the pinned list, so the hash file cannot widen a preview', () => {
+  const recorded = Object.fromEntries(
+    JSON.parse(read(HASHES_PATH)).files.map((f) => [f.path, { sha256: f.sha256, bytes: f.bytes, lines: f.lines }]),
+  )
+  assert.deepEqual(recorded, PINNED_PAID_FILES)
 })
 
-test('(g) leak guard also catches a paid file that returns with CRLF line endings', () => {
-  const crlf = Buffer.from('line one\nline two\n'.replace(/\n/g, '\r\n'))
-  const lfDigest = createHash('sha256').update('line one\nline two\n').digest('hex')
-  assert.ok(digestVariants(crlf).includes(lfDigest))
+test('(g) the leak walker catches a paid file that returns with CRLF endings and no final newline', () => {
+  const original = 'line one\nline two\nline three\n'
+  const paidDigest = createHash('sha256').update(original).digest('hex')
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'bp-leak-'))
+  try {
+    writeFileSync(path.join(dir, 'returned.md'), 'line one\r\nline two\r\nline three')
+    writeFileSync(path.join(dir, 'harmless.md'), 'unrelated text')
+    assert.deepEqual(findPaidHashLeaks(dir, [paidDigest]), ['returned.md'])
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
 })

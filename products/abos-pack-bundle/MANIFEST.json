@@ -20,15 +20,15 @@
   "archive": {
     "name": "abos-pack-bundle-v0.2.0.zip",
     "path": "products/abos-pack-bundle/release/abos-pack-bundle-v0.2.0.zip",
-    "bytes": 67913,
-    "sha256": "98fd4dcfa7ce7b754c545c2099664794adb94943f8a9e9a9d34a66b23155e9d4"
+    "bytes": 68476,
+    "sha256": "c390645ba7738d8369f50c0418d758b39aa917110d2b790d29e6545cf68275d7"
   },
   "fileCount": 23,
   "files": [
     {
       "path": "MANIFEST.json",
       "bytes": 4328,
-      "sha256": "efbc299758c5078bdd61fa91a0261e2fcd7603d3af4dcc520f2e28b62ff810d2"
+      "sha256": "970a490e2e8987837ffcfb9cd8c56f76b4dc8661320fa6d59276e7e23ccb7d12"
     },
     {
       "path": "PRODUCT-BUNDLE.md",
@@ -87,13 +87,13 @@
     },
     {
       "path": "claims-guard-pack/scripts/claims-guard.mjs",
-      "bytes": 9682,
-      "sha256": "a20a53582cc6005389dadb695f78f3eb1c5b63a8be239d7c0fdfeb7086fa634a"
+      "bytes": 9763,
+      "sha256": "3bb2144fcabcd8fad9316c9c9b995cfed68df7a95436db8253b97a37c5cd5a64"
     },
     {
       "path": "claims-guard-pack/tests/claims-guard.test.mjs",
-      "bytes": 5345,
-      "sha256": "7708e3184290934ea9e4c28f394444c4c4b8a584b245dd62cf4b569c64cb8e47"
+      "bytes": 5827,
+      "sha256": "2e3362ebd6d5bb0b52c55e708fa555450dda902b0235952f5d17cbc66d522b0c"
     },
     {
       "path": "design-contract-pack/SKILL.md",

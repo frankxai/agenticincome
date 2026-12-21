@@ -79,6 +79,15 @@ test('navigation links do not satisfy the citation gate for a statistic', () => 
   )
 })
 
+test('every uncited statistic on one line is counted', () => {
+  const one = auditCopy('# Claims\nOur tool is 50% faster.', 'one-stat.md')
+  assert.equal(one.gates.citations.verdict, 'WARN')
+  const two = auditCopy('# Claims\nOur tool is 50% faster and delivers 30% more output.', 'two-stats.md')
+  const findings = two.gates.citations.findings.filter((f) => f.rule === 'uncited-statistic')
+  assert.equal(findings.length, 2)
+  assert.equal(two.gates.citations.verdict, 'FAIL')
+})
+
 test('citations anywhere in the same section count even after a blank line', () => {
   const sample = [
     '# Benchmarks',

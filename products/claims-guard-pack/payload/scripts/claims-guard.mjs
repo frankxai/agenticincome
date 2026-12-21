@@ -124,8 +124,10 @@ export function auditCopy(text, label = 'input.md') {
 
     // Gate 2: Citations
     if (UNEXPLAINED_STAT_RX.test(line) && !hasCitationInSection(sectionTextAt(lines, i))) {
-      const m = line.match(UNEXPLAINED_STAT_RX)
-      gate2.push({ line: lineNo, rule: 'uncited-statistic', match: m[0], hint: 'Add primary source URL or dated measurement in the same section.' })
+      const matches = line.match(new RegExp(UNEXPLAINED_STAT_RX.source, 'gi')) ?? []
+      for (const hit of matches) {
+        gate2.push({ line: lineNo, rule: 'uncited-statistic', match: hit, hint: 'Add primary source URL or dated measurement in the same section.' })
+      }
     }
 
     // Gate 3: Brand voice

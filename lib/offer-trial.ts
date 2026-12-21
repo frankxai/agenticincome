@@ -22,3 +22,13 @@ export function trialResult(blueprint: boolean, score: number, missing: boolean,
     followUp: 'Offer a sample patch guide to ten developers. After 30 days, stop if fewer than three ask for the full guide.',
   }
 }
+
+export const disclosure = 'I earn a commission if you purchase through this link.'
+
+export function claimExample(fixed: boolean) {
+  return [
+    '## Tool guide',
+    fixed ? disclosure : 'Missing visible disclosure • Hold this link',
+    fixed ? '[Get this tool](https://example.com/?affiliate=sponsor)' : 'Link under review `https://example.com/?affiliate=sponsor`',
+  ]
+}

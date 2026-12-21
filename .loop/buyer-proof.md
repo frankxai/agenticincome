@@ -15,3 +15,7 @@ next: Request a second-provider review for this draft.
 3. “Three buttons fill my phone and the scan has no version.” Shortened secondary actions, named the scanner version and made the paid incentive explicit. Added regression tests.
 
 Public scanner reproduction on 2026-12-21 with Node 24.22.3 and the strict flag at [ba404c3](https://github.com/frankxai/agentic-business-os/tree/ba404c30d0d3aff49586a1257b2e441f005aaf6e/packs/claims-guard-pack). A two-line document containing a Tool guide heading and a Get this tool link to https://example.com/?affiliate=sponsor passed all five checks without visible disclosure. Adding Guaranteed income. and changing the parameter to ref produced FAIL. Removing the guarantee and stating the commission before the ref link produced PASS. The example reproduces a recorded outcome without running a scanner in the browser.
+
+## Same-provider review
+
+At 355c3b9, the reviewer caught a reversed link and disclosure in the export and a stale result when scripts were disabled. Put disclosure first, leave held links inactive and disable controls until hydration. Independent provider review is still open.

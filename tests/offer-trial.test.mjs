@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { trialResult } from '../lib/offer-trial.ts'
+import { claimExample, disclosure, trialResult } from '../lib/offer-trial.ts'
 
 test('only observed passes count and a tie delays the offer', () => {
   for (let score = 0; score <= 8; score++) {
@@ -16,4 +16,11 @@ test('unusable scores cannot recommend a partner', () => {
 test('adding a disclosure still needs human review', () => {
   assert.match(trialResult(false, 5, false, false).decision, /Hold/)
   assert.match(trialResult(false, 5, false, true).decision, /Review on mobile/)
+})
+
+test('the exported disclosure precedes the paid link and held links stay inactive', () => {
+  const [, notice, link] = claimExample(true)
+  assert.equal(notice, disclosure)
+  assert.match(link, /^\[Get this tool\]\(https:/)
+  assert.doesNotMatch(claimExample(false).join('\n'), /\]\(/)
 })

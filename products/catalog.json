@@ -25,7 +25,7 @@
       "name": "Agentic Income Blueprint",
       "price_cents": 6700,
       "interval": null,
-      "status": "for sale — private delivery via Polar",
+      "status": "built - private file delivery pending a Polar test purchase; checkout closed",
       "description": "The complete 7-file Agentic Income Operating Desk: repository workspace and daily/weekly cadence, primary-sourced coding-tool comparison matrix and page template, 12-row verified recurring-payer CSV catalog, 4-stage offer and waitlist ladder with TypeScript/JSON schema, self-serve Polar.sh fail-closed fulfillment checklist, and SHA-256 MANIFEST.json. Every financial table is a labeled scenario with named assumptions, never an income promise.",
       "delivery": {
         "type": "polar-file-download",

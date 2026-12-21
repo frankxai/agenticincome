@@ -19,3 +19,7 @@ Public scanner reproduction on 2026-12-21 with Node 24.22.3 and the strict flag 
 ## Same-provider review
 
 At 355c3b9, the reviewer caught a reversed link and disclosure in the export and a stale result when scripts were disabled. Put disclosure first, leave held links inactive and disable controls until hydration. Independent provider review is still open.
+
+## File inspection
+
+An automated contrast check found line numbers at 2.35 to 1. Use full muted ink for line numbers and hide them from assistive narration. Point every tab at the shared excerpt panel and make that panel focusable. Allow long names to wrap.

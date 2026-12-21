@@ -102,7 +102,7 @@ export function PackInspector({ manifest }: { manifest: PackManifest }) {
                 role="tab"
                 type="button"
                 aria-selected={selected}
-                aria-controls={`${baseId}-panel-${idx}`}
+                aria-controls={`${baseId}-panel`}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveIndex(idx)}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
@@ -112,7 +112,7 @@ export function PackInspector({ manifest }: { manifest: PackManifest }) {
                     : 'border-transparent bg-transparent text-muted hover:border-border hover:bg-surface/60 hover:text-ink'
                 }`}
               >
-                <div className="truncate font-mono text-xs font-semibold">{file.path.split('/').pop()}</div>
+                <div className="font-mono text-xs font-semibold lg:[overflow-wrap:anywhere]">{file.path.split('/').pop()}</div>
                 <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-muted">
                   <span>{file.badge}</span>
                   <span className="font-mono">{file.sizeLabel}</span>
@@ -123,10 +123,11 @@ export function PackInspector({ manifest }: { manifest: PackManifest }) {
         </div>
 
         <div
-          id={`${baseId}-panel-${activeIndex}`}
+          id={`${baseId}-panel`}
+          tabIndex={0}
           role="tabpanel"
           aria-labelledby={`${baseId}-tab-${activeIndex}`}
-          className="flex flex-col justify-between bg-bg/60"
+          className="flex min-w-0 flex-col justify-between bg-bg/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
         >
           <div className="border-b border-border/70 px-4 py-2.5 font-mono text-xs text-muted sm:px-5">
             {activeFile.path}
@@ -136,8 +137,8 @@ export function PackInspector({ manifest }: { manifest: PackManifest }) {
             <code>
               {activeFile.excerpt.map((line, lineIdx) => (
                 <div key={`${activeFile.path}-${lineIdx}`} className="grid grid-cols-[2rem_1fr] gap-3">
-                  <span className="select-none text-right text-muted/50">{lineIdx + 1}</span>
-                  <span className="whitespace-pre-wrap break-words">{line || ' '}</span>
+                  <span aria-hidden="true" className="select-none text-right text-muted">{lineIdx + 1}</span>
+                  <span className="whitespace-pre-wrap [overflow-wrap:anywhere]">{line || ' '}</span>
                 </div>
               ))}
             </code>

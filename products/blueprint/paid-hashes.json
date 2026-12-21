@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "product_id": "blueprint",
-  "note": "Hashes and counts of the privately delivered Blueprint files. Contents are not in this repository.",
+  "note": "Hashes and counts of the privately delivered Blueprint files. The current tree holds no contents. Git history before this change still holds the earlier v2 files.",
   "files": [
     {
       "path": "products/blueprint/00-README.md",

@@ -6,7 +6,7 @@
 
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import os from 'node:os'
 import path from 'node:path'
@@ -69,8 +69,9 @@ function findPaidHashLeaks(scanRoot, paidHashes) {
       }
       if (!entry.isFile()) continue
       const abs = path.join(dir, entry.name)
-      if (statSync(abs).size >= LEAK_SCAN_MAX_BYTES) continue
-      const digest = createHash('sha256').update(readFileSync(abs)).digest('hex')
+      const bytes = readFileSync(abs)
+      if (bytes.length >= LEAK_SCAN_MAX_BYTES) continue
+      const digest = createHash('sha256').update(bytes).digest('hex')
       if (paid.has(digest)) leaks.push(path.relative(scanRoot, abs))
     }
   }
@@ -205,12 +206,15 @@ test('blueprint money-gate invariants and public copy hold without the payload',
     /\b(10x|100x)\b/i,
     /\bFortune\s*500\b/i,
     /\b(guaranteed income|guaranteed revenue|effortless passive|autopilot income|get rich)\b/i,
-    /github\.com\/frankxai\/agenticincome(?!-skills)\b/i,
   ]
+  const repoUrl = 'github.com/frankxai/agenticincome'
+  const hasBannedRepoUrl = (text) =>
+    text.toLowerCase().split(repoUrl).slice(1).some((rest) => !rest.startsWith('-skills') && !/^\w/.test(rest))
   const previews = JSON.parse(read(HASHES_PATH)).files.map((f) => previewPathFor(f.path))
   for (const rel of ['lib/offers.ts', ...previews]) {
     const content = read(rel)
     for (const re of banned) assert.doesNotMatch(content, re, `${rel} triggered banned claim check ${re}`)
+    assert.equal(hasBannedRepoUrl(content), false, `${rel} links the public repo as a delivery source`)
   }
   for (const re of banned) assert.doesNotMatch(JSON.stringify(blueprint), re)
 })

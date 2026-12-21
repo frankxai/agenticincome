@@ -65,7 +65,7 @@
       "scripts/build-pack-manifests.mjs",
       "lib/pack-manifests.ts",
       "products/blueprint/previews/recurring-payer-catalog.sample.csv",
-      "tests/blueprint-payload-contract.test.mjs"
+      "tests/blueprint-delivery-boundary.test.mjs"
     ],
     "checks": [
       {
@@ -110,7 +110,7 @@
           "scripts/build-pack-manifests.mjs",
           "lib/pack-manifests.ts",
           "products/blueprint/previews/recurring-payer-catalog.sample.csv",
-          "tests/blueprint-payload-contract.test.mjs"
+          "tests/blueprint-delivery-boundary.test.mjs"
         ],
         "checks": [
           {

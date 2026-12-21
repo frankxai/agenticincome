@@ -1,0 +1,11 @@
+{
+  "sources": [
+    {"id":"cedar-plans","revision":"december","reviewOn":"2027-01-15"},
+    {"id":"ash-terms","revision":"november","reviewOn":"2026-12-20"}
+  ],
+  "passages": [
+    {"where":"Comparison • plan table","claim":"Cedar includes team export","source":"cedar-plans","used":"october"},
+    {"where":"Welcome email • step 2","claim":"Export for free with Cedar","source":"cedar-plans","used":"october"},
+    {"where":"Comparison • footer","claim":"Ash offers a trial","source":"ash-terms","used":"november"}
+  ]
+}

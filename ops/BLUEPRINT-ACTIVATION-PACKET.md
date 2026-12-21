@@ -10,10 +10,10 @@ This 1-page packet defines the exact repository state, Vercel environment variab
 ## 1. What Flips in `products/catalog.json` and `lib/polar.ts`
 
 ### A. Catalog Gate (`products/catalog.json`)
-- **Current state on `main`:** Already flipped.
+- **Current state (2026-12-21, branch `agent/claude/blueprint-kb-alignment`):** Not flipped. Checkout is closed on purpose.
   - `id`: `"blueprint"`
   - `price_cents`: `6700` (`$67.00` one-time)
-  - `status`: `"for sale — private delivery via Polar"` (starts with `"for sale"`, so `catalogRefusal(product)` in `lib/polar.ts` returns `null`).
+  - `status`: `"built - private file delivery pending a Polar test purchase; checkout closed"`. It does not start with `"for sale"`, so `catalogRefusal(product)` in `lib/polar.ts` returns `"checkout_gated"`. Frank flips it to a `"for sale"` status only after a Polar test purchase delivers the private file.
   - `delivery.path`: `"/delivery/blueprint"`
 - **Deliverable file reconciliation (PR #121):**
   - On `main`, `products/blueprint/` contains **5 Markdown files** (`00-README.md`, `AGENTIC_INCOME_BLUEPRINT.md`, `service-kit.md`, `product-kit.md`, `system-kit.md`), whereas `products/catalog.json` on `main` lists only **4** of them (`00-README.md`, `service-kit.md`, `product-kit.md`, `system-kit.md`). `AGENTIC_INCOME_BLUEPRINT.md` ships in the repo but is not declared in the catalog.

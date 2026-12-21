@@ -23,3 +23,7 @@ At 355c3b9, the reviewer caught a reversed link and disclosure in the export and
 ## File inspection
 
 An automated contrast check found line numbers at 2.35 to 1. Use full muted ink for line numbers and hide them from assistive narration. Point every tab at the shared excerpt panel and make that panel focusable. Allow long names to wrap.
+
+## External review of 964a5d7
+
+Grok via Claude Code identified a possible version mismatch. Fetched the public manifest and confirmed the scanner bytes at the pinned commit, then reran the three inputs. See docs/evidence/offer-trials. Distinguished the planned package from the free tool, removed unsupported support and exact content promises, corrected the generated fit copy and attached the anchor before requesting downloads. Added price, gating and provenance regression checks.

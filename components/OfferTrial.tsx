@@ -30,8 +30,14 @@ export function OfferTrial({ blueprint }: { blueprint: boolean }) {
     const link = document.createElement('a')
     link.href = url
     link.download = blueprint ? 'comparison.md' : 'editor-review.md'
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    link.hidden = true
+    document.body.append(link)
+    try {
+      link.click()
+    } finally {
+      link.remove()
+      setTimeout(() => URL.revokeObjectURL(url), 30000)
+    }
   }
   return (
     <section id="try" className="scroll-mt-24 rounded-2xl border border-border bg-surface p-5">
@@ -54,7 +60,7 @@ export function OfferTrial({ blueprint }: { blueprint: boolean }) {
         </>
       ) : (
         <>
-          <p>The free v0.2.0 scanner passed the original draft. The word affiliate appeared only in the link address.</p>
+          <p>The free <a className="text-accent underline" href="https://github.com/frankxai/agentic-business-os/blob/ba404c30d0d3aff49586a1257b2e441f005aaf6e/packs/claims-guard-pack/scripts/claims-guard.mjs">v0.2.0 scanner</a> passed the original draft. The word affiliate appeared only in the link address.</p>
           <div className="my-3 rounded-xl bg-bg p-4">
             {fixed && <p>{disclosure}</p>}
             <span>Link text • Get this tool</span>

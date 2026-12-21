@@ -159,7 +159,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
     "licenseShort": "MIT source · Packaged edition",
     "plateSvg": "/images/products/plate-claims-guard-pack.svg",
     "skipIf": "Skip this if you require formal legal review from a licensed attorney (this is an editorial audit skill, never legal advice) or prefer pulling the MIT source from GitHub.",
-    "buyIf": "Pick this if you publish comparisons, product pages, or newsletters and want deterministic checks for earnings claims, dated citations, voice restraint, and disclosures.",
+    "buyIf": "Consider the packaged skill if you want a checklist for reviewing claims, sources and disclosures with an editor.",
     "files": [
       {
         "path": "products/claims-guard-pack/PRODUCT.md",
@@ -202,7 +202,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
     "licenseShort": "Personal commercial license",
     "plateSvg": "/images/products/plate-blueprint.svg",
     "skipIf": "Skip this if you want video lectures, a chat community, private consulting, or guaranteed earnings predictions. Every financial table inside is a labeled scenario with named assumptions.",
-    "buyIf": "Pick this when you want the complete 7-file operating desk: git workspace and cadence, dated coding-tool comparison matrix, 12-row recurring-payer CSV, 4-stage offer ladder, and fail-closed Polar.sh checklist.",
+    "buyIf": "Choose the seven-file kit if you want to document a tool comparison and test demand for a small offer.",
     "files": [
       {
         "path": "products/blueprint/00-README.md",

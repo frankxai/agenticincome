@@ -115,7 +115,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
               {offer.slug === 'blueprint' ? (
                 <p>The example tests one decision. The kit gives you a comparison page template, a partner research sheet and a plan for testing interest before writing a guide. Skip it if you only need a scorecard.</p>
               ) : (
-                <p>Install the <a className="text-accent underline" href="https://github.com/frankxai/agentic-business-os/tree/ba404c30d0d3aff49586a1257b2e441f005aaf6e/packs/claims-guard-pack">free MIT skill and scanner</a> if you already use a command line. The planned edition bundles the skill and notes. Both require editorial judgment.</p>
+                <p>Explore the <a className="text-accent underline" href="https://github.com/frankxai/agentic-business-os/tree/ba404c30d0d3aff49586a1257b2e441f005aaf6e/packs/claims-guard-pack">free MIT project</a>. Its v0.2.0 scanner runs separately. The planned {offer.price} edition lists a v0.1.0 skill package with a manifest and product notes. You still need to review the page yourself.</p>
               )}
               <a href="/trust" className="mt-2 inline-flex min-h-11 items-center text-sm text-accent">Support and refunds</a>
             </div>

@@ -13,11 +13,12 @@ estate root for the rules and their evidence.
 
 ## What a human must still do
 
-1. Import and render `<AxAnswerBlock />` in the homepage and in `/pricing`, above the hero
+1. Import and render `<AxAnswerBlock />` on the offers page (`/offers`), above the hero
    or immediately after it. The block is the page's answer section, not a footnote.
-2. Paste `ax/head.html` into the root layout `<head>`, so `llms.txt` and the catalog are
-   reachable by link rather than by guess.
-3. If the price on this page changes, change `ax/site.json` and run
+2. The root layout already emits the discovery links and Organization/WebSite JSON-LD;
+   `ax/head.html` is kept in sync for reference, so do not duplicate those head tags.
+3. `lib/offers.ts` is the source of truth for offer names and prices. If an offer changes,
+   update `lib/offers.ts` and `ax/site.json` to match, then run
    `node scripts/ax-sync.mjs`.
 
 ## Gate

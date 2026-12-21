@@ -9,6 +9,8 @@
 
 export const SERVER_CARD_PATH = '/.well-known/mcp/server-card.json'
 
+const NO_ARGS = { type: 'object', additionalProperties: false, properties: {} }
+
 const TOOL_INPUT_SCHEMAS = {
   draft_offer_experiment: {
     type: 'object',
@@ -28,11 +30,15 @@ const TOOL_INPUT_SCHEMAS = {
       successCriterion: { type: 'string', minLength: 1 },
     },
   },
+  list_income_models: NO_ARGS,
   get_income_model: { type: 'object', additionalProperties: false, required: ['id'], properties: { id: { type: 'string', enum: ['services', 'products', 'systems'] } } },
   search_partner_programs: { type: 'object', additionalProperties: false, properties: { category: { type: 'string' }, recurringOnly: { type: 'boolean' } } },
   get_partner_program: { type: 'object', additionalProperties: false, required: ['slug'], properties: { slug: { type: 'string' } } },
+  list_products: NO_ARGS,
   fit_check: { type: 'object', additionalProperties: false, required: ['hoursPerWeek', 'upfrontBudgetUsd', 'hasAudience', 'canCode'], properties: { hoursPerWeek: { type: 'number', minimum: 0, maximum: 168 }, upfrontBudgetUsd: { type: 'number', minimum: 0 }, hasAudience: { type: 'boolean' }, canCode: { type: 'boolean' } } },
   get_playbook: { type: 'object', additionalProperties: false, required: ['slug'], properties: { slug: { type: 'string' } } },
+  describe_income_graph_schema: NO_ARGS,
+  get_reference_income_graph: NO_ARGS,
   review_income_graph: { type: 'object', additionalProperties: false, required: ['graph', 'today'], properties: { graph: { type: 'object' }, today: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' } } },
   draft_income_graph: { type: 'object', additionalProperties: false, required: ['thesis', 'today'], properties: { thesis: { type: 'string', minLength: 12 }, today: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' }, principal: { type: 'string' } } },
   draft_income_system_manifest: { type: 'object', additionalProperties: false, required: ['graph'], properties: { graph: { type: 'object' } } },
@@ -45,15 +51,19 @@ const TOOL_INPUT_SCHEMAS = {
 export function renderServerCard(m) {
   const a = m.agent || {}
   if (!a.actions?.length) return null
-  const tools = a.actions.map((action) => {
-    const [name, ...rest] = action.split('—')
-    const description = rest.join('—').trim()
-    return {
-      name: name.trim().replace(/[^a-z0-9_]+/gi, '_').toLowerCase(),
-      description: description || `${name.trim()} on ${m.name}`,
-      inputSchema: TOOL_INPUT_SCHEMAS[name.trim().replace(/[^a-z0-9_]+/gi, '_').toLowerCase()] ?? { type: 'object', properties: {}, additionalProperties: false },
+  const descriptions = new Map()
+  for (const action of a.actions) {
+    const name = action.trim().split(/\s+/)[0]
+    if (!Object.hasOwn(TOOL_INPUT_SCHEMAS, name)) {
+      throw new Error(`MCP server card: no input schema declared for tool "${name}"`)
     }
-  })
+    descriptions.set(name, action.trim().slice(name.length).replace(/^\s*[—-]\s*/, '').trim())
+  }
+  const tools = Object.entries(TOOL_INPUT_SCHEMAS).map(([name, inputSchema]) => ({
+    name,
+    description: descriptions.get(name) || `${name} on ${m.name}`,
+    inputSchema,
+  }))
   return {
     schemaVersion: '2025-06-18',
     protocolVersion: '2025-06-18',

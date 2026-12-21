@@ -78,7 +78,7 @@ function availability(m, planName, catalog) {
     case 'retired':
       return 'https://schema.org/Discontinued'
     default:
-      return 'https://schema.org/PreOrder'
+      return 'https://schema.org/OutOfStock'
   }
 }
 
@@ -138,6 +138,15 @@ export function faqNode(m) {
 
 export function jsonLdGraph(m, catalog) {
   const graph = [organizationNode(m), websiteNode(m), productNode(m, catalog), faqNode(m)]
+  return { '@context': 'https://schema.org', '@graph': clean(graph) }
+}
+
+/**
+ * Product + FAQ only. The root layout already publishes the Organization and
+ * WebSite nodes, so a page embedding this graph does not duplicate them.
+ */
+export function jsonLdSupplement(m, catalog) {
+  const graph = [productNode(m, catalog), faqNode(m)]
   return { '@context': 'https://schema.org', '@graph': clean(graph) }
 }
 

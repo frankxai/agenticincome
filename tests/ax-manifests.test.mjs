@@ -50,6 +50,15 @@ test('llms.txt and JSON-LD offers match lib/offers.ts', async () => {
   assert.equal(site.agent.serverCard, '/.well-known/mcp/server-card.json')
   assert.match(llms, /- MCP server card: https:\/\/www\.agenticincome\.ai\/\.well-known\/mcp\/server-card\.json/)
 
+  const embeddedMatch = read('components/ax/ax-data.ts').match(/export const AX_JSONLD = (".*")/)
+  assert.ok(embeddedMatch, 'AX_JSONLD export missing from components/ax/ax-data.ts')
+  const embedded = JSON.parse(JSON.parse(embeddedMatch[1]))
+  assert.deepEqual(
+    embedded['@graph'].map((node) => node['@type']),
+    ['SoftwareApplication', 'FAQPage'],
+    'the offers page must not duplicate the layout Organization/WebSite JSON-LD',
+  )
+
   const product = jsonld['@graph'].find((node) => node['@type'] === 'SoftwareApplication')
   assert.equal(product.offers.length, offers.filter((offer) => offer.price !== 'Scoped proposal').length)
   for (const offer of product.offers) {

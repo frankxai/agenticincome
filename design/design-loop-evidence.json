@@ -1,4 +1,13 @@
 {
+  "offer_trials": {
+    "date": "2026-12-21",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline": "6b6a4bf0a0482f8f7d9d708fc5905c9102872fbb at 390, 768 and 1440",
+    "routes": ["/offers/blueprint", "/offers/claims-guard-pack"],
+    "provenance": "Original fictional exercises. Reuses existing type and color. No identity assets introduced. See .loop/buyer-proof.md for the public scanner reproduction.",
+    "candidate": "Local production Chromium at all three widths including reduced motion at 390. No horizontal overflow. Verified decision changes, keyboard, reset, downloaded Markdown, closed prices and anchor targets. Captures held in the review workspace.",
+    "limits": "Independent model, full accessibility, identity and release review open. No fulfillment checks."
+  },
   "app_builder_cost": {
     "date": "2026-11-29",
     "route": "/workbench/app-builder-cost",

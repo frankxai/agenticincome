@@ -247,3 +247,7 @@ Surface: `components/EmailCapture.tsx` shared across `/start`, `/offers/*`, and 
 - **Job & Copy:** Aligns the shared email capture banner with the estate **Freedom Engine** dispatch identity (`Biweekly teardowns of AI tool margins, open product stacks, and inspectable solo-operator systems`), replacing apologetic opt-in disclaimers while leaving `/challenge` capture-free per the 18 November truth repair.
 - **Availability Contract:** Retains the `/api/subscribe` mode probe (`checking` -> `webhook` | `manual_email` | `unwired` | `unavailable`), `/delivery/starter-kit` direct fallback on paused/unavailable intake, and `<noscript>` link.
 - **Accessibility & Touch Targets:** Preserves `min-h-[44px]` (`py-3`) on both the email `<input>` and submit `<button>` plus `focus-visible:outline-2` (`#10b981` accent) rings per `DESIGN.md`.
+
+## Offer trials • 2026-12-21
+
+A comparison writer can change the fictional partner's score, see the independent tool win, explain a tie and export a dated decision. A publisher can see why a URL passes a scan, repair the disclosure and export remaining review work. Both trials must work without signup. Keep price and closed status together. No purchase, delivery, private files or identity changes. Offline workbook and review ledger prototypes stay outside the public tree.

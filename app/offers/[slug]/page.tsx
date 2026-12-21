@@ -1,3 +1,4 @@
+import { OfferTrial } from '@/components/OfferTrial'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { baseOpenGraph } from '@/lib/open-graph'
@@ -55,6 +56,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
   const anyLiveCheckout = Boolean(liveCheckout || polarCheckoutLive)
   const isFree = offer.checkout.fallback === 'delivery'
   const isScoped = offer.accessMode === 'scope-first'
+  const trial = offer.slug === 'blueprint' || offer.slug === 'claims-guard-pack'
   const accessSteps = [
     ['01', 'Click', offer.checkoutOutcome],
     ['02', 'Deliver', `The handoff route is ${offer.deliveryPath}. ${offer.receiptInstruction}`],
@@ -63,13 +65,18 @@ export default async function OfferDetail({ params }: OfferPageProps) {
 
   return (
     <div className="py-16">
-      <section className="grid gap-8 lg:grid-cols-[1fr_24rem] lg:items-start">
+      <section className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
         <div>
           <div className="kicker">{offer.tier}</div>
           <h1 className="mt-3 max-w-4xl text-5xl font-semibold leading-[1.02] text-ink">{offer.title}</h1>
-          <p className="mt-5 max-w-3xl text-xl leading-8 text-muted">{offer.promise}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            {polarCheckoutLive ? (
+          <p className="mt-5 max-w-3xl text-lg leading-7 text-muted md:text-xl md:leading-8">{offer.promise}</p>
+          {trial && !anyLiveCheckout && (
+            <p className="mt-5 font-mono text-gold">{offer.price} · Purchases are currently closed.</p>
+          )}
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            {trial && !anyLiveCheckout ? (
+              <a className="cta" href="#try">Try the example</a>
+            ) : polarCheckoutLive ? (
               <PolarCheckoutButton
                 productId={offer.slug}
                 source="offer-detail"
@@ -88,8 +95,8 @@ export default async function OfferDetail({ params }: OfferPageProps) {
               </CheckoutLink>
             )}
             {manifest ? (
-              <a href="#inspect-files" className="cta-secondary">
-                Inspect package files
+              <a href="#inspect-files" className={trial ? 'inline-flex min-h-11 items-center underline lg:px-3' : 'cta-secondary'}>
+                {trial ? 'Inspect files' : 'Inspect package files'}
               </a>
             ) : null}
             {isFree ? (
@@ -97,14 +104,27 @@ export default async function OfferDetail({ params }: OfferPageProps) {
                 View delivery path
               </Link>
             ) : null}
-            <Link href="/offers" className="cta-secondary">
+            {trial && !anyLiveCheckout && <a className="inline-flex min-h-11 items-center underline" href="#request-access">Access</a>}
+            {!trial && <Link href="/offers" className="cta-secondary">
               Compare offers
-            </Link>
+            </Link>}
           </div>
+          {trial && (
+            <div className="mt-8 max-w-xl border-t border-border pt-5 text-base leading-7 text-muted">
+              <h2 className="mb-2 font-semibold text-ink">{offer.slug === 'blueprint' ? 'What the seven files add' : 'Start with the free skill'}</h2>
+              {offer.slug === 'blueprint' ? (
+                <p>The example tests one decision. The kit gives you a comparison page template, a partner research sheet and a plan for testing interest before writing a guide. Skip it if you only need a scorecard.</p>
+              ) : (
+                <p>Install the <a className="text-accent underline" href="https://github.com/frankxai/agentic-business-os/tree/ba404c30d0d3aff49586a1257b2e441f005aaf6e/packs/claims-guard-pack">free MIT skill and scanner</a> if you already use a command line. The planned edition bundles the skill and notes. Both require editorial judgment.</p>
+              )}
+              <a href="/trust" className="mt-2 inline-flex min-h-11 items-center text-sm text-accent">Support and refunds</a>
+            </div>
+          )}
+
         </div>
 
         <aside className="space-y-4">
-          {manifest ? (
+          {trial ? <OfferTrial blueprint={offer.slug === 'blueprint'} /> : manifest ? (
             <div className="overflow-hidden rounded-2xl border border-border bg-bg/90">
               <Image
                 src={manifest.plateSvg}
@@ -118,7 +138,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
             </div>
           ) : null}
 
-          <div className="rounded-2xl border border-border bg-surface/80 p-5">
+          {(!trial || anyLiveCheckout) && <div className="rounded-2xl border border-border bg-surface/80 p-5">
             <div className="text-sm font-semibold text-gold">Access path</div>
             <div className="mt-3 font-mono text-3xl font-semibold text-ink">{offer.price}</div>
             <p className="mt-3 text-sm leading-6 text-muted">
@@ -144,7 +164,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
             <Link href="/trust" className="mt-4 inline-flex text-xs font-semibold text-accent">
               Trust, support, and refunds
             </Link>
-          </div>
+          </div>}
         </aside>
       </section>
 
@@ -175,14 +195,14 @@ export default async function OfferDetail({ params }: OfferPageProps) {
             </div>
             <h2>
               {manifest.previewMode === 'deliverable-files'
-                ? 'Inspect the delivered files before you decide.'
+                ? 'Read excerpts before you decide.'
                 : manifest.previewMode === 'sample-issue'
                   ? 'Inspect a sample brief before you decide.'
                   : 'Inspect the scope specification before you decide.'}
             </h2>
             <p>
               {manifest.previewMode === 'deliverable-files'
-                ? 'Browse the delivered package files (Markdown, CSV, and JSON), read verbatim excerpts, and check the fit boundaries before starting.'
+                ? 'File sizes refer to complete files. Only selected lines appear here.'
                 : manifest.previewMode === 'sample-issue'
                   ? 'Read a real sample monthly briefing and check the fit boundaries before requesting member access.'
                   : 'Read the in-repository PRODUCT.md specification and check the fit boundaries before requesting access.'}
@@ -221,7 +241,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
         </div>
       </section>
 
-      <section className="section-band">
+      {(!trial || anyLiveCheckout) && <section className="section-band">
         <div className="section-heading motion-reveal">
           <div className="kicker">After the click</div>
           <h2>The handoff is already designed.</h2>
@@ -236,7 +256,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
             </div>
           ))}
         </div>
-      </section>
+      </section>}
 
       <section className="section-band">
         <div className="section-heading motion-reveal">
@@ -261,7 +281,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
               ? 'Share your email to request the current scoping path. If online intake is not connected, the page will say so before claiming receipt.'
               : polarCheckoutLive
                 ? 'Use the checkout button above for instant Polar delivery. If checkout fails or is unavailable in your browser, leave your email here as a fallback.'
-                : 'Get notified when checkout opens and receive updates on the first-loop checklist.'}
+                : 'Check whether requests are open below. An access request does not reserve a purchase.'}
             source={`offer-${offer.slug}`}
             buttonLabel="Request access"
             successMessage="Request received. You are on the access list."

@@ -149,8 +149,8 @@ export default function Home() {
       line: 'Checkout stays closed until a person changes the catalog status.',
       path: 'products/catalog.json',
       rows: [
-        { label: 'catalog permits sale', value: permitted.length ? permitted.map((product) => product.name).join(' · ') : 'none' },
-        { label: 'catalog refuses checkout', value: `${paid.length - permitted.length} of ${paid.length} paid products` },
+        { label: 'passed the catalog check', value: permitted.length ? permitted.map((product) => product.name).join(' · ') : 'none' },
+        { label: 'not passed yet', value: `${paid.length - permitted.length} of ${paid.length} paid products` },
         { label: 'updatedAt', value: catalog.updatedAt },
       ],
     },

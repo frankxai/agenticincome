@@ -283,7 +283,7 @@ Primary: start a review and read three fixes with pictures. No email is asked. S
 ### Scene order
 
 1. The question as headline, what happens, one address field, one confirmation, one button.
-2. One sheet. It opens with the review of this website from 22 December 2026 and what we changed after it, shows progress while running, then holds the visitor's own review.
+2. One sheet. It opens with the review of this website from 22 December 2026, shows progress while running, then holds the visitor's own review.
 3. What the review can and cannot tell.
 
 ### States

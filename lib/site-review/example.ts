@@ -1,9 +1,8 @@
 import type { Review } from './types.ts'
 
 /**
- * Real output for this website on 22 December 2026, with the reading step on, before we fixed what it found.
- * The words are the review's own. The pictures were cropped, `fixed` was added by hand, and the list of
- * checks that did not fit into the time was left out.
+ * Real output for this website on 22 December 2026, with the reading step on.
+ * The words are the review's own. The pictures were cropped, and the list of checks that did not fit into the time was left out.
  */
 export const example: Review = {
   "site": "www.agenticincome.ai",
@@ -34,8 +33,7 @@ export const example: Review = {
           "w": 294,
           "h": 60
         }
-      },
-      "fixed": "The page no longer invites anyone to a waitlist. It says that nothing can be bought or reserved yet, and offers the free Starter Kit."
+      }
     },
     {
       "title": "Blueprint is shown as both on sale and closed",
@@ -56,8 +54,7 @@ export const example: Review = {
           "w": 172,
           "h": 38
         }
-      },
-      "fixed": "The home page now says which products passed our own check. It no longer calls them on sale."
+      }
     },
     {
       "title": "Agent Team Pro lists three different sets of roles",
@@ -78,8 +75,7 @@ export const example: Review = {
           "w": 358,
           "h": 74
         }
-      },
-      "fixed": "All three places name the same five roles, taken from the product specification."
+      }
     }
   ],
   "more": [

@@ -109,7 +109,7 @@ export function SiteReview({ open, example }: { open: boolean; example: Review }
             <p className="sr-links"><a href={SKILL_URL}>Get the free skill</a><button type="button" onClick={() => setState({ at: 'example' })}>Show the example again</button></p>
           </div>
         )}
-        {state.at === 'example' && <Result review={example} label="Real review, 22 December 2026. We fixed all three." />}
+        {state.at === 'example' && <Result review={example} label="Real review of our own site, 22 December 2026" />}
         {state.at === 'done' && <Result review={state.review} heading={heading} own />}
       </section>
     </>
@@ -179,7 +179,6 @@ function FixItem({ fix, n }: { fix: Fix; n: number }) {
         <p className="sr-change"><strong>Change this:</strong> {fix.fix}</p>
         <div className="sr-evidence">{fix.evidence.split(/ against (?=")/).map((part, i) => <p key={i}>{part}</p>)}</div>
         <p className="ob-note">{fix.where}{fix.places > 1 ? `, and ${fix.places - 1} more ${fix.places === 2 ? 'place' : 'places'}` : ''}. {BASIS[fix.basis]}.</p>
-        {fix.fixed && <p className="sr-fixed"><strong>Fixed:</strong> {fix.fixed}</p>}
       </div>
       {fix.picture && <Crop picture={fix.picture} />}
     </li>

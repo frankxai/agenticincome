@@ -13,8 +13,6 @@ export type Fix = {
   evidence: string
   places: number
   picture?: Picture
-  /** Only in the example: what we changed afterwards. */
-  fixed?: string
 }
 
 export type Review = {

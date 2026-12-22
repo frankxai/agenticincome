@@ -211,6 +211,10 @@ and duplicate-request example before the reader enters data. No visual assets or
 animation are required. Inspect the filled, empty and copy states at phone, tablet
 and desktop widths.
 
+## Business Architect · Pricing a fixed-fee pilot · 2026-12-15
+
+The declining contribution line uses the project’s actual assumptions. A data table and plain-language verdict remain available independently of the SVG. On phones a compact link displays the result above the editor. No new media budget or animation. Keyboard access and reduced motion retain the same actions.
+
 ## Freedom Engine email capture — 2026-12-07
 
 - **Static frame:** Replaces the boxed card container with a calm centered hairline band (`border-y border-border py-10`), mono `Agentic Income · Dispatch` kicker, and crisp emerald submit CTA on obsidian canvas (`#05060a`).

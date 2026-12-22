@@ -240,6 +240,12 @@ planning prompt. The prompt requests a node plan, approval boundary, recovery pa
 and synthetic acceptance cases. The public reference contract and n8n documentation
 appear beside the artifact. Sales and delivery commitments remain with the reviewer.
 
+## Business Architect · Pricing a fixed-fee pilot · 2026-12-15
+
+/architect.html
+
+A consultant can change a delayed workflow estimate, review the target price, export a scope without internal figures and reopen a project to compare real delivery. No inference, server storage, outbound tools or customer commitments.
+
 ## Freedom Engine email capture refresh — 2026-12-07
 
 Surface: `components/EmailCapture.tsx` shared across `/start`, `/offers/*`, and `/delivery/*`.

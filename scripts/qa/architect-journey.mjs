@@ -1,0 +1,68 @@
+// Call with a Playwright Browser and an isolated preview origin serving both PRs.
+// Returns each check or its first failure. No customer data or checkout operations.
+export async function exercise(browser,origin,width){
+const page=await browser.newPage({viewport:{width,height:850},reducedMotion:width<=768?'reduce':'no-preference',acceptDownloads:true})
+page.setDefaultTimeout(2800)
+const errors=[],checks=[],events=[]
+page.on('pageerror',e=>errors.push(e.stack))
+page.on('dialog',d=>d.accept())
+page.on('response',r=>{if(r.url().endsWith('/events'))events.push(r.status())})
+const check=(x,msg)=>{if(!x)throw Error(msg);checks.push(msg)}
+const fits=async name=>check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' fits')
+try{
+let r=await page.goto(origin+'/radar.html')
+check(r.status()===200,'radar 200')
+await fits('radar')
+await page.click('#build')
+await page.waitForSelector('#results svg')
+check(page.url().includes('src=radar'),'handoff')
+await fits('scope')
+check((await page.innerText('#results')).includes('€620'),'initial')
+await page.fill('[name=name]','Sample A')
+await page.fill('[name=notes]','PRIVATE-ONLY')
+await page.click('#next')
+await fits('pricing')
+await page.fill('[name=fee]','0')
+check(!!(await page.innerText('#error')),'invalid fee rejected')
+await page.fill('[name=fee]','1800')
+await page.click('#reprice')
+check(await page.inputValue('[name=fee]')==='2200','applied floor')
+check((await page.innerText('#results')).includes('30.0%'),'delayed target')
+await page.click('#next')
+await fits('deliver')
+await page.click('[data-stack=self]')
+await page.check('[data-index="1"]')
+await page.locator('summary').last().click()
+for(const [k,v] of [['time','22'],['cash','100'],['paid','2200']]) await page.fill('[name='+k+']',v)
+await page.check('[name=accepted]')
+check((await page.innerText('#actual')).includes('€780'),'cash less expenses')
+await page.click('#save')
+check((await page.innerText('#state')).includes('Saved'),'save')
+await page.reload()
+await page.click('#open')
+await page.click('#list button:first-child')
+check(await page.inputValue('[name=name]')==='Sample A','reopen')
+await page.click('[data-step="2"]')
+check(await page.isChecked('[data-index="1"]'),'checklist')
+check(await page.isChecked('[name=accepted]'),'actuals')
+await page.click('#view')
+const draft=await page.innerText('pre')
+check(draft.includes('2200')&&!draft.includes('PRIVATE-ONLY'),'private notes excluded')
+await fits('draft')
+for(const id of ['client','report','backup']){
+ if(id==='report')await page.click('#close')
+ if(id==='backup')await page.click('#open')
+ const [dl]=await Promise.all([page.waitForEvent('download'),page.click('#'+id)])
+ check(!!dl.suggestedFilename(),id+' download')
+}
+await page.click('#close')
+await page.click('[data-step="1"]')
+await page.click('[data-model=care]')
+check((await page.innerText('#results')).includes('65'),'monthly loss')
+await page.click('[data-model=audit]')
+check(await page.inputValue('[name=fee]')==='700','audit')
+check(errors.length===0,'no page errors')
+return {width,passed:checks.length,events}
+}catch(e){return {width,checks,error:e.message.slice(0,540),errors,events}}
+finally{await page.close()}
+}

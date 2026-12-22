@@ -490,6 +490,7 @@ export default function Home() {
           <div className="assembly-actions">
             <Link href="/offers/implementation-sprint" className="cta">View the implementation sprint</Link>
             <Link href="/start" className="cta-secondary">Start free</Link>
+            <a href="/architect.html" className="cta-secondary">Price a client project</a>
           </div>
         </div>
         <div className="conversion-band" data-cine-reveal>

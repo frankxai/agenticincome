@@ -48,13 +48,13 @@
       "name": "Agent Team Pro",
       "price_cents": 12900,
       "interval": null,
-      "status": "payload not assembled — not for sale",
+      "status": "packaged v0.1.0 - checkout gated pending Polar product and file upload",
       "description": "The premium delivery crew: advanced agent definitions, fulfillment workflows, and operating loops that extend the free /ai pack into a full production system, with 12 months of updates included. Built from the same machinery that runs this business; no outcomes are promised, machinery is.",
       "delivery": {
         "type": "polar-files+private-repo",
         "path": "/delivery/agent-team-pro",
         "files": [
-          "products/agent-team-pro/ (payload to be assembled — see _note; target: agents/, workflows/, loops/, 00-README.md)"
+          "products/agent-team-pro/release/agent-team-pro-v0.1.0.zip"
         ]
       },
       "license": "Personal license — purchased copies are for the buyer's own business. Not for resale or redistribution. Includes 12 months of updates via license key."
@@ -64,13 +64,13 @@
       "name": "Private Intel",
       "price_cents": 1900,
       "interval": "month",
-      "status": "built — checkout gated pending Polar product and file upload",
+      "status": "packaged sample issue 2026-06 - checkout gated pending Polar product and file upload",
       "description": "A monthly operator briefing: payer-term drift from the verified registry, landscape changes that affect income machinery, audit notes, and a priority watchlist. Factual and dated — intelligence, not hype.",
       "delivery": {
         "type": "polar-files+email",
         "path": "/delivery/private-intel",
         "files": [
-          "products/private-intel/<YYYY-MM>-BRIEF.md (monthly)"
+          "products/private-intel/release/private-intel-2026-06-BRIEF.zip"
         ]
       },
       "license": "Personal subscription — briefs are for the subscriber's own use. Not for resale or redistribution. Access ends with the subscription."
@@ -80,13 +80,13 @@
       "name": "Claims Guard Pack",
       "price_cents": 3900,
       "interval": null,
-      "status": "built in frankxai/agentic-business-os — checkout gated pending packaged zip, Polar product, and file upload",
-      "description": "The pre-publish gate from the Agentic Business OS: one skill that audits business copy through five gates — regulated claim language (zero-tolerance), citations, brand voice, AI-slop, structure — and returns pass/warn/fail with specific corrections. Uploads into any Claude.ai project or repo. The source is MIT and public on GitHub; this is the packaged, versioned edition. Not legal advice and not exclusive content — see the pack's PRODUCT.md.",
+      "status": "packaged v0.2.0 - checkout gated pending Polar product and file upload",
+      "description": "The pre-publish gate from the Agentic Business OS: one skill that audits business copy through five gates - regulated claim language (zero-tolerance), citations, brand voice, AI-slop, structure - and returns pass/warn/fail with specific corrections. Package includes the SKILL.md procedure, a zero-dependency CLI, passing and failing fixtures, a workflow gate, and tests. Source is MIT and public on GitHub; this is the packaged, versioned edition. Not legal advice and not exclusive content - see the pack's PRODUCT.md.",
       "delivery": {
         "type": "polar-files",
         "path": "/delivery/claims-guard-pack",
         "files": [
-          "claims-guard-pack-v0.1.0.zip (assembled at packaging time from packs/claims-guard-pack/ in frankxai/agentic-business-os: SKILL.md + manifest.json + PRODUCT.md)"
+          "products/claims-guard-pack/release/claims-guard-pack-v0.2.0.zip"
         ]
       },
       "license": "Underlying source is MIT-licensed and public (github.com/frankxai/agentic-business-os); the purchase is the packaged edition and MIT terms apply."
@@ -96,13 +96,13 @@
       "name": "Agentic Business OS Pack Bundle",
       "price_cents": 9900,
       "interval": null,
-      "status": "built in frankxai/agentic-business-os — checkout gated pending packaged zip, Polar product, and file upload",
-      "description": "All four Agentic Business OS skill packs in one package: Claims Guard (pre-publish gate), Business Intelligence (file-based business memory), Design Contract (design.md + taste.md authoring), and Weekly Rhythm (founder-sized Monday/Friday loop), plus the pack registry and install guide. Skill files, not software — they direct an AI harness; no app, no account. Source is MIT and public on GitHub; this is the packaged, versioned edition. No business-outcome claims — see packs/PRODUCT-BUNDLE.md.",
+      "status": "packaged v0.2.0 - checkout gated pending Polar product and file upload",
+      "description": "All four Agentic Business OS skill packs in one package: Claims Guard (pre-publish gate), Business Intelligence (decision record, freshness and secret checks), Design Contract (design.md + taste.md validator), and Weekly Rhythm (Monday/Friday loop), plus the registry, manifest, install guide, integrity verifier and tests. Skill files and zero-dependency Node scripts, not hosted software; no app, no account. Source is MIT and public on GitHub; this is the packaged, versioned edition. No business-outcome claims - see packs/PRODUCT-BUNDLE.md.",
       "delivery": {
         "type": "polar-files",
         "path": "/delivery/abos-pack-bundle",
         "files": [
-          "abos-pack-bundle-v0.1.0.zip (assembled at packaging time from packs/ in frankxai/agentic-business-os: 4 pack folders + registry.json + README.md + PRODUCT-BUNDLE.md)"
+          "products/abos-pack-bundle/release/abos-pack-bundle-v0.2.0.zip"
         ]
       },
       "license": "Underlying source is MIT-licensed and public (github.com/frankxai/agentic-business-os); the purchase is the packaged edition and MIT terms apply."
@@ -112,16 +112,16 @@
       "name": "Vibe OS Pack",
       "price_cents": 2400,
       "interval": null,
-      "status": "built in frankxai/vibe-os — checkout gated pending packaged zip, Polar product, and file upload",
-      "description": "The Vibe OS toolkit: three Claude Code skills for Suno-focused AI-music prompt engineering, four Python audio tools (state-to-prompt generator, mixer, two tone/binaural generators), research-cited documentation including the state-change whitepaper, and two example session scripts. Turns a target state (focus, workout, sleep, …) into a concrete music prompt plus optional tone layering. Not medical or therapeutic — the docs cite published research; no health outcomes are promised. Music generation itself requires your own Suno (or similar) account. Source is MIT and public on GitHub; this is the packaged edition — see PRODUCT.md in frankxai/vibe-os.",
+      "status": "packaged snapshot dcc76c9 - checkout gated pending Polar product and file upload",
+      "description": "The Vibe OS toolkit: three AI-music prompt skills for Suno-focused prompt engineering, four Python audio tools (prompt generator, mixer, two tone and binaural generators), research-cited documentation including the state-change whitepaper, and two example session scripts. Turns a target state (deep focus, workout, sleep, and more) into a concrete music prompt plus optional tone layering. Not medical or therapeutic - the docs cite published research; no health outcomes are promised. Music generation itself requires your own Suno (or similar) account. Source is public on GitHub under FSL-1.1-ALv2 (each version converts to Apache-2.0 two years after publication; LICENSING.md lists reserved material); this is the packaged snapshot - see PRODUCT.md.",
       "delivery": {
         "type": "polar-files",
         "path": "/delivery/vibe-os-pack",
         "files": [
-          "vibe-os-pack.zip (assembled at packaging time from frankxai/vibe-os: skills/ + tools/ + docs/ + examples/ + requirements.txt + README.md + LICENSE + PRODUCT.md)"
+          "products/vibe-os-pack/release/vibe-os-pack.zip"
         ]
       },
-      "license": "Underlying source is MIT-licensed and public (github.com/frankxai/vibe-os); the purchase is the packaged edition and MIT terms apply."
+      "license": "Underlying source is public under FSL-1.1-ALv2 (github.com/frankxai/vibe-os); each version converts to Apache-2.0 two years after publication. Reserved material is listed in LICENSING.md and NOTICE; the purchase is the packaged snapshot and the same license terms apply."
     }
   ]
 }

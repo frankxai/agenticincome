@@ -217,3 +217,7 @@ and desktop widths.
 - **Touch targets & focus:** Both the email `<input>` and submit `<button>` enforce `min-h-[44px]` (`py-3`) on mobile with `2px` emerald `:focus-visible` outlines (`DESIGN.md` §5).
 - **Motion & reduced motion:** Static DOM across states (`checking`, `unwired`/`unavailable`, `webhook`, `manual_email`, `receipt`, `<noscript>`) with `150ms` hover opacity only; all controls and fallback links remain visible at rest under `prefers-reduced-motion: reduce`.
 - **Assets:** No new images, icons, or client dependencies added.
+
+## Terms and refund policy pages - 20 December 2026
+
+Same quiet legal-document composition as `/privacy` and `/trust`: obsidian page background, one sans-serif H1 ("Clear terms before you buy." on `/terms`, "30 days. No questions." on `/refund`), muted lead paragraph, then one max-w-3xl column of sections separated by the existing band spacing. Links are underlined inline anchors. The only buttons are the existing `cta-secondary` links where a reader can open the disclosure, privacy, trust, refund, or terms route. No imagery, motion, or new identity assets. On phones the column collapses to the page padding, and nothing depends on JavaScript or motion. Reduced motion changes nothing because nothing moves.

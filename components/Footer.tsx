@@ -32,6 +32,12 @@ export function Footer() {
               <Link href="/delivery/starter-kit" className="text-ink hover:text-accent">
                 Delivery
               </Link>
+              <Link href="/terms" className="text-ink hover:text-accent">
+                Terms
+              </Link>
+              <Link href="/refund" className="text-ink hover:text-accent">
+                Refunds
+              </Link>
               <Link href="/disclosure" className="text-ink hover:text-accent">
                 Disclosure
               </Link>

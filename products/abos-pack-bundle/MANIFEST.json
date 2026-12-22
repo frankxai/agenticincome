@@ -1,0 +1,152 @@
+{
+  "schema": "agenticincome.pack-manifest.v1",
+  "productId": "abos-pack-bundle",
+  "name": "Agentic Business OS Pack Bundle",
+  "version": "0.2.0",
+  "license": "MIT",
+  "upstream": {
+    "repo": "https://github.com/frankxai/agentic-business-os",
+    "path": "packs",
+    "commit": "ba404c30d0d3aff49586a1257b2e441f005aaf6e"
+  },
+  "payloadPatches": [
+    "claims-guard-pack/scripts/claims-guard.mjs: carries the standalone Claims Guard fixes (readable-copy affiliate disclosure check; exit 2 when no supported files are found; Gate 2 citations require an external source URL or named source marker).",
+    "claims-guard-pack/tests/claims-guard.test.mjs: regression tests for the standalone Claims Guard fixes including the citation-gate navigation-link case.",
+    "business-intelligence-pack/scripts/bi-vault.mjs: parses --max-age-days (space or = form), forwards the threshold to checkDecisionRecord, exits 2 with no_supported_files when no records are found, and rejects impossible calendar dates as validation errors instead of bypassing freshness.",
+    "tests/bundle.test.mjs: CLI regression tests for --max-age-days parsing, the empty-directory fail-closed behavior, invalid calendar dates, and Friday-review section validation.",
+    "weekly-rhythm-pack/scripts/weekly-rhythm.mjs: Friday review validation reads the moved, stalled and learned sections independently so incidental keywords in other sections cannot satisfy missing reflections; Monday plans count only top-level outcome bullets while attaching indented evidence to their parent (regression tests added).",
+    "MANIFEST.json: regenerated with payload/scripts/abos-check.mjs --build-manifest after the patches so the bundle verifier passes."
+  ],
+  "archive": {
+    "name": "abos-pack-bundle-v0.2.0.zip",
+    "path": "products/abos-pack-bundle/release/abos-pack-bundle-v0.2.0.zip",
+    "bytes": 68436,
+    "sha256": "7aa8461c45693abeffbc224471ba217e384693165bd03569f24f462cde4cc0c3"
+  },
+  "fileCount": 23,
+  "files": [
+    {
+      "path": "MANIFEST.json",
+      "bytes": 4328,
+      "sha256": "3c95cc64a9644307bb89350cf01f19083bc2ce376c7c426bddaec2efd0131390"
+    },
+    {
+      "path": "PRODUCT-BUNDLE.md",
+      "bytes": 2853,
+      "sha256": "518629e75565460b38bb28a55710693b0e605b5d5f33797119b9238d2bd92bf4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2050,
+      "sha256": "b91fa944ac5b0d4ce48cfbd28970cfba1adf18637e153cf2371e8e6a53028019"
+    },
+    {
+      "path": "business-intelligence-pack/SKILL.md",
+      "bytes": 2277,
+      "sha256": "bfcf9192052b2785b6b436c815285e42633a5e4222887297c7f018554f575331"
+    },
+    {
+      "path": "business-intelligence-pack/manifest.json",
+      "bytes": 324,
+      "sha256": "71ab0822bcd807e0dc5a79f6fc6400697671e8bd79f186a649544526e5db5b71"
+    },
+    {
+      "path": "business-intelligence-pack/scripts/bi-vault.mjs",
+      "bytes": 4283,
+      "sha256": "cd7eac5bda77835afbd7b1978f5110e2d6ca7abccd1e01492bb3935937514909"
+    },
+    {
+      "path": "claims-guard-pack/PRODUCT.md",
+      "bytes": 2830,
+      "sha256": "f3fe69a091f3002184ed185b1595c8c49a6b5a2fc39e16d887b61bd1f8f7a888"
+    },
+    {
+      "path": "claims-guard-pack/SKILL.md",
+      "bytes": 3288,
+      "sha256": "ecc0a1626f2ac6c654758ed9a9e81703108a196e2cb7db8dc5addb3c53894103"
+    },
+    {
+      "path": "claims-guard-pack/ci/claims-guard.yml",
+      "bytes": 448,
+      "sha256": "10131234384cdc3614692dacbccd8494b54e8ba7835ace46322aa99835849fe4"
+    },
+    {
+      "path": "claims-guard-pack/fixtures/clean-launch-page.md",
+      "bytes": 612,
+      "sha256": "3e97b82c1ee1e13926275f0c9977b030bd4fd41b191f0806cc9829206d8e24bc"
+    },
+    {
+      "path": "claims-guard-pack/fixtures/failing-launch-page.md",
+      "bytes": 406,
+      "sha256": "a3417101fdce93603cd699748ee34bb20048f3871a4dd44833da40b7dbe53daa"
+    },
+    {
+      "path": "claims-guard-pack/manifest.json",
+      "bytes": 489,
+      "sha256": "e38e8202db89ed0ddaf3add5fe4689521bff1cba0feeb36d44344eca964c13de"
+    },
+    {
+      "path": "claims-guard-pack/scripts/claims-guard.mjs",
+      "bytes": 9723,
+      "sha256": "3a88e80fadd53ad4cff367e35359aeaeb075eedfd3c927bd3ced23083e9dbbd7"
+    },
+    {
+      "path": "claims-guard-pack/tests/claims-guard.test.mjs",
+      "bytes": 5827,
+      "sha256": "2e3362ebd6d5bb0b52c55e708fa555450dda902b0235952f5d17cbc66d522b0c"
+    },
+    {
+      "path": "design-contract-pack/SKILL.md",
+      "bytes": 2781,
+      "sha256": "da51fdca2f55e0c6741b488334b0de595c24ff6c7dcbc9f3113346aa6a060124"
+    },
+    {
+      "path": "design-contract-pack/manifest.json",
+      "bytes": 337,
+      "sha256": "7d595bd8110c937268cda8dc6807c93c331ae349c39641e6342ce145b1ec3a63"
+    },
+    {
+      "path": "design-contract-pack/scripts/check-design-contract.mjs",
+      "bytes": 2943,
+      "sha256": "ee1d779e76afa21decbac5d2f770034d0862514b6cf9c554e588544a9aaf280e"
+    },
+    {
+      "path": "registry.json",
+      "bytes": 1585,
+      "sha256": "aa86786e1e4c3dad5cc92818b623aa33883c3a025e870158cec16cbe36691bd5"
+    },
+    {
+      "path": "scripts/abos-check.mjs",
+      "bytes": 4005,
+      "sha256": "f1881bb3c5a1d7a1264ad556062426c6f607de33482c3b851d884b453f3939ac"
+    },
+    {
+      "path": "tests/bundle.test.mjs",
+      "bytes": 7321,
+      "sha256": "3b22bfea4646e12f12fb90206bd528a8e787df82d9958cd188beb37b658b103a"
+    },
+    {
+      "path": "weekly-rhythm-pack/SKILL.md",
+      "bytes": 2265,
+      "sha256": "3dc0111a9b092ebdd0ca06a78b182d17ffc93aef427556a492919974730a3d72"
+    },
+    {
+      "path": "weekly-rhythm-pack/manifest.json",
+      "bytes": 322,
+      "sha256": "8c863f146e1c2e73e7187537b9b0d002498fe1e2c8b3be9bb22da8a477124a1b"
+    },
+    {
+      "path": "weekly-rhythm-pack/scripts/weekly-rhythm.mjs",
+      "bytes": 3885,
+      "sha256": "2ebf379d2cbd6b48674ff2e98c76e3151c4e9d08a871971c4dc4fc69706839d7"
+    }
+  ],
+  "deterministic": "Entries sorted by path, stored uncompressed, fixed 1980-01-01 DOS timestamp, no extra fields.",
+  "generatedBy": "scripts/package-pack.mjs",
+  "verification": [
+    "node scripts/package-pack.mjs --check",
+    "node products/abos-pack-bundle/payload/scripts/abos-check.mjs --verify-manifest",
+    "node --test products/abos-pack-bundle/payload/tests/bundle.test.mjs",
+    "node --test products/abos-pack-bundle/payload/claims-guard-pack/tests/claims-guard.test.mjs"
+  ]
+}

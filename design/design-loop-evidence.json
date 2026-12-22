@@ -702,5 +702,36 @@
       "Visual inspection in a real browser at 390px/768px/1440px and reduced motion remains pending until CDP hub or hosted preview inspection runs.",
       "Availability continues to fail closed to /delivery/starter-kit when SUBSCRIBE_WEBHOOK_URL and ACCESS_REQUEST_EMAIL are unset."
     ]
+  },
+  "terms_and_refund_legal_pages": {
+    "date": "2026-12-20",
+    "routes": [
+      "/terms",
+      "/refund"
+    ],
+    "scope": [
+      "app/terms/page.tsx",
+      "app/refund/page.tsx",
+      "components/Footer.tsx",
+      "app/offers/[slug]/page.tsx",
+      "app/sitemap.ts",
+      "lib/trust.ts"
+    ],
+    "constitution_revision": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline": "Existing /privacy and /trust legal-document layout: kicker, one H1, muted lead paragraph, max-w-3xl section band, inline underlined links.",
+    "candidate": "New static /terms and /refund routes plus Terms and Refunds links in the footer and offer aside, listed in the sitemap. The CI merge gate (build job) passed lint, tests, type-check, static links, public-surface verification and the production build at this head, and Vercel reported the preview deployment Ready.",
+    "design_docs": [
+      "design/PAGE_SPEC.md",
+      "design/SCENE_BRIEF.md"
+    ],
+    "tests": [
+      "tests/legal-pages.test.mjs"
+    ],
+    "browser_checks": [
+      "The Vercel preview URL is SSO-protected (anonymous GET returns 302 to vercel.com/sso-api), so preview HTML was not fetched from this host.",
+      "Both routes are static server components with no client JavaScript, images, fonts or motion added; they reuse the existing /privacy document classes and responsive padding. Desktop and mobile differ only by the existing container padding."
+    ],
+    "verification": "GitHub CI build job passed at the pull request head: lint, full node test suite, type-check, static internal links, verify:public and next build. Vercel deployment Ready. Contract tests hold publisher identity, one refund number (30-day) and link discoverability.",
+    "limits": "Headless browser screenshots at 375, 768 and 1440 px with reduced motion were not captured on this RAM-constrained host. A visual check of the SSO preview before merge remains with Frank."
   }
 }

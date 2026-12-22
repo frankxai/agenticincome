@@ -1,0 +1,32 @@
+{
+  "schema": "agenticincome.pack-manifest.v1",
+  "productId": "private-intel",
+  "name": "Private Intel",
+  "version": "2026-06",
+  "license": "Personal subscription",
+  "upstream": {
+    "repo": "https://github.com/frankxai/agenticincome",
+    "path": "products/private-intel",
+    "commit": "ad0e443f0002d2e9d3f1e8f90126f71e12107fa9"
+  },
+  "payloadPatches": [],
+  "archive": {
+    "name": "private-intel-2026-06-BRIEF.zip",
+    "path": "products/private-intel/release/private-intel-2026-06-BRIEF.zip",
+    "bytes": 1771,
+    "sha256": "9d82458633231a25c4084f01f62cb986a8b49644906282714b94bdfb4d5e22d2"
+  },
+  "fileCount": 1,
+  "files": [
+    {
+      "path": "2026-06-BRIEF.md",
+      "bytes": 1641,
+      "sha256": "1c5a1b162d59dfd6ddc7c18ec73dbdd57fe0ae6390b2b2e9a851079a900c2363"
+    }
+  ],
+  "deterministic": "Entries sorted by path, stored uncompressed, fixed 1980-01-01 DOS timestamp, no extra fields.",
+  "generatedBy": "scripts/package-pack.mjs",
+  "verification": [
+    "node scripts/package-pack.mjs --check"
+  ]
+}

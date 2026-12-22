@@ -1,0 +1,74 @@
+{
+  "schema": "agenticincome.pack-manifest.v1",
+  "productId": "claims-guard-pack",
+  "name": "Claims Guard Pack",
+  "version": "0.2.0",
+  "license": "MIT",
+  "upstream": {
+    "repo": "https://github.com/frankxai/agentic-business-os",
+    "path": "packs/claims-guard-pack",
+    "commit": "ba404c30d0d3aff49586a1257b2e441f005aaf6e"
+  },
+  "payloadPatches": [
+    "scripts/claims-guard.mjs: undisclosed-affiliate check reads readable copy only, so referral query strings such as ?affiliate= no longer count as a disclosure (regression test added).",
+    "scripts/claims-guard.mjs: the CLI exits 2 with error no_supported_files when a target yields no .md, .mdx, or .txt files (regression test added).",
+    "scripts/claims-guard.mjs: Gate 2 counts only external source URLs or named source markers as citations, so relative navigation links like [started](/signup) no longer satisfy the citation gate (regression test added)."
+  ],
+  "archive": {
+    "name": "claims-guard-pack-v0.2.0.zip",
+    "path": "products/claims-guard-pack/release/claims-guard-pack-v0.2.0.zip",
+    "bytes": 24575,
+    "sha256": "199168f2d16b4738c92dd5f015c70ad70ce5ed26a5c95e46eb6172e328b4c692"
+  },
+  "fileCount": 8,
+  "files": [
+    {
+      "path": "PRODUCT.md",
+      "bytes": 2830,
+      "sha256": "f3fe69a091f3002184ed185b1595c8c49a6b5a2fc39e16d887b61bd1f8f7a888"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 3288,
+      "sha256": "ecc0a1626f2ac6c654758ed9a9e81703108a196e2cb7db8dc5addb3c53894103"
+    },
+    {
+      "path": "ci/claims-guard.yml",
+      "bytes": 448,
+      "sha256": "10131234384cdc3614692dacbccd8494b54e8ba7835ace46322aa99835849fe4"
+    },
+    {
+      "path": "fixtures/clean-launch-page.md",
+      "bytes": 612,
+      "sha256": "3e97b82c1ee1e13926275f0c9977b030bd4fd41b191f0806cc9829206d8e24bc"
+    },
+    {
+      "path": "fixtures/failing-launch-page.md",
+      "bytes": 406,
+      "sha256": "a3417101fdce93603cd699748ee34bb20048f3871a4dd44833da40b7dbe53daa"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 489,
+      "sha256": "e38e8202db89ed0ddaf3add5fe4689521bff1cba0feeb36d44344eca964c13de"
+    },
+    {
+      "path": "scripts/claims-guard.mjs",
+      "bytes": 9723,
+      "sha256": "3a88e80fadd53ad4cff367e35359aeaeb075eedfd3c927bd3ced23083e9dbbd7"
+    },
+    {
+      "path": "tests/claims-guard.test.mjs",
+      "bytes": 5827,
+      "sha256": "2e3362ebd6d5bb0b52c55e708fa555450dda902b0235952f5d17cbc66d522b0c"
+    }
+  ],
+  "deterministic": "Entries sorted by path, stored uncompressed, fixed 1980-01-01 DOS timestamp, no extra fields.",
+  "generatedBy": "scripts/package-pack.mjs",
+  "verification": [
+    "node scripts/package-pack.mjs --check",
+    "node --test products/claims-guard-pack/payload/tests/claims-guard.test.mjs",
+    "node products/claims-guard-pack/payload/scripts/claims-guard.mjs products/claims-guard-pack/payload/fixtures/clean-launch-page.md --strict",
+    "node products/claims-guard-pack/payload/scripts/claims-guard.mjs products/claims-guard-pack/payload/fixtures/failing-launch-page.md --strict"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schema": "agenticincome.pack-manifest.v1",
+  "productId": "vibe-os-pack",
+  "name": "Vibe OS Pack",
+  "version": "snapshot-dcc76c9",
+  "license": "FSL-1.1-ALv2",
+  "upstream": {
+    "repo": "https://github.com/frankxai/vibe-os",
+    "path": ".",
+    "commit": "dcc76c975f2ad03a64734a3f60e3ad046679792d"
+  },
+  "payloadPatches": [
+    "tools/vibe-os-mixer.py: passes stereo music arrays to mix_audio unchanged instead of flattening to the left channel, decodes 8-bit PCM WAV as unsigned samples while reserving int32 handling for 4-byte PCM, and removes the temporary WAV after MP3 conversion on both success and failure.",
+    "tools/vibe-prompt-generator.py: reuses the key selected for the music prompt in the returned key field so JSON and prompt agree, and implements the advertised --custom mode (--bpm, --key, --mood) with valid help examples.",
+    "tools/frequency-generator-pro.py: generate_binaural accepts and forwards the selected harmonics profile (none, warm, bright, natural) instead of hard-coding warm; explicit --duration overrides session preset durations; --noise layers pink or brown noise on named, preset, solfeggio, and isochronic outputs; 24-bit PCM is packed vectorized through pack_24bit_pcm instead of per-sample byte joins.",
+    "tools/frequency-generator.py: the --solfeggio all and --chakra sequence helpers forward the requested --amplitude to every generated tone."
+  ],
+  "archive": {
+    "name": "vibe-os-pack.zip",
+    "path": "products/vibe-os-pack/release/vibe-os-pack.zip",
+    "bytes": 212314,
+    "sha256": "f4204e0fbc248e7abc8adb39ee0e01bffd8e3ccf1dd76b245efdd71987b3be0e"
+  },
+  "fileCount": 22,
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 3744,
+      "sha256": "7ddfe8b8021bf4c95a5cd60330849567a152a084d3ab431447055473849fb984"
+    },
+    {
+      "path": "LICENSING.md",
+      "bytes": 1146,
+      "sha256": "76623d817bd5d5fe3705278b70742e0b595303d29d8406f801c7e95434d9e984"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 473,
+      "sha256": "f54e0a02f2d79561e5771430a48a94a7468d70476cc8a15830320dc16b98667d"
+    },
+    {
+      "path": "PRODUCT.md",
+      "bytes": 3155,
+      "sha256": "685982249328ee348b571e18183de297e972c072ae8e73c16ce99532575ee15a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8480,
+      "sha256": "1989589114a29cb5bd726bde0abd0ba44117b08086a17f09aca8248a9f39744b"
+    },
+    {
+      "path": "docs/QUICK_REFERENCE.md",
+      "bytes": 2960,
+      "sha256": "2d6893f1cf7f713cebd5ca2220a3e91222505a3e3bc21e9f8d2d3cbcf3517f8b"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 8402,
+      "sha256": "ce46f3930a91af2d0db6b85e48ea180a7b9397402b08fd843e29d6dfd3076812"
+    },
+    {
+      "path": "docs/VERIFICATION_REPORT.md",
+      "bytes": 7200,
+      "sha256": "0e3a97b2504555857a0f3e0cef3456320b8f17af29212cb74696f798ab877d4b"
+    },
+    {
+      "path": "docs/frequency-healing-research.md",
+      "bytes": 7521,
+      "sha256": "413b23a5d53f448cbdde3c84bf550b7388dde96e4f05cae495a582f88e0d793b"
+    },
+    {
+      "path": "docs/music-psychology-research.md",
+      "bytes": 14636,
+      "sha256": "5fe29528e54ed57a6b21ad8a58ab39e0a2a89a536b831dd65b46e7726ae18aa6"
+    },
+    {
+      "path": "docs/vibe-os-production-system.md",
+      "bytes": 11781,
+      "sha256": "633c05e07003e1cf42339d48ffd9012214ba73b998539570c77325f520ac202b"
+    },
+    {
+      "path": "docs/whitepaper-the-science-of-state-change.md",
+      "bytes": 16655,
+      "sha256": "46cf8229f356605178f3816177ae4c61cb2e845af9a6ccc420cf8fb4ff11b2af"
+    },
+    {
+      "path": "examples/generate_meditation_session.sh",
+      "bytes": 1275,
+      "sha256": "8fedcac704fb23dc9350b3f98c1d73afffc11290b42595ec9e0b65bca4d388c3"
+    },
+    {
+      "path": "examples/subliminal_528hz.sh",
+      "bytes": 713,
+      "sha256": "78068d1ebcb9fb6d90f9371756923ad500d6628c3d9df28486a3bc771c2c05f2"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 14,
+      "sha256": "929f5ef884f77635180758f1cce1fb0e9207feb37c40e4e49a52205001a560dd"
+    },
+    {
+      "path": "skills/suno-ai-mastery.md",
+      "bytes": 14220,
+      "sha256": "8c11afac46e0ff230a4949d6845abb6cd06f47895ac5756601967df4691880c0"
+    },
+    {
+      "path": "skills/suno-prompt-architect.md",
+      "bytes": 19341,
+      "sha256": "02ea4c9fe2294d14a7c51962d3a0a077be1914728977db3d276d4081ca4065fe"
+    },
+    {
+      "path": "skills/vibe-os-master.md",
+      "bytes": 5840,
+      "sha256": "ec2efcb518fabbc5859852b8798eb6dadc0a8af78c266239a71ee730043cf8cb"
+    },
+    {
+      "path": "tools/frequency-generator-pro.py",
+      "bytes": 27046,
+      "sha256": "78189847571b7fef0daf071a6db63d69c49cbdf4a2526877ceb78af8c3f92c8d"
+    },
+    {
+      "path": "tools/frequency-generator.py",
+      "bytes": 11419,
+      "sha256": "6dd63e42b25e2ed9ef92722dd8898d0dcc65fe861a0c60ab237b2f5d2076a0b2"
+    },
+    {
+      "path": "tools/vibe-os-mixer.py",
+      "bytes": 18624,
+      "sha256": "32c9e1f26615b617471a0419a1e37833ceb60805518caecc1d86a8fe19a09571"
+    },
+    {
+      "path": "tools/vibe-prompt-generator.py",
+      "bytes": 24917,
+      "sha256": "069b5693317a44057533798781dc762d9af1e8b64e9ff9874a7c31b9c65e8574"
+    }
+  ],
+  "deterministic": "Entries sorted by path, stored uncompressed, fixed 1980-01-01 DOS timestamp, no extra fields.",
+  "generatedBy": "scripts/package-pack.mjs",
+  "verification": [
+    "node scripts/package-pack.mjs --check",
+    "python3 -B products/vibe-os-pack/payload/tools/vibe-prompt-generator.py --state deep_focus --json",
+    "python3 -B -c \"import ast,sys,pathlib; [ast.parse(p.read_text(encoding='utf-8')) for p in pathlib.Path('products/vibe-os-pack/payload/tools').glob('*.py')]\""
+  ]
+}

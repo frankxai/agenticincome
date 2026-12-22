@@ -247,3 +247,13 @@ Surface: `components/EmailCapture.tsx` shared across `/start`, `/offers/*`, and 
 - **Job & Copy:** Aligns the shared email capture banner with the estate **Freedom Engine** dispatch identity (`Biweekly teardowns of AI tool margins, open product stacks, and inspectable solo-operator systems`), replacing apologetic opt-in disclaimers while leaving `/challenge` capture-free per the 18 November truth repair.
 - **Availability Contract:** Retains the `/api/subscribe` mode probe (`checking` -> `webhook` | `manual_email` | `unwired` | `unavailable`), `/delivery/starter-kit` direct fallback on paused/unavailable intake, and `<noscript>` link.
 - **Accessibility & Touch Targets:** Preserves `min-h-[44px]` (`py-3`) on both the email `<input>` and submit `<button>` plus `focus-visible:outline-2` (`#10b981` accent) rings per `DESIGN.md`.
+
+## Terms and refund policy pages - 20 December 2026
+
+Surface: `/terms` (`app/terms/page.tsx`) and `/refund` (`app/refund/page.tsx`), with legal links added to the shared footer (`components/Footer.tsx`), the offer-page aside (`app/offers/[slug]/page.tsx`), and `app/sitemap.ts`. The `products/catalog.json` and `lib/offers.ts` edits in the same pull request touch the homepage and offer-pages protected surfaces and carry their own Surface change briefs.
+
+Audience: a buyer or prospective buyer checking who sells the product, what the licence permits, and how the 30-day refund works before paying.
+
+Conversion: remove legal ambiguity before checkout. `/terms` names the publisher (Frank Riemer, proprietor of Starlight Intelligence, a Dutch eenmanszaak in Amsterdam), links the business imprint, names Polar.sh as merchant of record, and states delivery, licence, acceptable use, privacy, limits and contact. `/refund` states the 30-day no-questions refund, how to request it, how Polar.sh pays it, subscription terms, and the closed-checkout and free boundary.
+
+Scene order: the same quiet document layout as `/privacy` and `/trust`: kicker, one H1, a lead paragraph in large muted type, then one bordered band of plain-language sections with H2 headings and inline underlined links. No new components, tokens, images, fonts, client JavaScript, or motion. The footer gains Terms and Refunds links in the operating-system row; the offer aside groups Trust, Terms, and Refund policy in one row.

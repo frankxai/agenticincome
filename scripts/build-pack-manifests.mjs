@@ -86,16 +86,73 @@ function inferKind(diskPath) {
   return 'markdown'
 }
 
+// The paid Blueprint files are delivered privately (Polar file downloads) and are
+// not in the current tree. Each item is built from a committed leading-line preview
+// plus the recorded byte/line counts in products/blueprint/paid-hashes.json.
+const BLUEPRINT_PREVIEW_MAX_LINES = 20
+const BLUEPRINT_PREVIEW_MAX_RATIO = 0.4
+
+function blueprintPreviewPath(diskPath) {
+  if (diskPath === 'products/blueprint/recurring-payer-catalog.csv') {
+    return 'products/blueprint/previews/recurring-payer-catalog.sample.csv'
+  }
+  return `products/blueprint/previews/${path.basename(diskPath)}.preview`
+}
+
+function readPrivateDeliverable(diskPath, record, { kind, badge, previewRecords }) {
+  if (!record) throw new Error(`Missing paid-hashes.json record for delivered file: ${diskPath}`)
+  for (const key of ['bytes', 'lines']) {
+    if (!Number.isSafeInteger(record[key]) || record[key] < 1) {
+      throw new Error(`paid-hashes.json record has an invalid ${key}: ${diskPath}`)
+    }
+  }
+  if (!/^[0-9a-f]{64}$/.test(record.sha256 || '')) {
+    throw new Error(`paid-hashes.json record has an invalid sha256: ${diskPath}`)
+  }
+  const previewPath = blueprintPreviewPath(diskPath)
+  const raw = readFileSync(path.join(root, previewPath), 'utf8')
+  const excerpt = raw.replace(/\r\n/g, '\n').split('\n')
+  if (excerpt.length > 1 && excerpt[excerpt.length - 1] === '') excerpt.pop()
+  const previewBytes = Buffer.byteLength(raw, 'utf8')
+  if (excerpt.length === 0 || (excerpt.length === 1 && excerpt[0] === '')) {
+    throw new Error(`Private deliverable preview is empty: ${previewPath}`)
+  }
+  if (excerpt.length > BLUEPRINT_PREVIEW_MAX_LINES) {
+    throw new Error(`Private deliverable preview exceeds ${BLUEPRINT_PREVIEW_MAX_LINES} lines: ${previewPath}`)
+  }
+  if (excerpt.length >= record.lines * BLUEPRINT_PREVIEW_MAX_RATIO) {
+    throw new Error(`Private deliverable preview exceeds 40% of the source lines: ${previewPath}`)
+  }
+  if (previewBytes >= record.bytes * BLUEPRINT_PREVIEW_MAX_RATIO) {
+    throw new Error(`Private deliverable preview exceeds 40% of the source bytes: ${previewPath}`)
+  }
+  if (kind === 'csv' && excerpt.length !== previewRecords + 1) {
+    throw new Error(`Private CSV preview must contain its header and exactly ${previewRecords} records: ${previewPath}`)
+  }
+  return {
+    path: diskPath,
+    diskPath,
+    previewPath,
+    bytes: record.bytes,
+    sizeLabel: formatSize(record.bytes),
+    kind,
+    badge,
+    totalLines: record.lines,
+    excerpt,
+  }
+}
+
+const blueprintHashes = JSON.parse(readFileSync(path.join(root, 'products/blueprint/paid-hashes.json'), 'utf8'))
+const blueprintHashByPath = new Map(blueprintHashes.files.map((f) => [f.path, f]))
+if (blueprintHashes.files.length !== blueprintCatalog.delivery.files.length) {
+  throw new Error('paid-hashes.json must record exactly the files listed in catalog.json blueprint.delivery.files')
+}
+
 const blueprintFiles = blueprintCatalog.delivery.files.map((diskPath) =>
-  readDiskItem(diskPath, {
+  readPrivateDeliverable(diskPath, blueprintHashByPath.get(diskPath), {
     kind: inferKind(diskPath),
     badge: blueprintBadges[diskPath] || 'Delivered file',
-    excerptLines: 22,
-    protectedDeliverable: true,
-    previewPath: diskPath === 'products/blueprint/recurring-payer-catalog.csv'
-      ? 'products/blueprint/previews/recurring-payer-catalog.sample.csv'
-      : undefined,
-    previewRecords: diskPath === 'products/blueprint/recurring-payer-catalog.csv' ? blueprintPreviewRecords : undefined,
+    previewRecords: diskPath.endsWith('.csv') ? blueprintPreviewRecords : undefined,
   })
 )
 const blueprintTotalBytes = blueprintFiles.reduce((sum, f) => sum + f.bytes, 0)
@@ -288,6 +345,7 @@ export type PackFileItem = {
   sizeLabel: string
   kind: 'markdown' | 'skill' | 'json' | 'script' | 'csv'
   badge: string
+  previewPath?: string
   totalLines: number
   excerpt: string[]
 }

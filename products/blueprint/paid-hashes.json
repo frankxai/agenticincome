@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "product_id": "blueprint",
+  "note": "Hashes and counts of the privately delivered Blueprint files (v3.0.1). The current tree holds no contents. Git history before this change still holds those files.",
+  "files": [
+    {
+      "path": "products/blueprint/00-README.md",
+      "bytes": 9168,
+      "lines": 107,
+      "sha256": "85c3ab866585653e92a4788cdefddf8cb95ed37802d53e6cbc4b114da9bd9a09"
+    },
+    {
+      "path": "products/blueprint/operating-desk-architecture.md",
+      "bytes": 12385,
+      "lines": 179,
+      "sha256": "466c38e95d78eb1d203fdd577067a85c7a9360f52ef0ee312c5cb1492f50bd98"
+    },
+    {
+      "path": "products/blueprint/coding-tool-comparison-matrix.md",
+      "bytes": 12989,
+      "lines": 149,
+      "sha256": "cb77a1c22adbd5b4ed30e6661bc8dfff5646da5af0a0e469ec9a0c7115f4e9b0"
+    },
+    {
+      "path": "products/blueprint/recurring-payer-catalog.csv",
+      "bytes": 4126,
+      "lines": 13,
+      "sha256": "777e62c4f9f0e63c9cf02a2737ac9169fbf3f579adaa7c3807e15015cbd78c3d"
+    },
+    {
+      "path": "products/blueprint/offer-and-waitlist-ladder.md",
+      "bytes": 11900,
+      "lines": 166,
+      "sha256": "d0d6b65a8922d247c1895302de8284682651170df184cccf42c51a5ba27322ef"
+    },
+    {
+      "path": "products/blueprint/polar-fulfillment-checklist.md",
+      "bytes": 16951,
+      "lines": 218,
+      "sha256": "875acc49dc9fa04dbcd0935bd7ce7215dae5cb96722171ec8b137c28577ad833"
+    },
+    {
+      "path": "products/blueprint/MANIFEST.json",
+      "bytes": 3277,
+      "lines": 71,
+      "sha256": "763e7bf1f5feede0f1ff77ab459bd7988e247581f84fbefb1ce4272b5fdbd508"
+    }
+  ]
+}

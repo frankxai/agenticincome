@@ -28,8 +28,9 @@
       "status": "for sale — private delivery via Polar",
       "description": "The complete 7-file Agentic Income Operating Desk: repository workspace and daily/weekly cadence, primary-sourced coding-tool comparison matrix and page template, 12-row verified recurring-payer CSV catalog, 4-stage offer and waitlist ladder with TypeScript/JSON schema, self-serve Polar.sh fail-closed fulfillment checklist, and SHA-256 MANIFEST.json. Every financial table is a labeled scenario with named assumptions, never an income promise.",
       "delivery": {
-        "type": "polar-files",
+        "type": "polar-file-download",
         "path": "/delivery/blueprint",
+        "manifest": "products/blueprint/paid-hashes.json",
         "files": [
           "products/blueprint/00-README.md",
           "products/blueprint/operating-desk-architecture.md",

@@ -1,0 +1,20 @@
+# Polar self-serve fulfillment and fail-closed checkout checklist (reusable template)
+
+> **Part of the Agentic Income Operating Desk Blueprint v3.0 · Personal commercial license.**
+
+Selling digital packs across borders introduces immediate VAT, GST, and sales-tax compliance obligations. Using a **Merchant of Record (MoR)** makes the platform the legal seller of record so tax calculation, collection, invoicing, and remittance happen automatically at checkout.
+
+This checklist walks through configuring **Polar.sh** as your primary MoR, wiring a **3-gate fail-closed checkout client**, rehearsing everything in **sandbox first**, and only then running a **live purchase and refund rehearsal** before announcing availability.
+
+**How to read the placeholders.** This file is a template. Every bracketed value is yours to replace:
+
+| Placeholder | What it is |
+|---|---|
+| `[YOUR-PRODUCT-ID]` | The catalog `id` of the product, and usually its offer route slug, for example `claims-audit-kit` |
+| `[YOUR-ENV-KEY]` | The server-side environment variable holding that product's Polar product ID, for example `POLAR_PRODUCT_ID_CLAIMS_AUDIT_KIT` |
+| `[YOUR-DELIVERY-PATH]` | The post-purchase route, for example `/delivery/claims-audit-kit` |
+| `[YOUR-DOMAIN]` | Your production host, for example `https://yourdomain.com` |
+| `[YOUR-CATALOG-FILE]` | The JSON file that holds your product records |
+| `[YOUR-RUNBOOK-PATH]` | Where you keep your own rehearsal receipts |
+
+Section 6 works one real product through the whole checklist, clearly marked, so you can see what a filled-in version looks like. Everything outside Section 6 is the template.

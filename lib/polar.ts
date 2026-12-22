@@ -68,7 +68,7 @@ export type CatalogProduct = {
   interval: string | null
   status: string
   description: string
-  delivery: { type: string; path: string; files: string[] }
+  delivery: { type: string; path: string; manifest?: string; files: string[] }
   license: string
 }
 

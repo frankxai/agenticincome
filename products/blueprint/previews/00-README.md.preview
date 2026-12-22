@@ -1,0 +1,20 @@
+# Agentic Income Operating Desk Blueprint
+
+> **Personal commercial license: purchased copies are for the buyer's own business repositories and workflows. Not for resale or public redistribution.**
+
+- **Product ID:** `blueprint`
+- **Version:** `3.0.1` · **Released:** `2026-11-29` · **Price:** `$67` one-time
+- **Merchant of record:** Polar.sh (handles VAT and sales tax at checkout; 30-day no-questions refund)
+- **Public companion skills (MIT):** [github.com/frankxai/agentic-income-skills](https://github.com/frankxai/agentic-income-skills)
+
+---
+
+## What this operating desk builds
+
+This package turns firsthand tool testing and technical comparison writing into a structured, git-backed commercial system: one workspace layout, one comparison workflow with a published scoring rubric and non-affiliate integrity, one dated recurring-payer ledger with a documented schema, one 4-stage offer and waitlist ladder, and one fail-closed Polar.sh checkout setup.
+
+Every file in this archive is plain Markdown, CSV, or JSON so you can drop it directly into a repository, version it in git, and run it with Claude Code, OpenAI Codex, Gemini CLI, Cursor, or any standard text editor.
+
+## Package file map (install in order)
+
+| Step | File | Format | Job |

@@ -98,7 +98,7 @@ Last updated: 2026-06-26 (production visual upgrade live; commerce readiness sti
 
 ## Website review (`/workbench/site-review`)
 
-On production the page shows an example and says that reviews are not open yet until all of this is in place. Previews and local runs do the work in place, without the reading step unless it is configured.
+On production the form opens an email to Frank until all of this is in place. To answer one, run the skill in `frankxai/claude-skills-library` (`packs/web-excellence/skills/site-review`) on that address and reply with the result. Previews and local runs do the work in place, without the reading step unless it is configured.
 
 A review opens a stranger's page in Chromium without its sandbox, because serverless hosts do not offer one. It must not run next to payment, mail or database keys, so production uses two Vercel projects built from this repository:
 

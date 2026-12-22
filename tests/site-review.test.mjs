@@ -4,7 +4,7 @@ import test from 'node:test'
 import { forgetCountsForTests, LIMITS, overLimit, reviewMode } from '../lib/site-review/gate.ts'
 import { buildMessages, parseAnswer, readerFromEnv } from '../lib/site-review/reader.ts'
 import { checkReading } from '../lib/site-review/engine.ts'
-import { reviewAsText } from '../lib/site-review/text.ts'
+import { askForHelp, askForReview, reviewAsText } from '../lib/site-review/text.ts'
 import { example } from '../lib/site-review/example.ts'
 import { normalizeAnalyticsEvent } from '../lib/analytics.ts'
 
@@ -119,4 +119,15 @@ test('the server bundle is told to bring the files the browser reads from disk',
 test('the server browser starts without the graphics flags that slow every screenshot', async () => {
   const source = await readFile(new URL('../lib/site-review/browser.ts', import.meta.url), 'utf8')
   assert.doesNotMatch(source, /use-gl|use-angle|in-process-gpu/)
+})
+
+test('asking for help carries the review in an email every mail program can open, and the site stays out of analytics', async () => {
+  const link = askForHelp({ ...example, site: 'x.example', fixes: example.fixes.map((f) => ({ ...f, fix: f.fix + ' word'.repeat(200) })) })
+  const body = decodeURIComponent(link.split('body=')[1])
+  assert.ok(link.length < 2000, String(link.length))
+  for (const f of example.fixes) assert.ok(body.includes(f.title))
+  assert.match(decodeURIComponent(askForReview('x.example/a&b?c=1')), /Please review x\.example\/a&b\?c=1\./)
+  assert.ok(!askForReview('a&bcc=evil@x.example').includes('&bcc='))
+  // The shared tracked link copies its address into the event, so it must not be used for these.
+  assert.doesNotMatch(await readFile(new URL('../components/SiteReview.tsx', import.meta.url), 'utf8'), /TrackedLink/)
 })

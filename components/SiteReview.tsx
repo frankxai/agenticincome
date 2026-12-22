@@ -1,12 +1,12 @@
 'use client'
 
 import { useEffect, useRef, useState, type FormEvent, type Ref } from 'react'
-import { TrackedLink } from '@/components/TrackedLink'
 import { trackClientEvent } from '@/lib/client-analytics'
-import { BASIS, STOPS, reviewAsText } from '@/lib/site-review/text'
+import { BASIS, HELP_ADDRESS, STOPS, askForHelp, askForReview, reviewAsText } from '@/lib/site-review/text'
 import type { Fix, Picture, Review, Update } from '@/lib/site-review/types'
 
 const SKILL_URL = 'https://github.com/frankxai/claude-skills-library/tree/main/packs/web-excellence/skills/site-review'
+const PATH = '/workbench/site-review'
 const LOST = 'The connection was lost before the review finished. Try once more.'
 
 type State =
@@ -16,6 +16,7 @@ type State =
   | { at: 'stopped'; reason: string }
 
 export function SiteReview({ open, example }: { open: boolean; example: Review }) {
+  const [asked, setAsked] = useState(false)
   const [state, setState] = useState<State>({ at: 'example' })
   const [address, setAddress] = useState('')
   const [allowed, setAllowed] = useState(false)
@@ -32,12 +33,18 @@ export function SiteReview({ open, example }: { open: boolean; example: Review }
       : !allowed ? { field: 'allowed' as const, text: 'Tick the box to confirm you may have this site checked.' } : null
     setProblem(missing)
     if (missing) return document.getElementById(`sr-${missing.field}`)?.focus()
+    if (!open) {
+      trackClientEvent('site_review_asked', { path: PATH })
+      setAsked(true)
+      window.location.href = askForReview(address.trim())
+      return
+    }
 
     const control = new AbortController()
     running.current = control
     setState({ at: 'running', site: address.trim(), steps: ['Starting a browser'] })
-    trackClientEvent('site_review_started', { path: '/workbench/site-review' })
-    const stop = (reason: string) => { setState({ at: 'stopped', reason }); trackClientEvent('site_review_stopped', { path: '/workbench/site-review' }) }
+    trackClientEvent('site_review_started', { path: PATH })
+    const stop = (reason: string) => { setState({ at: 'stopped', reason }); trackClientEvent('site_review_stopped', { path: PATH }) }
     try {
       const response = await fetch('/api/site-review', {
         method: 'POST', signal: control.signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: address, allowed }),
@@ -57,7 +64,7 @@ export function SiteReview({ open, example }: { open: boolean; example: Review }
           if (update.type === 'step') setState((s) => (s.at === 'running' ? { ...s, steps: [...s.steps, update.text] } : s))
           if (update.type === 'error') return stop(update.text)
           if (update.type === 'review') {
-            trackClientEvent('site_review_finished', { path: '/workbench/site-review' })
+            trackClientEvent('site_review_finished', { path: PATH })
             return setState({ at: 'done', review: update.review })
           }
         }
@@ -75,24 +82,23 @@ export function SiteReview({ open, example }: { open: boolean; example: Review }
 
   return (
     <>
-      {open ? (
-        <form className="sr-form" onSubmit={start} noValidate>
-          <div className="ob-field sr-address">
-            <label htmlFor="sr-address">Your website</label>
-            <input id="sr-address" type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} value={address}
-              onChange={(e) => setAddress(e.target.value)} aria-invalid={problem?.field === 'address'} aria-describedby="sr-note sr-problem" />
-          </div>
-          <button type="submit" className="cta sr-start" disabled={state.at === 'running'}>{state.at === 'running' ? 'Reviewing' : 'Review my site'}</button>
-          <label className="sr-check" htmlFor="sr-allowed">
-            <input id="sr-allowed" type="checkbox" checked={allowed} onChange={(e) => setAllowed(e.target.checked)} aria-invalid={problem?.field === 'allowed'} aria-describedby="sr-problem" />
-            <span>This is my site, or its owner asked me to check it.</span>
-          </label>
-          <p id="sr-problem" className="sr-problem" role="alert">{problem?.text}</p>
-          <p id="sr-note" className="ob-note sr-note">Takes one to four minutes. Up to three pages. Your forms are tried but never sent. <a href="/privacy">What happens to the data</a></p>
-        </form>
-      ) : (
-        <p className="sr-closed">Reviews are not open on this page yet. The example below is real output, and you can run the same review yourself: <a href={SKILL_URL}>get the free skill</a>.</p>
-      )}
+      <form className="sr-form" onSubmit={start} noValidate>
+        <div className="ob-field sr-address">
+          <label htmlFor="sr-address">Your website</label>
+          <input id="sr-address" type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} value={address}
+            onChange={(e) => setAddress(e.target.value)} aria-invalid={problem?.field === 'address'} aria-describedby="sr-note sr-problem" />
+        </div>
+        <button type="submit" className="cta sr-start" disabled={state.at === 'running'}>{state.at === 'running' ? 'Reviewing' : open ? 'Review my site' : 'Ask for my review'}</button>
+        <label className="sr-check" htmlFor="sr-allowed">
+          <input id="sr-allowed" type="checkbox" checked={allowed} onChange={(e) => setAllowed(e.target.checked)} aria-invalid={problem?.field === 'allowed'} aria-describedby="sr-problem" />
+          <span>This is my site, or its owner asked me to check it.</span>
+        </label>
+        <p id="sr-problem" className="sr-problem" role="alert">{problem?.text}</p>
+        <p id="sr-note" className="ob-note sr-note">
+          {open ? 'Takes one to four minutes. No email needed.' : 'This opens an email to Frank, who runs the review and replies with the result.'} Up to three pages. Your forms are tried but never sent. <a href="/privacy">What happens to the data</a>
+        </p>
+        <p className="sr-problem sr-asked" role="status">{asked && <>Your mail program should have opened. If not, write to <a href={`mailto:${HELP_ADDRESS}`}>{HELP_ADDRESS}</a>.</>}</p>
+      </form>
 
       <section className="ob-paper sr-paper" aria-busy={state.at === 'running'} aria-label="Review">
         {state.at === 'running' && <Running site={state.site} steps={state.steps} onCancel={cancel} />}
@@ -103,7 +109,7 @@ export function SiteReview({ open, example }: { open: boolean; example: Review }
             <p className="sr-links"><a href={SKILL_URL}>Get the free skill</a><button type="button" onClick={() => setState({ at: 'example' })}>Show the example again</button></p>
           </div>
         )}
-        {state.at === 'example' && <Result review={example} label="Example: a made-up painting course" />}
+        {state.at === 'example' && <Result review={example} label="Real review, 22 December 2026. We fixed all three." />}
         {state.at === 'done' && <Result review={state.review} heading={heading} own />}
       </section>
     </>
@@ -140,7 +146,7 @@ function Result({ review, label, heading, own = false }: { review: Review; label
   return (
     <div className="sr-body">
       {label && <p className="ob-tag sr-label">{label}</p>}
-      <h2 ref={heading} tabIndex={heading ? -1 : undefined}>{count === 0 ? 'Nothing to fix was found' : `Fix ${count === 1 ? 'this' : 'these'} first${own ? ` on ${review.site}` : ''}`}</h2>
+      <h2 ref={heading} tabIndex={heading ? -1 : undefined}>{!own ? 'What it found on this website' : count === 0 ? 'Nothing to fix was found' : `Fix ${count === 1 ? 'this' : 'these'} first on ${review.site}`}</h2>
       {count === 0 && <p className="ob-buyer">None of our checks found a problem on {review.pages.length === 1 ? 'the page' : `the ${review.pages.length} pages`} we opened. That is not a promise that there are none.</p>}
       {own && count > 0 && review.fixes.every((f) => f.stops < 3) && <p className="ob-buyer">We found nothing that stops a customer from acting. These are the most useful improvements.</p>}
       {review.read !== 'yes' && <p className="sr-warning">{review.read === 'off' ? 'No AI read your pages this time.' : 'The AI that reads your pages did not answer.'} This list holds only what a program can measure. It says nothing about an unclear offer, missing facts or two places that disagree.</p>}
@@ -153,8 +159,10 @@ function Result({ review, label, heading, own = false }: { review: Review; label
           <p>Give the list to whoever looks after your site, or paste it into your coding agent. This page does not keep a copy.</p>
           <p className="sr-links"><button type="button" onClick={copy}>Copy the list</button><button type="button" onClick={download}>Download it</button></p>
           <p role="status" className="ob-note">{copied}</p>
-          <p>Prefer to have it done? That is paid work. You get a scope and a price first, and you decide then.</p>
-          <TrackedLink href="https://www.frankx.ai/work-with-me" event="implementation_request_clicked" payload={{ path: '/workbench/site-review', source: 'site_review' }} className="cta-secondary">Ask for help with these fixes</TrackedLink>
+          <h3>Rather have it done?</h3>
+          <p>That is paid work. The email already holds this list. You get a scope and a price first, and you decide then.</p>
+          <a href={askForHelp(review)} onClick={() => trackClientEvent('site_review_help_asked', { path: PATH })} className="cta">Ask Frank to fix these</a>
+          <p className="ob-note">Or write to {HELP_ADDRESS}.</p>
         </div>
       )}
     </div>
@@ -169,8 +177,9 @@ function FixItem({ fix, n }: { fix: Fix; n: number }) {
         <p className="sr-effect" data-stops={fix.stops}>{STOPS[fix.stops] ?? STOPS[1]}</p>
         <p>{fix.why}</p>
         <p className="sr-change"><strong>Change this:</strong> {fix.fix}</p>
-        <p className="sr-evidence">{fix.evidence}</p>
+        <div className="sr-evidence">{fix.evidence.split(/ against (?=")/).map((part, i) => <p key={i}>{part}</p>)}</div>
         <p className="ob-note">{fix.where}{fix.places > 1 ? `, and ${fix.places - 1} more ${fix.places === 2 ? 'place' : 'places'}` : ''}. {BASIS[fix.basis]}.</p>
+        {fix.fixed && <p className="sr-fixed"><strong>Fixed:</strong> {fix.fixed}</p>}
       </div>
       {fix.picture && <Crop picture={fix.picture} />}
     </li>

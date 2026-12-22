@@ -28,6 +28,8 @@ const EVENT_PROPERTIES = {
   site_review_started: ['path', 'ts'],
   site_review_finished: ['path', 'ts'],
   site_review_stopped: ['path', 'ts'],
+  site_review_asked: ['path', 'ts'],
+  site_review_help_asked: ['path', 'ts'],
 } as const
 
 export type AnalyticsEventName = keyof typeof EVENT_PROPERTIES

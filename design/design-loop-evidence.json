@@ -772,14 +772,15 @@
       "DESIGN.md",
       "TASTE.md"
     ],
-    "decision": "One sheet that opens with a real example and becomes the visitor's own review. It beat a split form and result, and a live view of the browser.",
+    "decision": "One sheet that opens with this website's own review and becomes the visitor's own. It beat a split form and result, and a live view of the browser.",
     "browser_checks": [
       "Local production build in headless Chromium at 375, 768 and 1440 pixels. Document scrollWidth equals the viewport width at all three.",
       "Keyboard only: an empty address and a missing tick each show a message and move focus to that field. When a review ends, focus moves to its heading.",
       "A real review of www.agenticincome.ai ran through the form without the reading step. It wrongly called a scroll scene on the homepage invisible; the cause was fixed and the check no longer reports it.",
-      "Closed state: with production variables missing, no form is rendered and the API answers 503."
+      "Closed state, built with production variables: the form opens an email that names the site, nothing is posted to the review route, and the API answers 503.",
+      "Finished state, with a prepared answer: the help button opens an email holding the three fixes, 998 characters long. Analytics events carry the path and the time, never the site."
     ],
-    "evidence": "design/evidence/2026-12-22-site-review/ holds the workbench before the change and the new page at 375, 768 and 1440 pixels, plus a running review and the closed state.",
+    "evidence": "design/evidence/2026-12-22-site-review/ holds the workbench before the change, the new page and its closed state at 375 and 1440 pixels (the page also at 768), a running review and the ending of a finished one.",
     "limits": "Chromium only. No screen reader was run. Not yet reviewed by another provider or by a person."
   }
 }

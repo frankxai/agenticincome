@@ -278,17 +278,17 @@ A founder with a live website who asks "what should I fix first?" and wants an a
 
 ### Conversion
 
-Primary: start a review and read three fixes with pictures. No email is asked. Secondary, after the result: take the list along, or ask for paid help through the existing enquiry page. No price is shown because none has been set.
+Primary: start a review and read three fixes with pictures. No email is asked. Secondary, after the result: take the list along, or ask Frank to fix them. That email already holds the three fixes. It replaced a link to `frankx.ai/work-with-me`, which sells AI architecture from €3,000 and never mentions a website. No price is shown because none has been set.
 
 ### Scene order
 
 1. The question as headline, what happens, one address field, one confirmation, one button.
-2. One sheet. It opens with a real review of a made-up course, shows progress while running, then holds the visitor's own review.
+2. One sheet. It opens with the review of this website from 22 December 2026 and what we changed after it, shows progress while running, then holds the visitor's own review.
 3. What the review can and cannot tell.
 
 ### States
 
-Example, running (named steps, stop button), finished, nothing found, stopped with a reason, closed. The closed state is what the live site shows until the service is set up. It says so and points to the free skill.
+Example, running (named steps, stop button), finished, nothing found, stopped with a reason, closed. The closed state is what the live site shows until the service is set up. The same form then opens an email to Frank, who runs the review by hand and replies. That tests whether anyone wants it before a second project, a key and a store are paid for and looked after.
 
 ### Directions compared
 

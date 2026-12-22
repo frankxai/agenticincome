@@ -218,6 +218,10 @@ and desktop widths.
 - **Motion & reduced motion:** Static DOM across states (`checking`, `unwired`/`unavailable`, `webhook`, `manual_email`, `receipt`, `<noscript>`) with `150ms` hover opacity only; all controls and fallback links remain visible at rest under `prefers-reduced-motion: reduce`.
 - **Assets:** No new images, icons, or client dependencies added.
 
+## Offer access · 15 December 2026
+
+Keep existing typography, plates and motion. Show availability beside the title on small screens. Distinguish the dated two-row preview from the full CSV. Keyboard navigation must reach the CSV without page overflow. Never count a free kit click as a payment.
+
 ## Mobile navigation and network card · 22 December 2026
 
 - **Static frame:** the existing glass header. On phones the section row grows to 44px and spreads across the width. The current section is ink with an accent underline; the others stay muted.

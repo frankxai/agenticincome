@@ -6,15 +6,27 @@
     "baseline": "main at 9797e84, local production build",
     "candidate": "7eae86f, local production build, Chromium at 375, 768 and 1440 px",
     "acceptance": "Main navigation is at least 44px tall on phones, the current section is marked for sight and assistive technology, and the network domain stays inside its card at 375px.",
-    "measured": "Targets under 24px at 375px: home, /offers and /start went from 18 to 0, /build from 20 to 2, the offer page from 19 to 1. axe results are unchanged by this repair; 16 low-contrast line numbers remain in PackInspector on the offer page.",
-    "verification": "Type-check, lint, 342 tests, static links, public surface and production build passed locally.",
+    "measured": "Targets under 24px at 375px: home, /offers and /start went from 18 to 0, /build from 20 to 2, the offer page from 19 to 1. axe results are the same before and after this repair.",
+    "verification": "After merging main at 13fbcd4: type-check, lint, 345 tests and production build passed locally. Header links measured 44px at 375px with reduced motion on, no sideways overflow at 375, 768 or 1440px on /, /offers, /offers/blueprint, /start and /build. Tab reached all header links on /offers at 375 and 1440px, each with a visible outline.",
     "not_verified": [
       "physical phone",
-      "screen reader",
-      "manual keyboard pass",
-      "separate reduced-motion capture; the change adds no motion"
+      "screen reader"
     ],
     "artifacts": "design/evidence/2026-12-22-mobile-navigation/"
+  },
+  "offer_access_20261215": {
+    "date": "2026-12-15",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline": "2a3e790ab0e77e026f756542be4de2bd18f7e887",
+    "routes": [
+      "/offers",
+      "/offers/blueprint",
+      "/offers/implementation-sprint",
+      "/delivery/starter-kit"
+    ],
+    "candidate": "Local production build. Chromium at 320, 390, 768 and 1440. No page overflow. Reduced motion on phone and tablet. Keyboard selects the two-row sample. Download verified against production SHA-256 3193b31a39041a0fbbed174709f53c3f5c005c413d5c82cb4051554854a234c9. Automated WCAG A/AA scan at 390 and 1440 returned no violations after line number contrast fix.",
+    "provenance": "Existing plate and generator, text correction only. No new identity assets.",
+    "pending": "Independent review, hosted preview inspection and owner approval. No provider transaction."
   },
   "app_builder_cost": {
     "date": "2026-11-29",

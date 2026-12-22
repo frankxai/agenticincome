@@ -1,4 +1,21 @@
 {
+  "mobile_navigation": {
+    "date": "2026-12-22",
+    "surface": "components/Nav.tsx on every page, footer links and the network card heading",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline": "main at 9797e84, local production build",
+    "candidate": "7eae86f, local production build, Chromium at 375, 768 and 1440 px",
+    "acceptance": "Main navigation is at least 44px tall on phones, the current section is marked for sight and assistive technology, and the network domain stays inside its card at 375px.",
+    "measured": "Targets under 24px at 375px: home, /offers and /start went from 18 to 0, /build from 20 to 2, the offer page from 19 to 1. axe results are unchanged by this repair; 16 low-contrast line numbers remain in PackInspector on the offer page.",
+    "verification": "Type-check, lint, 342 tests, static links, public surface and production build passed locally.",
+    "not_verified": [
+      "physical phone",
+      "screen reader",
+      "manual keyboard pass",
+      "separate reduced-motion capture; the change adds no motion"
+    ],
+    "artifacts": "design/evidence/2026-12-22-mobile-navigation/"
+  },
   "app_builder_cost": {
     "date": "2026-11-29",
     "route": "/workbench/app-builder-cost",

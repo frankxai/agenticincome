@@ -247,3 +247,13 @@ Surface: `components/EmailCapture.tsx` shared across `/start`, `/offers/*`, and 
 - **Job & Copy:** Aligns the shared email capture banner with the estate **Freedom Engine** dispatch identity (`Biweekly teardowns of AI tool margins, open product stacks, and inspectable solo-operator systems`), replacing apologetic opt-in disclaimers while leaving `/challenge` capture-free per the 18 November truth repair.
 - **Availability Contract:** Retains the `/api/subscribe` mode probe (`checking` -> `webhook` | `manual_email` | `unwired` | `unavailable`), `/delivery/starter-kit` direct fallback on paused/unavailable intake, and `<noscript>` link.
 - **Accessibility & Touch Targets:** Preserves `min-h-[44px]` (`py-3`) on both the email `<input>` and submit `<button>` plus `focus-visible:outline-2` (`#10b981` accent) rings per `DESIGN.md`.
+
+## Mobile navigation and network card · 22 December 2026
+
+Surface: `components/Nav.tsx` on every page, the footer links and the network card heading (`app/globals.css`). Copy, destinations, prices and checkout stay as they are.
+
+- **Job:** a phone reader reaches any main section with a thumb and can see which section they are in.
+- **Targets:** below 640px each section link is at least 44px tall and 36px wide, and footer links get a 44px row (`DESIGN.md` §5). From 640px up the header keeps its previous height.
+- **Current section:** the link for the current route and its child routes carries `aria-current="page"`, ink text and a 2px accent underline. A route outside the menu, such as `/`, marks nothing.
+- **Network card:** the heading scales down and may wrap, so the domain name stays inside the card at 375px.
+- **Landmarks:** the desktop bar is labelled Main and the phone row Sections.

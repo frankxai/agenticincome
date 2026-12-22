@@ -248,6 +248,10 @@ Surface: `components/EmailCapture.tsx` shared across `/start`, `/offers/*`, and 
 - **Availability Contract:** Retains the `/api/subscribe` mode probe (`checking` -> `webhook` | `manual_email` | `unwired` | `unavailable`), `/delivery/starter-kit` direct fallback on paused/unavailable intake, and `<noscript>` link.
 - **Accessibility & Touch Targets:** Preserves `min-h-[44px]` (`py-3`) on both the email `<input>` and submit `<button>` plus `focus-visible:outline-2` (`#10b981` accent) rings per `DESIGN.md`.
 
+## Offer access · 15 December 2026
+
+A visitor with no access can still draft one tool comparison. Lead closed digital offers to the existing free Markdown kit, keep the full price labelled and preserve the original fallback anchor. Route scoped work to the existing founder studio even when intake is unavailable.
+
 ## MCP playground honesty, 22 December 2026
 
 Surface: `components/McpPlayground.tsx` on `/mcp`. Not a protected surface. The form, the `fit_check` logic and the links stay as they are.

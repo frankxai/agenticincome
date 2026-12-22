@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { baseOpenGraph } from '@/lib/open-graph'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { TrackedLink } from '@/components/TrackedLink'
 import { CheckoutLink } from '@/components/CheckoutLink'
 import { EmailCapture } from '@/components/EmailCapture'
 import { PackInspector } from '@/components/PackInspector'
@@ -55,6 +56,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
   const anyLiveCheckout = Boolean(liveCheckout || polarCheckoutLive)
   const isFree = offer.checkout.fallback === 'delivery'
   const isScoped = offer.accessMode === 'scope-first'
+  const previewOnly = !isFree && !isScoped && !anyLiveCheckout
   const accessSteps = [
     ['01', 'Click', offer.checkoutOutcome],
     ['02', 'Deliver', `The handoff route is ${offer.deliveryPath}. ${offer.receiptInstruction}`],
@@ -63,13 +65,28 @@ export default async function OfferDetail({ params }: OfferPageProps) {
 
   return (
     <div className="py-16">
-      <section className="grid gap-8 lg:grid-cols-[1fr_24rem] lg:items-start">
+      <section className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
         <div>
           <div className="kicker">{offer.tier}</div>
-          <h1 className="mt-3 max-w-4xl text-5xl font-semibold leading-[1.02] text-ink">{offer.title}</h1>
+          {previewOnly && (
+            <p className="mt-3 font-mono text-sm text-gold lg:hidden">
+              {offer.price} list price · Checkout closed
+            </p>
+          )}
+          <h1 className="mt-3 max-w-4xl text-4xl sm:text-5xl font-semibold leading-[1.07] [overflow-wrap:anywhere] text-ink">{offer.title}</h1>
           <p className="mt-5 max-w-3xl text-xl leading-8 text-muted">{offer.promise}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            {polarCheckoutLive ? (
+            {previewOnly ? (
+              <TrackedLink className="cta" href="/delivery/starter-kit" event="unpaid_route_clicked"
+                payload={{ source: 'offer-detail', tool: offer.slug }}>
+                Open the free Starter Kit
+              </TrackedLink>
+            ) : isScoped ? (
+              <TrackedLink className="cta" href="#request-access" event="implementation_request_clicked"
+                payload={{ source: 'offer-detail' }}>
+                Prepare a project enquiry
+              </TrackedLink>
+            ) : polarCheckoutLive ? (
               <PolarCheckoutButton
                 productId={offer.slug}
                 source="offer-detail"
@@ -119,7 +136,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
           ) : null}
 
           <div className="rounded-2xl border border-border bg-surface/80 p-5">
-            <div className="text-sm font-semibold text-gold">Access path</div>
+            <div className="text-sm font-semibold text-gold">{previewOnly ? 'List price · checkout closed' : 'Access path'}</div>
             <div className="mt-3 font-mono text-3xl font-semibold text-ink">{offer.price}</div>
             <p className="mt-3 text-sm leading-6 text-muted">
               {isFree
@@ -134,12 +151,12 @@ export default async function OfferDetail({ params }: OfferPageProps) {
             </p>
             <div className="mt-5 rounded-xl border border-border bg-bg/60 p-4 text-xs leading-6 text-muted">
               {isFree
-                ? 'Internal free delivery route is live.'
+                ? 'Open the guide and save the Markdown file.'
                 : isScoped
                   ? 'No payment is taken here. The intake route records interest only when the configured service is available.'
                 : anyLiveCheckout
                   ? 'Secure payment provider checkout is connected.'
-                  : 'Explore the preview below. Current access options are at the end of this page.'}
+                  : 'The Starter Kit is free. No account or payment details required.'}
             </div>
             <Link href="/trust" className="mt-4 inline-flex text-xs font-semibold text-accent">
               Trust, support, and refunds
@@ -175,14 +192,14 @@ export default async function OfferDetail({ params }: OfferPageProps) {
             </div>
             <h2>
               {manifest.previewMode === 'deliverable-files'
-                ? 'Inspect the delivered files before you decide.'
+                ? 'Read excerpts from the package.'
                 : manifest.previewMode === 'sample-issue'
                   ? 'Inspect a sample brief before you decide.'
                   : 'Inspect the scope specification before you decide.'}
             </h2>
             <p>
               {manifest.previewMode === 'deliverable-files'
-                ? 'Browse the delivered package files (Markdown, CSV, and JSON), read verbatim excerpts, and check the fit boundaries before starting.'
+                ? 'Select a file to preview it. Sizes refer to the full files.'
                 : manifest.previewMode === 'sample-issue'
                   ? 'Read a real sample monthly briefing and check the fit boundaries before requesting member access.'
                   : 'Read the in-repository PRODUCT.md specification and check the fit boundaries before requesting access.'}
@@ -221,22 +238,24 @@ export default async function OfferDetail({ params }: OfferPageProps) {
         </div>
       </section>
 
-      <section className="section-band">
-        <div className="section-heading motion-reveal">
-          <div className="kicker">After the click</div>
-          <h2>The handoff is already designed.</h2>
-          <p>Each product has a buyer-facing destination, receipt expectation, support boundary, and fallback state before promotion.</p>
-        </div>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {accessSteps.map(([number, title, body]) => (
-            <div key={number} className="card motion-reveal">
-              <div className="font-mono text-sm font-semibold text-accent">{number}</div>
-              <h3 className="mt-3 text-xl font-semibold text-ink">{title}</h3>
-              <p className="mt-3 text-sm leading-6 text-muted">{body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {!previewOnly && (
+        <section className="section-band">
+          <div className="section-heading motion-reveal">
+            <div className="kicker">After the click</div>
+            <h2>What happens next</h2>
+            <p>Review delivery and support before you continue.</p>
+          </div>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {accessSteps.map(([number, title, body]) => (
+              <div key={number} className="card motion-reveal">
+                <div className="font-mono text-sm font-semibold text-accent">{number}</div>
+                <h3 className="mt-3 text-xl font-semibold text-ink">{title}</h3>
+                <p className="mt-3 text-sm leading-6 text-muted">{body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="section-band">
         <div className="section-heading motion-reveal">
@@ -255,17 +274,44 @@ export default async function OfferDetail({ params }: OfferPageProps) {
 
       {!isFree && !liveCheckout ? (
         <section id="request-access" className="section-band scroll-mt-24">
-          <EmailCapture
-            headline={polarCheckoutLive ? `Backup access request for ${offer.shortTitle}` : `Request ${offer.shortTitle} access`}
-            sub={isScoped
-              ? 'Share your email to request the current scoping path. If online intake is not connected, the page will say so before claiming receipt.'
-              : polarCheckoutLive
-                ? 'Use the checkout button above for instant Polar delivery. If checkout fails or is unavailable in your browser, leave your email here as a fallback.'
-                : 'Get notified when checkout opens and receive updates on the first-loop checklist.'}
-            source={`offer-${offer.slug}`}
-            buttonLabel="Request access"
-            successMessage="Request received. You are on the access list."
-          />
+          {isScoped && (
+            <div className="max-w-2xl">
+              <h2 className="text-3xl font-semibold text-ink">Bring one workflow.</h2>
+              <p className="my-4 leading-7 text-muted">
+                Describe the task, who signs off and what a good result looks like.
+                You can contact Frank through his studio. Leave customer data out of your first message.
+              </p>
+              <TrackedLink href="https://www.frankx.ai/work-with-me" event="implementation_request_clicked"
+                payload={{ source: 'sprint-studio' }} className="cta">
+                Contact Frank at FrankX
+              </TrackedLink>
+            </div>
+          )}
+          {previewOnly ? (
+            <div className="max-w-2xl">
+              <h2 className="text-3xl font-semibold text-ink">Try one comparison for free.</h2>
+              <p className="my-4 leading-7 text-muted">
+                Pick two tools you know. Use the Starter Kit to draft a recommendation and explain
+                when you would choose the other tool. Purchases are closed.
+              </p>
+              <TrackedLink href="/delivery/starter-kit" event="unpaid_route_clicked"
+                payload={{ source: 'offer-fallback', tool: offer.slug }} className="cta">
+                Open the free Starter Kit
+              </TrackedLink>
+            </div>
+          ) : (
+            <EmailCapture
+              headline={polarCheckoutLive ? `Backup access request for ${offer.shortTitle}` : `Request ${offer.shortTitle} access`}
+              sub={isScoped
+                ? 'Share your email to request the current scoping path. If online intake is not connected, the page will say so before claiming receipt.'
+                : polarCheckoutLive
+                  ? 'Use the checkout button above to continue to Polar. If checkout fails or is unavailable in your browser, leave your email here as a fallback.'
+                  : 'Get notified when checkout opens and receive updates on the first-loop checklist.'}
+              source={`offer-${offer.slug}`}
+              buttonLabel="Request access"
+              successMessage="Request received. You are on the access list."
+            />
+          )}
         </section>
       ) : null}
     </div>

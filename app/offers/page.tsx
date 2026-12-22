@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { baseOpenGraph } from '@/lib/open-graph'
 import { checkoutPath, checkoutUrl, offers, type OfferStage } from '@/lib/offers'
 import { PACK_MANIFESTS } from '@/lib/pack-manifests'
+import { TrackedLink } from '@/components/TrackedLink'
 import { CheckoutLink } from '@/components/CheckoutLink'
 import { OperatorFitCheck } from '@/components/OperatorFitCheck'
 import { PolarCheckoutButton } from '@/components/PolarCheckoutButton'
@@ -76,7 +77,7 @@ export default function Offers() {
         <div>
           <div className="text-sm font-semibold text-gold">Before you buy</div>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">
-            Free Starter Kit delivery is live on-site, Blueprint exposes all seven delivered operating-desk files, Private Intel previews a sample brief, and gated packs expose their PRODUCT.md scope specification before you request access.
+            Download the free Starter Kit, read excerpts from the seven Blueprint files or review a sample of Private Intel. Each listing shows whether checkout is open.
           </p>
         </div>
         <Link href="/trust" className="cta-secondary">
@@ -157,7 +158,13 @@ export default function Offers() {
                         </div>
 
                         <div className="grid gap-3">
-                          {polarLive ? (
+                          {!isFree && !checkoutReady ? (
+                            <TrackedLink href={`/offers/${offer.slug}`} className="cta text-center"
+                              event={isScoped ? 'implementation_request_clicked' : 'owned_offer_clicked'}
+                              payload={isScoped ? { source: 'offers-index' } : { source: 'offers-index', tool: offer.slug }}>
+                              {isScoped ? 'Review the project scope' : 'View preview and free kit'}
+                            </TrackedLink>
+                          ) : polarLive ? (
                             <PolarCheckoutButton
                               productId={offer.slug}
                               source="offers-index"
@@ -190,7 +197,7 @@ export default function Offers() {
                                 ? 'No on-site payment · scope first'
                                 : checkoutReady
                                   ? 'Checkout connected'
-                                  : 'Waitlist · inspect scope now'}
+                                  : 'List price · checkout closed'}
                           </div>
                         </div>
                       </div>

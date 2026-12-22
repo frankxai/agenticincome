@@ -31,7 +31,7 @@ export const elementsOf = reading.elementsOf as unknown as (s: Snapshot) => Page
 export const checkReading = reading.checkReading as unknown as (answer: unknown, s: Snapshot, o: { measured: Finding[] }) => { accepted: unknown[]; rejected: { reason: string }[] }
 export const readingFindings = reading.readingFindings as unknown as (accepted: unknown[]) => Finding[]
 export const collect = collectUntyped as unknown as (o: {
-  launch: Launch; startUrl: string; mode: 'url'; authorized: string; allowLocal: boolean; maxPages: number; budgetMs: number
+  launch: Launch; startUrl: string; mode: 'url'; authorized: string; allowLocal: boolean; maxPages: number; budgetMs: number; widths: number[]
   axe: { source: string; version: string }; log: (line: string) => void
 }) => Promise<Snapshot>
 export const tryPages = usePagesUntyped as unknown as (s: Snapshot, o: { launch: Launch; allowLocal: boolean; budgetMs: number; atOnce: number }) => Promise<void>

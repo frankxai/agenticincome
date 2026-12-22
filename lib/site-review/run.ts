@@ -6,7 +6,7 @@ import { buildMessages, parseAnswer, type Ask } from './reader.ts'
 import type { Fix, Picture, Review } from './types.ts'
 
 const FREE = 3
-const WIDTH: Record<number, string> = { 390: 'on a phone', 768: 'on a tablet', 1440: 'on a computer' }
+const WIDTH: Record<number, string> = { 390: 'on a phone', 1440: 'on a computer' }
 
 // The rule source the engine needs, as text, because it is run inside the reviewed page.
 const axe = () => ({ source: readFileSync(join(process.cwd(), 'node_modules/axe-core/axe.min.js'), 'utf8'), version: '4.14.1' })
@@ -22,6 +22,13 @@ type Options = {
 
 const pathOf = (url: string) => { try { return decodeURI(new URL(url).pathname) } catch { return url } }
 
+/** Pages that did not fit are one line, not a list. */
+function notChecked(notRun: { check: string; reason: string }[]) {
+  const late = notRun.filter((n) => /^page https?:/.test(n.check))
+  const rest = notRun.filter((n) => !late.includes(n)).map((n) => `${n.check}: ${n.reason.replace(/; try a larger --budget$/, '')}`)
+  return [...(late.length ? [`${late.length} other ${late.length === 1 ? 'page' : 'pages'}: there was no time left for more`] : []), ...rest].slice(0, 20)
+}
+
 const short = (text: string) => (text.length > 320 ? `${text.slice(0, 319).trimEnd()}…` : text)
 
 /** One review: measure, use, read, order. Nothing is kept after it returns. */
@@ -30,7 +37,7 @@ export async function reviewSite({ url, step = () => {}, ask = null, launch = la
   await checkTarget(url, { allowLocal, authorized: 'confirmed on the page' })
   step('Opening your site')
   const snapshot = await collect({
-    launch, startUrl: url, mode: 'url', authorized: 'confirmed on the page', allowLocal, maxPages: 3, budgetMs: 100_000, axe: axe(),
+    launch, startUrl: url, mode: 'url', authorized: 'confirmed on the page', allowLocal, maxPages: 3, budgetMs: 100_000, widths: [390, 1440], axe: axe(),
     log: (line) => {
       const [, page, width] = line.match(/(\S+) at (\d+)px/) ?? []
       if (page) step(`Looking at ${pathOf(page) === '/' ? 'your home page' : pathOf(page)} ${WIDTH[Number(width)]}`)
@@ -63,7 +70,7 @@ export async function reviewSite({ url, step = () => {}, ask = null, launch = la
     more: findings.slice(FREE).map((f) => f.title),
     tried: snapshot.tryout?.length ?? 0,
     read,
-    notChecked: snapshot.notRun.map((n) => `${n.check}: ${n.reason}`).slice(0, 20),
+    notChecked: notChecked(snapshot.notRun),
   }
 }
 

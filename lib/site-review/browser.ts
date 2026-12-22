@@ -8,7 +8,8 @@ export async function launch(options: LaunchOptions = {}): Promise<Browser> {
   const local = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
   const executablePath = local || (await chromium.executablePath())
   const env = Object.fromEntries(KEEP.flatMap((name) => (process.env[name] ? [[name, process.env[name] as string]] : [])))
-  // Playwright brings its own headless flags; the packaged build also needs these to run without a sandbox or a GPU.
-  const args = local ? [] : chromium.args.filter((a) => /^--(no-sandbox|no-zygote|disable-setuid-sandbox|use-gl|use-angle|ignore-gpu-blocklist|in-process-gpu|disable-dev-shm-usage)/.test(a))
+  // Playwright brings its own headless flags; the packaged build also needs these to run without a sandbox.
+  // Its graphics flags are left out: they made each screenshot about four times slower, and WebGL draws without them.
+  const args = local ? [] : chromium.args.filter((a) => /^--(no-sandbox|no-zygote|disable-setuid-sandbox|disable-dev-shm-usage)/.test(a))
   return playwright.launch({ headless: true, ...options, executablePath, env, args })
 }

@@ -115,3 +115,8 @@ test('the server bundle is told to bring the files the browser reads from disk',
   const config = await readFile(new URL('../next.config.mjs', import.meta.url), 'utf8')
   for (const path of ['@sparticuz/chromium/bin/**', 'playwright-core/*.json', 'playwright-core/lib/**', 'axe-core/axe.min.js']) assert.ok(config.includes(`./node_modules/${path}`), path)
 })
+
+test('the server browser starts without the graphics flags that slow every screenshot', async () => {
+  const source = await readFile(new URL('../lib/site-review/browser.ts', import.meta.url), 'utf8')
+  assert.doesNotMatch(source, /use-gl|use-angle|in-process-gpu/)
+})

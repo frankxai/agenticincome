@@ -109,3 +109,9 @@ test('the route checks where a request comes from and cannot be told to open loc
   assert.match(route, /timingSafeEqual/)
   assert.doesNotMatch(route, /allowLocal/)
 })
+
+test('the server bundle is told to bring the files the browser reads from disk', async () => {
+  // Without browsers.json the driver fails on Vercel, while everything passes on a normal checkout.
+  const config = await readFile(new URL('../next.config.mjs', import.meta.url), 'utf8')
+  for (const path of ['@sparticuz/chromium/bin/**', 'playwright-core/*.json', 'playwright-core/lib/**', 'axe-core/axe.min.js']) assert.ok(config.includes(`./node_modules/${path}`), path)
+})

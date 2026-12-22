@@ -27,12 +27,13 @@ function kvFrom(env: Env) {
 }
 
 /** Keys that must not sit next to a browser that opens strangers' pages. */
-const SECRETS = /^(POLAR|STRIPE|RESEND|KV|UPSTASH|SUBSCRIBE|DATABASE|POSTGRES|AFFILIATE)_|_(ACCESS_TOKEN|WEBHOOK_SECRET)$/
+const SECRET_START = /^(POLAR|STRIPE|RESEND|KV|UPSTASH|SUBSCRIBE|DATABASE|POSTGRES|AFFILIATE)_/
+const SECRET_END = /_(ACCESS_TOKEN|WEBHOOK_SECRET)$/
 
 export function reviewMode(env: Env = process.env): Mode {
   const key = value(env, 'SITE_REVIEW_WORKER_KEY')
   if (value(env, 'SITE_REVIEW_ROLE') === 'worker') {
-    const exposed = Object.keys(env).some((name) => SECRETS.test(name) && env[name])
+    const exposed = Object.keys(env).some((name) => (SECRET_START.test(name) || SECRET_END.test(name)) && env[name])
     // Measuring alone misses most of what costs customers, so the public service opens only with the reading step.
     const reads = value(env, 'SITE_REVIEW_AI_KEY') && value(env, 'SITE_REVIEW_AI_MODEL')
     return key && key.length >= 32 && !exposed && reads ? { kind: 'worker', key } : { kind: 'closed' }

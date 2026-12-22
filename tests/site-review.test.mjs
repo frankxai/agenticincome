@@ -23,7 +23,7 @@ test('the live site is closed until every part is set up', () => {
 
 test('the browser never runs next to payment, mail or database keys', () => {
   assert.equal(reviewMode(worker).kind, 'worker')
-  for (const name of ['POLAR_ACCESS_TOKEN', 'RESEND_API_KEY', 'KV_REST_API_TOKEN', 'STRIPE_SECRET_KEY', 'SUBSCRIBE_WEBHOOK_URL']) {
+  for (const name of ['POLAR_ACCESS_TOKEN', 'RESEND_API_KEY', 'KV_REST_API_TOKEN', 'STRIPE_SECRET_KEY', 'SUBSCRIBE_WEBHOOK_URL', 'SOME_ACCESS_TOKEN']) {
     assert.equal(reviewMode({ ...worker, [name]: 'x' }).kind, 'closed', name)
   }
   for (const name of ['SITE_REVIEW_AI_KEY', 'SITE_REVIEW_AI_MODEL', 'SITE_REVIEW_WORKER_KEY']) assert.equal(reviewMode({ ...worker, [name]: '' }).kind, 'closed', name)

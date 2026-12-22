@@ -9,40 +9,34 @@ export function McpPlayground() {
   const [hasAudience, setHasAudience] = useState(false)
   const [canCode, setCanCode] = useState(true)
   const [result, setResult] = useState<FitCheckResult | null>(null)
-  const [isExecuting, setIsExecuting] = useState(false)
 
+  // The same function the fit_check MCP tool runs, called here without the server.
   const handleRun = () => {
-    setIsExecuting(true);
-    setTimeout(() => {
-      const res = fitCheck({
-        hoursPerWeek: hours,
-        upfrontBudgetUsd: budget,
-        hasAudience,
-        canCode,
-      })
-      setResult(res)
-      setIsExecuting(false)
-    }, 200)
+    setResult(fitCheck({ hoursPerWeek: hours, upfrontBudgetUsd: budget, hasAudience, canCode }))
   }
 
   return (
     <div className="card mt-8 border-accent/30 bg-surface/90 backdrop-blur-md">
-      <div className="flex items-center justify-between border-b border-border/80 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/80 pb-4">
         <div>
-          <span className="kicker text-[11px] text-accent">Interactive Browser MCP Desk</span>
-          <h3 className="text-xl font-semibold text-ink">Test MCP Tool: <code>fit_check</code></h3>
+          <span className="kicker text-[11px] text-accent">Income model fit check</span>
+          <h3 className="text-xl font-semibold text-ink">Try the <code>fit_check</code> logic</h3>
+          <p className="mt-1 text-xs text-muted">
+            The same function the MCP tool runs. No request is sent to <code>/api/mcp</code>.
+          </p>
         </div>
         <span className="rounded-full bg-accent/10 px-3 py-1 text-xs font-mono text-accent">
-          HTTP MCP Live
+          Runs in your browser
         </span>
       </div>
 
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-medium uppercase tracking-wider text-muted">
+          <label htmlFor="fit-hours" className="block text-xs font-medium uppercase tracking-wider text-muted">
             Weekly Hours ({hours}h/wk)
           </label>
           <input
+            id="fit-hours"
             type="range"
             min="2"
             max="40"
@@ -59,10 +53,11 @@ export function McpPlayground() {
         </div>
 
         <div>
-          <label className="block text-xs font-medium uppercase tracking-wider text-muted">
+          <label htmlFor="fit-budget" className="block text-xs font-medium uppercase tracking-wider text-muted">
             Upfront Budget (${budget})
           </label>
           <input
+            id="fit-budget"
             type="range"
             min="0"
             max="2000"
@@ -104,27 +99,27 @@ export function McpPlayground() {
       <div className="mt-6">
         <button
           onClick={handleRun}
-          disabled={isExecuting}
           className="cta w-full sm:w-auto text-xs py-2.5 px-6 font-semibold"
         >
-          {isExecuting ? 'Executing Tool...' : 'Execute fit_check Tool →'}
+          Check fit
         </button>
       </div>
 
-      {result && (
-        <div className="mt-6 rounded-xl border border-accent/20 bg-bg p-4 font-mono text-xs text-ink animate-fadeIn">
-          <div className="flex items-center justify-between text-[11px] text-accent border-b border-border/40 pb-2 mb-2">
-            <span>JSON-RPC 2.0 Response</span>
-            <span>Status: 200 OK</span>
+      <div aria-live="polite">
+        {result && (
+          <div className="mt-6 rounded-xl border border-accent/20 bg-bg p-4 font-mono text-xs text-ink animate-fadeIn">
+            <div className="flex items-center justify-between text-[11px] text-accent border-b border-border/40 pb-2 mb-2">
+              <span>Result calculated on this page</span>
+            </div>
+            <pre className="overflow-x-auto text-emerald-400 whitespace-pre-wrap">
+              {JSON.stringify(result, null, 2)}
+            </pre>
+            <div className="mt-3 pt-2 border-t border-border/40 text-[11px] text-muted">
+              Recommended Route: <a href={result.read} className="text-accent underline hover:text-ink">{result.read}</a>
+            </div>
           </div>
-          <pre className="overflow-x-auto text-emerald-400 whitespace-pre-wrap">
-            {JSON.stringify(result, null, 2)}
-          </pre>
-          <div className="mt-3 pt-2 border-t border-border/40 text-[11px] text-muted">
-            Recommended Route: <a href={result.read} className="text-accent underline hover:text-ink">{result.read}</a>
-          </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   )
 }

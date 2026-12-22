@@ -252,6 +252,12 @@ Surface: `components/EmailCapture.tsx` shared across `/start`, `/offers/*`, and 
 
 A visitor with no access can still draft one tool comparison. Lead closed digital offers to the existing free Markdown kit, keep the full price labelled and preserve the original fallback anchor. Route scoped work to the existing founder studio even when intake is unavailable.
 
+## MCP playground honesty, 22 December 2026
+
+Surface: `components/McpPlayground.tsx` on `/mcp`. Not a protected surface. The form, the `fit_check` logic and the links stay as they are.
+
+The panel used to say "HTTP MCP Live", "JSON-RPC 2.0 Response" and "Status: 200 OK" after a 200 ms timer, but it never called the server. It now says it runs in the browser, that no request goes to `/api/mcp`, and that the result was calculated on this page. The button reads "Check fit" and answers at once. Both sliders have a label tied to the control, and the result is announced to screen readers.
+
 ## Mobile navigation and network card · 22 December 2026
 
 Surface: `components/Nav.tsx` on every page, the footer links and the network card heading (`app/globals.css`). Copy, destinations, prices and checkout stay as they are.

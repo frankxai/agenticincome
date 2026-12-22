@@ -731,5 +731,28 @@
       "Visual inspection in a real browser at 390px/768px/1440px and reduced motion remains pending until CDP hub or hosted preview inspection runs.",
       "Availability continues to fail closed to /delivery/starter-kit when SUBSCRIBE_WEBHOOK_URL and ACCESS_REQUEST_EMAIL are unset."
     ]
+  },
+  "mcp_playground_honesty": {
+    "date": "2026-12-22",
+    "route": "/mcp",
+    "scope": [
+      "components/McpPlayground.tsx"
+    ],
+    "constitution_revision": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "sources": [
+      "design/PAGE_SPEC.md",
+      "design/SCENE_BRIEF.md",
+      "DESIGN.md",
+      "TASTE.md"
+    ],
+    "decision": "Say what the panel does: it runs the fit_check function in the browser and sends nothing to /api/mcp. Remove the timed loading state and the simulated JSON-RPC status.",
+    "browser_checks": [
+      "Local production build in headless Chromium at 375x812 with reduced motion, 768x1024 and 1440x900. Document scrollWidth equals the viewport width at all three, with a result on screen.",
+      "Keyboard only: the hours slider moves from 10 to 11 with the right arrow, and Enter on Check fit shows the result.",
+      "The page made no request to /api/mcp at any width.",
+      "Both sliders resolve to their visible label. The button is 46px high."
+    ],
+    "evidence": "design/evidence/2026-12-22-mcp-playground/ holds the captured panel at the three widths.",
+    "limits": "Chromium only. No screen reader was run. The result is announced through aria-live, which was checked in the markup."
   }
 }

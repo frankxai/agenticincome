@@ -257,3 +257,13 @@ A visitor with no access can still draft one tool comparison. Lead closed digita
 Surface: `components/McpPlayground.tsx` on `/mcp`. Not a protected surface. The form, the `fit_check` logic and the links stay as they are.
 
 The panel used to say "HTTP MCP Live", "JSON-RPC 2.0 Response" and "Status: 200 OK" after a 200 ms timer, but it never called the server. It now says it runs in the browser, that no request goes to `/api/mcp`, and that the result was calculated on this page. The button reads "Check fit" and answers at once. Both sliders have a label tied to the control, and the result is announced to screen readers.
+
+## Mobile navigation and network card · 22 December 2026
+
+Surface: `components/Nav.tsx` on every page, the footer links and the network card heading (`app/globals.css`). Copy, destinations, prices and checkout stay as they are.
+
+- **Job:** a phone reader reaches any main section with a thumb and can see which section they are in.
+- **Targets:** below 640px each section link is at least 44px tall and 36px wide, and footer links get a 44px row (`DESIGN.md` §5). From 640px up the header keeps its previous height.
+- **Current section:** the link for the current route and its child routes carries `aria-current="page"`, ink text and a 2px accent underline. A route outside the menu, such as `/`, marks nothing.
+- **Network card:** the heading scales down and may wrap, so the domain name stays inside the card at 375px.
+- **Landmarks:** the desktop bar is labelled Main and the phone row Sections.

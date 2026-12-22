@@ -225,3 +225,10 @@ Keep existing typography, plates and motion. Show availability beside the title 
 ## MCP playground honesty, 22 December 2026
 
 Same panel, border, type and tokens. No new motion, image or brand. The heading row wraps on a phone so the "Runs in your browser" tag drops below the title. The fake loading state is gone. The result keeps the existing fade-in.
+
+## Mobile navigation and network card · 22 December 2026
+
+- **Static frame:** the existing glass header. On phones the section row grows to 44px and spreads across the width. The current section is ink with an accent underline; the others stay muted.
+- **Motion & reduced motion:** none added. Hover changes colour only, so the reduced-motion frame is the same frame.
+- **Assets:** none added.
+- **Captures:** `design/evidence/2026-12-22-mobile-navigation/` (in the paired images, before is on the left).

@@ -302,7 +302,7 @@ const manifests = {
     skipIf:
       'Skip this if you have not shipped your first single-pack or comparison workflow yet, or if you want unmonitored agents executing spend or external messages.',
     buyIf:
-      'Join the waitlist if you run multiple AI coding tools across isolated git branches and want bounded maker and independent-reviewer loop templates.',
+      'This is for you if you run multiple AI coding tools across isolated git branches and want bounded maker and independent-reviewer loop templates.',
     files: teamFiles,
   },
   'private-intel': {

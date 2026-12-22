@@ -471,7 +471,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
     "licenseShort": "Personal license + 12 mo updates",
     "plateSvg": "/images/products/plate-agent-team-pro.svg",
     "skipIf": "Skip this if you have not shipped your first single-pack or comparison workflow yet, or if you want unmonitored agents executing spend or external messages.",
-    "buyIf": "Join the waitlist if you run multiple AI coding tools across isolated git branches and want bounded maker and independent-reviewer loop templates.",
+    "buyIf": "This is for you if you run multiple AI coding tools across isolated git branches and want bounded maker and independent-reviewer loop templates.",
     "files": [
       {
         "path": "products/agent-team-pro/PRODUCT.md",

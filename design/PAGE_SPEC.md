@@ -267,3 +267,31 @@ Surface: `components/Nav.tsx` on every page, the footer links and the network ca
 - **Current section:** the link for the current route and its child routes carries `aria-current="page"`, ink text and a 2px accent underline. A route outside the menu, such as `/`, marks nothing.
 - **Network card:** the heading scales down and may wrap, so the domain name stays inside the card at 375px.
 - **Landmarks:** the desktop bar is labelled Main and the phone row Sections.
+
+## Website review, 2026-12-22
+
+Surface: `/workbench/site-review`, `components/SiteReview.tsx`, `POST /api/site-review`.
+
+### Audience
+
+A founder with a live website who asks "what should I fix first?" and wants an answer before a sales call.
+
+### Conversion
+
+Primary: start a review and read three fixes with pictures. No email is asked. Secondary, after the result: take the list along, or ask Frank to fix them. That email already holds the three fixes. It replaced a link to `frankx.ai/work-with-me`, which sells AI architecture from €3,000 and never mentions a website. No price is shown because none has been set.
+
+### Scene order
+
+1. The question as headline, what happens, one address field, one confirmation, one button.
+2. One sheet. It opens with the review of this website from 22 December 2026, shows progress while running, then holds the visitor's own review.
+3. What the review can and cannot tell.
+
+### States
+
+Example, running (named steps, stop button), finished, nothing found, stopped with a reason, closed. The closed state is what the live site shows until the service is set up. The same form then opens an email to Frank, who runs the review by hand and replies. That tests whether anyone wants it before a second project, a key and a store are paid for and looked after.
+
+### Directions compared
+
+1. One sheet: the example becomes the result. Chosen: it shows the value before asking for anything, and screenshots get the full width.
+2. Form left, result right, as in the offer brief. Beaten: there is one field to fill in, so half the width would stay empty while pictures shrink.
+3. A live picture of the browser at work. Beaten: it entertains during the wait and says nothing about what to fix.

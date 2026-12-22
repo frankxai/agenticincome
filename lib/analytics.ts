@@ -25,6 +25,11 @@ const EVENT_PROPERTIES = {
   offer_brief_exported: ['path', 'ts'],
   offer_brief_error: ['path', 'ts'],
   fit_check_completed: ['path', 'offer', 'source', 'state', 'ts'],
+  site_review_started: ['path', 'ts'],
+  site_review_finished: ['path', 'ts'],
+  site_review_stopped: ['path', 'ts'],
+  site_review_asked: ['path', 'ts'],
+  site_review_help_asked: ['path', 'ts'],
 } as const
 
 export type AnalyticsEventName = keyof typeof EVENT_PROPERTIES
@@ -81,6 +86,9 @@ export function normalizeAnalyticsEvent(input: unknown): AnalyticsEvent | null {
 
   // Briefs often contain private source text. Only the canonical route may be recorded.
   if (record.event.startsWith('offer_brief_') && normalized.path !== '/workbench/offer-brief') return null
+
+  // The address of a reviewed site is never recorded.
+  if (record.event.startsWith('site_review_') && normalized.path !== '/workbench/site-review') return null
 
   if (normalized.ts && Number.isNaN(Date.parse(normalized.ts))) return null
   return normalized

@@ -110,7 +110,7 @@ function computeRecommendation(answers: Record<string, string>): Recommendation 
     matchedOfferSlug = 'blueprint'
     matchedOfferTitle = 'Agentic Income Blueprint'
     matchedOfferPrice = '$67'
-    matchedReason = 'Gives you the 7-file operating desk: comparison matrix, verified recurring-payer CSV, 4-stage offer ladder, Polar checklist, and 30-day kill criteria.'
+    matchedReason = 'Gives you the 7-file operating desk: comparison matrix, dated partner CSV, 4-stage offer ladder, Polar checklist, and 30-day kill criteria.'
   }
 
   const weekOneArtifact =
@@ -118,7 +118,7 @@ function computeRecommendation(answers: Record<string, string>): Recommendation 
       ? '1 inspectable digital pack outline + 30-minute comparison bridge'
       : base.model === 'services'
         ? '1 fixed-scope audit offer with written acceptance gates'
-        : '1 citable tool comparison page with verified recurring-payer disclosure'
+        : '1 citable tool comparison page with a disclosure of partner terms'
 
   const checklist = [
     `Lock entry lane: ${modelLabels[base.model]} (${hoursPerWeek}h/wk calendar ceiling).`,

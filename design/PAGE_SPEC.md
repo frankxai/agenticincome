@@ -247,3 +247,9 @@ Surface: `components/EmailCapture.tsx` shared across `/start`, `/offers/*`, and 
 - **Job & Copy:** Aligns the shared email capture banner with the estate **Freedom Engine** dispatch identity (`Biweekly teardowns of AI tool margins, open product stacks, and inspectable solo-operator systems`), replacing apologetic opt-in disclaimers while leaving `/challenge` capture-free per the 18 November truth repair.
 - **Availability Contract:** Retains the `/api/subscribe` mode probe (`checking` -> `webhook` | `manual_email` | `unwired` | `unavailable`), `/delivery/starter-kit` direct fallback on paused/unavailable intake, and `<noscript>` link.
 - **Accessibility & Touch Targets:** Preserves `min-h-[44px]` (`py-3`) on both the email `<input>` and submit `<button>` plus `focus-visible:outline-2` (`#10b981` accent) rings per `DESIGN.md`.
+
+## MCP playground honesty, 22 December 2026
+
+Surface: `components/McpPlayground.tsx` on `/mcp`. Not a protected surface. The form, the `fit_check` logic and the links stay as they are.
+
+The panel used to say "HTTP MCP Live", "JSON-RPC 2.0 Response" and "Status: 200 OK" after a 200 ms timer, but it never called the server. It now says it runs in the browser, that no request goes to `/api/mcp`, and that the result was calculated on this page. The button reads "Check fit" and answers at once. Both sliders have a label tied to the control, and the result is announced to screen readers.

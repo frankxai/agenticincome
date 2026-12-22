@@ -251,3 +251,13 @@ Surface: `components/EmailCapture.tsx` shared across `/start`, `/offers/*`, and 
 ## Offer access · 15 December 2026
 
 A visitor with no access can still draft one tool comparison. Lead closed digital offers to the existing free Markdown kit, keep the full price labelled and preserve the original fallback anchor. Route scoped work to the existing founder studio even when intake is unavailable.
+
+## Mobile navigation and network card · 22 December 2026
+
+Surface: `components/Nav.tsx` on every page, the footer links and the network card heading (`app/globals.css`). Copy, destinations, prices and checkout stay as they are.
+
+- **Job:** a phone reader reaches any main section with a thumb and can see which section they are in.
+- **Targets:** below 640px each section link is at least 44px tall and 36px wide, and footer links get a 44px row (`DESIGN.md` §5). From 640px up the header keeps its previous height.
+- **Current section:** the link for the current route and its child routes carries `aria-current="page"`, ink text and a 2px accent underline. A route outside the menu, such as `/`, marks nothing.
+- **Network card:** the heading scales down and may wrap, so the domain name stays inside the card at 375px.
+- **Landmarks:** the desktop bar is labelled Main and the phone row Sections.

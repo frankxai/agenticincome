@@ -221,3 +221,10 @@ and desktop widths.
 ## Offer access · 15 December 2026
 
 Keep existing typography, plates and motion. Show availability beside the title on small screens. Distinguish the dated two-row preview from the full CSV. Keyboard navigation must reach the CSV without page overflow. Never count a free kit click as a payment.
+
+## Mobile navigation and network card · 22 December 2026
+
+- **Static frame:** the existing glass header. On phones the section row grows to 44px and spreads across the width. The current section is ink with an accent underline; the others stay muted.
+- **Motion & reduced motion:** none added. Hover changes colour only, so the reduced-motion frame is the same frame.
+- **Assets:** none added.
+- **Captures:** `design/evidence/2026-12-22-mobile-navigation/` (in the paired images, before is on the left).

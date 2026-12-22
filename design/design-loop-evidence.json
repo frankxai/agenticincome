@@ -1,4 +1,19 @@
 {
+  "mobile_navigation": {
+    "date": "2026-12-22",
+    "surface": "components/Nav.tsx on every page, footer links and the network card heading",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline": "main at 9797e84, local production build",
+    "candidate": "7eae86f, local production build, Chromium at 375, 768 and 1440 px",
+    "acceptance": "Main navigation is at least 44px tall on phones, the current section is marked for sight and assistive technology, and the network domain stays inside its card at 375px.",
+    "measured": "Targets under 24px at 375px: home, /offers and /start went from 18 to 0, /build from 20 to 2, the offer page from 19 to 1. axe results are the same before and after this repair.",
+    "verification": "After merging main at 13fbcd4: type-check, lint, 345 tests and production build passed locally. Header links measured 44px at 375px with reduced motion on, no sideways overflow at 375, 768 or 1440px on /, /offers, /offers/blueprint, /start and /build. Tab reached all header links on /offers at 375 and 1440px, each with a visible outline.",
+    "not_verified": [
+      "physical phone",
+      "screen reader"
+    ],
+    "artifacts": "design/evidence/2026-12-22-mobile-navigation/"
+  },
   "offer_access_20261215": {
     "date": "2026-12-15",
     "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",

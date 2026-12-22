@@ -35,6 +35,8 @@ const nextConfig = {
     '/api/mcp/[transport]': ['./knowledge/*.md', './public/downloads/*.md'],
     '/api/mcp': ['./knowledge/*.md', './public/downloads/*.md'],
     '/atlas': ['./vault/atlas.html'],
+    // The packaged browser and the accessibility rules are read from disk while a review runs.
+    '/api/site-review': ['./node_modules/@sparticuz/chromium/bin/**', './node_modules/axe-core/axe.min.js'],
   },
   async headers() {
     return [

@@ -232,3 +232,7 @@ Same panel, border, type and tokens. No new motion, image or brand. The heading 
 - **Motion & reduced motion:** none added. Hover changes colour only, so the reduced-motion frame is the same frame.
 - **Assets:** none added.
 - **Captures:** `design/evidence/2026-12-22-mobile-navigation/` (in the paired images, before is on the left).
+
+## Website review, 2026-12-22
+
+One sheet of paper on the existing dark workbench surface. The first thing on it is a finished review with real screenshots, so the visitor sees the result before typing. The marked spot on each picture is the only strong colour besides the main button. Motion: a dot that fades beside the current step. With reduced motion the step is shown by colour alone.

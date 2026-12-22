@@ -48,6 +48,12 @@ export default function PrivacyPage() {
           </p>
         </div>
         <div>
+          <h2 className="text-2xl font-semibold text-ink">Site reviews</h2>
+          <p className="mt-3">
+            When you start a <Link href="/workbench/site-review" className="underline underline-offset-4">site review</Link>, a browser on our server opens up to three public pages of the address you enter. It fills in forms with made-up details and stops them before anything is sent. The pages&apos; words and screenshots are sent to an AI model through Vercel AI Gateway to be read. The result goes to your browser and is not stored here. To limit use, we keep a scrambled form of your internet address and of the site&apos;s name for one day. The reviewed address is never placed in analytics events.
+          </p>
+        </div>
+        <div>
           <h2 className="text-2xl font-semibold text-ink">External destinations</h2>
           <p className="mt-3">
             GitHub repositories, tool providers, and future payment providers operate under their own privacy terms. A disclosed affiliate route may identify Agentic Income as the referrer; the recommendation standard remains available on the Trust page.

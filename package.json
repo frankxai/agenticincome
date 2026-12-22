@@ -23,11 +23,14 @@
     "predeploy": "npm run merge:gate && npm run sync:catalog"
   },
   "dependencies": {
+    "@sparticuz/chromium": "158.0.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
+    "axe-core": "4.14.1",
     "gsap": "^3.15.1",
     "mcp-handler": "^2.6.0",
     "next": "16.5.3",
+    "playwright-core": "1.66.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0",

@@ -40,9 +40,27 @@ test('a visitor and a site each have a daily limit, and a broken counter refuses
 
   const sent = []
   const kv = (body) => async (url, init) => { sent.push([url, init.body]); return Response.json(body) }
-  assert.equal(await go('anna', 'x.example', { env: front, fetcher: kv([{ result: 1 }, { result: 1 }, { result: 1 }, { result: 1 }, { result: 1 }, { result: 1 }]) }), null)
+  assert.equal(await go('anna', 'x.example', { env: front, fetcher: kv({ result: 0 }) }), null)
+  assert.match(await go('anna', 'x.example', { env: front, fetcher: kv({ result: 3 }) }), /used up/)
   assert.ok(!sent[0][1].includes('anna') && !sent[0][1].includes('x.example'), 'the counter must not hold an address in the clear')
-  await assert.rejects(go('anna', 'x.example', { env: front, fetcher: kv([{ error: 'down' }]) }))
+  for (const broken of [{ error: 'down' }, { result: null }, { result: 4 }, { result: '0' }]) await assert.rejects(go('anna', 'x.example', { env: front, fetcher: kv(broken) }))
+  forgetCountsForTests()
+})
+
+test('refused requests do not use up the reviews of other visitors', async () => {
+  forgetCountsForTests()
+  const go = (visitor, host) => overLimit({ visitor, host, env: {} })
+  for (let i = 0; i < LIMITS.visitor; i++) assert.equal(await go('greedy', `g${i}.example`), null)
+  for (let i = 0; i < LIMITS.all * 2; i++) assert.match(await go('greedy', 'one.example'), /today's 3 reviews/)
+  assert.equal(await go('someone else', 'one.example'), null)
+  // Being refused for a busy site does not cost the visitor one of their own three.
+  for (let i = 1; i < LIMITS.site; i++) assert.equal(await go(`v${i}`, 'one.example'), null)
+  for (let i = 0; i < 9; i++) assert.match(await go('late', 'one.example'), /This site was reviewed/)
+  assert.equal(await go('late', 'free.example'), null)
+  // The shared limit still holds.
+  let ran = LIMITS.visitor + LIMITS.site + 1
+  for (let i = 0; ran < LIMITS.all; i++, ran++) assert.equal(await go(`n${i}`, `n${i}.example`), null)
+  assert.match(await go('last', 'last.example'), /used up/)
   forgetCountsForTests()
 })
 

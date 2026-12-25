@@ -24,15 +24,18 @@ export function estimate(s: Scenario, extraMinutes = 0) {
   const seats = Number(s.seats)
   const minutes = Number(s.minutes) + extraMinutes
   const groupHours = cents(s.group) / 100
-  const fixed = cents(s.fixed) + Math.round(groupHours * cents(s.hourly))
-  const contribution = cents(s.net) - cents(s.variable) - Math.round(minutes * cents(s.hourly) / 60)
-  const threshold = contribution > 0 ? Math.ceil(fixed / contribution) : null
+  // 300 units per cent keeps both minutes (1/60 h) and hundredths of an hour
+  // exact until display. Field limits keep the entire model within safe integers.
+  const rate = cents(s.hourly)
+  const fixedUnits = cents(s.fixed) * 300 + cents(s.group) * rate * 3
+  const perSeatUnits = (cents(s.net) - cents(s.variable)) * 300 - minutes * rate * 5
+  const threshold = perSeatUnits > 0 ? Math.ceil(fixedUnits / perSeatUnits) : null
   const remainingHundredths = cents(s.budget) - cents(s.group)
   const capacity = Math.max(0, Math.floor(remainingHundredths * 60 / (minutes * 100)))
   const feasible = remainingHundredths >= 0 && seats <= capacity
-  const balance = contribution * seats - fixed
+  const balanceUnits = perSeatUnits * seats - fixedUnits
   const setup = cents(s.setup)
-  const payback = !setup ? 0 : feasible && balance > 0 ? Math.ceil(setup / balance) : null
-  return { contribution, threshold, capacity, feasible, balance, payback,
-    hours: groupHours + seats * minutes / 60, seats, minutes, fixed, setup }
+  const payback = !setup ? 0 : feasible && balanceUnits > 0 ? Math.ceil(setup * 300 / balanceUnits) : null
+  return { contribution: perSeatUnits / 300, threshold, capacity, feasible, balance: balanceUnits / 300, payback,
+    hours: groupHours + seats * minutes / 60, seats, minutes, fixed: fixedUnits / 300, setup }
 }

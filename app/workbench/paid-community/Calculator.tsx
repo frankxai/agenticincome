@@ -4,7 +4,8 @@ import { useState } from 'react'
 import { estimate, example, fields, validField } from '@/lib/paid-community'
 
 const currency = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' })
-const money = (cents: number) => currency.format(cents / 100)
+const money = (cents: number) => cents !== 0 && Math.abs(cents) < 0.5
+  ? (cents < 0 ? 'Loss under €0.01' : 'Under €0.01') : currency.format(cents / 100)
 
 export function Calculator() {
   const [values, setValues] = useState(example)
@@ -35,7 +36,7 @@ export function Calculator() {
             </div>
           })}
         </div>
-        <p className="ob-note">Enter what you keep after tax on sales, refunds and payment fees. Include AI usage in tools or per member, once. Setup includes your initial time. Inputs stay in this tab.</p>
+        <p className="ob-note">Enter what you keep after tax on sales, refunds and payment fees. Include AI usage in tools or per member, once. Setup includes your initial time. Only displayed amounts are rounded. Inputs stay in this tab.</p>
       </section>
       <section id="community-result" tabIndex={-1} className="ob-paper" aria-label="Monthly result" aria-live="polite" aria-atomic="true">
         <div className="ob-paper-head"><span>Monthly result</span><span>Scenario only</span></div>

@@ -10,6 +10,13 @@ test('costs a working month in cents and rounds payback up', () => {
   assert.equal(estimate({ ...example, seats: '12' }).balance, 2400)
   assert.equal(estimate({ ...example, net: '49,50' }).balance, 16000)
 })
+test('fractional cents accumulate before a whole-seat threshold or payback decision', () => {
+  const close = { ...example, hourly: '20', minutes: '1', group: '0', net: '10', variable: '0', fixed: '58.01', seats: '6' }
+  assert.equal(estimate(close).balance, -1)
+  assert.equal(estimate(close).threshold, 7)
+  assert.equal(estimate({ ...close, fixed: '58.00' }).threshold, 6)
+  assert.equal(estimate({ ...close, fixed: '57.99', setup: '1' }).payback, 100)
+})
 test('never suggests a payback for work that exceeds the calendar', () => {
   const stress = estimate(example, 10)
   assert.deepEqual([stress.threshold, stress.capacity, stress.payback], [17, 10, null])

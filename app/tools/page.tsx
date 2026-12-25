@@ -24,12 +24,13 @@ export default function Tools() {
   return (
     <div className="py-16">
       <div className="max-w-3xl">
-        <div className="kicker">Engine</div>
+        <p className="text-sm leading-6 text-ink">We may earn a commission when you buy through an affiliate link here, including Circle.</p>
         <h1 className="mt-3 text-5xl font-semibold text-ink">AI tools catalog</h1>
-        <p className="mt-4 text-lg leading-8 text-muted">Only tools with real affiliate programs. The Recurring column shows whether each payout recurs, pays once, mixes both, or is not yet confirmed (n/c). The catalog is the shared source of truth for every monetized route in the network.</p>
+        <p className="mt-4 text-lg leading-8 text-muted">Only tools with real affiliate programs. The Recurring column shows whether each payout recurs, pays once, mixes both, or is not yet confirmed (n/c). Each link marked “affiliate” can pay us a commission.</p>
       </div>
 
       <Link href="/workbench/app-builder-cost" className="cta-secondary mt-6">Calculate your app builder costs</Link>
+      <Link href="/workbench/paid-community" className="cta-secondary mt-6">Check community break-even</Link>
 
       <section className="mt-12">
         <h2 className="display-h2">Partner economics</h2>
@@ -53,7 +54,9 @@ export default function Tools() {
                 {verified.map((program) => (
                   <tr key={program.tool} className="border-t border-border/70">
                     <td className="px-5 py-4 font-semibold text-ink">{program.tool}</td>
-                    <td className="px-5 py-4 text-ink">{program.commission}</td>
+                    <td className="px-5 py-4 text-ink">{program.commission}
+                      {program.tool === 'Circle' && <p className="mt-1 max-w-prose text-sm text-muted">{program.commissionNote} <a className="text-accent underline" href={program.commissionSourceUrl}>Terms</a></p>}
+                    </td>
                     <td className="px-5 py-4 text-muted">{program.cookieDays ? `${program.cookieDays} days` : 'not published'}</td>
                     <td className="px-5 py-4 text-muted">{program.status}</td>
                   </tr>
@@ -87,16 +90,19 @@ export default function Tools() {
                   <td className="px-5 py-4 text-muted">{program.status || 'active'}</td>
                   <td className="px-5 py-4">
                     {program.ourLink ? (
-                      <TrackedLink
-                        href={withSource(program.ourLink, 'page')}
-                        target="_blank"
-                        rel="sponsored nofollow noopener"
-                        className="inline-flex min-h-8 items-center rounded-lg bg-accent px-4 py-1.5 text-xs font-semibold text-bg"
-                        event="affiliate_click"
-                        payload={{ tool: program.tool, source: 'tools-catalog' }}
-                      >
-                        Open tracked route
-                      </TrackedLink>
+                      <div>
+                        <p className="mb-1 text-xs text-ink">We may earn a commission.</p>
+                        <TrackedLink
+                          href={withSource(program.ourLink, 'page')}
+                          target="_blank"
+                          rel="sponsored nofollow noopener"
+                          className="inline-flex min-h-11 items-center rounded-lg bg-accent px-4 py-1.5 text-xs font-semibold text-bg"
+                          event="affiliate_click"
+                          payload={{ tool: program.tool, source: 'tools-catalog' }}
+                        >
+                          {program.tool} (affiliate)
+                        </TrackedLink>
+                      </div>
                     ) : (
                       <span className="text-xs text-muted">Pending join</span>
                     )}

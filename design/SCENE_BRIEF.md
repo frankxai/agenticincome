@@ -236,3 +236,7 @@ Same panel, border, type and tokens. No new motion, image or brand. The heading 
 ## Website review, 2026-12-22
 
 One sheet of paper on the existing dark workbench surface. The first thing on it is a finished review with real screenshots, so the visitor sees the result before typing. The marked spot on each picture is the only strong colour besides the main button. Motion: a dot that fades beside the current step. With reduced motion the step is shown by colour alone.
+
+## Paid community, 2026-12-25
+
+Borrow the offer brief’s two-column workbench. A single time bar shows the remaining space for follow-up. Every result has a written equivalent. A narrow screen stacks the columns and links straight to the result. The worked example and manual alternative precede the clearly marked partner link. No new identity assets, media, animation or network dependencies.

@@ -295,3 +295,7 @@ Example, running (named steps, stop button), finished, nothing found, stopped wi
 1. One sheet: the example becomes the result. Chosen: it shows the value before asking for anything, and screenshots get the full width.
 2. Form left, result right, as in the offer brief. Beaten: there is one field to fill in, so half the width would stay empty while pictures shrink.
 3. A live picture of the browser at work. Beaten: it entertains during the wait and says nothing about what to fix.
+
+## Paid community, 2026-12-25
+
+A coach has eight hours a month. Find a seat count that pays for the clinic and leaves enough time to keep the promise. Change net receipts, workload, costs or capacity. Inspect the result, challenge the assumptions with a longer review, then write the offer brief. The browser does the arithmetic without collecting inputs. Referrals are optional and have no influence on the model.

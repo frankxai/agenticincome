@@ -73,7 +73,7 @@ export default async function GenericDelivery({ params }: DeliveryPageProps) {
           <p className="mt-3 text-sm leading-6 text-muted">
             {checkoutLive
               ? 'Checkout is open. Polar sends the receipt and download access to the email used at checkout; keep that email as proof of purchase.'
-              : 'Checkout is not open for this product yet, so nothing has been sold. Join the waitlist below to hear when it opens.'}
+              : 'Checkout is not open for this product yet, so nothing has been sold.'}
           </p>
         </aside>
       </section>

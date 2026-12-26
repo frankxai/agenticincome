@@ -8,7 +8,11 @@ import path from 'path'
 
 const ROOT = process.cwd()
 const APP = path.join(ROOT, 'app')
+const PUBLIC = path.join(ROOT, 'public')
 const MDX_EXT = '.mdx'
+
+// Discovery files linked from the root layout. Each must exist on disk.
+const PUBLIC_DISCOVERY = new Set(['/llms.txt', '/.well-known/ai-catalog.json'])
 
 const knownRoutes = new Set([
   '/', '/blog', '/start', '/tools', '/offers', '/trust', '/delivery/starter-kit', '/delivery/blueprint', '/delivery/private-intel',
@@ -35,7 +39,19 @@ for (const file of files) {
     if (href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('#') || href.startsWith('/go.') || href.startsWith('/downloads/') || href.startsWith('/schemas/')) continue
     if (href.startsWith('/blog/') || href.startsWith('/')) {
       const clean = href.split('?')[0].split('#')[0]
-      if (!knownRoutes.has(clean) && !fs.existsSync(path.join(APP, clean.replace(/^\//, '') + '/page.tsx')) && !fs.existsSync(path.join(APP, clean.replace(/^\//, '') + '/page.mdx'))) {
+      const rel = clean.replace(/^\//, '')
+      if (PUBLIC_DISCOVERY.has(clean)) {
+        if (!fs.existsSync(path.join(PUBLIC, rel))) {
+          console.error(`[links] ${path.relative(ROOT, file)} → missing public file: ${href}`)
+          errors++
+        }
+        continue
+      }
+      if (
+        !knownRoutes.has(clean) &&
+        !fs.existsSync(path.join(APP, rel + '/page.tsx')) &&
+        !fs.existsSync(path.join(APP, rel + '/page.mdx'))
+      ) {
         // Allow dynamic blog slugs
         if (clean.startsWith('/blog/')) continue
         if (clean.startsWith('/offers/')) continue

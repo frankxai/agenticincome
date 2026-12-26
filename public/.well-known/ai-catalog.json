@@ -2,7 +2,7 @@
   "schema": "https://agentready.org/spec/ai-catalog/v1",
   "name": "Agentic Income",
   "canonical": "https://www.agenticincome.ai",
-  "description": "Operator workbench, verified partner-program registry, economics API, and 17-tool MCP server for testing income offers with AI agents.",
+  "description": "Operating kits and a live MCP server for building income systems with agent teams, with dated claims and no revenue promises.",
   "owner": "Frank Riemer",
   "resources": [
     {
@@ -10,7 +10,14 @@
       "rel": "homepage",
       "href": "https://www.agenticincome.ai/",
       "title": "Agentic Income",
-      "description": "Operator workbench, verified partner-program registry, economics API, and 17-tool MCP server for testing income offers with AI agents."
+      "description": "Operating kits and a live MCP server for building income systems with agent teams, with dated claims and no revenue promises."
+    },
+    {
+      "type": "text/plain",
+      "rel": "llms-txt",
+      "href": "https://www.agenticincome.ai/llms.txt",
+      "title": "Agentic Income llms.txt",
+      "description": "Curated index of the pages an agent should read."
     },
     {
       "type": "application/json",
@@ -21,17 +28,10 @@
     },
     {
       "type": "application/json",
-      "rel": "mcp-server-card",
+      "rel": "mcp-manifest",
       "href": "https://www.agenticincome.ai/.well-known/mcp.json",
       "title": "MCP manifest",
       "description": "Streamable HTTP MCP endpoint metadata and the 17 registered tool names."
-    },
-    {
-      "type": "application/mcp+json",
-      "rel": "mcp",
-      "href": "https://www.agenticincome.ai/api/mcp",
-      "title": "MCP endpoint",
-      "description": "Auth: none. Streamable HTTP endpoint with read and draft tools; payments, external sends and program signups remain human-gated."
     },
     {
       "type": "application/vnd.oai.openapi+json",
@@ -49,13 +49,6 @@
     },
     {
       "type": "text/plain",
-      "rel": "llms-txt",
-      "href": "https://www.agenticincome.ai/llms.txt",
-      "title": "Agentic Income llms.txt",
-      "description": "Curated index of the pages and endpoints an agent should read."
-    },
-    {
-      "type": "text/plain",
       "rel": "llms-full-txt",
       "href": "https://www.agenticincome.ai/llms-full.txt",
       "title": "Agentic Income llms-full.txt",
@@ -67,6 +60,41 @@
       "href": "https://www.agenticincome.ai/api/gates",
       "title": "Gate catalog",
       "description": "Machine-readable product gate catalog with entry conditions and verifiable completion criteria."
+    },
+    {
+      "type": "text/html",
+      "rel": "docs",
+      "href": "https://www.agenticincome.ai/offers",
+      "title": "Agentic Income documentation",
+      "description": "Agentic Income is a working operating system for building income with AI agent teams: playbooks, partner economics, working code, and a live MCP server your own agents can query. It ships a free…"
+    },
+    {
+      "type": "text/html",
+      "rel": "pricing",
+      "href": "https://www.agenticincome.ai/offers",
+      "title": "Pricing",
+      "description": "Plans, limits and prices as text."
+    },
+    {
+      "type": "text/html",
+      "rel": "structured-data",
+      "href": "https://www.agenticincome.ai/offers",
+      "title": "schema.org JSON-LD",
+      "description": "Product/Offer and FAQ nodes embedded in the offers page, alongside the site-wide Organization/WebSite JSON-LD in the root layout."
+    },
+    {
+      "type": "application/json",
+      "rel": "mcp-server-card",
+      "href": "https://www.agenticincome.ai/.well-known/mcp/server-card.json",
+      "title": "MCP server card",
+      "description": "Tools this site exposes to an agent."
+    },
+    {
+      "type": "application/mcp+json",
+      "rel": "mcp",
+      "href": "https://www.agenticincome.ai/api/mcp",
+      "title": "MCP endpoint",
+      "description": "Auth: none. Streamable HTTP endpoint with read and draft tools; payments, external sends and program signups remain human-gated."
     },
     {
       "type": "application/xml",

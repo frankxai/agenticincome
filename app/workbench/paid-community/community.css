@@ -1,0 +1,34 @@
+.pcm .pcm-notice { margin: 0 0 8px; color: #d3dbe6; font-size: .9rem; line-height: 1.55; }
+.pcm .ob-header h1 { max-width: 20ch; font-size: clamp(2.2rem, 5vw, 4.4rem); text-wrap: balance; }
+.pcm .ob-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+.pcm .ob-field { align-content: end; }
+.pcm .ob-field input[aria-invalid=true] { border-color: #efb984; }
+.pcm .ob-field small { color: #efb984; }
+.pcm .ob-paper strong, .pcm-guide strong { color: var(--ob-bright); }
+.pcm .ob-value { color: var(--ob-bright); font-size: clamp(1.7rem, 3.2vw, 3rem); }
+.pcm-guide { max-width: 68ch; margin: 54px auto 0; font-size: 1.05rem; line-height: 1.74; color: #bcc7d6; }
+.pcm-guide h2 { margin: 42px 0 14px; color: var(--ob-bright); font-size: clamp(1.56rem, 3vw, 2rem); font-weight: 580; letter-spacing: -.035em; line-height: 1.16; }
+.pcm-guide p { margin: 0 0 18px; }
+.pcm-guide a:not(.cta-secondary) { color: var(--ob-signal); text-decoration: underline; text-underline-offset: 4px; }
+.pcm-guide blockquote, .pcm-guide .pcm-referral { padding: 18px; margin: 18px 0; border-radius: 12px; background: #101522; border: 1px solid var(--ob-border); color: #d9e3ed; }
+.pcm-guide summary { min-height: 44px; cursor: pointer; color: var(--ob-bright); padding: 7px 0; }
+.pcm-guide summary::after { content: ' +'; color: var(--ob-signal); }
+.pcm-guide details[open] summary::after { content: ' −'; }
+.pcm-guide details p { color: #bcc7d6; }
+.pcm-guide .pcm-referral a, .pcm-guide > a { display: inline-flex; min-height: 44px; align-items: center; }
+@media (max-width: 800px) { .pcm .ob-grid { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 460px) { .pcm .ob-figures { grid-template-columns: 1fr 1fr; } }
+
+.pcm .ob-value small { font-size: .88rem; line-height: 1.4; }
+.pcm .ob-figures dd { font-size: 1rem; }
+.pcm #community-result { scroll-margin-top: 6rem; }
+.pcm .pcm-jump { display: none; }
+.pcm .pcm-usage p { color: #d3dbe6; font-size: .85rem; margin: 14px 0 7px; }
+.pcm .pcm-fit { background: var(--ob-signal); }
+@media (max-width: 800px) {
+  .pcm .pcm-jump { display: inline-flex; min-height: 44px; align-items: center; color: var(--ob-signal); text-decoration: underline; text-underline-offset: 3px; font-size: .85rem; }
+  .pcm .ob-toolbar button { padding: 0; }
+}
+@media (max-width: 360px) {
+  .pcm .ob-header h1 { font-size: 1.87rem; }
+}

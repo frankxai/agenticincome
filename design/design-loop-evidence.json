@@ -1,4 +1,18 @@
 {
+  "paid_community": {
+    "date": "2026-12-25",
+    "surface": "/workbench/paid-community, /workbench, /tools and /disclosure",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline": "39dcf87, existing app-builder-cost workbench HTML and shared styles",
+    "candidate": "New route with existing workbench styles and affiliate renderer. No identity changes.",
+    "verification": "Local React 19.3.1 fixture using the deployed global CSS and an anchor substitute for Next Link. Chromium at 320, 375, 768 and 1440 px, reduced motion. No horizontal overflow or axe violations within main. Inputs, buttons and summaries at least 44 px. Keyboard focus, invalid input recovery, stress test, reset, FAQ, direct URL and sponsored rel checked. Five Node tests, static links and scoped TypeScript passed. A second reviewer verified both layouts, the worked example and fee crossover, and caught per-seat rounding on fractional minutes of pay. The revised model preserves fractional cents through the seat and payback calculations with a regression test.",
+    "limits": "Fixture excludes site chrome, production analytics and Next routing. No physical device or screen reader test. Check CI and Git preview in the PR.",
+    "sources": [
+      "https://circle.so/pricing",
+      "https://circle.so/affiliate-terms-and-conditions",
+      "https://github.com/frankxai/affiliate-agent-skills/blob/3387415811bc8d596ef201b4fea26f624d575625/data/programs.json"
+    ]
+  },
   "mobile_navigation": {
     "date": "2026-12-22",
     "surface": "components/Nav.tsx on every page, footer links and the network card heading",

@@ -25,7 +25,7 @@ Shape B, vinext 1.4.9, with Next.js 16.5.3.
 | `cloudflare/stubs/files.ts` | `/api/gates`, `/api/mcp` and `/atlas` read files from the project folder. Workers has none, so the files are in the bundle. |
 | `cloudflare/stubs/site-review-run.ts` | Leaves Chromium and Playwright out. The live site never runs them itself. |
 | `cloudflare/stubs/vercel-insights.ts` | Leaves out Vercel Web Analytics and Speed Insights. |
-| `vite.config.mts` | Connects the above, passes `mdx-components.tsx` to the articles, and keeps the workbench stylesheets in order. |
+| `vite.config.mts` | Connects the above, replaces `redirect: 'error'` (see Proof), passes `mdx-components.tsx` to the articles, and keeps the workbench stylesheets in order. |
 | `next.config.mjs`, `CLOUDFLARE_BUILD` | Keeps titles and descriptions in `<head>`. |
 | `app/privacy/page.tsx` | Names Cloudflare instead of Vercel analytics in this build. |
 
@@ -45,14 +45,15 @@ Pages are rendered on request, not at build time. Offer and delivery pages decid
   - 5 non-GET requests to `/api/gates`: no `allow` header, and OPTIONS is 204 instead of 405.
   - 5 non-GET requests to `/api/research/quote-review/brief.json`: 405 or 204 instead of 200.
 - The same 292 requests with checkout, sign-up and store variables filled with fake values, in two sets. Set 1 (Polar API, webhook, store): 269 the same. Set 2 (checkout link, sign-up by email): 267 the same; the 2 extra are random request numbers. `/api/checkout?offer=blueprint` redirected to the same checkout link on both. The Worker was not rebuilt between sets, so it follows its variables at run time.
-- Layout: the position-relevant styles of every element on 47 pages at 375 and 1440 px. 46 matched at once; `/workbench/site-review` matched after the stylesheet fix, checked with 7 neighbouring pages.
+- A completed sale and sign-up, with a stand-in for Polar and the sign-up hook behind both servers: checkout returned the same Polar address, the sent bodies were the same (including the return address), `/checkout/success` showed "checkout complete" with the delivery link, and the hook received the same sign-up. This found a fault that refusals alone did not show: Workers throws on `redirect: 'error'`, so every sign-up would have failed once a hook was set. `vite.config.mts` corrects it, and a hook that redirects still answers 502.
+- Layout: 19 computed styles of every element on 48 pages at 375 and 1440 px. 47 are the same. `/privacy` is shorter because of its wording. `/workbench/site-review` first differed because of stylesheet order; that is fixed.
 - Live site against the Worker, 150 GET requests: 141 the same. The 9 others: `/privacy`, `/opengraph-image`, `/offers/nope`, a `charset` on `/robots.txt`, 4 trailing-slash redirects where the Worker adds headers, and `/index`, which is the homepage on Vercel and 404 here (also 404 under `next start`).
 - `wrangler deploy --dry-run`: 2,870 KiB compressed. Limit 10 MB.
 - 373 tests, lint, types, links and `verify:public` pass. `estate-guard`: no high finding. Both builds pass.
 
-Not proven: a successful Polar session or a stored sign-up. Outside services were not reachable with fake values, so both sides were compared up to the refusal (502 or 503).
+Not proven: a real payment at Polar and a stored waitlist entry. The waitlist is closed in `data/waitlist-products.json` whatever the variables say.
 
-Weight on five pages: about 145 to 160 KB more per page than `next start`, of which about 70 KB is JavaScript. Pictures weigh the same.
+Weight, uncompressed, on three pages: JavaScript 5 to 10% more than `next start` (743 KB against 710 KB on the homepage), HTML about 23 KB more, pictures and fonts the same.
 
 ## Names to set on the Worker
 

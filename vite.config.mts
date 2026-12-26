@@ -22,10 +22,15 @@ const forWorkers: Plugin = {
   resolveId(source) {
     return replaced[source]
   },
-  // Node built-ins never reach resolveId in a Workers build, so the import itself is rewritten.
   transform(code, id) {
-    if (!id.startsWith(appFolder) || !/from 'node:fs(\/promises)?'/.test(code)) return
-    return { code: code.replace(/from 'node:fs(\/promises)?'/g, `from ${JSON.stringify(stub('files'))}`), map: null }
+    if (!id.startsWith(appFolder)) return
+    const changed = code
+      // Node built-ins never reach resolveId in a Workers build, so the import itself is rewritten.
+      .replace(/from 'node:fs(\/promises)?'/g, `from ${JSON.stringify(stub('files'))}`)
+      // Workers throws on `redirect: 'error'` before anything is sent, which would fail every sign-up. With 'manual'
+      // a hook that redirects answers 3xx, which is not `ok`, so the route still reports a failure.
+      .replace(/redirect: 'error'/g, "redirect: 'manual'")
+    return changed === code ? undefined : { code: changed, map: null }
   },
 }
 

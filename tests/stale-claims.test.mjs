@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
@@ -12,6 +12,7 @@ function filesUnder(dir, extensions) {
     .map(String)
     .filter((entry) => extensions.some((extension) => entry.endsWith(extension)))
     .map((entry) => join(dir, entry))
+    .filter((entry) => statSync(join(root, entry)).isFile())
 }
 
 // A date that tells readers when something will be checked or expires is a promise.

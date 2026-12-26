@@ -47,7 +47,10 @@ const nextConfig = {
     return [
       {
         source: '/(.*)',
-        headers: [{ key: 'Content-Security-Policy', value: CONTENT_SECURITY_POLICY }],
+        headers: [
+          { key: 'Content-Security-Policy', value: CONTENT_SECURITY_POLICY },
+          { key: 'Vary', value: 'Accept' },
+        ],
       },
       // The gate catalog's completion claim is verifiable only if these two static resources can be
       // read from another origin. Scoped to the exact paths the catalog advertises, nothing wider.

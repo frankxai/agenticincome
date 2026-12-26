@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   },
 }
 
+// Set by vite.config.mts in the Cloudflare build only. Vercel analytics is left out of that build.
+const onCloudflare = process.env.CLOUDFLARE_BUILD === '1'
+
 export default function PrivacyPage() {
   return (
     <div className="py-16">
@@ -44,7 +47,12 @@ export default function PrivacyPage() {
         <div>
           <h2 className="text-2xl font-semibold text-ink">Analytics</h2>
           <p className="mt-3">
-            Interaction events can include the page, the destination link, offer, source label, and an opaque request ID. Raw email addresses are not placed in analytics events. Page views and these interaction events are measured with Vercel Web Analytics, which does not use third-party cookies: Vercel counts visitors with a hash of the incoming request that it discards after 24 hours, and reports only aggregated statistics. Interaction events sent to Vercel carry at most two labels (for example the tool and source) and never the destination URL, request ID, or email address. Speed Insights measures page performance under Vercel&apos;s own terms.
+            Interaction events can include the page, the destination link, offer, source label, and an opaque request ID. Raw email addresses are not placed in analytics events.{' '}
+            {onCloudflare ? (
+              <>This site runs on Cloudflare, which processes the technical details of each request, such as your internet address, to deliver and protect it. Vercel Web Analytics and Speed Insights are not used. Interaction events go to our own server and are forwarded only when an analytics service is configured.</>
+            ) : (
+              <>Page views and these interaction events are measured with Vercel Web Analytics, which does not use third-party cookies: Vercel counts visitors with a hash of the incoming request that it discards after 24 hours, and reports only aggregated statistics. Interaction events sent to Vercel carry at most two labels (for example the tool and source) and never the destination URL, request ID, or email address. Speed Insights measures page performance under Vercel&apos;s own terms.</>
+            )}
           </p>
         </div>
         <div>

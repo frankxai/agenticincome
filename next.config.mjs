@@ -29,6 +29,9 @@ const CONTENT_SECURITY_POLICY = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // scripts/build-cloudflare.mjs sets CLOUDFLARE_BUILD; Vercel never does. There every page is rendered on
+  // request, and this keeps titles and descriptions in <head> for all visitors, as in the prerendered pages.
+  ...(process.env.CLOUDFLARE_BUILD === '1' ? { htmlLimitedBots: /.*/ } : {}),
   pageExtensions: ['ts', 'tsx', 'mdx'],
   experimental: { mdxRs: true },
   outputFileTracingIncludes: {

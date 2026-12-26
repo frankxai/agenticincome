@@ -147,6 +147,7 @@ function Result({ review, label, heading, own = false }: { review: Review; label
     <div className="sr-body">
       {label && <p className="ob-tag sr-label">{label}</p>}
       <h2 ref={heading} tabIndex={heading ? -1 : undefined}>{!own ? 'What it found on this website' : count === 0 ? 'Nothing to fix was found' : `Fix ${count === 1 ? 'this' : 'these'} first on ${review.site}`}</h2>
+      {label && <p className="ob-buyer">We have since fixed all three. This is the review as it was.</p>}
       {count === 0 && <p className="ob-buyer">None of our checks found a problem on {review.pages.length === 1 ? 'the page' : `the ${review.pages.length} pages`} we opened. That is not a promise that there are none.</p>}
       {own && count > 0 && review.fixes.every((f) => f.stops < 3) && <p className="ob-buyer">We found nothing that stops a customer from acting. These are the most useful improvements.</p>}
       {review.read !== 'yes' && <p className="sr-warning">{review.read === 'off' ? 'No AI read your pages this time.' : 'The AI that reads your pages did not answer.'} This list holds only what a program can measure. It says nothing about an unclear offer, missing facts or two places that disagree.</p>}

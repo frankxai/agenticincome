@@ -17,9 +17,9 @@ import mcpManifest from '@/public/.well-known/mcp.json'
 import pkg from '@/package.json'
 
 export const metadata: Metadata = {
-  title: 'Evidence-backed offers and scoped agent implementation',
+  title: 'Turn customer evidence into an offer · Agentic Income',
   description:
-    'Turn a customer observation into a costed offer and one market test. Keep the evidence and the editable brief, or scope an agent implementation.',
+    'Bring one customer note. Draft a priced offer, see what delivery would cost and plan one test with a buyer. Keep the source and the brief.',
   alternates: { canonical: '/' },
   verification: {
     other: {
@@ -41,8 +41,11 @@ const MCP_TOOLS = [
 
 type Product = CatalogProduct
 
-// Only these products have a waitlist today (lib/offers.ts, components/ProductLadder.tsx); the rest are simply not on sale yet.
-const WAITLIST_PRODUCT_IDS = new Set(['agent-team-pro', 'private-intel'])
+/** Whether a buyer can pay for this product today. */
+function isOnSale(p: Product): boolean {
+  const offer = getOffer(p.id)
+  return isCheckoutLive(p.id) || Boolean(offer && checkoutUrl(offer))
+}
 
 function priceLabel(p: Product): string {
   if (p.price_cents === 0) return 'Free'
@@ -98,6 +101,7 @@ export default function Home() {
 
   // Every value in the build path is read from a repository file at build time.
   const paid = products.filter((product) => product.price_cents > 0)
+  const someOnSale = paid.some(isOnSale)
   const permitted = paid.filter((product) => catalogRefusal(product) === null)
   const starterFile = PACK_MANIFESTS['starter-kit']?.files[0]
   const buildSteps: BuildStep[] = [
@@ -149,8 +153,8 @@ export default function Home() {
       line: 'Checkout stays closed until a person changes the catalog status.',
       path: 'products/catalog.json',
       rows: [
-        { label: 'catalog permits sale', value: permitted.length ? permitted.map((product) => product.name).join(' · ') : 'none' },
-        { label: 'catalog refuses checkout', value: `${paid.length - permitted.length} of ${paid.length} paid products` },
+        { label: 'passed the catalog check', value: permitted.length ? permitted.map((product) => product.name).join(' · ') : 'none' },
+        { label: 'not passed yet', value: `${paid.length - permitted.length} of ${paid.length} paid products` },
         { label: 'updatedAt', value: catalog.updatedAt },
       ],
     },
@@ -271,7 +275,7 @@ export default function Home() {
 
       <AgentWorkflowProof />
 
-      {/* Demand capture: one waitlist block after the proof, closed unless the store is configured */}
+      {/* Demand capture: one waitlist block after the proof, shown only while the list can record an address */}
       <HomeWaitlist />
 
       {/* SCENE 3 — the three service & delivery routes, a stacking deck */}
@@ -420,7 +424,9 @@ export default function Home() {
           <div className="kicker text-[color:var(--color-gold)]">Products</div>
           <h2 className="display-h2">Choose a field guide or toolkit.</h2>
           <p className="mt-3 max-w-xl text-[color:var(--color-muted)]">
-            Download the free starter kit or inspect a paid pack’s contents and checkout availability.
+            {someOnSale
+              ? 'Download the free starter kit or inspect a paid pack’s contents and checkout availability.'
+              : 'The starter kit is free to download. The paid packs are not on sale yet, but you can read what each one contains.'}
           </p>
         </div>
         <div className="cine-inspector mt-8" data-cine-reveal>
@@ -431,24 +437,20 @@ export default function Home() {
           <ol className="cine-rows" data-cine="inspector">
             {products.map((product, index) => {
               const isFree = product.price_cents === 0
-              const offer = getOffer(product.id)
               const catalogAdmitsSale = catalogRefusal(product) === null
-              const checkoutAvailable = isCheckoutLive(product.id) || Boolean(offer && checkoutUrl(offer))
+              const checkoutAvailable = isOnSale(product)
               const accessLabel = isFree
                 ? 'Free download'
                 : checkoutAvailable
                   ? checkoutRelease() === 'sandbox' ? 'Test checkout' : 'Checkout available'
-                  : catalogAdmitsSale || WAITLIST_PRODUCT_IDS.has(product.id)
-                    ? 'Preview · checkout closed'
-                    : 'Preview only'
+                  // The sentence above the list already says it when nothing is on sale.
+                  : someOnSale ? 'Not on sale yet' : null
               return (
                 <li key={product.id} className={`cine-row cine-row-product ${isFree ? '' : 'is-commercial'}`}>
                   <span className="cine-row-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                   <div>
                     <h3 className="font-display text-lg font-bold">{product.name}</h3>
-                    <div className="price-state">
-                      {accessLabel}
-                    </div>
+                    {accessLabel ? <div className="price-state">{accessLabel}</div> : null}
                   </div>
                   <div className="cine-row-price">
                     {isFree || catalogAdmitsSale ? (

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
 }
 
-const LAST_UPDATED = 'July 12, 2026'
+const LAST_UPDATED = 'December 25, 2026'
 
 const SELECTION = [
   [
@@ -44,7 +44,7 @@ const SELECTION = [
 const faqs = [
   {
     q: 'Do I pay more because a link is an affiliate link?',
-    a: 'No. Affiliate pricing is identical to going direct — the same checkout, the same price, the same terms. The only difference is that the tool’s program credits Agentic Income for the referral.',
+    a: 'We do not add a fee. The vendor sets the price and the terms. Compare the total at checkout against the public pricing page before subscribing.',
   },
   {
     q: 'Does a commission change which tool wins the recommendation?',
@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     q: 'How do I know which specific links are affiliate links?',
-    a: 'Every page that carries a compensated link shows the disclosure notice in plain language before you reach the link, and the links themselves route through our self-hosted go. redirector, which sends disclosure headers on every hop. Disclosure lives next to the link, never buried in a footer.',
+    a: 'Look for a commission disclosure before the link. Some links go directly to the partner. Circle links use try.circle.so. Others go through our go.agenticincome.ai redirector.',
   },
   {
     q: 'Which programs is Agentic Income actually enrolled in right now?',
@@ -95,8 +95,8 @@ export default function DisclosurePage() {
       <section className="section-band">
         <div className="section-heading motion-reveal">
           <div className="kicker">The disclosure itself</div>
-          <h2 className="display-h2">Word for word, everywhere it applies.</h2>
-          <p>This is the exact notice that appears on every page carrying an affiliate link. Nothing softer runs anywhere on the site.</p>
+          <h2 className="display-h2">What the notice means.</h2>
+          <p>You may also see a shorter notice that names the partner directly.</p>
         </div>
         <div className="mt-4 max-w-3xl motion-reveal">
           <AffiliateDisclosure />
@@ -173,17 +173,12 @@ export default function DisclosurePage() {
           </div>
         </div>
         <p className="motion-reveal mt-6 max-w-3xl text-sm leading-relaxed text-[color:var(--color-muted)]">
-          Every compensated link routes through our self-hosted{' '}
-          <a
-            href="https://github.com/frankxai/go-agenticincome"
-            rel="noopener"
-            className="text-[color:var(--color-accent)] underline underline-offset-2"
-          >
-            go. redirector
-          </a>
-          , whose router policy sends disclosure headers on every hop and rel=&quot;sponsored&quot; on the link
-          itself — so search engines and browsers can identify it as compensated. The redirector is an open repo:
-          audit the routing, the catalog sync, and the headers yourself.
+          Circle referrals go directly to try.circle.so. When a referred customer pays, we may earn
+          a share of eligible subscription fees and the transaction fees Circle keeps. We receive no
+          share of a creator’s sales. Read the{' '}
+          <a href="https://circle.so/affiliate-terms-and-conditions" className="text-accent underline underline-offset-2">Circle affiliate terms</a>.
+          Other partners may use direct links or our{' '}
+          <a href="https://github.com/frankxai/go-agenticincome" className="text-accent underline underline-offset-2">open source redirector</a>.
         </p>
       </section>
 
@@ -211,7 +206,7 @@ export default function DisclosurePage() {
                 <tr key={program.tool} className="border-t border-border">
                   <td className="px-4 py-3 font-semibold text-[color:var(--color-ink)]">{program.tool}</td>
                   <td className="px-4 py-3 text-[color:var(--color-muted)]">{program.status ?? 'active'}</td>
-                  <td className="px-4 py-3 text-[color:var(--color-muted)]">{program.recurring ?? 'one-time'}</td>
+                  <td className="px-4 py-3 text-[color:var(--color-muted)]">{program.recurring ?? 'unconfirmed'}</td>
                   <td className="px-4 py-3 text-[color:var(--color-muted)]">{program.commission ?? '—'}</td>
                 </tr>
               ))}
@@ -219,8 +214,7 @@ export default function DisclosurePage() {
           </table>
         </div>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-[color:var(--color-muted)]">
-          A program appearing here means Agentic Income can legally earn from that tool today. It does not mean every
-          mention of that tool is a paid link — check the disclosure notice on the specific page for that.
+          These programs have a referral link on file. A mention alone earns us nothing. Eligibility depends on the program terms.
         </p>
       </section>
 

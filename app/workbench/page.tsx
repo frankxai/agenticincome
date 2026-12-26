@@ -64,6 +64,7 @@ export default function WorkbenchPage() {
             <Link href="/workbench/quote-review" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Price a quote-review pilot</Link>
             <Link href="/workbench/app-builder-cost" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Compare app builder costs</Link>
             <Link href="/workbench/site-review" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Review your website</Link>
+            <Link href="/workbench/paid-community" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Price a paid community</Link>
           </div>
           <p className="mt-5 max-w-3xl leading-8 text-muted">
             It will not tell you what you will earn. It reports what your own document asserts, what

@@ -128,7 +128,7 @@ No CSP change is needed: checkout is a top-level navigation to Polar, not an emb
 ### 5.3 Delivery pages
 
 - Bespoke: `/delivery/blueprint`, `/delivery/private-intel`, `/delivery/starter-kit` (in `app/delivery/`).
-- Generic, rendered from `lib/offers.ts` + the catalog by `app/delivery/[slug]/page.tsx`: `/delivery/agent-team-pro`, `/delivery/claims-guard-pack`, `/delivery/abos-pack-bundle`, `/delivery/vibe-os-pack`. Each shows a waitlist until its checkout is live.
+- Generic, rendered from `lib/offers.ts` + the catalog by `app/delivery/[slug]/page.tsx`: `/delivery/agent-team-pro`, `/delivery/claims-guard-pack`, `/delivery/abos-pack-bundle`, `/delivery/vibe-os-pack`. Each states that checkout is closed until it is live, and none of them invite a waitlist.
 - Each paid delivery page should state: what was purchased, the file list, the license line, the 30-day refund line, and the support boundary.
 
 ### 5.4 Flip the catalog status gate (Path B only — do this last)

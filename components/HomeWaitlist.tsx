@@ -44,17 +44,26 @@ export function HomeWaitlist() {
     const el = block.current
     if (!el || typeof ResizeObserver === 'undefined') return
     let frame = 0
-    let last = 0
-    const observer = new ResizeObserver(() => {
-      const height = el.offsetHeight
-      if (height === last) return
-      last = height
+    // Seed from the mounted height. ResizeObserver fires once on observe(); a
+    // baseline of 0 would treat that first callback as a resize and refresh pins
+    // that were already measured with this block in the document.
+    let last = el.offsetHeight
+    const refreshPins = () => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
         import('gsap/ScrollTrigger')
           .then(({ ScrollTrigger }) => ScrollTrigger.refresh())
           .catch(() => {})
       })
+    }
+    // open going from null to a state mounts this section after first paint, so
+    // pin positions measured while it was absent need one refresh here.
+    refreshPins()
+    const observer = new ResizeObserver(() => {
+      const height = el.offsetHeight
+      if (height === last) return
+      last = height
+      refreshPins()
     })
     observer.observe(el)
     return () => {

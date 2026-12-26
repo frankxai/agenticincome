@@ -285,7 +285,7 @@ export const offers: Offer[] = [
     ],
     support: '12 months of packaged updates once released, plus repository issue support for licensed buyers.',
     upgradePath: 'Request an Implementation Sprint if your team wants custom multi-agent workflows built and verified in your repository.',
-    deliveryPath: '/offers/agent-team-pro#request-access',
+    deliveryPath: '/delivery/agent-team-pro',
     checkoutOutcome: 'Payload is currently in assembly and checkout is disabled. Nothing can be bought or reserved until v1.0 is complete.',
     refundPolicy: 'No checkout is open today. Upon release, backed by our standard 30-day no-questions Polar refund.',
     receiptInstruction: 'No payment or receipt exists until v1.0 assembly completes and Polar checkout opens.',

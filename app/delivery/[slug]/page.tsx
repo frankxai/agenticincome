@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { EmailCapture } from '@/components/EmailCapture'
 import { TrackOnView } from '@/components/TrackOnView'
 import { getOffer } from '@/lib/offers'
 import { findCatalogProduct, isCheckoutLive } from '@/lib/polar'
@@ -94,18 +93,6 @@ export default async function GenericDelivery({ params }: DeliveryPageProps) {
           ))}
         </div>
       </section>
-
-      {checkoutLive ? null : (
-        <section className="section-band">
-          <EmailCapture
-            headline={`Join the ${offer.shortTitle} waitlist`}
-            sub="One email when checkout opens. Nothing is charged until then."
-            source={`delivery-${slug}`}
-            buttonLabel="Join waitlist"
-            successMessage={`Request received. You are on the ${offer.shortTitle} waitlist.`}
-          />
-        </section>
-      )}
     </div>
   )
 }

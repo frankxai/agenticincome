@@ -293,7 +293,7 @@ export function verifyBlueprintFulfillment({
 
 function requireFlagValue(argv, i, flagName) {
   const val = argv[i + 1];
-  if (val === undefined || val === '' || val.startsWith('--')) {
+  if (val === undefined || val === '' || val.startsWith('-')) {
     throw new Error(`Flag ${flagName} requires a non-empty path value`);
   }
   return val;

@@ -183,13 +183,15 @@ test('rejects in-repository directory named ..private and missing --artifact-dir
     fx.cleanup();
   }
 
-  let exitCode = 0;
-  try {
-    execFileSync(process.execPath, [VERIFIER_SCRIPT, '--artifact-dir'], { encoding: 'utf8', stdio: 'pipe' });
-  } catch (err) {
-    exitCode = err.status;
+  for (const args of [['--artifact-dir'], ['--artifact-dir', '-h'], ['--repo-root', '-h']]) {
+    let exitCode = 0;
+    try {
+      execFileSync(process.execPath, [VERIFIER_SCRIPT, ...args], { encoding: 'utf8', stdio: 'pipe' });
+    } catch (err) {
+      exitCode = err.status;
+    }
+    assert.equal(exitCode, 2, `Expected exit 2 for ${args.join(' ')}`);
   }
-  assert.equal(exitCode, 2);
 });
 
 test('Polar source static indicators are labeled static-only and point to behavioral test suite', () => {

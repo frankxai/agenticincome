@@ -1,10 +1,10 @@
-# Agentic Income Blueprint (`v3.0.1`, `$67`) — Dry-Run Fulfillment Receipt (2026-12-26)
+# Agentic Income Blueprint (`v3.0.1`, `$67`) — Pre-Flight Fulfillment Receipt (2026-12-27)
 
-Date: 2026-12-26  
+Date: 2026-12-27  
 Branch: `agent/antigravity/blueprint-checkout-dryrun-20261226`  
-Base `origin/main` SHA: `9d8af0eb64ca7f045462ec2f73e5b6b5ab91ab91`  
-Verified `v3.0.1` history commit (`9797e84~1`): `06d5cd815733c4470b2ce0ea22a9b41ac60ef4d4`  
-Status: **Dry-run PASS — checkout remains fail-closed. Zero live payment mutations, zero env changes, zero paid files restored to the git working tree.**
+Status: **Pre-flight manifest & static checks PASS — checkout remains fail-closed. Zero live payment mutations, zero env changes, zero git-history extraction.**
+
+> **P0 Security Escalation (Founder Decision Required):** `frankxai/agenticincome` is a **public** GitHub repository. Pre-existing git history predating this PR still retains the paid Blueprint v3.0.1 payload blobs from before commit `9797e84` (`#240`). This verifier was refactored to **remove all git-history extraction and historical commit SHA pointers**. Do **not** rewrite git history automatically. Frank must authorize a separate remediation decision (private artifact source, repo visibility or controlled history purge, and buyer-link hygiene).
 
 ---
 
@@ -12,46 +12,47 @@ Status: **Dry-run PASS — checkout remains fail-closed. Zero live payment mutat
 
 | Check | Command / Evidence | Result |
 |---|---|---|
-| Live fail-closed API probe (no `Origin`) | `POST https://www.agenticincome.ai/api/checkout` | `HTTP 403 {"ok":false,"reason":"origin_not_allowed"}` |
-| Live fail-closed API probe (same `Origin`) | `POST https://www.agenticincome.ai/api/checkout` + `Origin: https://www.agenticincome.ai` | `HTTP 503 {"ok":false,"reason":"checkout_unconfigured","productId":"blueprint","status":"for sale — private delivery via Polar"}` |
-| Catalog ↔ manifest parity | `products/catalog.json` (`blueprint.delivery.files`) vs `products/blueprint/paid-hashes.json` | **7/7 exact path match** (`$67` / `6700` cents, `/delivery/blueprint`) |
-| Historical `v3.0.1` payload SHA-256 verification | `node scripts/verify-blueprint-fulfillment.mjs --json` | **7/7 exact `bytes`, `lines`, and `sha256` match** against `06d5cd815733c4470b2ce0ea22a9b41ac60ef4d4` inside `os.tmpdir()`; `tempDirCleanedUp: true` |
-| Polar fail-closed source contract (`lib/polar.ts`) | `checkPolarFailClosedSource()` | **6/6 pass** (`PURCHASABLE_STATUS_PREFIX`, `CHECKOUT_RELEASE`, `POLAR_ACCESS_TOKEN`, `POLAR_SUCCESS_URL`, explicit `POLAR_PRODUCT_ID_BLUEPRINT` map, `sandbox-api.polar.sh/v1`) |
-| Automated unit tests | `node --test tests/blueprint-fulfillment.test.mjs` | **4/4 pass** (including simulated SHA-256 corruption detection) |
+| Live fail-closed API probe (no `Origin`, 2026-12-26) | `POST https://www.agenticincome.ai/api/checkout` | `HTTP 403 {"ok":false,"reason":"origin_not_allowed"}` |
+| Live fail-closed API probe (same `Origin`, 2026-12-26) | `POST https://www.agenticincome.ai/api/checkout` + `Origin: https://www.agenticincome.ai` | `HTTP 503 {"ok":false,"reason":"checkout_unconfigured","productId":"blueprint","status":"for sale — private delivery via Polar"}` |
+| Catalog ↔ manifest parity | `products/catalog.json` vs `products/blueprint/paid-hashes.json` | **7/7 exact path match** (`$67` / `6700` cents, `/delivery/blueprint`) |
+| Public working-tree hygiene | `node scripts/verify-blueprint-fulfillment.mjs --json` | **Clean** (`workingTreeCleanOfPaidPayload: true`; `manifestSchemaValid: true`; zero git-history reads) |
+| Polar source markers (`lib/polar.ts`) | `checkPolarFailClosedSource()` (`static_source_indicators_only`) | **7/7 static indicators present** (`PURCHASABLE_STATUS_PREFIX`, `CHECKOUT_RELEASE` sandbox/live only, `POLAR_ACCESS_TOKEN`, `POLAR_SUCCESS_URL`, `POLAR_PRODUCT_ID_BLUEPRINT`, `sandbox-api.polar.sh/v1`) |
+| Automated unit tests (public CI safe) | `node --test tests/blueprint-fulfillment.test.mjs` | **6/6 pass** (100% synthetic private-bundle fixtures in `os.tmpdir()`; zero git-history dependency) |
+
+*Certification boundary:* The regex checks on `lib/polar.ts` are **`static_source_indicators_only`**. They confirm source markers exist, not runtime behavior. Run `tests/polar-buy-path.test.mjs` (requires `node_modules` / `next`) and `tests/polar-checkout.test.mjs` for behavioral checkout verification.
 
 ---
 
-## 2. Verified Payload Digests (`v3.0.1`, read from `9797e84~1`)
+## 2. Private Artifact Verification Workflow
 
-| File | Bytes | Lines | SHA-256 Match |
-|---|---:|---:|---|
-| `products/blueprint/00-README.md` | `9,168` | `107` | `PASS` |
-| `products/blueprint/operating-desk-architecture.md` | `12,385` | `179` | `PASS` |
-| `products/blueprint/coding-tool-comparison-matrix.md` | `12,989` | `149` | `PASS` |
-| `products/blueprint/recurring-payer-catalog.csv` | `4,126` | `13` | `PASS` |
-| `products/blueprint/offer-and-waitlist-ladder.md` | `11,900` | `166` | `PASS` |
-| `products/blueprint/polar-fulfillment-checklist.md` | `16,951` | `218` | `PASS` |
-| `products/blueprint/MANIFEST.json` | `3,277` | `71` | `PASS` |
+Run the actual 7-file paid bundle check strictly against a **private local directory outside the repository**:
 
-*Repo hygiene note:* Paid files are **not** written back into the working tree; they remain outside the working tree per commit `9797e84` (`feat(blueprint): move paid payload out of the public tree (#240)`).
+```sh
+node scripts/verify-blueprint-fulfillment.mjs --artifact-dir <private-local-dir-outside-repo> --json
+```
+
+The script rejects any `--artifact-dir` located inside `repoRoot`, copies files into `os.tmpdir()`, checks `sha256`, `bytes`, and `lines` against `products/blueprint/paid-hashes.json`, and deletes the temp directory in `finally`.
+
+Expected manifest paths (`7` files, `$67` SKU): `00-README.md`, `operating-desk-architecture.md`, `coding-tool-comparison-matrix.md`, `recurring-payer-catalog.csv`, `offer-and-waitlist-ladder.md`, `polar-fulfillment-checklist.md`, and `MANIFEST.json`.
 
 ---
 
-## 3. Detected Hazards Blocking Naive Packaging
+## 3. Known Hazards Blocking Naive Packaging
 
-1. **`[P0] LEGACY_V2_FILES_IN_TREE`:** Superseded v2 files (`AGENTIC_INCOME_BLUEPRINT.md`, `product-kit.md`, `service-kit.md`, `system-kit.md`) still remain inside `products/blueprint/` on `origin/main`. Never zip the working directory blindly.
-2. **`[P1] STALE_POLAR_SETUP_V2_REF`:** `ops/POLAR-SETUP.md` §4 still tells operators to upload `income-architecture-blueprint-v2.zip` (4 files) instead of the verified 7-file `v3.0.1` bundle.
-3. **`[P0 external]`:** Whop `prod_9sNmgyizULCjX` (`$67`) is reported exposed with stale `v3` delivery — disable or reconcile before sending traffic (single-rail mutual exclusion rule).
-4. **Open PR reconciliation:** `agenticincome#246` sets Blueprint status to checkout closed (conflicting with `origin/main`'s `"for sale"`), `#237` adds terms/refund pages, and `#250` aligns one answer per offer.
+1. **`[P0 — pre-existing public history]`:** Paid v3.0.1 files remain recoverable from public git history predating `#240` (escalated to Frank above; zero automated history rewrite).
+2. **`[P0 — external rail conflict]`:** Whop `prod_9sNmgyizULCjX` (`$67`) is reported exposed with stale `v3` delivery — disable or reconcile before sending traffic (single-rail mutual exclusion rule).
+3. **`[P1 — working-tree packaging hazard]`:** Superseded v2 files (`AGENTIC_INCOME_BLUEPRINT.md`, `product-kit.md`, `service-kit.md`, `system-kit.md`) still remain inside `products/blueprint/` on `origin/main`. Never zip the working directory blindly.
+4. **`[P1 — runbook drift]`:** `ops/POLAR-SETUP.md` §4 still tells operators to upload `income-architecture-blueprint-v2.zip` (4 files) instead of the verified 7-file `v3.0.1` bundle.
+5. **Open PR reconciliation:** `agenticincome#246` sets Blueprint status to checkout closed (conflicting with `origin/main`'s `"for sale"`), `#237` adds terms/refund pages, and `#250` aligns one answer per offer.
 
 ---
 
 ## 4. Exact 5-Step Founder Gate (Doctrine 0 — Required Before Live Sale)
 
-1. **Disable/reconcile Whop `prod_9sNmgyizULCjX`** so only one checkout authority exists for `blueprint`.
-2. **Assemble & upload the verified 7-file `v3.0.1` bundle** from commit `06d5cd815733c4470b2ce0ea22a9b41ac60ef4d4` (never the leftover v2 directory files!) into Polar `File Downloads` + single files for mobile buyers.
-3. **Run Polar Sandbox first:** set `POLAR_SERVER=sandbox`, `CHECKOUT_RELEASE=sandbox`, sandbox `POLAR_ACCESS_TOKEN`, `POLAR_PRODUCT_ID_BLUEPRINT`, and `POLAR_SUCCESS_URL=https://agenticincome.ai` in Vercel Preview/Staging, complete 1 test-card purchase, and verify `/checkout/success` → `/delivery/blueprint`.
-4. **Confirm EU consumer compliance copy:** merge `#237` (terms/refunds) and confirm EU Dir. 2023/2673 withdrawal button + Art. 16(m) digital-content waiver copy.
-5. **Flip production only after Steps 1–4 pass:** set production Polar vars + `CHECKOUT_RELEASE=live`, redeploy, complete 1 live purchase + refund check, and record the settled receipt.
+1. **Resolve P0 public-history exposure & disable Whop `prod_9sNmgyizULCjX`:** Authorize the repo-history/visibility decision and ensure only one checkout rail exists for `blueprint`.
+2. **Validate & upload the private 7-file `v3.0.1` bundle:** Run `--artifact-dir <private-local-dir>` locally (never zip the leftover v2 working directory) and upload the verified zip plus single files to Polar `File Downloads`.
+3. **Run Polar Sandbox first:** Set `POLAR_SERVER=sandbox`, `CHECKOUT_RELEASE=sandbox`, sandbox `POLAR_ACCESS_TOKEN`, `POLAR_PRODUCT_ID_BLUEPRINT`, and `POLAR_SUCCESS_URL=https://agenticincome.ai` in Vercel Preview/Staging, complete 1 test-card purchase, and verify `/checkout/success` → `/delivery/blueprint`.
+4. **Confirm EU consumer compliance BEFORE live sales:** Merge `#237` (terms/refunds) and confirm EU Dir. 2023/2673 withdrawal button + Art. 16(m) digital-content waiver copy.
+5. **Flip production only after Steps 1–4 pass:** Set production Polar vars with `CHECKOUT_RELEASE=live` (note: `lib/polar.ts` recognizes only `sandbox` and `live` — `production` leaves checkout closed), redeploy, complete 1 live purchase + refund check, and record the settled receipt.
 
-*Integrity vs. correctness note:* SHA-256 verification proves byte integrity against `paid-hashes.json` (`06d5cd815733c4470b2ce0ea22a9b41ac60ef4d4`). It does **not** prove buyer demand, legal compliance, or editorial freshness inside the documents.
+*Integrity vs. correctness note:* SHA-256 verification proves byte integrity against `paid-hashes.json`. It does **not** prove buyer demand, legal compliance, or editorial freshness inside the documents.

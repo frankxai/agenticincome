@@ -217,3 +217,7 @@ and desktop widths.
 - **Touch targets & focus:** Both the email `<input>` and submit `<button>` enforce `min-h-[44px]` (`py-3`) on mobile with `2px` emerald `:focus-visible` outlines (`DESIGN.md` §5).
 - **Motion & reduced motion:** Static DOM across states (`checking`, `unwired`/`unavailable`, `webhook`, `manual_email`, `receipt`, `<noscript>`) with `150ms` hover opacity only; all controls and fallback links remain visible at rest under `prefers-reduced-motion: reduce`.
 - **Assets:** No new images, icons, or client dependencies added.
+
+## Offer trials • 2026-12-21
+
+Baseline at 1440 and 390 spends the first screen on package metadata and access. Use the same dark surface and Geist hierarchy. Replace the plate on these two routes with an input and a visible consequence. Put file inspection next. No motion needed. A generated paper tally still is a study only, since the editable tally is stronger evidence.

@@ -112,7 +112,10 @@ export function EmailCapture({
             </p>
           </>
         ) : mode === 'checking' ? (
-          <p className="text-sm text-muted">Checking access availability…</p>
+          <>
+            <p className="text-sm text-muted">Checking access availability…</p>
+            <noscript>Enable JavaScript to check availability. No request has been sent.</noscript>
+          </>
         ) : (
           <>
             <p className="text-sm leading-relaxed text-muted">

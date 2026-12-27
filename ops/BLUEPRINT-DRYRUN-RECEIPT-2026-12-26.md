@@ -4,7 +4,7 @@ Date: 2026-12-27
 Branch: `agent/antigravity/blueprint-checkout-dryrun-20261226`  
 Status: **Pre-flight manifest & static checks PASS — checkout remains fail-closed. Zero live payment mutations, zero env changes, zero git-history extraction.**
 
-> **P0 Security Escalation (Founder Decision Required):** `frankxai/agenticincome` is a **public** GitHub repository. Pre-existing git history predating this PR still retains the paid Blueprint v3.0.1 payload blobs from before commit `9797e84` (`#240`). This verifier was refactored to **remove all git-history extraction and historical commit SHA pointers**. Do **not** rewrite git history automatically. Frank must authorize a separate remediation decision (private artifact source, repo visibility or controlled history purge, and buyer-link hygiene).
+> **P0 Security Escalation (Founder Decision Required):** `frankxai/agenticincome` is a **public** GitHub repository. Pre-existing git history predating PR `#240` still retains the paid Blueprint v3.0.1 payload blobs. This verifier was refactored to **remove all git-history extraction and historical commit SHA pointers**. Do **not** rewrite git history automatically. Frank must authorize a separate remediation decision (private artifact source, repo visibility or controlled history purge, and buyer-link hygiene).
 
 ---
 
@@ -17,7 +17,7 @@ Status: **Pre-flight manifest & static checks PASS — checkout remains fail-clo
 | Catalog ↔ manifest parity | `products/catalog.json` vs `products/blueprint/paid-hashes.json` | **7/7 exact path match** (`$67` / `6700` cents, `/delivery/blueprint`) |
 | Public working-tree hygiene | `node scripts/verify-blueprint-fulfillment.mjs --json` | **Clean** (`workingTreeCleanOfPaidPayload: true`; `manifestSchemaValid: true`; zero git-history reads) |
 | Polar source markers (`lib/polar.ts`) | `checkPolarFailClosedSource()` (`static_source_indicators_only`) | **7/7 static indicators present** (`PURCHASABLE_STATUS_PREFIX`, `CHECKOUT_RELEASE` sandbox/live only, `POLAR_ACCESS_TOKEN`, `POLAR_SUCCESS_URL`, `POLAR_PRODUCT_ID_BLUEPRINT`, `sandbox-api.polar.sh/v1`) |
-| Automated unit tests (public CI safe) | `node --test tests/blueprint-fulfillment.test.mjs` | **6/6 pass** (100% synthetic private-bundle fixtures in `os.tmpdir()`; zero git-history dependency) |
+| Automated unit tests (public CI safe) | `node --test tests/blueprint-fulfillment.test.mjs` | **7/7 pass** (5 synthetic private-bundle/hazard/CLI fixtures in `os.tmpdir()` + 2 live-repo manifest/static checks; zero git-history dependency) |
 
 *Certification boundary:* The regex checks on `lib/polar.ts` are **`static_source_indicators_only`**. They confirm source markers exist, not runtime behavior. Run `tests/polar-buy-path.test.mjs` (requires `node_modules` / `next`) and `tests/polar-checkout.test.mjs` for behavioral checkout verification.
 

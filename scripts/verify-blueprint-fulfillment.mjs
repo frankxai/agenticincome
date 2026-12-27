@@ -43,9 +43,23 @@ function countLines(buf) {
   return txt.split('\n').length - (txt.endsWith('\n') ? 1 : 0);
 }
 
+function canonicalPath(p) {
+  const abs = path.resolve(p);
+  const tail = [];
+  let cur = abs;
+  while (!fs.existsSync(cur)) {
+    const parent = path.dirname(cur);
+    if (parent === cur) return abs;
+    tail.unshift(path.basename(cur));
+    cur = parent;
+  }
+  const realBase = fs.realpathSync(cur);
+  return tail.length > 0 ? path.join(realBase, ...tail) : realBase;
+}
+
 function isPathInsideOrEqual(targetPath, baseDir) {
-  const rel = path.relative(path.resolve(baseDir), path.resolve(targetPath));
-  return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+  const rel = path.relative(canonicalPath(baseDir), canonicalPath(targetPath));
+  return rel === '' || (rel !== '..' && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel));
 }
 
 function isValidManifestEntry(entry) {
@@ -277,13 +291,21 @@ export function verifyBlueprintFulfillment({
   };
 }
 
+function requireFlagValue(argv, i, flagName) {
+  const val = argv[i + 1];
+  if (val === undefined || val === '' || val.startsWith('--')) {
+    throw new Error(`Flag ${flagName} requires a non-empty path value`);
+  }
+  return val;
+}
+
 function parseArgs(argv) {
   const out = { json: false, repoRoot: process.cwd(), artifactDir: null };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--json') out.json = true;
-    else if (a === '--repo-root') out.repoRoot = argv[++i];
-    else if (a === '--artifact-dir') out.artifactDir = argv[++i];
+    else if (a === '--repo-root') out.repoRoot = requireFlagValue(argv, i++, '--repo-root');
+    else if (a === '--artifact-dir') out.artifactDir = requireFlagValue(argv, i++, '--artifact-dir');
     else throw new Error(`Unknown flag: ${a}`);
   }
   return out;

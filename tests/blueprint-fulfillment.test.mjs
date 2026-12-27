@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -9,6 +10,7 @@ import { verifyBlueprintFulfillment, checkPolarFailClosedSource } from '../scrip
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '..');
+const VERIFIER_SCRIPT = path.join(REPO_ROOT, 'scripts', 'verify-blueprint-fulfillment.mjs');
 
 function sha256(content) {
   return crypto.createHash('sha256').update(content, 'utf8').digest('hex');
@@ -167,6 +169,27 @@ test('flags synthetic legacy v2 files and stale POLAR-SETUP.md v2.zip hazard wit
   } finally {
     fx.cleanup();
   }
+});
+
+test('rejects in-repository directory named ..private and missing --artifact-dir CLI value', () => {
+  const fx = makeSyntheticFixture();
+  try {
+    const dotDotDir = path.join(fx.repoRoot, '..private');
+    fs.mkdirSync(dotDotDir, { recursive: true });
+    const report = verifyBlueprintFulfillment({ repoRoot: fx.repoRoot, artifactDir: dotDotDir });
+    assert.equal(report.ok, false);
+    assert.ok(report.hazards.some((h) => h.id === 'ARTIFACT_DIR_INSIDE_REPO_ROOT'));
+  } finally {
+    fx.cleanup();
+  }
+
+  let exitCode = 0;
+  try {
+    execFileSync(process.execPath, [VERIFIER_SCRIPT, '--artifact-dir'], { encoding: 'utf8', stdio: 'pipe' });
+  } catch (err) {
+    exitCode = err.status;
+  }
+  assert.equal(exitCode, 2);
 });
 
 test('Polar source static indicators are labeled static-only and point to behavioral test suite', () => {

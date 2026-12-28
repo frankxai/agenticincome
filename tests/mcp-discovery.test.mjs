@@ -27,6 +27,22 @@ test('discovery metadata points at the real endpoint and docs', () => {
   assert.equal(wellKnown.docs, 'https://www.agenticincome.ai/mcp')
 })
 
+test('MCP server card publishes declared tool input contracts', async () => {
+  const card = JSON.parse(read('public/.well-known/mcp/server-card.json'))
+  const draft = card.tools.find((tool) => tool.name === 'draft_offer_experiment')
+  assert.ok(draft, 'draft_offer_experiment is missing from the server card')
+  assert.equal(draft.inputSchema.additionalProperties, false)
+  assert.ok(draft.inputSchema.required.includes('sourceTitle'))
+  assert.ok(draft.inputSchema.required.includes('successCriterion'))
+})
+
+test('AI catalog points structured data at the offers page', () => {
+  const catalog = JSON.parse(read('public/.well-known/ai-catalog.json'))
+  const resource = catalog.resources.find((item) => item.rel === 'structured-data')
+  assert.equal(resource.href, 'https://www.agenticincome.ai/offers')
+  assert.equal(resource.type, 'text/html')
+})
+
 test('the MCP server discloses affiliate links in registry responses', () => {
   assert.match(routeSource, /Links marked ourLink are affiliate links; Agentic Income may earn a commission\./)
 })

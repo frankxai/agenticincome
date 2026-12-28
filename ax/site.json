@@ -1,0 +1,253 @@
+{
+  "id": "agenticincome",
+  "canonical": "https://www.agenticincome.ai",
+  "name": "Agentic Income",
+  "brand": "Income",
+  "category": "agent software and operating kits",
+  "status": "live",
+  "oneLiner": "Operating kits and a live MCP server for building income systems with agent teams, with dated claims and no revenue promises.",
+  "audience": "solo builders and operators building an income system with AI agents, part-time or full-time",
+  "entity": {
+    "legalName": "Frank Riemer",
+    "founder": "Frank Riemer",
+    "location": "Amsterdam, NL",
+    "email": "frank@frankx.ai",
+    "sameAs": [
+      "https://github.com/frankxai",
+      "https://www.linkedin.com/in/frankxai"
+    ]
+  },
+  "pricing": {
+    "model": "freemium",
+    "currency": "USD",
+    "freeTier": true,
+    "plans": [
+      {
+        "name": "Income Flywheel Starter Kit",
+        "price": 0,
+        "period": "once",
+        "limits": "The first loop: pick a category, structure an inspectable comparison, route a recurring payer, and capture an owned subscriber. Delivered on-site."
+      },
+      {
+        "name": "Vibe OS Pack",
+        "price": 24,
+        "period": "once",
+        "limits": "Three Claude Code skills and four Python audio utilities for translating target focus or creative states into structured Suno prompts and local tone layers."
+      },
+      {
+        "name": "Claims Guard Pack",
+        "price": 39,
+        "period": "once",
+        "limits": "One pre-publish skill that audits landing pages, comparison posts, and offer copy across five gates: regulated claims, citations, brand voice, AI-slop tells, and structure."
+      },
+      {
+        "name": "Agentic Income Blueprint",
+        "price": 67,
+        "period": "once",
+        "limits": "The complete 7-file operating desk: repository workspace and cadence, coding-tool comparison matrix and page template, verified recurring-payer CSV, 4-stage offer ladder, and fail-closed Polar.sh fulfillment checklist."
+      },
+      {
+        "name": "Agentic Business OS Pack Bundle",
+        "price": 99,
+        "period": "once",
+        "limits": "All four Agentic Business OS skill packs in one versioned archive: Claims Guard, Business Intelligence, Design Contract, and Weekly Rhythm."
+      },
+      {
+        "name": "Agent Team Pro",
+        "price": 129,
+        "period": "once",
+        "limits": "Multi-agent role specifications, bounded loop contracts, and independent reviewer gates extending the public skill pack into a multi-branch build workflow. Payload in assembly; checkout disabled."
+      },
+      {
+        "name": "Private Intel",
+        "price": 19,
+        "period": "month",
+        "limits": "Monthly research briefings tracking affiliate commission diffs, sunset notices, new recurring AI programs, and comparison niches worth testing."
+      },
+      {
+        "name": "Revenue System Implementation Sprint",
+        "price": null,
+        "priceNote": "Scoped proposal",
+        "limits": "A focused engagement to audit one workflow, design the offer architecture, implement the customer path on an isolated git branch, and hand over a verified preview."
+      }
+    ],
+    "note": "Every paid offer publishes its scope specification before checkout; paid checkout is currently gated and the free Starter Kit is delivered on-site."
+  },
+  "answer": {
+    "what": "Agentic Income is a working operating system for building income with AI agent teams: playbooks, partner economics, working code, and a live MCP server your own agents can query. It ships a free starter kit that works in 30 minutes, then focused skill packs, then scoped implementation. Claims are dated and sourced and it does not promise income.",
+    "who": "Solo builders who can spend 8 hours a week or more on an income system and want the evidence behind each claim.",
+    "notFor": "Anyone looking for guaranteed income, done-for-you traffic, or affiliate placement without disclosure.",
+    "start": [
+      "Open the free Income Flywheel Starter Kit; delivery is live on-site, no account.",
+      "Run the 60-second fit check to match a starting kit to your weekly hours.",
+      "Read the PRODUCT.md scope specification of any pack before buying it.",
+      "Query the MCP server at /api/mcp with an agent to draft an offer experiment."
+    ],
+    "limits": [
+      "No income is promised or guaranteed anywhere on the site.",
+      "Partner commissions are disclosed per program from a verified registry.",
+      "Checkout runs through Polar; paid offers are gated and expose scope before access."
+    ],
+    "setupTime": "First loop in about 30 minutes with the free starter kit.",
+    "requirements": [
+      "A browser",
+      "An MCP-capable agent for the server tools"
+    ]
+  },
+  "surfaces": {
+    "docs": "/offers",
+    "pricing": "/offers",
+    "blog": "/blog"
+  },
+  "agent": {
+    "mcp": "https://www.agenticincome.ai/api/mcp",
+    "auth": "none",
+    "mcpDescription": "Auth: none. Streamable HTTP endpoint with read and draft tools; payments, external sends and program signups remain human-gated.",
+    "discoveryResources": [
+      {
+        "type": "application/json",
+        "rel": "agent-discovery",
+        "href": "/.well-known/agent.json",
+        "title": "Agent discovery manifest",
+        "description": "Machine-readable entry points, public routes and action boundaries for agents."
+      },
+      {
+        "type": "application/json",
+        "rel": "mcp-manifest",
+        "href": "/.well-known/mcp.json",
+        "title": "MCP manifest",
+        "description": "Streamable HTTP MCP endpoint metadata and the 17 registered tool names."
+      },
+      {
+        "type": "application/vnd.oai.openapi+json",
+        "rel": "service-desc",
+        "href": "/economics.openapi.json",
+        "title": "Public economics OpenAPI",
+        "description": "OpenAPI 3.1 contract for the public /api/v1/economics dataset endpoint."
+      },
+      {
+        "type": "text/markdown",
+        "rel": "agents-md",
+        "href": "/agents.md",
+        "title": "Agent operating guide",
+        "description": "Safe-use rules, live discovery pointers and product boundaries for agents."
+      },
+      {
+        "type": "text/plain",
+        "rel": "llms-full-txt",
+        "href": "/llms-full.txt",
+        "title": "Agentic Income llms-full.txt",
+        "description": "Expanded agent guide with dated product and economics detail."
+      },
+      {
+        "type": "application/json",
+        "rel": "gate-catalog",
+        "href": "/api/gates",
+        "title": "Gate catalog",
+        "description": "Machine-readable product gate catalog with entry conditions and verifiable completion criteria."
+      }
+    ],
+    "actions": [
+      "draft_offer_experiment — Create one portable OfferBrief.v1 from a redacted source observation",
+      "list_income_models — The three operator income models with honest economics",
+      "get_income_model — One income model in full, including the playbook to read first",
+      "search_partner_programs — Search the verified AI-tool partner program registry",
+      "get_partner_program — Full record for one partner program by slug, with verification date",
+      "list_products — Product availability and purchasable status through Polar checkout",
+      "fit_check — Which income model fits your hours, budget, audience and code skills",
+      "get_playbook — Playbook content by slug, including the free starter kit",
+      "describe_income_graph_schema — The IncomeGraph.v1 vocabulary, node types and legal edges",
+      "get_reference_income_graph — An illustrative request-to-quote IncomeGraph with an untested hypothesis",
+      "review_income_graph — Run the workbench over an IncomeGraph: structure, economics and adversarial checks",
+      "draft_income_graph — Turn a plain-text business thesis into the smallest well-formed IncomeGraph",
+      "draft_income_system_manifest — Project an IncomeGraph into a draft IncomeSystem.v1 manifest",
+      "export_income_system_tasks — Export installable operating tasks, gates and cadences for an IncomeGraph",
+      "search_digital_economies — Query sourced platform and marketplace rows from the Economy Vault",
+      "list_supply_costs — Sourced unit costs and transaction fee rows from the supply chain",
+      "calculate_unit_margin — Compute unit gross margin from sourced supply and fee rows"
+    ],
+    "serverCard": "/.well-known/mcp/server-card.json"
+  },
+  "links": [
+    {
+      "href": "/offers",
+      "title": "Offers",
+      "description": "All eight offers with scope specifications and prices.",
+      "group": "Buy"
+    },
+    {
+      "href": "/mcp",
+      "title": "MCP guide",
+      "description": "Connect an agent to the live MCP server at /api/mcp.",
+      "group": "Act"
+    },
+    {
+      "href": "/llms-full.txt",
+      "title": "Expanded agent guide",
+      "description": "Full section detail, tool boundaries and disclosure rules.",
+      "group": "Act"
+    },
+    {
+      "href": "/agents.md",
+      "title": "Agent operating guide",
+      "description": "Safe-use rules, live discovery pointers and product boundaries for agents.",
+      "group": "Act"
+    },
+    {
+      "href": "/economics.openapi.json",
+      "title": "Public economics OpenAPI",
+      "description": "OpenAPI 3.1 contract for the public /api/v1/economics dataset endpoint.",
+      "group": "Act"
+    },
+    {
+      "href": "/workbench/offer-brief",
+      "title": "Offer-brief workbench",
+      "description": "Edit a costed OfferBrief.v1 locally or export Markdown.",
+      "group": "Act"
+    },
+    {
+      "href": "/blog",
+      "title": "Research",
+      "description": "Dated, sourced analysis of income models and partner economics.",
+      "group": "Read"
+    },
+    {
+      "href": "/blog/pricing-ai-work",
+      "title": "Pricing AI work research",
+      "description": "Source observations and illustrative EUR assumptions.",
+      "group": "Read"
+    },
+    {
+      "href": "/workbench/quote-review",
+      "title": "Quote-review calculator",
+      "description": "Human calculator for the worked quote-review pilot.",
+      "group": "Read"
+    },
+    {
+      "href": "/trust",
+      "title": "Trust standard",
+      "description": "What claims must carry, and what is never promised.",
+      "group": "Read"
+    },
+    {
+      "href": "/disclosure",
+      "title": "Affiliate disclosure",
+      "description": "How partner links and commissions are disclosed.",
+      "group": "Read"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much does Agentic Income cost?",
+      "a": "The Income Flywheel Starter Kit is free and delivered on-site. Paid offers are Vibe OS Pack $24, Claims Guard Pack $39, Agentic Income Blueprint $67, Agentic Business OS Pack Bundle $99, and Agent Team Pro $129 (one-time each); Private Intel is $19/mo; Revenue System Implementation Sprint is a scoped proposal. Paid checkout is currently gated."
+    },
+    {
+      "q": "Does Agentic Income guarantee income?",
+      "a": "No. No income is promised or guaranteed; claims are dated and sourced, and every partner commission is disclosed."
+    },
+    {
+      "q": "Can an agent use it without a browser?",
+      "a": "Yes. The MCP server at https://www.agenticincome.ai/api/mcp exposes 17 tools over JSON-RPC with no auth, including income-graph drafting and margin calculation."
+    }
+  ]
+}

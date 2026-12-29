@@ -817,5 +817,14 @@
       "Reviewed by another model from the same provider. A review from a different provider is still needed."
     ],
     "decision": "draft for review"
+  },
+  "blueprint_home_integration_20261229": {
+    "date": "2026-12-29",
+    "surface": "/, /offers/blueprint, /delivery/blueprint",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline": "9dc45528; live homepage desktop capture and #250 375px mobile build-path evidence (same homepage blob).",
+    "candidate": "Preserve cinematic stage, product-led entry, real file-inventory proof, closed merchant gate. Direction chosen over affiliate-led storefront and service-only headline.",
+    "verification": "Pending exact-SHA preview, full release gate, 375/768/1440 visual QA and independent review. No conversion performance claimed.",
+    "provenance": "Manifest only; no paid payload or invented product screenshots."
   }
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { EmailCapture } from '@/components/EmailCapture'
 import { TrackOnView } from '@/components/TrackOnView'
 import { isCheckoutLive } from '@/lib/polar'
 
@@ -28,7 +27,7 @@ export default function BlueprintDelivery() {
           <div className="kicker">Blueprint delivery</div>
           <h1 className="mt-3 max-w-4xl text-5xl font-semibold leading-[1.02] text-ink">Install the Agentic Income operating desk.</h1>
           <p className="mt-5 max-w-3xl text-xl leading-8 text-muted">
-            This is the post-checkout handoff route for the Blueprint. It is ready for the payment provider success redirect once the checkout URL is configured.
+            This page explains how to use the Blueprint. It is not proof of purchase and contains no paid files. Your merchant receipt is the source of download access.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/offers/blueprint" className="cta">
@@ -45,7 +44,7 @@ export default function BlueprintDelivery() {
           <p className="mt-3 text-sm leading-6 text-muted">
             {checkoutLive
               ? 'Checkout is open through Polar.sh, the merchant of record. Polar sends the receipt and download access to the email used at checkout; keep that email as proof of purchase.'
-              : 'Secure checkout must be connected before this product is sold publicly. Until then, the public CTA routes to request-access.'}
+              : 'Checkout is closed. No purchase or delivery is implied by visiting this page.'}
           </p>
         </aside>
       </section>
@@ -69,13 +68,9 @@ export default function BlueprintDelivery() {
 
       {checkoutLive ? null : (
         <section className="section-band">
-          <EmailCapture
-            headline="Request Blueprint access"
-            sub="Get the launch notification and the current first-loop checklist while checkout is being connected."
-            source="delivery-blueprint"
-            buttonLabel="Request access"
-            successMessage="Request received. You are on the Blueprint access list."
-          />
+          <h2 className="text-2xl font-semibold text-ink">Start with the free sample</h2>
+          <p className="mt-3 text-muted">When checkout is closed, you can still inspect the operating method and practice the first comparison.</p>
+          <Link href="/delivery/starter-kit" className="cta mt-4">Open the free Starter Kit</Link>
         </section>
       )}
     </div>

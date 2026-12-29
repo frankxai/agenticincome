@@ -42,16 +42,17 @@ export default function BlueprintPage() {
   const manifest = PACK_MANIFESTS.blueprint
   const liveCheckout = checkoutUrl(offer)
   const polarCheckoutLive = isCheckoutLive(offer.slug)
-  const open = Boolean(liveCheckout || polarCheckoutLive)
+  const conflict = Boolean(liveCheckout && polarCheckoutLive)
+  const open = !conflict && Boolean(liveCheckout || polarCheckoutLive)
 
   function mainAction(source: string) {
-    if (polarCheckoutLive) {
+    if (open && polarCheckoutLive) {
       return (
         <PolarCheckoutButton productId={offer.slug} source={source} gatedHref="/trust" gatedCta="Support and refunds"
           buyLabel={`${offer.checkout.buyLabel ?? offer.cta}, ${offer.price}`} />
       )
     }
-    if (liveCheckout) {
+    if (open && liveCheckout) {
       return (
         <CheckoutLink href={checkoutPath(offer)} className="cta" offer={offer.slug} source={source}>
           {`${offer.checkout.buyLabel ?? offer.cta}, ${offer.price}`}
@@ -146,7 +147,7 @@ export default function BlueprintPage() {
       <section className="bp-section" aria-labelledby="bp-terms">
         <h2 id="bp-terms">Before you pay</h2>
         <dl className="bp-terms">
-          <div><dt>Delivery</dt><dd>Polar emails a receipt and a download link after payment.</dd></div>
+          <div><dt>Delivery</dt><dd>When checkout is enabled and a purchase is verified, Polar is intended to provide the receipt and private download. Delivery is not verified by visiting this page.</dd></div>
           <div><dt>Refund</dt><dd>{offer.refundPolicy}</dd></div>
           <div><dt>Licence</dt><dd>Use it in your own business. Do not resell or publish the files.</dd></div>
           <div><dt>Support</dt><dd>Broken files, wrong checksums and corrections. Consulting is separate.</dd></div>

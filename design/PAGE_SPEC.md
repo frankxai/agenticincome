@@ -333,3 +333,7 @@ Directions compared:
 1. The rule at work beside the page a reader sees. Chosen: it shows the product doing its job.
 2. A long file tour. Beaten: the file inspector already does this further down.
 3. A results calculator. Beaten: we have no customer results to base one on.
+
+
+## Commercial integration — 2026-12-29
+Home primary CTA: free personalized stream plan. Secondary: existing offer workbench. Feature Blueprint as a distinct comparison-publishing toolkit with actual manifest. Checkout closed, no implied merchant entitlement. Preserve service and MCP routes. Compare partner storefront, service-first, and evidence-first product paths; select evidence-first for broad fit and tangible first value. Acceptance: home CTA → streams → export, Blueprint inspection → trial → free sample, closed delivery route never grants private files. Full CI and responsive checks required before release.

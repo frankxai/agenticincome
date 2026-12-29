@@ -17,9 +17,9 @@ import mcpManifest from '@/public/.well-known/mcp.json'
 import pkg from '@/package.json'
 
 export const metadata: Metadata = {
-  title: 'Evidence-backed offers and scoped agent implementation',
+  title: 'Build your first AI-powered revenue stream · Agentic Income',
   description:
-    'Turn a customer observation into a costed offer and one market test. Keep the evidence and the editable brief, or scope an agent implementation.',
+    'Compare six business models using your time, target and reach. Download a personalized validation plan, then build and test your offer.',
   alternates: { canonical: '/' },
   verification: {
     other: {
@@ -41,8 +41,11 @@ const MCP_TOOLS = [
 
 type Product = CatalogProduct
 
-// Only these products have a waitlist today (lib/offers.ts, components/ProductLadder.tsx); the rest are simply not on sale yet.
-const WAITLIST_PRODUCT_IDS = new Set(['agent-team-pro', 'private-intel'])
+/** Whether a buyer can pay for this product today. */
+function isOnSale(p: Product): boolean {
+  const offer = getOffer(p.id)
+  return isCheckoutLive(p.id) || Boolean(offer && checkoutUrl(offer))
+}
 
 function priceLabel(p: Product): string {
   if (p.price_cents === 0) return 'Free'
@@ -98,6 +101,7 @@ export default function Home() {
 
   // Every value in the build path is read from a repository file at build time.
   const paid = products.filter((product) => product.price_cents > 0)
+  const someOnSale = paid.some(isOnSale)
   const permitted = paid.filter((product) => catalogRefusal(product) === null)
   const starterFile = PACK_MANIFESTS['starter-kit']?.files[0]
   const buildSteps: BuildStep[] = [
@@ -149,8 +153,8 @@ export default function Home() {
       line: 'Checkout stays closed until a person changes the catalog status.',
       path: 'products/catalog.json',
       rows: [
-        { label: 'catalog permits sale', value: permitted.length ? permitted.map((product) => product.name).join(' · ') : 'none' },
-        { label: 'catalog refuses checkout', value: `${paid.length - permitted.length} of ${paid.length} paid products` },
+        { label: 'passed the catalog check', value: permitted.length ? permitted.map((product) => product.name).join(' · ') : 'none' },
+        { label: 'not passed yet', value: `${paid.length - permitted.length} of ${paid.length} paid products` },
         { label: 'updatedAt', value: catalog.updatedAt },
       ],
     },
@@ -174,16 +178,16 @@ export default function Home() {
           <div>
             <div className="kicker">Agentic Income</div>
             <h1 className="assembly-title">
-              Turn customer evidence into <span>an offer you can test.</span>
+              Build the AI revenue stream <span>that fits your life.</span>
             </h1>
             <p className="assembly-sub">
-              Bring one customer note. Draft a priced offer, see what delivery would cost, and
-              take one experiment back to a buyer. Keep the source and the brief.
+              Compare six business models against your available time, costs and reach. Take home a free, personalized seven-day validation plan before you commit to building.
             </p>
             <div className="assembly-actions">
-              <Link href="/workbench/offer-brief" className="cta">Build an offer brief</Link>
-              <Link href="/offers/implementation-sprint" className="cta-secondary">Scope an implementation</Link>
+              <Link href="/streams" className="cta">Build my free plan</Link>
+              <Link href="/workbench/offer-brief" className="cta-secondary">Already have an offer?</Link>
             </div>
+            <p className="mt-4 text-sm text-muted">No account or email required. Your inputs are assumptions, not earnings predictions.</p>
           </div>
 
           <div className="cine-object" data-cine="object">
@@ -219,6 +223,34 @@ export default function Home() {
           <span>opening</span>
           <i />
           <span>scroll to run the tool call</span>
+        </div>
+      </section>
+
+      <section className="section-band grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center" aria-labelledby="featured-blueprint">
+        <div>
+          <div className="kicker">For technical publishers</div>
+          <h2 id="featured-blueprint" className="display-h2">Publish tool comparisons readers can check.</h2>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">The Agentic Income Blueprint is a seven-file operating desk for independent publishers: build a repeatable comparison, keep dated partner evidence, disclose commissions and decide when to stop. If you are pursuing another model, start with the free Revenue Validation Kit.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/offers/blueprint" className="cta">Inspect the Blueprint</Link>
+            <Link href="/streams" className="cta-secondary">Compare all six streams</Link>
+          </div>
+          <p className="mt-4 text-sm text-muted">{isOnSale(products.find((p) => p.id === 'blueprint')!) ? 'See current checkout details on the offer page.' : 'Checkout closed. Inspect the files and try the free Starter Kit first.'}</p>
+        </div>
+        <div className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface">
+          <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
+            <span className="font-semibold text-ink">Blueprint · file inventory</span>
+            <span className="font-mono text-xs text-accent">{PACK_MANIFESTS.blueprint.files.length} files</span>
+          </div>
+          <ul className="divide-y divide-border">
+            {PACK_MANIFESTS.blueprint.files.map((file) => (
+              <li key={file.path} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3">
+                <code className="min-w-0 break-all text-sm text-ink">{file.path.split('/').pop()}</code>
+                <span className="font-mono text-xs text-muted">{file.sizeLabel}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="border-t border-border px-5 py-4 text-sm text-muted">Real package manifest · {PACK_MANIFESTS.blueprint.totalSizeLabel} · Markdown, CSV, JSON</div>
         </div>
       </section>
 
@@ -271,7 +303,7 @@ export default function Home() {
 
       <AgentWorkflowProof />
 
-      {/* Demand capture: one waitlist block after the proof, closed unless the store is configured */}
+      {/* Demand capture: one waitlist block after the proof, shown only while the list can record an address */}
       <HomeWaitlist />
 
       {/* SCENE 3 — the three service & delivery routes, a stacking deck */}
@@ -420,7 +452,9 @@ export default function Home() {
           <div className="kicker text-[color:var(--color-gold)]">Products</div>
           <h2 className="display-h2">Choose a field guide or toolkit.</h2>
           <p className="mt-3 max-w-xl text-[color:var(--color-muted)]">
-            Download the free starter kit or inspect a paid pack’s contents and checkout availability.
+            {someOnSale
+              ? 'Download the free starter kit or inspect a paid pack’s contents and checkout availability.'
+              : 'The starter kit is free to download. The paid packs are not on sale yet, but you can read what each one contains.'}
           </p>
         </div>
         <div className="cine-inspector mt-8" data-cine-reveal>
@@ -431,24 +465,20 @@ export default function Home() {
           <ol className="cine-rows" data-cine="inspector">
             {products.map((product, index) => {
               const isFree = product.price_cents === 0
-              const offer = getOffer(product.id)
               const catalogAdmitsSale = catalogRefusal(product) === null
-              const checkoutAvailable = isCheckoutLive(product.id) || Boolean(offer && checkoutUrl(offer))
+              const checkoutAvailable = isOnSale(product)
               const accessLabel = isFree
                 ? 'Free download'
                 : checkoutAvailable
                   ? checkoutRelease() === 'sandbox' ? 'Test checkout' : 'Checkout available'
-                  : catalogAdmitsSale || WAITLIST_PRODUCT_IDS.has(product.id)
-                    ? 'Preview · checkout closed'
-                    : 'Preview only'
+                  // The sentence above the list already says it when nothing is on sale.
+                  : someOnSale ? 'Not on sale yet' : null
               return (
                 <li key={product.id} className={`cine-row cine-row-product ${isFree ? '' : 'is-commercial'}`}>
                   <span className="cine-row-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                   <div>
                     <h3 className="font-display text-lg font-bold">{product.name}</h3>
-                    <div className="price-state">
-                      {accessLabel}
-                    </div>
+                    {accessLabel ? <div className="price-state">{accessLabel}</div> : null}
                   </div>
                   <div className="cine-row-price">
                     {isFree || catalogAdmitsSale ? (
@@ -489,7 +519,7 @@ export default function Home() {
           <h2 id="close-title" className="kicker">Next step</h2>
           <div className="assembly-actions">
             <Link href="/offers/implementation-sprint" className="cta">View the implementation sprint</Link>
-            <Link href="/start" className="cta-secondary">Start free</Link>
+            <Link href="/streams" className="cta-secondary">Start free</Link>
           </div>
         </div>
         <div className="conversion-band" data-cine-reveal>

@@ -45,6 +45,17 @@ const BLUEPRINT_POLAR_ID = 'prod_test_blueprint'
 const CHECKOUT_ID = '3f1c2a9e-6b7d-4e8f-9a0b-1c2d3e4f5a6b'
 const POLAR_CHECKOUT_URL = 'https://buy.polar.sh/polar_c_test123'
 
+// The real catalog keeps the Blueprint closed (checkout_gated). Tests named
+// "release mechanics" simulate a future "for sale" status on the shared catalog
+// object so the open path (session request, release switch, failure handling)
+// stays covered. afterEach always restores the real status, and the tests
+// under "Blueprint is closed today" assert the real catalog refuses every path.
+const blueprintEntry = catalog.products.find((product) => product.id === 'blueprint')
+const REAL_BLUEPRINT_STATUS = blueprintEntry.status
+function simulateBlueprintForSale() {
+  blueprintEntry.status = 'for sale - simulated in this test only'
+}
+
 const savedEnv = {}
 const realFetch = globalThis.fetch
 let calls = []
@@ -63,6 +74,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  blueprintEntry.status = REAL_BLUEPRINT_STATUS
   for (const key of ENV_KEYS) {
     if (savedEnv[key] === undefined) delete process.env[key]
     else process.env[key] = savedEnv[key]
@@ -153,7 +165,18 @@ test('with no Polar env, every priced SKU refuses honestly and nothing calls Pol
   assert.equal(calls.length, 0)
 })
 
-test('checkoutReadiness names the exact missing env vars for a for-sale SKU', () => {
+test('checkoutReadiness reports the Blueprint as catalog-gated, whatever the env', () => {
+  assert.deepEqual(checkoutReadiness('blueprint'), {
+    productId: 'blueprint',
+    state: 'checkout_gated',
+    missingEnv: [],
+  })
+  configureBlueprint()
+  assert.equal(checkoutReadiness('blueprint').state, 'checkout_gated')
+})
+
+test('release mechanics: checkoutReadiness names the exact missing env vars for a for-sale SKU', () => {
+  simulateBlueprintForSale()
   assert.deepEqual(checkoutReadiness('blueprint'), {
     productId: 'blueprint',
     state: 'checkout_unconfigured',
@@ -174,9 +197,42 @@ test('GET /api/checkout sends an unconfigured SKU to its waitlist section', asyn
   assert.equal(location.searchParams.get('utm_source'), 'test')
 })
 
+// --- Blueprint is closed today: full config and a release still refuse ----
+
+test('Blueprint is closed today: credentials plus a live or sandbox release refuse on both paths', async () => {
+  for (const [release, server] of [['live', undefined], ['sandbox', 'sandbox']]) {
+    credentialsOnly()
+    process.env.CHECKOUT_RELEASE = release
+    if (server) process.env.POLAR_SERVER = server
+    else delete process.env.POLAR_SERVER
+    process.env.AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL = 'https://buy.polar.sh/static-blueprint'
+
+    assert.equal(catalogRefusal(blueprintEntry), 'checkout_gated', release)
+    assert.equal(isCheckoutLive('blueprint'), false, release)
+    const response = await postCheckout('blueprint')
+    assert.equal(response.status, 503, release)
+    const body = await response.json()
+    assert.equal(body.reason, 'checkout_gated', release)
+    assert.equal('url' in body, false, 'no checkout URL is exposed')
+    assert.equal(await createCheckoutSession('blueprint'), null, release)
+
+    // The pasted static link is ignored and GET falls back to the waitlist.
+    assert.equal(checkoutUrl(getOffer('blueprint')), null, release)
+    const redirect = await GET(new Request('https://agenticincome.ai/api/checkout?offer=blueprint'))
+    const location = new URL(redirect.headers.get('location'))
+    assert.equal(`${location.pathname}${location.hash}`, '/offers/blueprint#request-access', release)
+
+    const readiness = getLaunchReadiness().items.find((item) => item.id === 'blueprint_checkout')
+    assert.equal(readiness.configured, false, release)
+    assert.equal(readiness.requiredForFullLaunch, false, release)
+  }
+  assert.equal(calls.length, 0, 'nothing reaches Polar while the catalog keeps checkout closed')
+})
+
 // --- release gate: credentials alone never open checkout ------------------
 
-test('production credentials without CHECKOUT_RELEASE refuse on both paths', async () => {
+test('release mechanics: production credentials without CHECKOUT_RELEASE refuse on both paths', async () => {
+  simulateBlueprintForSale()
   credentialsOnly()
   process.env.AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL = 'https://buy.polar.sh/static-blueprint'
 
@@ -200,7 +256,8 @@ test('production credentials without CHECKOUT_RELEASE refuse on both paths', asy
   assert.equal(calls.length, 0, 'nothing reaches Polar without a release')
 })
 
-test('sandbox and live are separate approvals that must match POLAR_SERVER', async () => {
+test('release mechanics: sandbox and live are separate approvals that must match POLAR_SERVER', async () => {
+  simulateBlueprintForSale()
   credentialsOnly()
   for (const [release, server, open] of [
     ['sandbox', undefined, false], // sandbox approval never opens production
@@ -218,7 +275,8 @@ test('sandbox and live are separate approvals that must match POLAR_SERVER', asy
   }
 })
 
-test('a sandbox release opens the API path against sandbox only; static links stay closed', async () => {
+test('release mechanics: a sandbox release opens the API path against sandbox only; static links stay closed', async () => {
+  simulateBlueprintForSale()
   credentialsOnly()
   process.env.POLAR_SERVER = 'sandbox'
   process.env.CHECKOUT_RELEASE = 'sandbox'
@@ -257,7 +315,8 @@ test('starter-kit is never sold', async () => {
 
 // --- the live path: product page -> session -> success ---------------------
 
-test('a configured for-sale SKU creates a Polar session with the right request', async () => {
+test('release mechanics: a configured for-sale SKU creates a Polar session with the right request', async () => {
+  simulateBlueprintForSale()
   configureBlueprint()
   polarReply = () => Response.json({ id: CHECKOUT_ID, url: POLAR_CHECKOUT_URL })
 
@@ -281,7 +340,8 @@ test('a configured for-sale SKU creates a Polar session with the right request',
   )
 })
 
-test('provider redirects reach the buyer without sending checkout URLs to analytics', async () => {
+test('release mechanics: provider redirects reach the buyer without sending checkout URLs to analytics', async () => {
+  simulateBlueprintForSale()
   configureBlueprint()
   const telemetry = 'https://analytics.example.test/collect'
   process.env.ANALYTICS_WEBHOOK_URL = telemetry
@@ -306,7 +366,8 @@ test('provider redirects reach the buyer without sending checkout URLs to analyt
   }
 })
 
-test('POLAR_SUCCESS_URL is required: missing or non-https refuses instead of guessing', async () => {
+test('release mechanics: POLAR_SUCCESS_URL is required: missing or non-https refuses instead of guessing', async () => {
+  simulateBlueprintForSale()
   configureBlueprint()
   delete process.env.POLAR_SUCCESS_URL
   assert.equal(isCheckoutLive('blueprint'), false)
@@ -319,7 +380,8 @@ test('POLAR_SUCCESS_URL is required: missing or non-https refuses instead of gue
   assert.equal(calls.length, 0)
 })
 
-test('Polar failures degrade to 502 and never return a fabricated URL', async () => {
+test('release mechanics: Polar failures degrade to 502 and never return a fabricated URL', async () => {
+  simulateBlueprintForSale()
   configureBlueprint()
   const replies = [
     () => new Response('nope', { status: 401 }),
@@ -341,7 +403,8 @@ test('Polar failures degrade to 502 and never return a fabricated URL', async ()
   }
 })
 
-test('GET /api/checkout sends buyers to the buy button when only the Polar API path is live', async () => {
+test('release mechanics: GET /api/checkout sends buyers to the buy button when only the Polar API path is live', async () => {
+  simulateBlueprintForSale()
   configureBlueprint()
   const response = await GET(new Request('https://agenticincome.ai/api/checkout?offer=blueprint&ref=qa'))
   const location = new URL(response.headers.get('location'))
@@ -404,17 +467,23 @@ test('readiness lists every priced SKU and counts the Polar API path', () => {
   const ids = before.items.filter((item) => item.category === 'checkout').map((item) => item.id)
   assert.deepEqual(ids.sort(), pricedCatalogProducts().map((p) => `${p.id.replace(/-/g, '_')}_checkout`).sort())
   const blueprint = () => getLaunchReadiness().items.find((item) => item.id === 'blueprint_checkout')
+  // Real catalog: the Blueprint is gated, so it is reported but not counted as configured.
   assert.equal(blueprint().configured, false)
-  assert.equal(blueprint().requiredForFullLaunch, true)
+  assert.equal(blueprint().requiredForFullLaunch, false)
   // Catalog-gated SKUs are reported but do not hold the launch hostage.
   assert.equal(before.items.find((item) => item.id === 'private_intel_checkout').requiredForFullLaunch, false)
-
   configureBlueprint()
+  assert.equal(blueprint().configured, false, 'a release cannot configure a gated SKU')
+
+  // Release mechanics: once the catalog says for sale, the API path counts.
+  simulateBlueprintForSale()
+  assert.equal(blueprint().requiredForFullLaunch, true)
   assert.equal(blueprint().configured, true)
   assert.doesNotMatch(JSON.stringify(getLaunchReadiness()), /polar_oat_|prod_test_/, 'no secret values in readiness')
 })
 
-test('readiness is full-launch ready once sale SKUs, capture, and analytics are wired', () => {
+test('release mechanics: readiness is full-launch ready once sale SKUs, capture, and analytics are wired', () => {
+  simulateBlueprintForSale()
   configureBlueprint()
   process.env.SUBSCRIBE_WEBHOOK_URL = 'https://hooks.example/subscribe'
   process.env.ANALYTICS_WEBHOOK_URL = 'https://hooks.example/analytics'

@@ -253,3 +253,7 @@ Borrow the offer brief’s two-column workbench. A single time bar shows the rem
 - **Static frame:** the promise on the left, the package contents on the right. Below, a dark ledger meets a light page, so the reader's side looks like a different document.
 - **Motion & reduced motion:** none added.
 - **Assets:** none added. The old plate said "4 coding tools scored". The file compares four and scores none, so the plate text was corrected.
+
+
+## Commercial integration — 2026-12-29
+Retain current cinematic frame and motion; connect headline and CTA to the six-stream diagnostic. Add one calm, native inventory panel sourced from the actual public manifest adjacent to the Blueprint description; no decorative imagery replacing proof. No motion changes. Marketing concept illustration is separate and not product evidence.

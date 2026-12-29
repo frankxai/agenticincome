@@ -24,12 +24,16 @@ test('catalog contains all expected products', () => {
   assert.ok(ids.includes('agent-team-pro'))
 })
 
-test('blueprint catalog status is flipped to for sale', () => {
+const BLUEPRINT_STATUS = 'built - private file delivery pending a Polar test purchase; checkout closed'
+
+test('blueprint catalog status says checkout is closed and the catalog refuses a sale', () => {
   const blueprint = catalog.products.find((p) => p.id === 'blueprint')
   assert.ok(blueprint)
   assert.equal(blueprint.price_cents, 6700)
-  assert.ok(blueprint.status.toLowerCase().startsWith('for sale'))
-  assert.equal(catalogRefusal(blueprint), null)
+  assert.equal(blueprint.status, BLUEPRINT_STATUS)
+  assert.equal(blueprint.status.trim().toLowerCase().startsWith(PURCHASABLE_STATUS_PREFIX), false)
+  assert.equal(catalogRefusal(blueprint), 'checkout_gated')
+  assert.match(blueprint.license, /^Personal license/)
 })
 
 test('starter-kit is free and refused for sale', () => {

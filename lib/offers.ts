@@ -96,7 +96,7 @@ export const offers: Offer[] = [
       'Four Python audio utilities (prompt generator, mixer, tone generators)',
       'Research-cited acoustic state-change whitepaper',
       'Two complete session scripts',
-      'Pinned requirements.txt and PRODUCT.md contract',
+      'requirements.txt and PRODUCT.md',
     ],
     outcomes: [
       'Consistent Suno v4 prompt architecture across sessions',
@@ -105,7 +105,7 @@ export const offers: Offer[] = [
       'Offline versioned archive ready to drop into any workspace',
     ],
     proof: [
-      'Source is public in frankxai/vibe-os under FSL-1.1-ALv2: your own use and client work are allowed, a competing product is not.',
+      'Source is public in frankxai/vibe-os under FSL-1.1-ALv2: your own use and client work are allowed, a competing product is not. Some material is reserved, listed in LICENSING.md.',
       'The PRODUCT.md package specification and expected archive layout are inspectable on this page.',
       'Explicitly excludes medical or therapeutic claims; music generation uses your own Suno account.',
     ],

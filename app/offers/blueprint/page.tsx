@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CheckoutLink } from '@/components/CheckoutLink'
-import { EmailCapture } from '@/components/EmailCapture'
 import { PackInspector } from '@/components/PackInspector'
 import { PolarCheckoutButton } from '@/components/PolarCheckoutButton'
 import { TrackedLink } from '@/components/TrackedLink'
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
 const FILE_JOBS: Record<string, string> = {
   '00-README.md': 'Install it in an hour',
   'operating-desk-architecture.md': 'Weekly routine and stop rules',
-  'coding-tool-comparison-matrix.md': 'Four coding tools compared, plus the page template',
+  'coding-tool-comparison-matrix.md': 'Coding tools compared, plus the page template',
   'recurring-payer-catalog.csv': 'Twelve partner programs with dates and sources',
   'offer-and-waitlist-ladder.md': 'What to sell next, and when to drop it',
   'polar-fulfillment-checklist.md': 'Take payment and deliver a file',
@@ -34,7 +33,7 @@ const FILE_JOBS: Record<string, string> = {
 const FIRST_HOUR = [
   ['0 to 10 min', 'Check the files', 'Copy the folder into your repository and run the checksum command.'],
   ['10 to 25 min', 'Set your stop rule', 'Pick a weekly time budget. Write down what has to happen by day 30.'],
-  ['25 to 45 min', 'Score three tools', 'Use a category you work with every week. Name the best option that pays you nothing.'],
+  ['25 to 45 min', 'Start scoring three tools', 'Use a category you work with every week. Name the best option that pays you nothing.'],
   ['45 to 60 min', 'Give readers a next step', 'Attach one free file and describe one thing you might sell later.'],
 ] as const
 
@@ -45,29 +44,38 @@ export default function BlueprintPage() {
   const polarCheckoutLive = isCheckoutLive(offer.slug)
   const open = Boolean(liveCheckout || polarCheckoutLive)
 
+  function mainAction(source: string) {
+    if (polarCheckoutLive) {
+      return (
+        <PolarCheckoutButton productId={offer.slug} source={source} gatedHref="/trust" gatedCta="Support and refunds"
+          buyLabel={`${offer.checkout.buyLabel ?? offer.cta}, ${offer.price}`} />
+      )
+    }
+    if (liveCheckout) {
+      return (
+        <CheckoutLink href={checkoutPath(offer)} className="cta" offer={offer.slug} source={source}>
+          {`${offer.checkout.buyLabel ?? offer.cta}, ${offer.price}`}
+        </CheckoutLink>
+      )
+    }
+    return (
+      <TrackedLink className="cta" href="/delivery/starter-kit" event="unpaid_route_clicked" payload={{ source, tool: offer.slug }}>
+        Open the free Starter Kit
+      </TrackedLink>
+    )
+  }
+
   return (
     <div className="bp">
       <section className="bp-hero">
         <div>
-          <p className="bp-name">{offer.title}</p>
+          <p className="bp-name">{offer.title}, {offer.price}{open ? '' : '. Checkout closed'}</p>
           <h1>Publish tool comparisons your readers can check</h1>
           <p className="bp-lead">
             Seven files for people who test tools and write about them. They cover how you score, how you record partner terms, how you state a commission and when you stop.
           </p>
           <div className="bp-actions">
-            {polarCheckoutLive ? (
-              <PolarCheckoutButton productId={offer.slug} source="blueprint-page" gatedHref={`${path}#request-access`}
-                gatedCta={offer.cta} buyLabel={`${offer.checkout.buyLabel ?? offer.cta}, ${offer.price}`} />
-            ) : liveCheckout ? (
-              <CheckoutLink href={checkoutPath(offer)} className="cta" offer={offer.slug} source="blueprint-page">
-                {`${offer.checkout.buyLabel ?? offer.cta}, ${offer.price}`}
-              </CheckoutLink>
-            ) : (
-              <TrackedLink className="cta" href="/delivery/starter-kit" event="unpaid_route_clicked"
-                payload={{ source: 'blueprint-page', tool: offer.slug }}>
-                Open the free Starter Kit
-              </TrackedLink>
-            )}
+            {mainAction('blueprint-page')}
             <a href="#inspect-files" className="cta-secondary">Look inside the files</a>
           </div>
           <p className="bp-state">
@@ -94,11 +102,11 @@ export default function BlueprintPage() {
 
       <section className="bp-section" aria-labelledby="bp-trial">
         <div className="bp-intro">
-          <h2 id="bp-trial">Watch one rule decide which links you may use</h2>
-          <p>Partner terms change quietly. The desk treats any record older than 90 days as unknown until someone reads the vendor’s page again. Move the days and see what happens to the link.</p>
+          <h2 id="bp-trial">See when a paid link has to come off the page</h2>
+          <p>Partner terms change quietly. The package has a rule for that: a record older than 90 days counts as unverified until someone reads the vendor’s page again. Move the days and watch the link.</p>
         </div>
         <LedgerTrial />
-        <p className="bp-note">These three tools are made up. In the package you get the written rule and a CSV with twelve real programs, and you apply it yourself. Those programs were last read between 16 August and 29 September 2026, so read each vendor’s page again before you use one.</p>
+        <p className="bp-note">These three tools are made up. In the package you get the written rule and a CSV with twelve real programs, and you apply it yourself. Those programs were read between 16 August and 29 September 2026. By the same rule, all twelve now need another reading before you use them.</p>
       </section>
 
       <section id="inspect-files" className="bp-section" aria-labelledby="bp-files">
@@ -106,7 +114,7 @@ export default function BlueprintPage() {
           <h2 id="bp-files">Read the opening of every file</h2>
           <p>Each preview is cut from the file you would receive. The sizes are for the full file. The comparison of coding tools lists prices and features as of 28 September 2026. It contains no test scores, because running the tests is your part of the work.</p>
         </div>
-        <PackInspector manifest={manifest} />
+        <PackInspector manifest={manifest} showFit={false} />
       </section>
 
       <section className="bp-section" aria-labelledby="bp-hour">
@@ -142,29 +150,18 @@ export default function BlueprintPage() {
           <div><dt>Refund</dt><dd>{offer.refundPolicy}</dd></div>
           <div><dt>Licence</dt><dd>Use it in your own business. Do not resell or publish the files.</dd></div>
           <div><dt>Support</dt><dd>Broken files, wrong checksums and corrections. Consulting is separate.</dd></div>
-          <div><dt>Results</dt><dd>The tables inside are worked examples. We make no income promise.</dd></div>
+          <div><dt>Results</dt><dd>The money tables inside are worked examples. We make no income promise.</dd></div>
         </dl>
       </section>
 
       <section id="request-access" className="bp-section bp-last">
-        {open ? (
-          <EmailCapture
-            headline={`Backup access request for ${offer.shortTitle}`}
-            sub="Use the checkout button above first. If it fails in your browser, leave your email here."
-            source={`offer-${offer.slug}`}
-            buttonLabel="Request access"
-            successMessage="Request received. You are on the access list."
-          />
-        ) : (
-          <>
-            <h2>Try one comparison for free</h2>
-            <p>Pick two tools you know. Use the Starter Kit to write a recommendation and say when you would choose the other one. If that feels like work you want to repeat, the Blueprint is the next step.</p>
-            <TrackedLink href="/delivery/starter-kit" event="unpaid_route_clicked"
-              payload={{ source: 'blueprint-fallback', tool: offer.slug }} className="cta">
-              Open the free Starter Kit
-            </TrackedLink>
-          </>
-        )}
+        <h2>{open ? 'Publish your first comparison this week' : 'Try one comparison for free'}</h2>
+        <p>
+          {open
+            ? 'You have seen the opening of every file, the first hour and the refund rule. If checkout does not open for you, no payment was started and support can help.'
+            : 'Pick two tools you know. Use the Starter Kit to write a recommendation and say when you would choose the other one. If that feels like work you want to repeat, the Blueprint is the next step.'}
+        </p>
+        {mainAction('blueprint-end')}
       </section>
     </div>
   )

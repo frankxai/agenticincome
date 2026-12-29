@@ -309,7 +309,8 @@ Surface: `/streams`, `lib/streams.ts`.
 - **First view:** three controls and six cards. One square is one hour. The bar shows how many of the needed people they can reach.
 - **Conversion:** copy the plan. It needs no account and no email. Links lead to tools on this site where one exists.
 - **Truth:** every starting value is labelled as our guess. All of them can be edited. The page carries no partner link, because one would give us a stake in the answer.
-- **States:** fits, short on time, short on reach, short on both, no margin, invalid entry, no JavaScript.
+- **States:** fits, fits with no spare hours, over three years away, short on time, short on reach, short on both, no margin, invalid entry, blocked copy, no JavaScript.
+- **Phone:** the count of streams that fit waits at the bottom edge, so a slider always shows its effect.
 
 Directions compared:
 
@@ -325,7 +326,7 @@ Surface: `/offers/blueprint`. Same URL, price, refund terms and closed state. Th
 - **First view:** what the reader will be able to do, the seven files with sizes, the price and whether checkout is open.
 - **Proof:** one real rule from the package, run on three made-up tools. Move the days and the paid link goes away.
 - **Conversion:** buy when checkout is open. While it is closed, open the free Starter Kit.
-- **Truth:** the coding-tool file holds no test scores and the page says so. It also says when the partner rows were last read.
+- **Truth:** the coding-tool file holds no test scores and the page says so. It also says that all twelve partner rows need another reading.
 
 Directions compared:
 

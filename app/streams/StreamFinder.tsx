@@ -4,15 +4,15 @@ import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { trackClientEvent } from '@/lib/client-analytics'
 import {
-  ASSUMPTION_FIELDS, DEFAULT_SETUP, VERDICT_LABEL, clampSetup, euro, evaluateStream, explain, getStream, rampText,
-  streamPlanMarkdown, streams, validAssumption,
+  ASSUMPTION_FIELDS, DEFAULT_SETUP, REACH_STEPS, VERDICT_LABEL, assumptionLabel, clampSetup, euro, evaluateStream, explain, getStream,
+  parseAmount, rampText, streamPlanMarkdown, streams, validAssumption,
   type AssumptionKey, type Assumptions, type Setup, type Stream, type StreamId, type StreamResult,
 } from '@/lib/streams'
 
 type Edits = Partial<Record<StreamId, Partial<Record<AssumptionKey, string>>>>
 
-const REACH_STEPS = [10, 20, 50, 100, 150, 200, 300, 400, 600, 800, 1000, 1500, 2000, 3000, 5000, 7500, 10000]
-const COUNT_WORDS = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'All']
+const COUNT_WORDS = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six']
+const fitSentence = (fitting: number) => fitting === 6 ? 'All six fit this month' : `${COUNT_WORDS[fitting]} of the six ${fitting === 1 ? 'fits' : 'fit'} this month`
 const count = (value: number, digits = 0) => new Intl.NumberFormat('en-IE', { maximumFractionDigits: digits }).format(value)
 
 function readEdits(stream: Stream, edits: Edits): Assumptions {
@@ -21,64 +21,76 @@ function readEdits(stream: Stream, edits: Edits): Assumptions {
   for (const { key } of ASSUMPTION_FIELDS) {
     const raw = own[key]
     if (raw === undefined || raw.trim() === '') continue
-    const value = Number(raw.replace(',', '.'))
+    const value = parseAmount(raw)
     if (validAssumption(key, value)) next[key] = value
   }
   return next
 }
 
-const gridColumns = (available: number) => available <= 60 ? 13 : available <= 110 ? 20 : 26
-/** Past this depth the squares stop and the written total carries the rest. */
+/** Long months would turn into texture, so past 110 hours one square stands for four. */
+const squareHours = (available: number) => (available > 110 ? 4 : 1)
+const gridColumns = (available: number) => (available > 60 && available <= 110 ? 20 : 13)
+/** Past this depth the squares stop and a line of text carries the rest. */
 const MAX_OVER_ROWS = 4
 
-/** One cell is one hour of the visitor's month. Hours past the frame are drawn below it. */
+function overflow(hours: StreamResult['hours']) {
+  const unit = squareHours(hours.available)
+  const squares = Math.ceil(Math.max(0, hours.total - hours.available) / unit)
+  const room = gridColumns(hours.available) * MAX_OVER_ROWS
+  return { rows: Math.min(MAX_OVER_ROWS, Math.ceil(squares / gridColumns(hours.available))), shown: Math.min(squares, room), hidden: Math.max(0, squares - room) * unit }
+}
+
+/** The visitor's month as squares. Hours past the frame are drawn below it. */
 function MonthGrid({ hours, loses, overRows }: { hours: StreamResult['hours']; loses: boolean; overRows: number }) {
-  const available = Math.round(hours.available)
-  const cols = gridColumns(available)
+  const unit = squareHours(hours.available)
+  const available = Math.ceil(hours.available / unit)
+  const cols = gridColumns(hours.available)
   const pitch = 260 / cols
   const size = pitch * 0.76
   const rows = Math.ceil(available / cols)
-  const upkeep = Math.round(hours.upkeep)
-  const serve = Math.round(hours.upkeep + hours.serve)
-  const used = Math.max(hours.total > hours.available ? available + 1 : 0, Math.round(hours.total))
-  const cell = (index: number, top = 0) => {
-    const x = (index % cols) * pitch
-    const y = top + Math.floor(index / cols) * pitch
-    return `M${x.toFixed(2)} ${y.toFixed(2)}h${size.toFixed(2)}v${size.toFixed(2)}h-${size.toFixed(2)}z`
+  const upkeep = Math.round(hours.upkeep / unit)
+  const serve = Math.round((hours.upkeep + hours.serve) / unit)
+  const used = Math.min(available, Math.ceil(hours.total / unit))
+  const cell = (index: number, top = 0, inset = 0) => {
+    const x = (index % cols) * pitch + inset
+    const y = top + Math.floor(index / cols) * pitch + inset
+    const side = (size - inset * 2).toFixed(2)
+    return `M${x.toFixed(2)} ${y.toFixed(2)}h${side}v${side}h-${side}z`
   }
-  const range = (from: number, to: number) => {
+  const range = (from: number, to: number, top = 0, inset = 0) => {
     let d = ''
-    for (let i = from; i < to; i += 1) d += cell(i)
+    for (let i = from; i < to; i += 1) d += cell(i, top, inset)
     return d
   }
   const gap = 12
   const overTop = rows * pitch + gap
-  const over = loses ? 0 : Math.min(used - available, cols * overRows)
-  let overPath = ''
-  for (let i = 0; i < over; i += 1) overPath += cell(i, overTop)
+  const { shown } = overflow(hours)
 
   return (
     <svg className="sf-grid" viewBox={`0 0 260 ${(overRows ? overTop + overRows * pitch : rows * pitch).toFixed(2)}`} aria-hidden="true">
-      <path className="sf-free" d={range(loses ? 0 : Math.min(used, available), available)} />
+      <path className="sf-free" d={range(loses ? 0 : used, available, 0, 0.5)} />
       {!loses && <>
-        <path className="sf-upkeep" d={range(0, Math.min(upkeep, available))} />
-        <path className="sf-serve" d={range(Math.min(upkeep, available), Math.min(serve, available))} />
-        <path className="sf-sell" d={range(Math.min(serve, available), Math.min(used, available))} />
-      </>}
-      {overPath && <>
-        <path className="sf-edge" d={`M0 ${(overTop - gap / 2 - 1).toFixed(2)}H260`} />
-        <path className="sf-over" d={overPath} />
+        <path className="sf-upkeep" d={range(0, Math.min(upkeep, used))} />
+        <path className="sf-serve" d={range(Math.min(upkeep, used), Math.min(serve, used))} />
+        <path className="sf-sell" d={range(Math.min(serve, used), used)} />
+        {shown > 0 && <>
+          <path className="sf-edge" d={`M0 ${(overTop - gap / 2 - 1).toFixed(2)}H260`} />
+          <path className="sf-over" d={range(0, shown, overTop, 0.7)} />
+        </>}
       </>}
     </svg>
   )
 }
 
+/** One scale for every card: the tick is the visitor's reach, and hatching is what lies past it. */
 function ReachBar({ people }: { people: StreamResult['people'] }) {
-  const short = people.needed > people.available
-  const solid = people.needed === 0 ? 0 : short ? (people.available / people.needed) * 100 : (people.needed / people.available) * 100
+  const full = Math.max(people.needed, people.available)
+  const part = (value: number) => `${(value / full) * 100}%`
   return (
-    <div className={`sf-reach${short ? ' is-short' : ''}`} aria-hidden="true">
-      <span style={{ width: `${Math.max(1.5, solid)}%` }} />
+    <div className="sf-reach" aria-hidden="true">
+      <span style={{ width: part(Math.min(people.needed, people.available)) }} />
+      {people.needed > people.available && <em style={{ left: part(people.available) }} />}
+      <b style={{ left: part(people.available) }} />
     </div>
   )
 }
@@ -88,17 +100,19 @@ function StreamCard({ stream, result, selected, edited, overRows, onSelect }: {
 }) {
   const fits = result.verdict === 'fits'
   const loses = result.verdict === 'loses'
+  const hidden = loses ? 0 : overflow(result.hours).hidden
   return (
     <article className={`sf-card${selected ? ' is-selected' : ''}`} data-stream={stream.id} data-verdict={result.verdict}>
       <h3><button type="button" aria-pressed={selected} onClick={onSelect}>{stream.name}</button></h3>
       <p className={`sf-verdict${fits ? ' is-fit' : ''}`}>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d={fits ? 'M3 8.5l3.2 3.2L13 4.8' : 'M8 3v6.2M8 12.6v.2'} /></svg>
-        {VERDICT_LABEL[result.verdict]}{edited ? ' (your numbers)' : ''}
+        {fits && result.hours.total === result.hours.available ? 'Fits, no spare hours' : VERDICT_LABEL[result.verdict]}{edited ? ' (your numbers)' : ''}
       </p>
       <p className="sf-need">
         {loses ? <strong>No margin</strong> : <><strong>{count(result.customers)}</strong> {stream.buyers[result.customers === 1 ? 0 : 1]} {stream.cadence === 'monthly' ? 'paying at once' : 'a month'}</>}
       </p>
       <MonthGrid hours={result.hours} loses={loses} overRows={overRows} />
+      {hidden > 0 && <p className="sf-more">and {count(hidden)} more hours</p>}
       <dl>
         <div><dt>Hours</dt><dd>{loses ? 'Not calculated' : `${count(result.hours.total)} of ${count(result.hours.available)}`}</dd></div>
         <div><dt>People to reach</dt><dd>{loses ? 'Not calculated' : `${count(result.people.needed)} of ${count(result.people.available)}`}</dd></div>
@@ -118,14 +132,20 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
 
   // The address keeps the three settings and the open stream, so Back and refresh return to them.
   useEffect(() => {
-    const frame = requestAnimationFrame(() => {
+    const read = () => {
       const params = new URLSearchParams(window.location.hash.slice(1))
       if (!params.size) return
       setSetup(clampSetup({ hoursPerWeek: params.get('h'), target: params.get('t'), reach: params.get('r') }))
       const stream = getStream(params.get('s') ?? '')
       if (stream) setSelectedId(stream.id)
-    })
-    return () => cancelAnimationFrame(frame)
+      setCopied('idle')
+    }
+    const frame = requestAnimationFrame(read)
+    window.addEventListener('hashchange', read)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('hashchange', read)
+    }
   }, [])
 
   function remember(next: Setup, id: StreamId) {
@@ -135,6 +155,7 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
   function change(patch: Partial<Setup>) {
     const next = { ...setup, ...patch }
     setSetup(next)
+    setCopied('idle')
     remember(next, selectedId)
     if (!compared.current) {
       compared.current = true
@@ -150,8 +171,7 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
   const assumptions = readEdits(stream, edits)
   const fields = ASSUMPTION_FIELDS.filter((field) => field.key !== 'lossPercent' || stream.cadence === 'monthly')
   // Every card reserves the same depth so the figures below the squares line up.
-  const overRows = Math.min(MAX_OVER_ROWS, Math.max(0, ...results.map(({ result }) =>
-    result.verdict === 'loses' ? 0 : Math.ceil(Math.max(0, result.hours.total - result.hours.available) / gridColumns(Math.round(result.hours.available))))))
+  const overRows = Math.max(...results.map(({ result }) => result.verdict === 'loses' ? 0 : overflow(result.hours).rows))
   const fitting = results.filter((item) => item.result.verdict === 'fits').length
 
   function select(id: StreamId) {
@@ -178,43 +198,45 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
     }
   }
 
-  const reachIndex = Math.max(0, REACH_STEPS.findIndex((step) => step >= setup.reach))
+  const reachIndex = REACH_STEPS.findIndex((step) => step === setup.reach)
 
   return (
     <>
+      <section aria-labelledby="sf-compare">
       <form className="sf-controls" onSubmit={(event) => event.preventDefault()} aria-label="Your month">
-        <label>
-          <span>Hours you have each week</span>
-          <output htmlFor="sf-hours">{setup.hoursPerWeek} h</output>
+        <div>
+          <label htmlFor="sf-hours">Hours you have each week</label>
+          <span className="sf-value" aria-hidden="true">{setup.hoursPerWeek} h</span>
           <input id="sf-hours" type="range" min={2} max={40} step={1} value={setup.hoursPerWeek}
             aria-valuetext={`${setup.hoursPerWeek} hours a week`}
             onChange={(event) => change({ hoursPerWeek: Number(event.target.value) })} />
-        </label>
-        <label>
-          <span>To clear each month, before tax</span>
-          <output htmlFor="sf-target">{euro(setup.target)}</output>
+        </div>
+        <div>
+          <label htmlFor="sf-target">To clear each month, before tax</label>
+          <span className="sf-value" aria-hidden="true">{euro(setup.target)}</span>
           <input id="sf-target" type="range" min={250} max={10000} step={250} value={setup.target}
             aria-valuetext={`${euro(setup.target)} a month`}
             onChange={(event) => change({ target: Number(event.target.value) })} />
-        </label>
-        <label>
-          <span>Right people reached each month</span>
-          <output htmlFor="sf-people">{count(setup.reach)}</output>
+        </div>
+        <div>
+          <label htmlFor="sf-people">Right people reached each month</label>
+          <span className="sf-value" aria-hidden="true">{count(setup.reach)}</span>
           <input id="sf-people" type="range" min={0} max={REACH_STEPS.length - 1} step={1} value={reachIndex}
             aria-valuetext={`${count(setup.reach)} people a month`}
             onChange={(event) => change({ reach: REACH_STEPS[Number(event.target.value)] })} />
-        </label>
+        </div>
       </form>
 
-      <section aria-labelledby="sf-compare">
-        <div className="sf-bar">
-          <h2 id="sf-compare" aria-live="polite">{COUNT_WORDS[fitting]} of the six {fitting === 1 ? 'fits' : 'fit'} this month</h2>
-          <ul className="sf-legend" aria-label="What the squares mean. One square is one hour.">
+        <h2 id="sf-compare" className="sf-count" aria-live="polite">{fitSentence(fitting)}</h2>
+        <div className="sf-key">
+          <p>One square is {squareHours(result.hours.available) === 1 ? 'one hour' : 'four hours'}.</p>
+          <ul className="sf-legend">
             <li><i className="k-sell" />Selling</li>
             <li><i className="k-serve" />Serving</li>
             <li><i className="k-upkeep" />Upkeep</li>
             <li><i className="k-free" />Free</li>
             <li><i className="k-over" />Over your hours</li>
+            <li><i className="k-reach" />Your reach</li>
           </ul>
         </div>
         <div className="sf-cards">
@@ -238,7 +260,7 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
             <dl>
               <div><dt>Kept from each {stream.buyers[0]}{stream.cadence === 'monthly' ? ', per month' : ''}</dt><dd>{euro(Math.round(result.contribution * 100) / 100)}</dd></div>
               <div><dt>Work before the first sale</dt><dd>About {result.firstSaleWeeks} {result.firstSaleWeeks === 1 ? 'week' : 'weeks'}</dd></div>
-              <div><dt>When you would get there</dt><dd>{rampText(stream, result)}</dd></div>
+              <div><dt>Time to reach the target</dt><dd>{rampText(stream, result)}</dd></div>
               <div><dt>Suits you when</dt><dd>{stream.suits}</dd></div>
               <div><dt>Stop when</dt><dd>{stream.stop}</dd></div>
             </dl>
@@ -250,15 +272,16 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
             <div>
               {fields.map((field) => {
                 const raw = edits[stream.id]?.[field.key] ?? String(stream.assumptions[field.key])
-                const invalid = raw.trim() === '' || !validAssumption(field.key, Number(raw.replace(',', '.')))
+                const invalid = raw.trim() === '' || !validAssumption(field.key, parseAmount(raw))
                 const id = `sf-${field.key}`
                 return (
                   <label key={field.key} htmlFor={id}>
-                    <span>{field.key === 'price' && stream.id === 'comparisons' ? 'Average commission' : field.label}{field.unit && ` (${field.unit})`}</span>
+                    <span>{assumptionLabel(stream, field)}{field.unit && ` (${field.unit})`}</span>
                     <input id={id} inputMode="decimal" autoComplete="off" value={raw} aria-invalid={invalid}
                       aria-describedby={invalid ? `${id}-error` : undefined}
                       onChange={(event) => edit(field.key, event.target.value)} />
                     {invalid && <small id={`${id}-error`}>Enter {count(field.min)} to {count(field.max)}. Using {count(assumptions[field.key], 2)}.</small>}
+                    {!invalid && /[.,]/.test(raw) && <small className="is-note">Read as {count(assumptions[field.key], 2)}.</small>}
                   </label>
                 )
               })}
@@ -286,9 +309,10 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
           <button type="button" className="cta" onClick={copyPlan}>Copy this plan</button>
           <p role="status">
             {copied === 'copied' ? 'Copied as text, with your numbers and the assumptions.'
-              : copied === 'failed' ? 'Your browser blocked copying. Select the text above instead.'
+              : copied === 'failed' ? 'Your browser blocked copying. Select the text below.'
                 : 'No account and no email. Your numbers stay in this browser.'}
           </p>
+          {copied === 'failed' && <textarea readOnly rows={12} aria-label="Your plan as text" value={streamPlanMarkdown(stream, assumptions, setup)} onFocus={(event) => event.currentTarget.select()} />}
         </div>
       </section>
     </>

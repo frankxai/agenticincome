@@ -24,9 +24,9 @@ export function LedgerTrial() {
   return (
     <div className="bp-trial">
       <div className="bp-ledger">
-        <label className="bp-days">
-          <span>Days that pass</span>
-          <output htmlFor="bp-days">{days}</output>
+        <div className="bp-days">
+          <label htmlFor="bp-days">Days that pass</label>
+          <span aria-hidden="true">{days}</span>
           <input id="bp-days" type="range" min={0} max={120} step={1} value={days}
             aria-valuetext={`${days} days`}
             onChange={(event) => {
@@ -36,7 +36,7 @@ export function LedgerTrial() {
               setReadOn(Object.fromEntries(Object.entries(readOn).filter(([, day]) => day <= next)))
               touch()
             }} />
-        </label>
+        </div>
         <ul>
           {rows.map((row) => (
             <li key={row.tool} data-call={row.call}>
@@ -63,21 +63,19 @@ export function LedgerTrial() {
           ))}
         </ul>
       </div>
-      <div className="bp-reader" aria-live="polite">
-        <p className="bp-reader-label">What your reader sees</p>
-        <p className="bp-reader-title">Voice studio is our pick for long narration.</p>
-        {voice.call === 'use' ? (
-          <>
-            <p className="bp-disclosure">We earn 24% for 12 months if you subscribe through this link. A free alternative is listed below it.</p>
-            <p className="bp-link">Try Voice studio (paid link)</p>
-          </>
-        ) : (
-          <>
-            <p className="bp-disclosure">No commission is stated, because nobody has checked it lately.</p>
-            <p className="bp-link">Voice studio (plain link)</p>
-          </>
-        )}
-        <p className="bp-reader-note">The recommendation stays the same either way.</p>
+      <div className="bp-side">
+        <p>What your reader sees</p>
+        <div className="bp-reader">
+          <p className="bp-reader-title">Voice studio is our pick for long narration.</p>
+          {voice.call === 'use' && <p>We earn 24% for 12 months if you subscribe through this link.</p>}
+          <p className="bp-link">{voice.call === 'use' ? 'Try Voice studio (paid link)' : 'Try Voice studio'}</p>
+          <p>Best free option: Open narrator. Setup takes about an hour.</p>
+        </div>
+        <p aria-live="polite">
+          {voice.call === 'use'
+            ? 'The terms were read recently, so the page can state the commission and use the paid link.'
+            : 'The terms are more than 90 days old, so the commission line and the paid link come off. The recommendation stays.'}
+        </p>
       </div>
     </div>
   )

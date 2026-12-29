@@ -29,8 +29,8 @@
 .bp-trial { display: grid; border: 1px solid #2a3147; border-radius: 1rem; overflow: hidden; }
 .bp-ledger { background: var(--color-surface); padding: 1.35rem; }
 .bp-days { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
-.bp-days span { color: var(--soft); }
-.bp-days output { font: 500 1.35rem var(--font-mono); }
+.bp-days label { color: var(--soft); }
+.bp-days span { font: 500 1.35rem var(--font-mono); }
 .bp-days input { grid-column: 1 / -1; width: 100%; height: 2.75rem; margin: 0; accent-color: var(--color-accent); cursor: pointer; touch-action: pan-y; }
 .bp-ledger li { display: grid; gap: 0.6rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--color-border); }
 .bp-ledger li > div { display: grid; align-content: start; gap: 0.15rem; }
@@ -41,12 +41,12 @@
 [data-call="skip"] .bp-call strong { color: var(--soft); }
 .bp-call button { width: fit-content; min-height: 2.75rem; color: var(--color-green); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .bp-call button .sr-only { color: inherit; }
-.bp-reader { display: flex; flex-direction: column; justify-content: center; min-height: 19rem; padding: 1.75rem; background: #eceff6; color: #10141f; }
-.bp-reader-label { font-size: 0.95rem; color: #4b546b; }
-.bp-reader-title { margin-top: 0.9rem; font-size: 1.4rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
-.bp-disclosure { margin-top: 1rem; line-height: 1.5; color: #333b50; }
-.bp-link { margin-top: 0.7rem; font-weight: 600; color: #065f46; text-decoration: underline; text-underline-offset: 4px; }
-.bp-reader-note { margin-top: 1.35rem; padding-top: 0.9rem; border-top: 1px solid #c3cadb; color: #4b546b; }
+.bp-side { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.35rem; background: var(--color-surface-2); }
+.bp-side > p { line-height: 1.5; color: var(--soft); }
+.bp-side > p:last-child { min-height: 4.5rem; }
+.bp-reader { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 0.75rem; min-height: 15.5rem; padding: 1.5rem; border-radius: 0.6rem; background: #eceff6; line-height: 1.5; color: #333b50; }
+.bp-reader-title { font-size: 1.4rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; color: #10141f; }
+.bp-link { font-weight: 600; color: #065f46; text-decoration: underline; text-underline-offset: 4px; }
 
 .bp-hour { display: grid; margin-top: 1.5rem; border-top: 1px solid var(--color-border); }
 .bp-hour li { padding: 1.1rem 0; border-bottom: 1px solid var(--color-border); }
@@ -81,4 +81,4 @@
 @media (hover: hover) {
   .bp-call button:hover, .bp-fit a:hover { color: var(--color-ink); }
 }
-.bp-call:focus { outline: none; }
+.bp-call:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 6px; border-radius: 0.25rem; }

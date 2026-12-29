@@ -10,8 +10,16 @@ PASS /streams 1440: axe 0 violations
 PASS /streams 1440: no page errors 
 PASS /offers/blueprint 1440: axe 0 violations 
 PASS /offers/blueprint 1440: no page errors 
-VITALS /streams {"lcp":1032,"cls":0.00019111059628964546,"inp":48}
-VITALS /offers/blueprint {"lcp":1028,"cls":0.002805038543360269,"inp":24}
+VITALS /streams {"lcp":1108,"cls":0.00009805200320318377,"inp":56}
+VITALS /offers/blueprint {"lcp":1088,"cls":0.0006823323004885664,"inp":40}
+PASS /streams: every field has a name Hours you have each week | To clear each month, before tax | Right people reached each month | Price (€) | Payment and platform fee (%) | Model, tool and other 
+PASS /offers/blueprint: every field has a name Days that pass
+PASS phone: the result is on screen with the sliders
+PASS phone: it changes while you move a slider
+PASS streams: 1,200 is read as twelve hundred
+PASS streams: letters are refused
+PASS streams: a blocked copy shows the plan
+PASS streams: a changed address updates the page
 PASS streams: hours to minimum changes "Three of the six fit this month" to "None of the six fit this month"
 PASS streams: card opens its detail
 PASS streams: copied plan carries the edited price

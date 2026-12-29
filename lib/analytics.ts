@@ -140,3 +140,8 @@ export function toVercelEventProperties(event: AnalyticsEvent): Record<string, s
   }
   return properties
 }
+
+/** Drops everything after # from a page count before it leaves the browser. */
+export function withoutHash<T extends { url: string }>(event: T): T {
+  return { ...event, url: event.url.split('#', 1)[0] }
+}

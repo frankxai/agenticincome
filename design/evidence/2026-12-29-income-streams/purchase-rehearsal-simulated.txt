@@ -1,3 +1,5 @@
+Production build in Chromium. The checkout provider is a stand-in. No Polar order was placed.
+
 PASS desktop: buy button names the price: "Get the Blueprint, $67"
 PASS desktop: click opens the hosted checkout
 PASS desktop: success page: "Agentic Income Blueprint: checkout complete."

@@ -243,7 +243,7 @@ Borrow the offer brief’s two-column workbench. A single time bar shows the rem
 
 ## Income streams, 2026-12-29
 
-- **Static frame:** six cards on the obsidian canvas. Each holds one month drawn as squares: pale for serving, cyan for selling, slate for upkeep. Hours beyond the month sit under a dashed gold line.
+- **Static frame:** six cards on the obsidian canvas. Each holds one month drawn as squares: pale for serving, cyan for selling, slate for upkeep. Hours beyond the month sit under a dashed gold line. Above 110 hours one square stands for four, and the key says so. Hours that do not fit the drawing are written below it.
 - **Motion & reduced motion:** none added. Squares change as the controls move.
 - **Colour:** emerald marks a fit and the main button. Gold marks a shortfall. Each also has a word and an icon.
 - **Assets:** drawn in code. No images, fonts or packages added.

@@ -20,4 +20,4 @@
 
 - **Not medical or therapeutic software:** The documentation cites published research for creative study. No health or clinical outcome is claimed.
 - **Requires your own generation account:** Audio generation runs on your own Suno or local synth setup.
-- **Public source, with one limit:** You can assemble the same files yourself from `frankxai/vibe-os` for free. The licence (FSL-1.1-ALv2) allows your own use and client work, and it does not allow a competing product. Each version becomes Apache-2.0 two years after publication.
+- **Public source, with limits:** You can assemble the same files yourself from `frankxai/vibe-os` for free. The licence (FSL-1.1-ALv2) allows your own use and client work, and it does not allow a competing product. Names, music, designs, sample output and prompts the tools do not need are reserved: read `LICENSING.md`. Each version becomes Apache-2.0 two years after publication.

@@ -27,10 +27,13 @@ export type Setup = { hoursPerWeek: number; target: number; reach: number }
 export const SETUP_LIMITS = {
   hoursPerWeek: { min: 2, max: 40, step: 1 },
   target: { min: 250, max: 10000, step: 250 },
-  reach: { min: 10, max: 10000, step: 10 },
+  reach: { min: 10, max: 10000, step: 1 },
 } as const
 
 export const DEFAULT_SETUP: Setup = { hoursPerWeek: 12, target: 2000, reach: 400 }
+
+/** The steps of the reach control. Values from an address snap to the nearest one. */
+export const REACH_STEPS = [10, 20, 50, 100, 150, 200, 300, 400, 600, 800, 1000, 1500, 2000, 3000, 5000, 7500, 10000] as const
 
 export type Stage = { name: 'Discover' | 'Validate' | 'Build' | 'Launch' | 'Scale'; text: string; href?: string; link?: string }
 
@@ -58,7 +61,7 @@ export const streams: readonly Stream[] = [
     suits: 'You know one trade well and can get its owners on the phone.',
     stop: 'Ten real conversations and nobody will name a date to start.',
     stages: [
-      { name: 'Discover', text: 'Ask five owners which weekly task they would pay to lose. Write down their words.' },
+      { name: 'Discover', text: 'Ask five owners which weekly task they would pay to stop doing. Write down their words.' },
       { name: 'Validate', text: 'Turn the best note into a priced offer and ask one owner to book it.', href: '/workbench/offer-brief', link: 'Write the offer brief' },
       { name: 'Build', text: 'Build it on sample data. Let the client approve every message before it leaves.', href: '/build/request-to-quote', link: 'Open a worked example' },
       { name: 'Launch', text: 'Agree what a good result looks like before you start, then hand over with that test.', href: '/blog/pricing-ai-work', link: 'Price the work' },
@@ -164,15 +167,32 @@ export function validAssumption(key: AssumptionKey, value: number): boolean {
 export function clampSetup(input: Partial<Record<keyof Setup, unknown>>): Setup {
   const read = (key: keyof Setup) => {
     const value = Number(input[key])
-    const { min, max } = SETUP_LIMITS[key]
+    const { min, max, step } = SETUP_LIMITS[key]
     return Number.isFinite(value) && input[key] !== '' && input[key] != null
-      ? Math.min(max, Math.max(min, Math.round(value)))
+      ? Math.min(max, Math.max(min, Math.round(value / step) * step))
       : DEFAULT_SETUP[key]
   }
-  return { hoursPerWeek: read('hoursPerWeek'), target: read('target'), reach: read('reach') }
+  const reach = read('reach')
+  const nearest = REACH_STEPS.reduce((best, step) => Math.abs(step - reach) < Math.abs(best - reach) ? step : best)
+  return { hoursPerWeek: read('hoursPerWeek'), target: read('target'), reach: nearest }
 }
 
-export type Verdict = 'fits' | 'time' | 'reach' | 'both' | 'loses'
+/** Reads what people type: 1200, 1,200, 1.200, 1.200,50 and 0,5. NaN when it is not a number. */
+export function parseAmount(raw: string): number {
+  const text = raw.replace(/[\s€%]/g, '')
+  if (!/^-?[\d.,]+$/.test(text)) return NaN
+  if (/^[1-9]\d{0,2}([.,]\d{3})+$/.test(text) && new Set(text.replace(/\d/g, '')).size === 1) return Number(text.replace(/[.,]/g, ''))
+  const decimalAt = Math.max(text.lastIndexOf('.'), text.lastIndexOf(','))
+  if (decimalAt === -1) return Number(text)
+  const whole = text.slice(0, decimalAt)
+  const mark = text[decimalAt]
+  // Before the decimal mark only the other mark may appear, and only between groups of three.
+  if (/[.,]/.test(whole) && (whole.includes(mark) || !/^-?\d{1,3}([.,]\d{3})+$/.test(whole))) return NaN
+  return Number(`${whole.replace(/[.,]/g, '')}.${text.slice(decimalAt + 1)}`)
+}
+
+/** `slow`: the steady month is possible, and growing to it takes longer than three years or stalls below it. */
+export type Verdict = 'fits' | 'slow' | 'time' | 'reach' | 'both' | 'loses'
 
 export type StreamResult = {
   verdict: Verdict
@@ -181,6 +201,7 @@ export type StreamResult = {
   /** Sales needed each month, or customers paying at the same time. */
   customers: number
   newPerMonth: number
+  /** Total is rounded up and available is rounded down, so the picture, the figures and the verdict agree. */
   hours: { sell: number; serve: number; upkeep: number; total: number; available: number }
   people: { needed: number; available: number }
   firstSaleWeeks: number
@@ -192,14 +213,14 @@ const HORIZON_MONTHS = 36
 const EPSILON = 1e-9
 
 export function evaluateStream(cadence: Stream['cadence'], a: Assumptions, setup: Setup): StreamResult {
-  const available = setup.hoursPerWeek * 52 / 12
+  const available = Math.floor(setup.hoursPerWeek * 52 / 12 + EPSILON)
   const contribution = a.price * (1 - a.feePercent / 100) - a.unitCost
   const firstSaleWeeks = Math.max(1, Math.ceil((a.buildHours + a.sellHours) / setup.hoursPerWeek - EPSILON))
 
   if (contribution <= 0) {
     return {
       verdict: 'loses', contribution, customers: 0, newPerMonth: 0,
-      hours: { sell: 0, serve: 0, upkeep: a.upkeepHours, total: a.upkeepHours, available },
+      hours: { sell: 0, serve: 0, upkeep: a.upkeepHours, total: Math.ceil(a.upkeepHours), available },
       people: { needed: 0, available: setup.reach }, firstSaleWeeks, monthsToTarget: null,
     }
   }
@@ -209,27 +230,25 @@ export function evaluateStream(cadence: Stream['cadence'], a: Assumptions, setup
   const newPerMonth = customers * loss
   const sell = newPerMonth * a.sellHours
   const serve = customers * a.serveHours
-  const total = sell + serve + a.upkeepHours
+  const total = Math.ceil(sell + serve + a.upkeepHours - EPSILON)
   const needed = Math.ceil(newPerMonth * a.peoplePerSale - EPSILON)
-  const shortOnTime = total > available + EPSILON
+  const shortOnTime = total > available
   const shortOnReach = needed > setup.reach
-  const verdict: Verdict = shortOnTime ? (shortOnReach ? 'both' : 'time') : shortOnReach ? 'reach' : 'fits'
+  const months = shortOnTime || shortOnReach ? null : cadence === 'once' ? 1 : monthsToTarget(a, setup, customers, available)
+  const verdict: Verdict = shortOnTime ? (shortOnReach ? 'both' : 'time') : shortOnReach ? 'reach' : months === null ? 'slow' : 'fits'
 
   return {
     verdict, contribution, customers, newPerMonth,
     hours: { sell, serve, upkeep: a.upkeepHours, total, available },
     people: { needed, available: setup.reach },
     firstSaleWeeks,
-    monthsToTarget: monthsToTarget(cadence, a, setup, customers, available),
+    monthsToTarget: months,
   }
 }
 
-function monthsToTarget(cadence: Stream['cadence'], a: Assumptions, setup: Setup, customers: number, available: number): number | null {
+/** Monthly customers only: adds what time and reach allow, loses the usual share, repeats. */
+function monthsToTarget(a: Assumptions, setup: Setup, customers: number, available: number): number | null {
   const byReach = setup.reach / a.peoplePerSale
-  if (cadence === 'once') {
-    const free = available - a.upkeepHours - customers * (a.sellHours + a.serveHours)
-    return free >= -EPSILON && byReach >= customers - EPSILON ? 1 : null
-  }
   let active = 0
   for (let month = 1; month <= HORIZON_MONTHS; month += 1) {
     const kept = active * (1 - a.lossPercent / 100)
@@ -245,6 +264,7 @@ function monthsToTarget(cadence: Stream['cadence'], a: Assumptions, setup: Setup
 
 export const VERDICT_LABEL: Record<Verdict, string> = {
   fits: 'Fits',
+  slow: 'Over three years away',
   time: 'Short on time',
   reach: 'Short on reach',
   both: 'Short on time and reach',
@@ -260,12 +280,13 @@ export function explain(stream: Stream, r: StreamResult): string {
   const lead = stream.cadence === 'monthly'
     ? `${number(r.customers)} ${noun} paying at the same time`
     : `${number(r.customers)} ${noun} every month`
-  if (r.verdict === 'loses') return 'Each sale costs more than it brings in. Raise the price or cut the cost before anything else.'
+  if (r.verdict === 'loses') return 'Each sale brings in no more than it costs. Raise the price or cut the cost before anything else.'
   const extraHours = number(Math.ceil(r.hours.total - r.hours.available))
   const extraPeople = number(r.people.needed - r.people.available)
   if (r.verdict === 'time') return `You would need ${lead}. That takes ${extraHours} more hours a month than you have.`
   if (r.verdict === 'reach') return `You would need ${lead}. That means reaching ${extraPeople} more of the right people each month.`
   if (r.verdict === 'both') return `You would need ${lead}. That is ${extraHours} hours and ${extraPeople} people a month beyond what you have.`
+  if (r.verdict === 'slow') return `You would need ${lead}. Your hours and reach could hold that level. Getting there would take more than three years, if it happens at all.`
   return `You would need ${lead}. Your hours and reach cover that.`
 }
 
@@ -273,6 +294,7 @@ export function rampText(stream: Stream, r: StreamResult): string {
   if (r.verdict === 'loses') return 'Not reachable while each sale loses money.'
   if (r.monthsToTarget === null) return ({
     fits: 'Longer than three years of steady selling.',
+    slow: 'Longer than three years of steady selling, or never.',
     time: 'Not reachable with these hours.',
     reach: 'Not reachable with this reach.',
     both: 'Not reachable with these hours and this reach.',
@@ -281,8 +303,12 @@ export function rampText(stream: Stream, r: StreamResult): string {
   return `Month ${r.monthsToTarget} of steady selling, starting after the build.`
 }
 
+export const assumptionLabel = (stream: Stream, field: { key: AssumptionKey; label: string }) =>
+  field.key === 'price' && stream.id === 'comparisons' ? 'Average commission' : field.label
+
 export function streamPlanMarkdown(stream: Stream, a: Assumptions, setup: Setup, asOf = new Date().toISOString().slice(0, 10)): string {
   const r = evaluateStream(stream.cadence, a, setup)
+  const loses = r.verdict === 'loses'
   return [
     `# ${stream.name}`,
     `Compared on agenticincome.ai/streams on ${asOf}. This is arithmetic on assumptions. It is not a forecast.`,
@@ -292,14 +318,14 @@ export function streamPlanMarkdown(stream: Stream, a: Assumptions, setup: Setup,
     explain(stream, r),
     [
       `- Kept from each ${stream.buyers[0]}: ${euro(Math.round(r.contribution * 100) / 100)}`,
-      `- Hours needed: ${number(r.hours.total, 1)} of ${number(r.hours.available, 1)}`,
-      `- People to reach: ${number(r.people.needed)} of ${number(r.people.available)}`,
+      `- Hours needed: ${loses ? 'not calculated' : `${number(r.hours.total)} of ${number(r.hours.available)}`}`,
+      `- People to reach: ${loses ? 'not calculated' : `${number(r.people.needed)} of ${number(r.people.available)}`}`,
       `- Work before the first sale: about ${number(r.firstSaleWeeks)} ${r.firstSaleWeeks === 1 ? 'week' : 'weeks'}`,
-      `- When you would get there: ${rampText(stream, r)}`,
+      `- Time to reach the target: ${rampText(stream, r)}`,
     ].join('\n'),
     '## Assumptions to test',
     ASSUMPTION_FIELDS.filter((f) => f.key !== 'lossPercent' || stream.cadence === 'monthly')
-      .map((f) => `- ${f.label}: ${f.unit === '€' ? euro(a[f.key]) : `${number(a[f.key], 2)}${f.unit === '%' ? '%' : f.unit ? ` ${f.unit}` : ''}`}`).join('\n'),
+      .map((f) => `- ${assumptionLabel(stream, f)}: ${f.unit === '€' ? euro(a[f.key]) : `${number(a[f.key], 2)}${f.unit === '%' ? '%' : f.unit ? ` ${f.unit}` : ''}`}`).join('\n'),
     '## Next steps',
     stream.stages.map((s, i) => `${i + 1}. ${s.name}. ${s.text}${s.href ? ` https://www.agenticincome.ai${s.href}` : ''}`).join('\n'),
     '## Stop when',

@@ -2,9 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import {
-  ASSUMPTION_FIELDS, DEFAULT_SETUP, STREAM_IDS, clampSetup, evaluateStream, explain, rampText,
+  ASSUMPTION_FIELDS, DEFAULT_SETUP, REACH_STEPS, STREAM_IDS, clampSetup, evaluateStream, explain, parseAmount, rampText,
   streamPlanMarkdown, streams, validAssumption,
 } from '../lib/streams.ts'
+import { withoutHash } from '../lib/analytics.ts'
 
 const base = { price: 100, feePercent: 10, unitCost: 10, sellHours: 1, serveHours: 1, upkeepHours: 2, buildHours: 9, peoplePerSale: 10, lossPercent: 10 }
 const setup = { hoursPerWeek: 12, target: 800, reach: 400 }
@@ -50,7 +51,7 @@ test('a steady month that fits is never reported as reachable when growth stalls
 })
 
 test('more hours or more reach never makes a stream worse', () => {
-  const rank = { fits: 0, time: 1, reach: 1, both: 2, loses: 3 }
+  const rank = { fits: 0, slow: 1, time: 2, reach: 2, both: 3, loses: 4 }
   for (const s of streams) for (const target of [250, 2000, 10000]) for (const reach of [10, 400, 10000]) {
     let last = Infinity
     for (let hoursPerWeek = 2; hoursPerWeek <= 40; hoursPerWeek += 2) {
@@ -95,4 +96,63 @@ test('copy states assumptions, never an income promise', () => {
   }
   const page = readFileSync('app/streams/page.tsx', 'utf8')
   assert.match(page, /starting guesses/i)
+})
+
+test('the climb pays for every hour it uses', () => {
+  const monthly = { ...base, upkeepHours: 0 }
+  // Eight customers needed, 52 hours a month.
+  const r = evaluateStream('monthly', { ...monthly, sellHours: 1, serveHours: 5 }, { hoursPerWeek: 12, target: 640, reach: 10000 })
+  // Six hours for each new customer buys 8.67 in month one.
+  assert.equal(r.monthsToTarget, 1)
+  const slower = evaluateStream('monthly', { ...monthly, sellHours: 8, serveHours: 5 }, { hoursPerWeek: 12, target: 640, reach: 10000 })
+  // Month 1: 4. Month 2: 3.6 stay and take 18h, 34h buys 2.6. Month 3: 7.4. Month 4: 8.1.
+  assert.equal(slower.monthsToTarget, 4)
+  const upkeep = evaluateStream('monthly', { ...monthly, sellHours: 8, serveHours: 5, upkeepHours: 5 }, { hoursPerWeek: 12, target: 640, reach: 10000 })
+  assert.ok(upkeep.monthsToTarget === null || upkeep.monthsToTarget > 4)
+})
+
+test('a level that holds but takes over three years to reach is not called a fit', () => {
+  const operate = streams.find((s) => s.id === 'operate')
+  const r = evaluateStream(operate.cadence, operate.assumptions, { hoursPerWeek: 12, target: 2000, reach: 10 })
+  assert.equal(r.verdict, 'slow')
+  assert.match(explain(operate, r), /more than three years/)
+  for (const s of streams) for (const reach of REACH_STEPS) for (let hoursPerWeek = 2; hoursPerWeek <= 40; hoursPerWeek += 1) for (const target of [250, 2000, 5000, 10000]) {
+    const x = evaluateStream(s.cadence, s.assumptions, { hoursPerWeek, target, reach })
+    assert.equal(x.verdict === 'fits', x.monthsToTarget !== null, `${s.id} ${hoursPerWeek} ${target} ${reach}`)
+    assert.equal(['time', 'both'].includes(x.verdict), x.hours.total > x.hours.available)
+    if (x.verdict === 'time') assert.match(explain(s, x), new RegExp(` ${(x.hours.total - x.hours.available).toLocaleString('en-IE')} more hours`))
+    if (x.verdict === 'reach') assert.match(explain(s, x), new RegExp(` ${(x.people.needed - x.people.available).toLocaleString('en-IE')} more of`))
+  }
+})
+
+test('build time and the first sale both count before the first sale', () => {
+  assert.equal(evaluateStream('once', { ...base, buildHours: 12, sellHours: 1 }, setup).firstSaleWeeks, 2)
+  assert.equal(evaluateStream('once', { ...base, buildHours: 11, sellHours: 1 }, setup).firstSaleWeeks, 1)
+})
+
+test('amounts are read the way people type them', () => {
+  for (const [raw, value] of [['1200', 1200], ['1,200', 1200], ['1.200', 1200], ['12,500', 12500], ['1.200,50', 1200.5], ['1,200.50', 1200.5], ['1,000,000', 1000000], ['0,5', 0.5], ['0.125', 0.125], ['€ 59', 59], ['6%', 6], ['2,5', 2.5]])
+    assert.equal(parseAmount(raw), value, raw)
+  for (const raw of ['', 'abc', '1e9', '1,2,3', '1.2.3', '12,00,5', '.', 'Infinity']) assert.ok(Number.isNaN(parseAmount(raw)), raw)
+  assert.equal(validAssumption('price', 100001), false)
+  assert.equal(validAssumption('price', NaN), false)
+})
+
+test('settings from an address land on values the sliders can show', () => {
+  assert.deepEqual(clampSetup({ hoursPerWeek: '12.4', target: '333', reach: '999' }), { hoursPerWeek: 12, target: 250, reach: 1000 })
+})
+
+test('the copied plan carries edited assumptions and never a zero it did not calculate', () => {
+  const kit = streams.find((s) => s.id === 'kit')
+  assert.match(streamPlanMarkdown(kit, { ...kit.assumptions, price: 149 }, DEFAULT_SETUP), /Price: €149/)
+  const losing = streamPlanMarkdown(kit, { ...kit.assumptions, price: 0 }, DEFAULT_SETUP)
+  assert.match(losing, /People to reach: not calculated/)
+  const comparisons = streams.find((s) => s.id === 'comparisons')
+  assert.match(streamPlanMarkdown(comparisons, comparisons.assumptions, DEFAULT_SETUP), /Average commission:/)
+})
+
+test('page counts leave the visitor’s numbers in the browser', () => {
+  assert.deepEqual(withoutHash({ type: 'pageview', url: 'https://www.agenticincome.ai/streams?ref=x#h=12&t=2000' }), { type: 'pageview', url: 'https://www.agenticincome.ai/streams?ref=x' })
+  const layout = readFileSync('app/layout.tsx', 'utf8')
+  assert.doesNotMatch(layout, /@vercel\/(analytics|speed-insights)/)
 })

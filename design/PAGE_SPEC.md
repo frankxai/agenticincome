@@ -334,11 +334,26 @@ Directions compared:
 2. A long file tour. Beaten: the file inspector already does this further down.
 3. A results calculator. Beaten: we have no customer results to base one on.
 
-## Home page opening, 2026-12-29
+## Home page, 2026-12-29
 
-Frank approved this on 29 December 2026: "yes, add the proposed home page to #257", with "Scope an implementation" kept as the second button.
+Frank approved the wording on 29 December 2026 ("yes, add the proposed home page to #257") and then asked for "better design more excellence n vibe top marketing n conversion".
 
-- **Main action:** build the free plan on `/streams`. **Second:** scope an implementation. The offer brief stays as a text link below.
-- **Blueprint section:** says who it is for, that it fits one of six streams, and lists the real files. It has no main button of its own.
-- **Directions compared:** partner storefront, service first, free plan first. Free plan first won because it serves all six streams and gives the visitor something before any sale.
-- **Unchanged:** the tool-call scene, build path, proof, income figures, partner table and implementation routes.
+**The problem.** The opening promised an income stream that fits your life and showed a developer terminal. The free plan was described and never shown. The page ended on a service button.
+
+**What a visitor does now**
+1. Moves three sliders and sees which of six streams fit. A stream that can reach the target turns green and says from which month. Everything else on the board stays grey, and gold marks what is missing.
+2. Presses the main button and lands on the plan for that stream, on two light pages with their numbers.
+3. Downloads it with one click, or opens the planner with the same numbers to add a buyer and prices.
+
+**Directions compared**
+- The working board in the opening. Chosen: the visitor uses the product before being asked for anything.
+- A picture of the finished plan in the opening. Beaten: it shows a result before the visitor has given a number.
+- The terminal with new wording. Beaten: it speaks to developers only. It moved to the MCP section, where they look for it.
+
+**Leaders opened on 29 December 2026.** Polar opens on its working dashboard. Gumroad repeats one action and ends on it. Both show the product as pictures. Here it can be used.
+
+**Kept:** build path, workflow proof, waitlist, routes, partner records, MCP tools, doctrine, products and the network link. The partner table shows 6 of 15 records and links to the rest. The Blueprint section moved next to the products.
+
+**Rewritten:** the three delivery routes are now three ways to get help, in plain words with a link each. The old cards showed internal field names, and one said partner terms are checked every quarter, which the dates below it contradict.
+
+**Independent look:** a reviewer on another model judged the first version "revise". It found that "fits this month" was false for monthly streams and that the main button left a plan already on the page. Both are fixed. On its second look it scored every area 2 of 3 and listed six smaller problems. The sticky header, the example label, the advice when nothing fits, the phone labels and the faded card are fixed. Some empty space around the pinned scenes remains.

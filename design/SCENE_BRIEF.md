@@ -254,6 +254,11 @@ Borrow the offer brief’s two-column workbench. A single time bar shows the rem
 - **Motion & reduced motion:** none added.
 - **Assets:** none added. The old plate said "4 coding tools scored". The file compares four and scores none, so the plate text was corrected.
 
-## Home page opening, 2026-12-29
+## Home page, 2026-12-29
 
-The opening keeps its frame, artwork and motion. The words and the two buttons change. The Blueprint section is a quiet file list beside its description, with no new artwork and no new motion.
+- **Opening:** the board is the staged object. The light field stays behind it and lifts once, the first time a slider moves. Bars move for 200 ms.
+- **Plan:** two paper-coloured pages on the dark stage. The change of material says "this one is yours to take".
+- **MCP:** the terminal and its three source sheets, with the typing scene, beside the heading.
+- **Close:** one large line and the same main action as the opening.
+- **At rest:** with reduced motion or without JavaScript the board shows the starting month and both pages are readable.
+- **Assets:** none added.

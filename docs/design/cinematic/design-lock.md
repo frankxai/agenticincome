@@ -132,3 +132,12 @@ Purple or indigo, rainbow mesh, particle node clouds, floating orbs, fake dashbo
 | Poster, glass, hand-off rules | `components/motion/depth/depth.css` |
 | Refraction filter | `components/motion/depth/GlassDefs.tsx` |
 | Scroll state | `components/motion/depth/state.ts`, written by `components/motion/scenes.ts` |
+
+## Opening restaged, 2026-12-29
+
+Founder direction (Frank, 29 December 2026): better design, more excellence, stronger marketing and conversion. This replaces scene 1 above.
+
+- The staged object is the working income-stream board (`components/home/StreamOpening.tsx`). Its figures come from `lib/streams.ts` and are labelled as guesses on the page.
+- The terminal and its typing scene moved to the MCP scene.
+- The one-shot light now answers the first slider change. It no longer follows the `fit_check` answer.
+- The three WebGL slabs were built to sit behind the terminal in scene 1. No terminal is staged there now, so they do not render. The code stays until someone decides to restage or remove it.

@@ -80,43 +80,98 @@ PASS 1440: Blueprint checkout is closed
 ALL PASS
 
 Home page, production build:
-PASS keyboard reaches with visible focus: Build my free plan
-PASS keyboard reaches with visible focus: Scope an implementation
-PASS keyboard reaches with visible focus: Draft its brief
-PASS 375: no sideways scroll
-PASS 375: one h1
-PASS 375: no waitlist invitation while the list is closed
+PASS without JavaScript the board and plan are readable
 PASS 1440: no sideways scroll
-PASS 375: main button is on the first screen
 PASS 1440: one h1
+PASS 1440: untouched plan is labelled an example
+PASS 1024: no sideways scroll
+PASS 1024: one h1
+PASS 1024: untouched plan is labelled an example
+PASS 1280: no sideways scroll
 PASS 768: no sideways scroll
-PASS 1440: no waitlist invitation while the list is closed
+PASS 375: no sideways scroll
+PASS 1280: one h1
+PASS keyboard moves a slider
+PASS 1280: untouched plan is labelled an example
 PASS 768: one h1
-PASS 1440: main button is on the first screen
-PASS 768: no waitlist invitation while the list is closed
-PASS 768: main button is on the first screen
-PASS 375: axe 0 violations
+PASS 375: one h1
+PASS 768: untouched plan is labelled an example
+PASS 375: untouched plan is labelled an example
+PASS keyboard selects a stream
+PASS focus is visible
+PASS 1440: Free plan stays on screen
+PASS 1440: main button on the first screen
+INFO 1440:  board bottom 788 of 900
+PASS 1024: Free plan stays on screen
+PASS 1024: main button on the first screen
+INFO 1024:  board bottom 726 of 768
+PASS 1280: Free plan stays on screen
+PASS 768: Free plan stays on screen
+PASS 1280: main button on the first screen
+PASS 768: main button on the first screen
+PASS 375: Free plan stays on screen
+INFO 1280:  board bottom 702 of 720
+PASS 375: main button on the first screen
 PASS 1440: axe 0 violations
+PASS 1440: easy month: all six fit
+PASS 1440: hard month: none fit
+PASS 1440: extremes do not break the layout
+PASS 1440: hard month: names the closest
+PASS 1024: axe 0 violations
+PASS 1280: axe 0 violations
+PASS 1024: easy month: all six fit
+PASS 1280: easy month: all six fit
+PASS 375: axe 0 violations
+PASS 1024: hard month: none fit
+PASS 1024: extremes do not break the layout
+PASS 1024: hard month: names the closest
 PASS 768: axe 0 violations
-PASS 375: seven real files listed
-PASS 1440: seven real files listed
-PASS 375: home, plan, download works
-PASS 768: seven real files listed
-PASS 1440: home, plan, download works
-PASS 375: Scope an implementation
-PASS 768: home, plan, download works
-PASS 1440: Scope an implementation
-PASS full motion scroll works
-PASS 768: Scope an implementation
-PASS 375: Draft its brief
-PASS 1440: Draft its brief
-PASS 375: See what is in the Blueprint
-PASS 375: no script errors 
-PASS 768: Draft its brief
-PASS 1440: See what is in the Blueprint
+PASS 1280: hard month: none fit
+PASS 1280: extremes do not break the layout
+PASS 1280: hard month: names the closest
+PASS 375: easy month: all six fit
+PASS 768: easy month: all six fit
+PASS 1440: plan follows the chosen stream
+PASS 1440: file matches the page
+PASS 1440: says it was saved
+PASS 1440: events carry no visitor numbers (3 sent)
+PASS 768: hard month: none fit
+PASS 375: hard month: none fit
+PASS 768: extremes do not break the layout
+PASS 768: hard month: names the closest
+PASS 375: extremes do not break the layout
+PASS 375: hard month: names the closest
+PASS 1024: plan follows the chosen stream
+PASS 1280: plan follows the chosen stream
+PASS 1024: file matches the page
+PASS 1024: says it was saved
+PASS 1024: events carry no visitor numbers (3 sent)
+PASS 1280: file matches the page
+PASS 1280: says it was saved
+PASS 1280: events carry no visitor numbers (3 sent)
+PASS 768: plan follows the chosen stream
+PASS 375: plan follows the chosen stream
+PASS 768: file matches the page
+PASS 768: says it was saved
+PASS 768: events carry no visitor numbers (3 sent)
+PASS 375: file matches the page
+PASS 375: says it was saved
+PASS 375: events carry no visitor numbers (3 sent)
+PASS 1440: main button shows the plan
+PASS 1024: main button shows the plan
+PASS 1280: main button shows the plan
+PASS 768: main button shows the plan
+PASS 375: main button shows the plan
+PASS 1440: planner opens on the same month and stream
 PASS 1440: no script errors 
-PASS 768: See what is in the Blueprint
+PASS 1024: planner opens on the same month and stream
+PASS 1024: no script errors 
+PASS 1280: planner opens on the same month and stream
+PASS 1280: no script errors 
+PASS 768: planner opens on the same month and stream
 PASS 768: no script errors 
-VITALS / {"lcp":1284,"cls":0.0015153834720570748}
+PASS 375: planner opens on the same month and stream
+PASS 375: no script errors 
+VITALS / {"lcp":1380,"cls":0,"inp":72}
 PASS speed inside good limits
 ALL PASS

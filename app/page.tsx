@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AgentWorkflowProof } from '@/components/AgentWorkflowProof'
 import { HomeWaitlist } from '@/components/HomeWaitlist'
+import { StreamOpening } from '@/components/home/StreamOpening'
 import { CharacterPlate, type CharacterKind } from '@/components/motion/CharacterPlate'
 import { CinematicMotion } from '@/components/motion/CinematicMotion'
 import '@/components/motion/cinematic.css'
@@ -30,14 +31,45 @@ export const metadata: Metadata = {
 }
 
 const MCP_TOOLS = [
-  { name: 'list_income_models', desc: 'The three revenue delivery routes with customer jobs and deliverables.' },
-  { name: 'get_income_model', desc: 'One route in full, including deliverables, scope, and next actions.' },
+  { name: 'list_income_models', desc: 'The three ways to work with us and what each one delivers.' },
+  { name: 'get_income_model', desc: 'One of the three in full, with scope and next steps.' },
   { name: 'search_partner_programs', desc: 'The partner registry: rates, cookies, status, disclosed links.' },
   { name: 'get_partner_program', desc: 'Full record with commission note, source URL, verification date.' },
-  { name: 'list_products', desc: 'The catalog with real availability — purchasable is false until checkout is live.' },
-  { name: 'fit_check', desc: 'Deterministic recommendation: which route fits your hours, budget, audience, skills.' },
+  { name: 'list_products', desc: 'The products and whether each one can be bought today.' },
+  { name: 'fit_check', desc: 'Which of the three suits your hours, budget, audience and skills.' },
   { name: 'get_playbook', desc: 'The free starter kit and dated knowledge-track summaries.' },
 ]
+
+/** The home page shows the first records. /tools holds the full catalog. */
+const PARTNER_ROWS = 6
+
+/** Three ways to get help. They sit beside the six income streams and do not replace them. */
+const WAYS = [
+  {
+    name: 'We build it with you',
+    what: 'One working workflow in your own repository, tested before you accept it.',
+    how: 'We agree what it does, how you will check it and who approves it. Then we build.',
+    when: 'A fixed two-day sprint, or a longer one agreed up front.',
+    risk: 'The scope keeps growing. We write down what is left out before we start.',
+    href: '/offers/implementation-sprint', link: 'See the implementation sprint',
+  },
+  {
+    name: 'You use a kit',
+    what: 'Templates, skills and guides that you install and run yourself.',
+    how: 'You read the file list first, then follow the instructions in the kit.',
+    when: 'The Starter Kit is free and ready today.',
+    risk: 'A kit goes out of date. Check its date and version before you rely on it.',
+    href: '/delivery/starter-kit', link: 'Open the free Starter Kit',
+  },
+  {
+    name: 'You study the open code',
+    what: 'A real affiliate audit you can read, run and change, with its source.',
+    how: 'Inputs, code and output are public. A person decides what gets published.',
+    when: 'Open today.',
+    risk: 'Paid links can bend advice. We label ours and show when each rate was checked.',
+    href: '/proof', link: 'See the proof',
+  },
+] as const
 
 type Product = CatalogProduct
 
@@ -171,90 +203,8 @@ export default function Home() {
   return (
     <CinematicMotion>
       <GlassDefs />
-      {/* SCENE 1 — opening stage: the literal offer plus real MCP output, staged on its sources */}
-      <section className="cine-opening" data-scene="opening">
-        <div className="cine-bleed" aria-hidden="true" />
-        <div className="cine-opening-grid">
-          <div>
-            <div className="kicker">Agentic Income</div>
-            <h1 className="assembly-title">
-              Build the AI revenue stream <span>that fits your life.</span>
-            </h1>
-            <p className="assembly-sub">
-              Compare six business models against your time, costs and reach. Download a free seven-day plan and test the one you pick before you build it.
-            </p>
-            <div className="assembly-actions">
-              <Link href="/streams" className="cta">Build my free plan</Link>
-              <Link href="/offers/implementation-sprint" className="cta-secondary">Scope an implementation</Link>
-            </div>
-            <p className="mt-4 text-sm leading-6 text-muted">
-              No account and no email. The plan works with your own estimates and does not predict earnings.
-              Already have an offer? <Link href="/workbench/offer-brief" className="text-ink underline underline-offset-4 hover:text-accent">Draft its brief</Link>.
-            </p>
-          </div>
-
-          <div className="cine-object" data-cine="object">
-            {/* The files the endpoint answers from (app/api/mcp imports all three). Decoration; the terminal carries the content.
-                These sheets are the fallback: when the WebGL layer is live they give way to lit slabs carrying the same names. */}
-            <div className="cine-sheet cine-sheet-3" data-cine="sheet" data-excerpt={sheetCatalog} aria-hidden="true"><span>products/catalog.json</span></div>
-            <div className="cine-sheet cine-sheet-2" data-cine="sheet" data-excerpt={sheetPrograms} aria-hidden="true"><span>data/programs.json</span></div>
-            <div className="cine-sheet cine-sheet-1" data-cine="sheet" data-excerpt={sheetModels} aria-hidden="true"><span>data/income-models.json</span></div>
-            <div
-              className="terminal"
-              role="img"
-              aria-label="Terminal: connecting the agentic-income MCP server with Claude Code and running the fit_check tool, which returns a services-model recommendation"
-            >
-              <div className="terminal-bar">
-                <i /><i /><i />
-                <span className="ml-2">shell — live endpoint /api/mcp</span>
-              </div>
-              <div className="terminal-body">
-                <div className="t-out"><span className="t-accent">$</span> <span className="text-ink">claude mcp add --transport http agentic-income \</span></div>
-                <div className="t-out">    https://www.agenticincome.ai/api/mcp</div>
-                <div className="t-cmd mt-3" data-cine="type">fit_check hours=10 budget=200 audience=no code=yes</div>
-                <div className="t-out" data-cine="resolve">{'{'} &quot;model&quot;: &quot;services&quot;,</div>
-                <div className="t-out" data-cine="resolve">  &quot;why&quot;: &quot;10 focused hours and working code</div>
-                <div className="t-out" data-cine="resolve">    skills price you into agent-assisted</div>
-                <div className="t-out" data-cine="resolve">    delivery work first.&quot;,</div>
-                <div className="t-out" data-cine="resolve">  &quot;read&quot;: &quot;/start&quot; {'}'}<span className="t-caret ml-2" /></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="cine-opening-foot" aria-hidden="true">
-          <span>01</span>
-          <span>opening</span>
-          <i />
-          <span>scroll to run the tool call</span>
-        </div>
-      </section>
-
-      <section className="section-band grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center" aria-labelledby="featured-blueprint">
-        <div>
-          <div className="kicker">For technical publishers</div>
-          <h2 id="featured-blueprint" className="display-h2 mt-3">Publish tool comparisons readers can check.</h2>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">The Agentic Income Blueprint gives independent publishers seven files: a comparison template, dated partner records, commission disclosures and rules for when to stop. It fits one of the six streams. For the others, start with the free plan.</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/offers/blueprint" className="cta-secondary">See what is in the Blueprint</Link>
-          </div>
-          <p className="mt-4 text-sm text-muted">{isOnSale(products.find((p) => p.id === 'blueprint')!) ? 'The offer page has the price and the refund terms.' : 'Checkout is closed. The free Starter Kit covers the first comparison.'}</p>
-        </div>
-        <div className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface">
-          <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
-            <span className="font-semibold text-ink">Files in the Blueprint</span>
-            <span className="font-mono text-xs text-accent">{PACK_MANIFESTS.blueprint.files.length} files</span>
-          </div>
-          <ul className="divide-y divide-border">
-            {PACK_MANIFESTS.blueprint.files.map((file) => (
-              <li key={file.path} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3">
-                <code className="min-w-0 break-all text-sm text-ink">{file.path.split('/').pop()}</code>
-                <span className="font-mono text-xs text-muted">{file.sizeLabel}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="border-t border-border px-5 py-4 text-sm text-muted">{PACK_MANIFESTS.blueprint.totalSizeLabel} in total. Names and sizes come from the package manifest.</div>
-        </div>
-      </section>
+      {/* SCENE 1: a working comparison, then the plan it produces */}
+      <StreamOpening />
 
       {/* SCENE 2 — the build path: a technical spine, one step and one repository artifact at a time */}
       <section className="section-band cine-chapter" data-scene="build-path" aria-labelledby="build-path-title">
@@ -311,37 +261,27 @@ export default function Home() {
       {/* SCENE 3 — the three service & delivery routes, a stacking deck */}
       <section className="section-band cine-chapter" data-scene="routes">
         <div className="cine-pin" data-cine="pin">
-          <ChapterMark index="03" label="delivery routes" />
+          <ChapterMark index="03" label="working together" />
           <div className="section-heading" data-cine-reveal>
-            <div className="kicker">Revenue Engine · Customer-Facing Routes</div>
-            <h2 className="display-h2">Three delivery routes for customer value.</h2>
+            <div className="kicker">Ways to work with us</div>
+            <h2 className="display-h2">Have it built, use a kit, or study the open code.</h2>
           </div>
           <div className="cine-deck">
-            {models.map((model, index) => (
-              <div key={model.id} className="cine-route" data-cine="card">
+            {WAYS.map((way, index) => (
+              <div key={way.name} className="cine-route" data-cine="card">
                 <div className="cine-route-main">
                   <div className="cine-route-meta">
-                    <span className="path-stage">{model.id}</span>
-                    <span className="cine-route-count">{String(index + 1).padStart(2, '0')} / {String(models.length).padStart(2, '0')}</span>
+                    <span className="cine-route-count">{String(index + 1).padStart(2, '0')} / {String(WAYS.length).padStart(2, '0')}</span>
                   </div>
-                  <h3>{model.name}</h3>
-                  <p>{model.summary}</p>
+                  <h3>{way.name}</h3>
+                  <p>{way.what}</p>
+                  <Link href={way.href} className="cine-way-link">{way.link}</Link>
                 </div>
                 <dl className="cine-route-fields">
-                  <div>
-                    <dt>Execution:</dt>
-                    <dd>{model.laborProfile}</dd>
-                  </div>
-                  <div>
-                    <dt>Timeframe:</dt>
-                    <dd>{model.timeToFirstDollar}</dd>
-                  </div>
-                  <div className="is-boundary">
-                    <dt>Risk boundary:</dt>
-                    <dd>{model.failureMode}</dd>
-                  </div>
+                  <div><dt>How it works</dt><dd>{way.how}</dd></div>
+                  <div><dt>When</dt><dd>{way.when}</dd></div>
+                  <div className="is-boundary"><dt>What can go wrong</dt><dd>{way.risk}</dd></div>
                 </dl>
-                <div className="cine-route-source" translate="no">data/income-models.json · updated {formatDate(incomeModels.updatedAt)}</div>
               </div>
             ))}
           </div>
@@ -356,11 +296,11 @@ export default function Home() {
             <div className="kicker text-[color:var(--color-gold)]">The partner economics board</div>
             <h2 className="display-h2">We publish the rates and when we checked them.</h2>
           </div>
-          <Link href="/tools" className="cta-secondary">Full catalog</Link>
+          <Link href="/tools" className="cta-secondary">See all {verified.length} programs</Link>
         </div>
         <div className="cine-board mt-8">
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Partner economics comparison">
-            <table className="w-full min-w-[820px] text-sm">
+            <table className="cine-rates w-full text-sm">
               <thead>
                 <tr className="text-left text-muted">
                   <th scope="col" className="px-5 py-4 font-medium">Program</th>
@@ -371,7 +311,7 @@ export default function Home() {
                 </tr>
               </thead>
               <tbody>
-                {verified.map((program) => {
+                {verified.slice(0, PARTNER_ROWS).map((program) => {
                   const host = program.commissionSourceUrl ? sourceHost(program.commissionSourceUrl) : null
                   return (
                     <tr key={program.tool}>
@@ -406,18 +346,48 @@ export default function Home() {
         </div>
         <p className="mt-4 text-xs leading-6 text-muted">
           Affiliate links disclosed. Rates verified {verifiedRangeLabel(verified)} against each program&apos;s own terms.
+          If a date is more than 90 days old, open the source before you rely on the rate.
         </p>
+        <p className="mt-6 text-lg text-ink">Commissions are one of six streams. <a href="#your-plan" className="underline underline-offset-4 hover:text-accent">See which one fits you</a></p>
       </section>
 
       {/* SCENE 5a — the MCP server, staged as an inspector */}
       <section className="section-band cine-chapter" data-scene="mcp">
         <ChapterMark index="05" label="what your agent can query" />
-        <div className="section-heading" data-cine-reveal>
-          <div className="kicker">What your agent gets</div>
-          <h2 className="display-h2">This site is an MCP server.</h2>
-          <p className="mt-3 max-w-xl text-[color:var(--color-muted)]">
-            Reading about agentic income is research. Querying it is leverage.
-          </p>
+        <div className="cine-mcp-head">
+          <div className="section-heading" data-cine-reveal>
+            <div className="kicker">What your agent gets</div>
+            <h2 className="display-h2">Let your agent ask the questions.</h2>
+            <p className="mt-3 max-w-xl text-[color:var(--color-muted)]">
+              This site is an MCP server. Connect Claude Code or another client and it can check your fit, read the partner records and list the products.
+            </p>
+          </div>
+          <div className="cine-object" data-cine="terminal-stage">
+            {/* The files the endpoint answers from (app/api/mcp imports all three). Decoration; the terminal carries the content. */}
+            <div className="cine-sheet cine-sheet-3" data-cine="sheet" data-excerpt={sheetCatalog} aria-hidden="true"><span>products/catalog.json</span></div>
+            <div className="cine-sheet cine-sheet-2" data-cine="sheet" data-excerpt={sheetPrograms} aria-hidden="true"><span>data/programs.json</span></div>
+            <div className="cine-sheet cine-sheet-1" data-cine="sheet" data-excerpt={sheetModels} aria-hidden="true"><span>data/income-models.json</span></div>
+            <div
+              className="terminal"
+              role="img"
+              aria-label="Terminal: connecting the agentic-income MCP server with Claude Code and running the fit_check tool, which returns a services-model recommendation"
+            >
+              <div className="terminal-bar">
+                <i /><i /><i />
+                <span className="ml-2">shell — live endpoint /api/mcp</span>
+              </div>
+              <div className="terminal-body">
+                <div className="t-out"><span className="t-accent">$</span> <span className="text-ink">claude mcp add --transport http agentic-income \</span></div>
+                <div className="t-out">    https://www.agenticincome.ai/api/mcp</div>
+                <div className="t-cmd mt-3" data-cine="type">fit_check hours=10 budget=200 audience=no code=yes</div>
+                <div className="t-out" data-cine="resolve">{'{'} &quot;model&quot;: &quot;services&quot;,</div>
+                <div className="t-out" data-cine="resolve">  &quot;why&quot;: &quot;10 focused hours and working code</div>
+                <div className="t-out" data-cine="resolve">    skills price you into agent-assisted</div>
+                <div className="t-out" data-cine="resolve">    delivery work first.&quot;,</div>
+                <div className="t-out" data-cine="resolve">  &quot;read&quot;: &quot;/start&quot; {'}'}<span className="t-caret ml-2" /></div>
+              </div>
+            </div>
+          </div>
         </div>
         <div className="cine-inspector mt-8" data-cine-reveal>
           <div className="cine-inspector-bar">
@@ -445,6 +415,33 @@ export default function Home() {
         <p className="manifesto-line" data-cine-reveal>Agents build. <span className="mline-emerald">Humans hold the gate.</span></p>
         <p className="manifesto-line" data-cine-reveal>Partner rates dated and sourced.</p>
         <p className="manifesto-line" data-cine-reveal>We sell machinery and education — <span className="mline-cyan">never outcomes.</span></p>
+      </section>
+
+      <section className="section-band grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center" aria-labelledby="featured-blueprint">
+        <div>
+          <div className="kicker">For technical publishers</div>
+          <h2 id="featured-blueprint" className="display-h2 mt-3">Publish tool comparisons readers can check.</h2>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">The Agentic Income Blueprint gives independent publishers seven files: a comparison template, dated partner records, commission disclosures and rules for when to stop. It fits one of the six streams. For the others, start with the free plan.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/offers/blueprint" className="cta-secondary">See what is in the Blueprint</Link>
+          </div>
+          <p className="mt-4 text-sm text-muted">{isOnSale(products.find((p) => p.id === 'blueprint')!) ? 'The offer page has the price and the refund terms.' : 'Checkout is closed. The free Starter Kit covers the first comparison.'}</p>
+        </div>
+        <div className="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface">
+          <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
+            <span className="font-semibold text-ink">Files in the Blueprint</span>
+            <span className="font-mono text-xs text-accent">{PACK_MANIFESTS.blueprint.files.length} files</span>
+          </div>
+          <ul className="divide-y divide-border">
+            {PACK_MANIFESTS.blueprint.files.map((file) => (
+              <li key={file.path} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3">
+                <code className="min-w-0 break-all text-sm text-ink">{file.path.split('/').pop()}</code>
+                <span className="font-mono text-xs text-muted">{file.sizeLabel}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="border-t border-border px-5 py-4 text-sm text-muted">{PACK_MANIFESTS.blueprint.totalSizeLabel} in total. Names and sizes come from the package manifest.</div>
+        </div>
       </section>
 
       {/* SCENE 5b — products, status-honest from the catalog, staged as an inspector */}
@@ -518,19 +515,18 @@ export default function Home() {
         <div className="cine-bleed cine-bleed-close" aria-hidden="true" />
         <ChapterMark index="07" label="next step" />
         <div className="cine-close-actions" data-cine-reveal>
-          <h2 id="close-title" className="kicker">Next step</h2>
+          <h2 id="close-title">Pick one stream. <span>Test it this week.</span></h2>
           <div className="assembly-actions">
-            <Link href="/offers/implementation-sprint" className="cta">View the implementation sprint</Link>
-            <Link href="/streams" className="cta-secondary">Start free</Link>
+            <a href="#your-plan" className="cta">Build my free plan</a>
+            <Link href="/offers/implementation-sprint" className="cta-secondary">Scope an implementation</Link>
           </div>
         </div>
         <div className="conversion-band" data-cine-reveal>
           <div>
             <div className="kicker text-[color:var(--color-accent-2)]">The network</div>
-            <h2>Continue at agenticpassiveincome.com</h2>
+            <h2>Agentic Passive Income</h2>
             <p>
-              That discipline lives at agenticpassiveincome.com — including its own MCP server your
-              agent can query.
+              Our sister site covers content engines, product lines and affiliate systems. It has its own MCP server.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">

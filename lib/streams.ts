@@ -286,6 +286,9 @@ function monthsToTarget(a: Assumptions, setup: Setup, customers: number, availab
   return null
 }
 
+const COUNT_WORDS = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six']
+export const fitSentence = (fitting: number) => fitting === 6 ? 'All six can reach your target' : `${COUNT_WORDS[fitting]} of the six can reach your target`
+
 export const VERDICT_LABEL: Record<Verdict, string> = {
   fits: 'Fits',
   slow: 'Over three years away',
@@ -293,6 +296,37 @@ export const VERDICT_LABEL: Record<Verdict, string> = {
   reach: 'Short on reach',
   both: 'Short on time and reach',
   loses: 'Loses money on each sale',
+}
+
+/** The label with the wait in it: a monthly stream that fits still has to grow to the target. */
+export function verdictText(r: StreamResult): string {
+  if (r.verdict !== 'fits') return VERDICT_LABEL[r.verdict]
+  if (r.monthsToTarget !== null && r.monthsToTarget > 1) return `Fits from month ${r.monthsToTarget}`
+  return r.hours.total === r.hours.available ? 'Fits, no spare hours' : 'Fits'
+}
+
+/** How far a stream runs past the visitor's hours or reach, whichever is worse. 1 or less fits. */
+export const strain = (r: StreamResult) =>
+  r.verdict === 'loses' ? Infinity : Math.max(r.hours.total / Math.max(1, r.hours.available), r.people.needed / Math.max(1, r.people.available))
+
+/**
+ * What would make a stream fit, tried at the far end of each control before it is suggested.
+ * One change if one is enough, otherwise two. Null: not even all three.
+ */
+export function whatWouldFit(stream: Stream, a: Assumptions, setup: Setup): string | null {
+  const changes: [string, Partial<Setup>][] = [
+    ['add hours', { hoursPerWeek: SETUP_LIMITS.hoursPerWeek.max }],
+    ['reach more people', { reach: SETUP_LIMITS.reach.max }],
+    ['lower the target', { target: SETUP_LIMITS.target.min }],
+  ]
+  const fits = (patch: Partial<Setup>) => evaluateStream(stream.cadence, a, { ...setup, ...patch }).verdict === 'fits'
+  const sentence = (text: string) => `${text[0].toUpperCase()}${text.slice(1)}.`
+  const single = changes.filter(([, patch]) => fits(patch)).map(([text]) => text)
+  if (single.length) return sentence(single.length > 1 ? `${single.slice(0, -1).join(', ')} or ${single.at(-1)}` : single[0])
+  for (let i = 0; i < changes.length; i += 1) for (let j = i + 1; j < changes.length; j += 1) {
+    if (fits({ ...changes[i][1], ...changes[j][1] })) return sentence(`${changes[i][0]} and ${changes[j][0]}`)
+  }
+  return fits(Object.assign({}, ...changes.map(([, patch]) => patch))) ? 'Add hours, reach more people and lower the target.' : null
 }
 
 const number = (value: number, digits = 0) => new Intl.NumberFormat('en-IE', { maximumFractionDigits: digits }).format(value)
@@ -311,7 +345,8 @@ export function explain(stream: Stream, r: StreamResult): string {
   if (r.verdict === 'reach') return `You would need ${lead}. That means reaching ${extraPeople} more of the right people each month.`
   if (r.verdict === 'both') return `You would need ${lead}. That is ${extraHours} hours and ${extraPeople} people a month beyond what you have.`
   if (r.verdict === 'slow') return `You would need ${lead}. Your hours and reach could hold that level. Getting there would take more than three years, if it happens at all.`
-  return `You would need ${lead}. Your hours and reach cover that.`
+  const from = r.monthsToTarget !== null && r.monthsToTarget > 1 ? ` from month ${r.monthsToTarget} of steady selling` : ''
+  return `You would need ${lead}. Your hours and reach cover that${from}.`
 }
 
 export function rampText(stream: Stream, r: StreamResult): string {
@@ -338,7 +373,7 @@ export function streamPlanMarkdown(stream: Stream, a: Assumptions, setup: Setup,
     `Compared on agenticincome.ai/streams on ${asOf}. This is arithmetic on assumptions. It is not a forecast.`,
     '## Your month',
     `- Hours: ${number(setup.hoursPerWeek)} a week\n- Amount to clear, before tax: ${euro(setup.target)} a month\n- Right people you can reach: ${number(setup.reach)} a month`,
-    `## Result: ${VERDICT_LABEL[r.verdict].toLowerCase()}`,
+    `## Result: ${verdictText(r).toLowerCase()}`,
     explain(stream, r),
     [
       `- Kept from each ${stream.buyers[0]}: ${euro(Math.round(r.contribution * 100) / 100)}`,

@@ -53,7 +53,7 @@ test('every evidence level downloads a complete locally usable validation workbo
   for (const { id } of EVIDENCE) {
     const md = testBriefMarkdown({ ...emptyBrief, evidence: id })
     for (const section of ['Revenue validation kit', 'Your next seven days', 'Buyer conversation', 'One-page offer', 'Evidence log', 'Check what you keep', 'Before you take money', 'Ask an AI assistant to challenge it', 'Decision record']) assert.ok(md.includes(section), section)
-    assert.match(md, /Day 7: Apply the one stop rule/)
+    assert.match(md, /Day 7: Apply your stop rule/)
     assert.match(md, /€100 sale − €6 fees − €12 tools − €8 expected refunds = €74/)
     assert.match(md, /Messages, spending, publishing and payments stay your decision/)
     assert.match(md, /fictional example/)

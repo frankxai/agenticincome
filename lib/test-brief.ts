@@ -70,7 +70,7 @@ export function validationWorkbookMarkdown(brief: TestBrief): string {
     '- [ ] Day 1: Choose one buyer and one problem that keeps coming back. Write down what you know yourself. Leave out what an AI guessed.',
     ...actions.map((action, i) => `- [ ] Days ${i === 0 ? '2–3' : '4–5'}: ${action.title} Keep: ${action.receipt}`),
     '- [ ] Day 6: Replace your guesses with the costs, hours and answers you now have. Mark what you still do not know.',
-    '- [ ] Day 7: Apply the one stop rule above. Continue, change one thing, or stop. Keep to your limit.',
+    '- [ ] Day 7: Apply your stop rule. Continue, change one thing, or stop. Keep to your limit.',
     '### Buyer conversation',
     '- When did this problem last happen? What did you do? How long did it take?\n- What is the cost of leaving it unsolved? What have you already tried?\n- Who decides and pays? What would count as an acceptable result?\n- What would make you say no to this offer?\n\nAsk before you record someone or quote them.',
     '### One-page offer',

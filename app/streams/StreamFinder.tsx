@@ -3,15 +3,14 @@
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { trackClientEvent } from '@/lib/client-analytics'
+import { saveTextFile } from '@/lib/save-file'
 import {
-  ASSUMPTION_FIELDS, DEFAULT_SETUP, REACH_STEPS, VERDICT_LABEL, assumptionLabel, euro, evaluateStream, explain, parseAmount,
-  rampText, readAddress, streamPlanMarkdown, streams, validAssumption, writeAddress,
+  ASSUMPTION_FIELDS, DEFAULT_SETUP, REACH_STEPS, assumptionLabel, euro, evaluateStream, explain, fitSentence, parseAmount,
+  rampText, readAddress, streamPlanMarkdown, streams, validAssumption, verdictText, writeAddress,
   type Assumptions, type Edits, type Setup, type Stream, type StreamId, type StreamResult,
 } from '@/lib/streams'
 import { BRIEF_TEXT_LIMIT, EVIDENCE, emptyBrief, evidenceNext, line, testBriefMarkdown, type EvidenceId, type TestBrief } from '@/lib/test-brief'
 
-const COUNT_WORDS = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six']
-const fitSentence = (fitting: number) => fitting === 6 ? 'All six fit this month' : `${COUNT_WORDS[fitting]} of the six ${fitting === 1 ? 'fits' : 'fit'} this month`
 const count = (value: number, digits = 0) => new Intl.NumberFormat('en-IE', { maximumFractionDigits: digits }).format(value)
 
 function readEdits(stream: Stream, edits: Edits): Assumptions {
@@ -105,7 +104,7 @@ function StreamCard({ stream, result, selected, edited, overRows, onSelect }: {
       <h3><button type="button" aria-pressed={selected} onClick={onSelect}>{stream.name}</button></h3>
       <p className={`sf-verdict${fits ? ' is-fit' : ''}`}>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d={fits ? 'M3 8.5l3.2 3.2L13 4.8' : 'M8 3v6.2M8 12.6v.2'} /></svg>
-        {fits && result.hours.total === result.hours.available ? 'Fits, no spare hours' : VERDICT_LABEL[result.verdict]}{edited ? ' (your numbers)' : ''}
+        {verdictText(result)}{edited ? ' (your numbers)' : ''}
       </p>
       <p className="sf-need">
         {loses ? <strong>No margin</strong> : <><strong>{count(result.customers)}</strong> {stream.buyers[result.customers === 1 ? 0 : 1]} {stream.cadence === 'monthly' ? 'paying at once' : 'a month'}</>}
@@ -198,12 +197,7 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
   }
 
   function downloadPlan() {
-    const url = URL.createObjectURL(new Blob([plan], { type: 'text/markdown;charset=utf-8' }))
-    const link = document.createElement('a')
-    link.href = url
-    link.download = `income-stream-${stream.id}.md`
-    link.click()
-    URL.revokeObjectURL(url)
+    saveTextFile(`income-stream-${stream.id}.md`, plan)
     trackClientEvent('stream_plan_copied', { path: '/streams', tool: stream.id })
   }
 

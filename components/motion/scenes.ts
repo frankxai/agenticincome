@@ -110,7 +110,7 @@ export function mountScenes(root: HTMLElement): Cleanup {
         depthState.step = -1
       })
 
-      /* Scene 1. Opening stage: the terminal settles, then scroll types the tool call. */
+      /* Scene 1. Opening stage: the board settles. */
       const opening = root.querySelector<HTMLElement>('[data-scene="opening"]')
       const object = root.querySelector<HTMLElement>('[data-cine="object"]')
       if (opening && object) {
@@ -118,8 +118,28 @@ export function mountScenes(root: HTMLElement): Cleanup {
           // Job: arrival. The staged object lands once so the eye finds the centre of the stage.
           gsap.from(object, { y: 26, scale: 0.985, duration: 0.9, ease: 'power3.out', clearProps: 'transform' })
         }
-        const command = opening.querySelector<HTMLElement>('[data-cine="type"]')
-        const lines = Array.from(opening.querySelectorAll<HTMLElement>('[data-cine="resolve"]'))
+        // Job: the board answered. The first time the visitor moves a slider, the field behind it lifts once.
+        const answer = () => {
+          gsap.timeline().to(depthState, { pulse: 1, duration: 0.32, ease: 'power2.out' }).to(depthState, { pulse: 0, duration: 1.5, ease: 'power2.inOut' })
+        }
+        opening.addEventListener('streams:answer', answer, { once: true })
+        cleanups.push(() => opening.removeEventListener('streams:answer', answer))
+        // Job: the signal field's flow and brightness, the slab fan and the camera drift all follow this one progress value.
+        ScrollTrigger.create({
+          trigger: opening,
+          start: 'top top',
+          end: 'bottom top',
+          onUpdate: (self) => {
+            depthState.opening = self.progress
+          },
+        })
+      }
+
+      /* The tool call, in the MCP scene: scroll types the command, then the real answer resolves. */
+      const terminal = root.querySelector<HTMLElement>('[data-cine="terminal-stage"]')
+      if (terminal) {
+        const command = terminal.querySelector<HTMLElement>('[data-cine="type"]')
+        const lines = Array.from(terminal.querySelectorAll<HTMLElement>('[data-cine="resolve"]'))
         if (command) {
           // The terminal is role="img" with a full aria-label, so splitting its text into spans changes nothing for assistive tech.
           const text = command.textContent ?? ''
@@ -137,34 +157,18 @@ export function mountScenes(root: HTMLElement): Cleanup {
           // legible as ghost text, so nothing is ever hidden; scroll only brings it to full strength.
           const typing = gsap.timeline({
             defaults: { ease: 'none' },
-            scrollTrigger: { trigger: opening, start: 'top top', end: () => `+=${Math.round(window.innerHeight * 0.6)}`, scrub: 0.35 },
+            scrollTrigger: { trigger: terminal, start: 'top 90%', end: 'top 45%', scrub: 0.35 },
           })
           typing.fromTo(chars, { opacity: GHOST }, { opacity: 1, duration: 0.02, stagger: 0.5 / Math.max(chars.length, 1) }, 0)
           typing.fromTo(lines, { opacity: GHOST, y: 6 }, { opacity: 1, y: 0, duration: 0.09, stagger: 0.085 }, 0.52)
-          // Job: the answer landing is the signal. The field behind the stage brightens once, the first time it resolves.
-          let resolved = false
-          typing.call(() => {
-            if (resolved || disposed) return
-            resolved = true
-            gsap.timeline().to(depthState, { pulse: 1, duration: 0.32, ease: 'power2.out' }).to(depthState, { pulse: 0, duration: 1.5, ease: 'power2.inOut' })
-          })
         }
-        // Job: the signal field's flow and brightness, the slab fan and the camera drift all follow this one progress value.
-        ScrollTrigger.create({
-          trigger: opening,
-          start: 'top top',
-          end: 'bottom top',
-          onUpdate: (self) => {
-            depthState.opening = self.progress
-          },
-        })
         if (desktop) {
-          // Job: depth. The source sheets behind the terminal drift apart slightly as the stage leaves.
+          // Job: depth. The source sheets behind the terminal drift apart slightly as the scene passes.
           find('[data-cine="sheet"]').forEach((sheet, index) => {
             gsap.to(sheet, {
               y: -14 * (index + 1),
               ease: 'none',
-              scrollTrigger: { trigger: opening, start: 'top top', end: 'bottom top', scrub: 0.5 },
+              scrollTrigger: { trigger: terminal, start: 'top 80%', end: 'bottom top', scrub: 0.5 },
             })
           })
         }
@@ -300,7 +304,7 @@ export function mountScenes(root: HTMLElement): Cleanup {
           })
           // The cards are glass. A filed card's text would smear through the one on top, so it fades as it is
           // covered; wave 1 hid it behind an opaque card, so nothing readable is lost.
-          deck.to(cards[index - 1].children, { opacity: 0, duration: 0.45 }, at + 0.3)
+          deck.to(cards[index - 1].children, { opacity: 0, duration: 0.25 }, at + 0.52)
           deck.to({}, { duration: index === last ? 0.25 : 0.2 })
         })
       }

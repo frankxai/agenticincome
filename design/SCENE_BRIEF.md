@@ -253,3 +253,7 @@ Borrow the offer brief’s two-column workbench. A single time bar shows the rem
 - **Static frame:** the promise on the left, the package contents on the right. Below, a dark ledger meets a light page, so the reader's side looks like a different document.
 - **Motion & reduced motion:** none added.
 - **Assets:** none added. The old plate said "4 coding tools scored". The file compares four and scores none, so the plate text was corrected.
+
+## Home page opening, 2026-12-29
+
+The opening keeps its frame, artwork and motion. The words and the two buttons change. The Blueprint section is a quiet file list beside its description, with no new artwork and no new motion.

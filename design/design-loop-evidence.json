@@ -817,5 +817,31 @@
       "Reviewed by another model from the same provider. A review from a different provider is still needed."
     ],
     "decision": "draft for review"
+  },
+  "home_page_opening_20261229": {
+    "date": "2026-12-29",
+    "surface": "/",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "marketing_brief": "66816b36392583b5a054f0910e66a38bed9e894b",
+    "approval": "Frank, 29 December 2026: \"yes, add the proposed home page to #257\", with Scope an implementation kept as the second button.",
+    "chosen": "Free plan first. It beat a partner storefront and a service-first opening because it serves all six streams.",
+    "captures": [
+      "design/evidence/2026-12-29-income-streams/home-before-375.webp",
+      "design/evidence/2026-12-29-income-streams/home-before-768.webp",
+      "design/evidence/2026-12-29-income-streams/home-before-1440.webp",
+      "design/evidence/2026-12-29-income-streams/home-after-375.webp",
+      "design/evidence/2026-12-29-income-streams/home-after-768.webp",
+      "design/evidence/2026-12-29-income-streams/home-after-1440.webp",
+      "design/evidence/2026-12-29-income-streams/home-blueprint-375.webp",
+      "design/evidence/2026-12-29-income-streams/home-blueprint-768.webp",
+      "design/evidence/2026-12-29-income-streams/home-blueprint-1440.webp"
+    ],
+    "checks": "design/evidence/2026-12-29-income-streams/browser-checks.txt",
+    "limits": [
+      "Chromium only.",
+      "Nobody from a different provider has judged the page on screen.",
+      "No visitor has used it, so there is no conversion evidence."
+    ],
+    "decision": "draft for review"
   }
 }

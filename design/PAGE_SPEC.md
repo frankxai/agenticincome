@@ -333,3 +333,12 @@ Directions compared:
 1. The rule at work beside the page a reader sees. Chosen: it shows the product doing its job.
 2. A long file tour. Beaten: the file inspector already does this further down.
 3. A results calculator. Beaten: we have no customer results to base one on.
+
+## Home page opening, 2026-12-29
+
+Frank approved this on 29 December 2026: "yes, add the proposed home page to #257", with "Scope an implementation" kept as the second button.
+
+- **Main action:** build the free plan on `/streams`. **Second:** scope an implementation. The offer brief stays as a text link below.
+- **Blueprint section:** says who it is for, that it fits one of six streams, and lists the real files. It has no main button of its own.
+- **Directions compared:** partner storefront, service first, free plan first. Free plan first won because it serves all six streams and gives the visitor something before any sale.
+- **Unchanged:** the tool-call scene, build path, proof, income figures, partner table and implementation routes.

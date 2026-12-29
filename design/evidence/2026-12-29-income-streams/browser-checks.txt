@@ -78,3 +78,45 @@ PASS 375: Blueprint checkout is closed
 PASS 768: Blueprint checkout is closed
 PASS 1440: Blueprint checkout is closed
 ALL PASS
+
+Home page, production build:
+PASS keyboard reaches with visible focus: Build my free plan
+PASS keyboard reaches with visible focus: Scope an implementation
+PASS keyboard reaches with visible focus: Draft its brief
+PASS 375: no sideways scroll
+PASS 375: one h1
+PASS 375: no waitlist invitation while the list is closed
+PASS 1440: no sideways scroll
+PASS 375: main button is on the first screen
+PASS 1440: one h1
+PASS 768: no sideways scroll
+PASS 1440: no waitlist invitation while the list is closed
+PASS 768: one h1
+PASS 1440: main button is on the first screen
+PASS 768: no waitlist invitation while the list is closed
+PASS 768: main button is on the first screen
+PASS 375: axe 0 violations
+PASS 1440: axe 0 violations
+PASS 768: axe 0 violations
+PASS 375: seven real files listed
+PASS 1440: seven real files listed
+PASS 375: home, plan, download works
+PASS 768: seven real files listed
+PASS 1440: home, plan, download works
+PASS 375: Scope an implementation
+PASS 768: home, plan, download works
+PASS 1440: Scope an implementation
+PASS full motion scroll works
+PASS 768: Scope an implementation
+PASS 375: Draft its brief
+PASS 1440: Draft its brief
+PASS 375: See what is in the Blueprint
+PASS 375: no script errors 
+PASS 768: Draft its brief
+PASS 1440: See what is in the Blueprint
+PASS 1440: no script errors 
+PASS 768: See what is in the Blueprint
+PASS 768: no script errors 
+VITALS / {"lcp":1284,"cls":0.0015153834720570748}
+PASS speed inside good limits
+ALL PASS

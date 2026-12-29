@@ -47,3 +47,31 @@ test('the plan holds one stop rule, and your own replaces the suggested one', ()
   assert.ok(!own.includes(kit.stop))
   assert.ok(streamPlanMarkdown(kit, kit.assumptions, DEFAULT_SETUP).includes(kit.stop))
 })
+
+
+test('every evidence level downloads a complete locally usable validation workbook', () => {
+  const receipts = new Set()
+  for (const { id } of EVIDENCE) {
+    const md = testBriefMarkdown({ ...emptyBrief, evidence: id })
+    for (const section of ['Revenue validation kit', 'Your next seven days', 'Buyer conversation', 'One-page offer', 'Evidence log', 'Verify the economics', 'Buyer acceptance checklist', 'Use an AI research team', 'Decision record']) assert.ok(md.includes(section), section)
+    assert.match(md, /Day 7: Apply the one stop rule/)
+    assert.match(md, /€100 sale − €6 fees − €12 tools − €8 expected refunds = €74/)
+    assert.match(md, /human approval for outreach, spending, publishing and payment activation/)
+    assert.match(md, /fictional example/)
+    receipts.add(md.match(/Days 2–3: (.+)/)[1])
+    assert.doesNotMatch(md, /https?:\/\/|api[_-]?key|checkout\.polar/i)
+  }
+  assert.equal(receipts.size, EVIDENCE.length)
+})
+
+test('all six personalized stream exports include a full workbook without exposing buyer text in URLs', () => {
+  for (const s of streams) {
+    const brief = {...emptyBrief, buyer: 'Fictional studio', problem: 'Slow delivery', stop: 'No accepted offer by the date'}
+    const md = streamPlanMarkdown(s, s.assumptions, DEFAULT_SETUP, '2026-12-29', brief.stop) + testBriefMarkdown(brief)
+    assert.match(md, /Buyer: Fictional studio/)
+    assert.match(md, /Problem: Slow delivery/)
+    assert.equal(md.match(/No accepted offer by the date/g).length, 1)
+    assert.match(md, /Revenue validation kit/)
+    assert.doesNotMatch(writeAddress(DEFAULT_SETUP, s.id, {}), /Fictional|Slow|accepted/)
+  }
+})

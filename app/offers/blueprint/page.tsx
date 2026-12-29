@@ -158,7 +158,7 @@ export default function BlueprintPage() {
         <h2>{open ? 'Publish your first comparison this week' : 'Try one comparison for free'}</h2>
         <p>
           {open
-            ? 'You have seen the opening of every file, the first hour and the refund rule. If checkout does not open for you, no payment was started and support can help.'
+            ? 'You have seen the opening of every file, the first hour and the refund rule. Trouble with checkout? Write to customer support, linked at the bottom of this page.'
             : 'Pick two tools you know. Use the Starter Kit to write a recommendation and say when you would choose the other one. If that feels like work you want to repeat, the Blueprint is the next step.'}
         </p>
         {mainAction('blueprint-end')}

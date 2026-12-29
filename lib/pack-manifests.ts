@@ -313,7 +313,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
         "bytes": 4126,
         "sizeLabel": "4.0 KB",
         "kind": "csv",
-        "badge": "2-row CSV sample",
+        "badge": "12 programs, 2 shown",
         "totalLines": 13,
         "excerpt": [
           "slug,tool_name,category,program_status,commission_terms,recurring_window,cookie_days,network,non_affiliate_alternative,verified_at,primary_source_url,drift_risk_note,actionability",

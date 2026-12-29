@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import {
   ASSUMPTION_FIELDS, DEFAULT_SETUP, REACH_STEPS, STREAM_IDS, clampSetup, evaluateStream, explain, parseAmount, rampText,
-  streamPlanMarkdown, streams, validAssumption,
+  readAddress, streamPlanMarkdown, streams, validAssumption, writeAddress,
 } from '../lib/streams.ts'
 import { withoutHash } from '../lib/analytics.ts'
 
@@ -95,7 +95,7 @@ test('copy states assumptions, never an income promise', () => {
     assert.match(text, /It is not a forecast/)
   }
   const page = readFileSync('app/streams/page.tsx', 'utf8')
-  assert.match(page, /starting guesses/i)
+  assert.match(page, /We guessed every starting value/)
 })
 
 test('the climb pays for every hour it uses', () => {
@@ -155,4 +155,12 @@ test('page counts leave the visitor’s numbers in the browser', () => {
   assert.deepEqual(withoutHash({ type: 'pageview', url: 'https://www.agenticincome.ai/streams?ref=x#h=12&t=2000' }), { type: 'pageview', url: 'https://www.agenticincome.ai/streams?ref=x' })
   const layout = readFileSync('app/layout.tsx', 'utf8')
   assert.doesNotMatch(layout, /@vercel\/(analytics|speed-insights)/)
+})
+
+test('an address restores changed assumptions and ignores anything else', () => {
+  const month = { hoursPerWeek: 20, target: 3000, reach: 800 }
+  const edits = { kit: { price: '1,200', sellHours: '0,5' }, tool: { lossPercent: '7' } }
+  assert.deepEqual(readAddress(writeAddress(month, 'kit', edits)), { setup: month, id: 'kit', edits })
+  assert.deepEqual(readAddress('h=20&t=3000&r=800&s=nope&kit.price=-1&kit.nope=3&__proto__.price=4&setup.price=abc'), { setup: month, id: undefined, edits: {} })
+  assert.equal(readAddress(''), null)
 })

@@ -1,17 +1,17 @@
 PASS /start 375: axe 0 violations 
 PASS /start 375: no page errors 
-PASS /streams 375: axe 0 violations 
-PASS /streams 375: no page errors 
 PASS /offers/blueprint 375: axe 0 violations 
 PASS /offers/blueprint 375: no page errors 
+PASS /streams 375: axe 0 violations 
+PASS /streams 375: no page errors 
 PASS /start 1440: axe 0 violations 
 PASS /start 1440: no page errors 
-PASS /streams 1440: axe 0 violations 
-PASS /streams 1440: no page errors 
 PASS /offers/blueprint 1440: axe 0 violations 
 PASS /offers/blueprint 1440: no page errors 
-VITALS /streams {"lcp":1108,"cls":0.00009805200320318377,"inp":56}
-VITALS /offers/blueprint {"lcp":1088,"cls":0.0006823323004885664,"inp":40}
+PASS /streams 1440: axe 0 violations 
+PASS /streams 1440: no page errors 
+VITALS /streams {"lcp":1080,"cls":0.00009805200320318377,"inp":56}
+VITALS /offers/blueprint {"lcp":1080,"cls":0.0006823323004885664,"inp":32}
 PASS /streams: every field has a name Hours you have each week | To clear each month, before tax | Right people reached each month | Price (€) | Payment and platform fee (%) | Model, tool and other 
 PASS /offers/blueprint: every field has a name Days that pass
 PASS phone: the result is on screen with the sliders
@@ -20,10 +20,14 @@ PASS streams: 1,200 is read as twelve hundred
 PASS streams: letters are refused
 PASS streams: a blocked copy shows the plan
 PASS streams: a changed address updates the page
+PASS phone: sf-hours is not covered when focused
+PASS phone: sf-target is not covered when focused
+PASS phone: sf-people is not covered when focused
+PASS streams: a changed price survives a reload
 PASS streams: hours to minimum changes "Three of the six fit this month" to "None of the six fit this month"
 PASS streams: card opens its detail
 PASS streams: copied plan carries the edited price
-PASS streams: shared link restores the stream h=2&t=2000&r=400&s=kit
+PASS streams: shared link restores the stream h=2&t=2000&r=400&s=kit&kit.price=149
 PASS streams: analytics carry no entered numbers (3 events) 
 PASS blueprint: old terms remove the paid link
 PASS blueprint: re-reading restores it

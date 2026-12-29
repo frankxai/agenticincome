@@ -4,12 +4,10 @@ import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { trackClientEvent } from '@/lib/client-analytics'
 import {
-  ASSUMPTION_FIELDS, DEFAULT_SETUP, REACH_STEPS, VERDICT_LABEL, assumptionLabel, clampSetup, euro, evaluateStream, explain, getStream,
-  parseAmount, rampText, streamPlanMarkdown, streams, validAssumption,
-  type AssumptionKey, type Assumptions, type Setup, type Stream, type StreamId, type StreamResult,
+  ASSUMPTION_FIELDS, DEFAULT_SETUP, REACH_STEPS, VERDICT_LABEL, assumptionLabel, euro, evaluateStream, explain, parseAmount,
+  rampText, readAddress, streamPlanMarkdown, streams, validAssumption, writeAddress,
+  type Assumptions, type Edits, type Setup, type Stream, type StreamId, type StreamResult,
 } from '@/lib/streams'
-
-type Edits = Partial<Record<StreamId, Partial<Record<AssumptionKey, string>>>>
 
 const COUNT_WORDS = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six']
 const fitSentence = (fitting: number) => fitting === 6 ? 'All six fit this month' : `${COUNT_WORDS[fitting]} of the six ${fitting === 1 ? 'fits' : 'fit'} this month`
@@ -130,14 +128,14 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
   const detail = useRef<HTMLHeadingElement>(null)
   const compared = useRef(false)
 
-  // The address keeps the three settings and the open stream, so Back and refresh return to them.
+  // The address keeps the settings, the open stream and changed assumptions, so a reload or a shared link returns to them.
   useEffect(() => {
     const read = () => {
-      const params = new URLSearchParams(window.location.hash.slice(1))
-      if (!params.size) return
-      setSetup(clampSetup({ hoursPerWeek: params.get('h'), target: params.get('t'), reach: params.get('r') }))
-      const stream = getStream(params.get('s') ?? '')
-      if (stream) setSelectedId(stream.id)
+      const saved = readAddress(window.location.hash.slice(1))
+      if (!saved) return
+      setSetup(saved.setup)
+      setEdits(saved.edits)
+      if (saved.id) setSelectedId(saved.id)
       setCopied('idle')
     }
     const frame = requestAnimationFrame(read)
@@ -148,15 +146,15 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
     }
   }, [])
 
-  function remember(next: Setup, id: StreamId) {
-    window.history.replaceState(null, '', `#h=${next.hoursPerWeek}&t=${next.target}&r=${next.reach}&s=${id}`)
+  function remember(next: Setup, id: StreamId, changed: Edits) {
+    window.history.replaceState(null, '', `#${writeAddress(next, id, changed)}`)
   }
 
   function change(patch: Partial<Setup>) {
     const next = { ...setup, ...patch }
     setSetup(next)
     setCopied('idle')
-    remember(next, selectedId)
+    remember(next, selectedId, edits)
     if (!compared.current) {
       compared.current = true
       trackClientEvent('streams_compared', { path: '/streams' })
@@ -177,15 +175,17 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
   function select(id: StreamId) {
     setSelectedId(id)
     setCopied('idle')
-    remember(setup, id)
+    remember(setup, id, edits)
     const chosen = results.find((item) => item.stream.id === id)!
     trackClientEvent('stream_opened', { path: '/streams', tool: id, state: chosen.result.verdict })
     requestAnimationFrame(() => detail.current?.focus())
   }
 
-  function edit(key: AssumptionKey, value: string) {
-    setEdits({ ...edits, [stream.id]: { ...edits[stream.id], [key]: value } })
+  function changeEdits(own: Edits[StreamId]) {
+    const next = { ...edits, [stream.id]: own }
+    setEdits(next)
     setCopied('idle')
+    remember(setup, selectedId, next)
   }
 
   async function copyPlan() {
@@ -279,7 +279,7 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
                     <span>{assumptionLabel(stream, field)}{field.unit && ` (${field.unit})`}</span>
                     <input id={id} inputMode="decimal" autoComplete="off" value={raw} aria-invalid={invalid}
                       aria-describedby={invalid ? `${id}-error` : undefined}
-                      onChange={(event) => edit(field.key, event.target.value)} />
+                      onChange={(event) => changeEdits({ ...edits[stream.id], [field.key]: event.target.value })} />
                     {invalid && <small id={`${id}-error`}>Enter {count(field.min)} to {count(field.max)}. Using {count(assumptions[field.key], 2)}.</small>}
                     {!invalid && /[.,]/.test(raw) && <small className="is-note">Read as {count(assumptions[field.key], 2)}.</small>}
                   </label>
@@ -287,7 +287,7 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
               })}
             </div>
             {edits[stream.id] && (
-              <button type="button" className="sf-text-button" onClick={() => setEdits({ ...edits, [stream.id]: undefined })}>
+              <button type="button" className="sf-text-button" onClick={() => changeEdits(undefined)}>
                 Put the starting guesses back
               </button>
             )}
@@ -310,7 +310,7 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
           <p role="status">
             {copied === 'copied' ? 'Copied as text, with your numbers and the assumptions.'
               : copied === 'failed' ? 'Your browser blocked copying. Select the text below.'
-                : 'No account and no email. Your numbers stay in this browser.'}
+                : 'No account and no email. This page’s address keeps your numbers, so bookmark it to come back to them.'}
           </p>
           {copied === 'failed' && <textarea readOnly rows={12} aria-label="Your plan as text" value={streamPlanMarkdown(stream, assumptions, setup)} onFocus={(event) => event.currentTarget.select()} />}
         </div>

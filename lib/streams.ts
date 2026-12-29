@@ -155,10 +155,6 @@ export const streams: readonly Stream[] = [
   },
 ]
 
-export function getStream(id: string): Stream | undefined {
-  return streams.find((stream) => stream.id === id)
-}
-
 export function validAssumption(key: AssumptionKey, value: number): boolean {
   const field = ASSUMPTION_FIELDS.find((item) => item.key === key)!
   return Number.isFinite(value) && value >= field.min && value <= field.max
@@ -189,6 +185,34 @@ export function parseAmount(raw: string): number {
   // Before the decimal mark only the other mark may appear, and only between groups of three.
   if (/[.,]/.test(whole) && (whole.includes(mark) || !/^-?\d{1,3}([.,]\d{3})+$/.test(whole))) return NaN
   return Number(`${whole.replace(/[.,]/g, '')}.${text.slice(decimalAt + 1)}`)
+}
+
+export type Edits = Partial<Record<StreamId, Partial<Record<AssumptionKey, string>>>>
+
+/** The visitor's month, open stream and changed assumptions, as the part of the address after #. */
+export function writeAddress(setup: Setup, id: StreamId, edits: Edits): string {
+  const params = new URLSearchParams({ h: String(setup.hoursPerWeek), t: String(setup.target), r: String(setup.reach), s: id })
+  for (const stream of STREAM_IDS) for (const { key } of ASSUMPTION_FIELDS) {
+    const raw = edits[stream]?.[key]
+    if (raw !== undefined && validAssumption(key, parseAmount(raw))) params.set(`${stream}.${key}`, raw)
+  }
+  return params.toString()
+}
+
+/** Reads an address back. Unknown names and values out of range are ignored. */
+export function readAddress(text: string): { setup: Setup; id?: StreamId; edits: Edits } | null {
+  const params = new URLSearchParams(text)
+  if (!params.size) return null
+  const edits: Edits = {}
+  for (const stream of STREAM_IDS) for (const { key } of ASSUMPTION_FIELDS) {
+    const raw = params.get(`${stream}.${key}`)
+    if (raw !== null && raw.length <= 16 && validAssumption(key, parseAmount(raw))) edits[stream] = { ...edits[stream], [key]: raw }
+  }
+  return {
+    setup: clampSetup({ hoursPerWeek: params.get('h'), target: params.get('t'), reach: params.get('r') }),
+    id: STREAM_IDS.find((item) => item === params.get('s')),
+    edits,
+  }
 }
 
 /** `slow`: the steady month is possible, and growing to it takes longer than three years or stalls below it. */

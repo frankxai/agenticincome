@@ -74,7 +74,7 @@ const blueprintBadges = {
   'products/blueprint/00-README.md': 'Entry guide',
   'products/blueprint/operating-desk-architecture.md': 'Desk & cadence',
   'products/blueprint/coding-tool-comparison-matrix.md': 'Tool matrix & MDX',
-  'products/blueprint/recurring-payer-catalog.csv': `${blueprintPreviewRecords}-row CSV sample`,
+  'products/blueprint/recurring-payer-catalog.csv': `12 programs, ${blueprintPreviewRecords} shown`,
   'products/blueprint/offer-and-waitlist-ladder.md': 'Offer ladder & schema',
   'products/blueprint/polar-fulfillment-checklist.md': 'Polar gate checklist',
   'products/blueprint/MANIFEST.json': 'SHA-256 manifest',

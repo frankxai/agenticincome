@@ -1,0 +1,16 @@
+PASS desktop: buy button names the price: "Get the Blueprint, $67"
+PASS desktop: click opens the hosted checkout
+PASS desktop: success page: "Agentic Income Blueprint: checkout complete."
+PASS desktop: delivery link shown
+PASS desktop: delivery page: "Install the Agentic Income operating desk."
+PASS phone: buy button names the price: "Get the Blueprint, $67"
+PASS phone: click opens the hosted checkout
+PASS phone: success page: "Agentic Income Blueprint: checkout complete."
+PASS phone: delivery link shown
+PASS phone: delivery page: "Install the Agentic Income operating desk."
+PASS open: "This checkout is not complete yet.", no delivery link
+PASS expired: "Polar did not complete this checkout.", no delivery link
+PASS confirmed: "Polar is still processing this payment.", no delivery link
+PASS provider down: says no payment was started, offers a retry
+PASS forged id: "This checkout could not be confirmed here."
+ALL PASS

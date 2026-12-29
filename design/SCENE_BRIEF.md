@@ -240,3 +240,16 @@ One sheet of paper on the existing dark workbench surface. The first thing on it
 ## Paid community, 2026-12-25
 
 Borrow the offer brief’s two-column workbench. A single time bar shows the remaining space for follow-up. Every result has a written equivalent. A narrow screen stacks the columns and links straight to the result. The worked example and manual alternative precede the clearly marked partner link. No new identity assets, media, animation or network dependencies.
+
+## Income streams, 2026-12-29
+
+- **Static frame:** six cards on the obsidian canvas. Each holds one month drawn as squares: pale for serving, cyan for selling, slate for upkeep. Hours beyond the month sit under a dashed gold line.
+- **Motion & reduced motion:** none added. Squares change as the controls move.
+- **Colour:** emerald marks a fit and the main button. Gold marks a shortfall. Each also has a word and an icon.
+- **Assets:** drawn in code. No images, fonts or packages added.
+
+## Blueprint page, 2026-12-29
+
+- **Static frame:** the promise on the left, the package contents on the right. Below, a dark ledger meets a light page, so the reader's side looks like a different document.
+- **Motion & reduced motion:** none added.
+- **Assets:** none added. The old plate said "4 coding tools scored". The file compares four and scores none, so the plate text was corrected.

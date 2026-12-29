@@ -116,7 +116,7 @@ const plates = {
       <rect x="229" y="128" width="182" height="154" rx="10" fill="#101522" stroke="#10B981" stroke-opacity="0.7"/>
       <text x="245" y="152" fill="#10B981" font-family="ui-monospace, monospace" font-size="10">02 · MATRIX &amp; CSV</text>
       <text x="245" y="173" fill="#F1F3F9" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">comparison + payer.csv</text>
-      <text x="245" y="195" fill="#8A90A8" font-family="system-ui, sans-serif" font-size="11">4 coding tools scored</text>
+      <text x="245" y="195" fill="#8A90A8" font-family="system-ui, sans-serif" font-size="11">4 coding tools compared</text>
       <text x="245" y="213" fill="#8A90A8" font-family="system-ui, sans-serif" font-size="11">12 partner records</text>
       <text x="245" y="231" fill="#8A90A8" font-family="system-ui, sans-serif" font-size="11">FTC/EU disclosure MDX</text>
       <text x="245" y="262" fill="#10B981" font-family="ui-monospace, monospace" font-size="10">Non-affiliate slot first</text>
@@ -173,7 +173,7 @@ const plates = {
     code: 'PACKAGED · $24',
     title: 'State-to-Prompt Sonic Studio Pipeline',
     subtitle: '3 Claude skills, 4 Python audio utilities, and worked session scripts',
-    footerLeft: 'SOURCE: frankxai/vibe-os · MIT · OWN SUNO ACCOUNT REQ.',
+    footerLeft: 'SOURCE: frankxai/vibe-os · FSL-1.1 · OWN SUNO ACCOUNT REQ.',
     footerRight: '3 SKILLS · 4 PYTHON TOOLS',
     body: `
       <rect x="28" y="134" width="584" height="142" rx="10" fill="#0A0C14" stroke="#1A1F2E"/>
@@ -185,13 +185,13 @@ const plates = {
 
       <rect x="188" y="154" width="136" height="102" rx="8" fill="#101522" stroke="#10B981" stroke-opacity="0.65"/>
       <text x="202" y="176" fill="#10B981" font-family="ui-monospace, monospace" font-size="10">02 · COMPILER</text>
-      <text x="202" y="198" fill="#F1F3F9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">state_to_prompt</text>
+      <text x="202" y="198" fill="#F1F3F9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">prompt-generator</text>
       <text x="202" y="218" fill="#8A90A8" font-family="ui-monospace, monospace" font-size="10">Suno v4 tags</text>
       <text x="202" y="236" fill="#34D399" font-family="ui-monospace, monospace" font-size="10">Arrangement map</text>
 
       <rect x="340" y="154" width="126" height="102" rx="8" fill="#101522" stroke="#1A1F2E"/>
       <text x="354" y="176" fill="#06B6D4" font-family="ui-monospace, monospace" font-size="10">03 · LAYER</text>
-      <text x="354" y="198" fill="#F1F3F9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">stem_mixer.py</text>
+      <text x="354" y="198" fill="#F1F3F9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">vibe-os-mixer.py</text>
       <text x="354" y="218" fill="#8A90A8" font-family="ui-monospace, monospace" font-size="10">Tone bed utility</text>
       <text x="354" y="236" fill="#8A90A8" font-family="ui-monospace, monospace" font-size="10">WAV / FLAC prep</text>
 

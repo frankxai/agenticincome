@@ -299,3 +299,36 @@ Example, running (named steps, stop button), finished, nothing found, stopped wi
 ## Paid community, 2026-12-25
 
 A coach has eight hours a month. Find a seat count that pays for the clinic and leaves enough time to keep the promise. Change net receipts, workload, costs or capacity. Inspect the result, challenge the assumptions with a longer review, then write the offer brief. The browser does the arithmetic without collecting inputs. Referrals are optional and have no influence on the model.
+
+## Income streams, 2026-12-29
+
+Surface: `/streams`, `lib/streams.ts`.
+
+- **Audience:** someone with a skill and a few hours a week who has not chosen how to earn with AI agents.
+- **Job:** compare six streams on their own month before they build anything.
+- **First view:** three controls and six cards. One square is one hour. The bar shows how many of the needed people they can reach.
+- **Conversion:** copy the plan. It needs no account and no email. Links lead to tools on this site where one exists.
+- **Truth:** every starting value is labelled as our guess. All of them can be edited. The page carries no partner link, because one would give us a stake in the answer.
+- **States:** fits, short on time, short on reach, short on both, no margin, invalid entry, no JavaScript.
+
+Directions compared:
+
+1. Six small months side by side. Chosen: the shortfall is visible before a word is read.
+2. A quiz that names one stream. Beaten: it hides the reasons and reads as advice we cannot back.
+3. A table sorted by income. Beaten: it ranks by our guesses and invites an earnings claim.
+
+## Blueprint page, 2026-12-29
+
+Surface: `/offers/blueprint`. Same URL, price, refund terms and closed state. The page now has its own file.
+
+- **Audience:** people who already test tools and write about them. The page sends everyone else to `/streams`.
+- **First view:** what the reader will be able to do, the seven files with sizes, the price and whether checkout is open.
+- **Proof:** one real rule from the package, run on three made-up tools. Move the days and the paid link goes away.
+- **Conversion:** buy when checkout is open. While it is closed, open the free Starter Kit.
+- **Truth:** the coding-tool file holds no test scores and the page says so. It also says when the partner rows were last read.
+
+Directions compared:
+
+1. The rule at work beside the page a reader sees. Chosen: it shows the product doing its job.
+2. A long file tour. Beaten: the file inspector already does this further down.
+3. A results calculator. Beaten: we have no customer results to base one on.

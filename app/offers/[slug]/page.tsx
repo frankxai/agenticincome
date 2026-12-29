@@ -17,7 +17,8 @@ type OfferPageProps = {
 }
 
 export function generateStaticParams() {
-  return offers.map((offer) => ({ slug: offer.slug }))
+  // The Blueprint has its own page in app/offers/blueprint.
+  return offers.filter((offer) => offer.slug !== 'blueprint').map((offer) => ({ slug: offer.slug }))
 }
 
 export async function generateMetadata({ params }: OfferPageProps): Promise<Metadata> {

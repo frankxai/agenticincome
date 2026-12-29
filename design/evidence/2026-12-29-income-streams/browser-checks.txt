@@ -1,0 +1,23 @@
+PASS /start 375: axe 0 violations 
+PASS /start 375: no page errors 
+PASS /streams 375: axe 0 violations 
+PASS /streams 375: no page errors 
+PASS /offers/blueprint 375: axe 0 violations 
+PASS /offers/blueprint 375: no page errors 
+PASS /start 1440: axe 0 violations 
+PASS /start 1440: no page errors 
+PASS /streams 1440: axe 0 violations 
+PASS /streams 1440: no page errors 
+PASS /offers/blueprint 1440: axe 0 violations 
+PASS /offers/blueprint 1440: no page errors 
+VITALS /streams {"lcp":1032,"cls":0.00019111059628964546,"inp":48}
+VITALS /offers/blueprint {"lcp":1028,"cls":0.002805038543360269,"inp":24}
+PASS streams: hours to minimum changes "Three of the six fit this month" to "None of the six fit this month"
+PASS streams: card opens its detail
+PASS streams: copied plan carries the edited price
+PASS streams: shared link restores the stream h=2&t=2000&r=400&s=kit
+PASS streams: analytics carry no entered numbers (3 events) 
+PASS blueprint: old terms remove the paid link
+PASS blueprint: re-reading restores it
+PASS streams: readable without JavaScript
+ALL PASS

@@ -28,6 +28,10 @@ export default function Start() {
         You do not need a finished product to begin. Start with one question you can answer from firsthand experience,
         document the tradeoffs, and give readers an honest next step they can verify for themselves.
       </p>
+      <p className="mt-4 max-w-2xl text-lg text-ink">
+        This page starts with tool comparisons, which is one of six income streams we cover.{' '}
+        <Link href="/streams" className="font-semibold text-accent underline underline-offset-4">Compare all six on your own hours</Link>.
+      </p>
 
       <ol className="mt-8 space-y-6">
         {[

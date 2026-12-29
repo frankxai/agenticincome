@@ -1,3 +1,4 @@
+/// <reference types="next/image-types/global" />
 'use client'
 
 import Image from 'next/image'

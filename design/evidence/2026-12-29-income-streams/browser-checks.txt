@@ -175,3 +175,26 @@ PASS 375: no script errors
 VITALS / {"lcp":1380,"cls":0,"inp":72}
 PASS speed inside good limits
 ALL PASS
+
+Keyboard focus on the three help cards:
+PASS 1440 motion tab See the implementation sprint 1.00
+PASS 1440 motion tab Open the free Starter Kit 1.00
+PASS 1440 motion tab See the proof 1.00
+PASS 1440 motion back Open the free Starter Kit 1.00
+PASS 1440 motion back See the implementation sprint 1.00
+PASS 1024 motion tab See the implementation sprint 1.00
+PASS 1024 motion tab Open the free Starter Kit 1.00
+PASS 1024 motion tab See the proof 1.00
+PASS 1024 motion back Open the free Starter Kit 1.00
+PASS 1024 motion back See the implementation sprint 1.00
+PASS 1440 reduced tab See the implementation sprint 1.00
+PASS 1440 reduced tab Open the free Starter Kit 1.00
+PASS 1440 reduced tab See the proof 1.00
+PASS 1440 reduced back Open the free Starter Kit 1.00
+PASS 1440 reduced back See the implementation sprint 1.00
+PASS 375 motion tab See the implementation sprint 1.00
+PASS 375 motion tab Open the free Starter Kit 1.00
+PASS 375 motion tab See the proof 1.00
+PASS 375 motion back Open the free Starter Kit 1.00
+PASS 375 motion back See the implementation sprint 1.00
+ALL PASS

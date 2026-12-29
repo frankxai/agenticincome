@@ -307,6 +307,18 @@ export function mountScenes(root: HTMLElement): Cleanup {
           deck.to(cards[index - 1].children, { opacity: 0, duration: 0.25 }, at + 0.52)
           deck.to({}, { duration: index === last ? 0.25 : 0.2 })
         })
+        // A card behind the current one still holds a link. When the keyboard reaches it, the page scrolls to the
+        // point where that card is on top, so focus never lands on something the reader cannot see.
+        const reveal = (event: FocusEvent) => {
+          const target = event.target as HTMLElement
+          const index = cards.findIndex((card) => card.contains(target))
+          const trigger = deck.scrollTrigger
+          if (index < 0 || !trigger || !target.matches(':focus-visible')) return
+          const progress = index === 0 ? 0 : (index - 0.1) / deck.duration()
+          window.scrollTo({ top: trigger.start + progress * (trigger.end - trigger.start), behavior: 'instant' })
+        }
+        deckScene.addEventListener('focusin', reveal)
+        cleanups.push(() => deckScene.removeEventListener('focusin', reveal))
       }
 
       /* Scene 4. Partner board: rows arrive in order; verified commission cells get one emerald sweep. */

@@ -8,6 +8,7 @@ import {
   rampText, readAddress, streamPlanMarkdown, streams, validAssumption, writeAddress,
   type Assumptions, type Edits, type Setup, type Stream, type StreamId, type StreamResult,
 } from '@/lib/streams'
+import { BRIEF_TEXT_LIMIT, EVIDENCE, emptyBrief, evidenceNext, line, testBriefMarkdown, type EvidenceId, type TestBrief } from '@/lib/test-brief'
 
 const COUNT_WORDS = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six']
 const fitSentence = (fitting: number) => fitting === 6 ? 'All six fit this month' : `${COUNT_WORDS[fitting]} of the six ${fitting === 1 ? 'fits' : 'fit'} this month`
@@ -125,6 +126,7 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
   const [selectedId, setSelectedId] = useState<StreamId>('setup')
   const [edits, setEdits] = useState<Edits>({})
   const [copied, setCopied] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const [brief, setBrief] = useState<TestBrief>(emptyBrief)
   const detail = useRef<HTMLHeadingElement>(null)
   const compared = useRef(false)
 
@@ -188,9 +190,26 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
     remember(setup, selectedId, next)
   }
 
+  const plan = `${streamPlanMarkdown(stream, assumptions, setup, undefined, line(brief.stop) || stream.stop)}\n${testBriefMarkdown(brief)}`
+
+  function write(patch: Partial<TestBrief>) {
+    setBrief({ ...brief, ...patch })
+    setCopied('idle')
+  }
+
+  function downloadPlan() {
+    const url = URL.createObjectURL(new Blob([plan], { type: 'text/markdown;charset=utf-8' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `income-stream-${stream.id}.md`
+    link.click()
+    URL.revokeObjectURL(url)
+    trackClientEvent('stream_plan_copied', { path: '/streams', tool: stream.id })
+  }
+
   async function copyPlan() {
     try {
-      await navigator.clipboard.writeText(streamPlanMarkdown(stream, assumptions, setup))
+      await navigator.clipboard.writeText(plan)
       setCopied('copied')
       trackClientEvent('stream_plan_copied', { path: '/streams', tool: stream.id })
     } catch {
@@ -305,14 +324,46 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
           ))}
         </ol>
 
+        <fieldset className="sf-brief">
+          <legend>Turn it into a test</legend>
+          <p>Optional. It goes into your plan and nowhere else. This text is not saved, so download it before you leave.</p>
+          <div>
+            <label htmlFor="sf-buyer">Who would buy this?
+              <input id="sf-buyer" maxLength={BRIEF_TEXT_LIMIT} autoComplete="off" value={brief.buyer} onChange={(event) => write({ buyer: event.target.value })} />
+            </label>
+            <label htmlFor="sf-problem">What problem do they have?
+              <input id="sf-problem" maxLength={BRIEF_TEXT_LIMIT} autoComplete="off" value={brief.problem} onChange={(event) => write({ problem: event.target.value })} />
+            </label>
+            <label htmlFor="sf-evidence">What do you know so far?
+              <select id="sf-evidence" value={brief.evidence} aria-describedby="sf-evidence-next" onChange={(event) => write({ evidence: event.target.value as EvidenceId })}>
+                {EVIDENCE.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+              </select>
+            </label>
+            <p id="sf-evidence-next" aria-live="polite"><strong>Next step</strong> {evidenceNext(brief.evidence)}</p>
+            <label htmlFor="sf-money">Most money for the test
+              <input id="sf-money" maxLength={40} autoComplete="off" value={brief.money} onChange={(event) => write({ money: event.target.value })} />
+            </label>
+            <label htmlFor="sf-test-hours">Most hours for the test
+              <input id="sf-test-hours" maxLength={40} autoComplete="off" value={brief.hours} onChange={(event) => write({ hours: event.target.value })} />
+            </label>
+            <label htmlFor="sf-decide">Decide by
+              <input id="sf-decide" type="date" value={brief.decideBy} onChange={(event) => write({ decideBy: event.target.value })} />
+            </label>
+            <label htmlFor="sf-stop">Stop when
+              <input id="sf-stop" maxLength={BRIEF_TEXT_LIMIT} autoComplete="off" value={brief.stop} placeholder={stream.stop} onChange={(event) => write({ stop: event.target.value })} />
+            </label>
+          </div>
+        </fieldset>
+
         <div className="sf-take">
-          <button type="button" className="cta" onClick={copyPlan}>Copy this plan</button>
+          <button type="button" className="cta" onClick={downloadPlan}>Download the plan</button>
+          <button type="button" className="cta-secondary" onClick={copyPlan}>Copy it instead</button>
           <p role="status">
             {copied === 'copied' ? 'Copied as text, with your numbers and the assumptions.'
               : copied === 'failed' ? 'Your browser blocked copying. Select the text below.'
-                : 'No account and no email. This page’s address keeps your numbers, so bookmark it to come back to them.'}
+                : 'A Markdown file. No account and no email. This page’s address keeps your numbers, so bookmark it to come back to them.'}
           </p>
-          {copied === 'failed' && <textarea readOnly rows={12} aria-label="Your plan as text" value={streamPlanMarkdown(stream, assumptions, setup)} onFocus={(event) => event.currentTarget.select()} />}
+          {copied === 'failed' && <textarea readOnly rows={12} aria-label="Your plan as text" value={plan} onFocus={(event) => event.currentTarget.select()} />}
         </div>
       </section>
     </>

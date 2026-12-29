@@ -84,6 +84,15 @@ html:has(.sf-count) { scroll-padding-bottom: 5rem; }
 .sf-stages h4 { font-size: 1.05rem; }
 .sf-stages p { line-height: 1.55; color: #a5abc0; }
 .sf-stages a { display: inline-flex; align-items: center; min-height: 2.75rem; width: fit-content; color: var(--color-green); text-decoration: underline; text-underline-offset: 4px; }
+.sf-brief { margin-top: 3rem; padding-top: 1.6rem; border-top: 1px solid var(--color-border); }
+.sf-brief legend { float: left; width: 100%; font-size: 1.35rem; font-weight: 600; }
+.sf-brief > p { clear: both; padding-top: 0.4rem; line-height: 1.6; color: #a5abc0; }
+.sf-brief > div { display: grid; gap: 1.1rem 2rem; margin-top: 1.2rem; }
+.sf-brief label { display: grid; align-content: start; gap: 0.4rem; color: var(--color-ink); }
+.sf-brief input, .sf-brief select { width: 100%; min-width: 0; min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid #343c53; border-radius: 0.5rem; background: var(--color-bg); color: var(--color-ink); color-scheme: dark; }
+.sf-brief input::placeholder { color: #8d95ae; opacity: 1; }
+.sf-brief div > p { align-self: end; min-height: 2.75rem; line-height: 1.5; color: #a5abc0; }
+.sf-brief div > p strong { display: block; font-weight: 600; color: var(--color-green); }
 .sf-take { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; margin-top: 1.75rem; }
 .sf-take .cta { box-shadow: none; cursor: pointer; }
 .sf-take p { color: #a5abc0; }
@@ -97,6 +106,7 @@ html:has(.sf-count) { scroll-padding-bottom: 5rem; }
 @media (min-width: 640px) {
   .sf-cards { grid-template-columns: repeat(2, 1fr); }
   .sf-answer dl div { grid-template-columns: 13rem 1fr; }
+  .sf-brief > div { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 900px) {
   .sf-controls { grid-template-columns: repeat(3, 1fr); padding: 1.2rem 0 0.7rem; }

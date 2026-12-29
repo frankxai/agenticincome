@@ -330,7 +330,7 @@ export function rampText(stream: Stream, r: StreamResult): string {
 export const assumptionLabel = (stream: Stream, field: { key: AssumptionKey; label: string }) =>
   field.key === 'price' && stream.id === 'comparisons' ? 'Average commission' : field.label
 
-export function streamPlanMarkdown(stream: Stream, a: Assumptions, setup: Setup, asOf = new Date().toISOString().slice(0, 10)): string {
+export function streamPlanMarkdown(stream: Stream, a: Assumptions, setup: Setup, asOf = new Date().toISOString().slice(0, 10), stop = stream.stop): string {
   const r = evaluateStream(stream.cadence, a, setup)
   const loses = r.verdict === 'loses'
   return [
@@ -353,6 +353,6 @@ export function streamPlanMarkdown(stream: Stream, a: Assumptions, setup: Setup,
     '## Next steps',
     stream.stages.map((s, i) => `${i + 1}. ${s.name}. ${s.text}${s.href ? ` https://www.agenticincome.ai${s.href}` : ''}`).join('\n'),
     '## Stop when',
-    stream.stop,
+    stop,
   ].join('\n\n') + '\n'
 }

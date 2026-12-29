@@ -22,7 +22,7 @@ export default function StreamsPage() {
         <h1>See which income stream fits the month you have</h1>
         <p>Compare six ways to earn with AI agents. Each one shows the customers it needs, the hours it takes and the people you would have to reach.</p>
       </header>
-      <noscript><style>{'.sf-controls, .sf-take, .sf-assumptions { display: none } .sf-card button { pointer-events: none; cursor: default }'}</style><p className="sf-noscript">JavaScript is off, so you cannot change the numbers. The page shows the example of 12 hours a week, €2,000 a month and 400 people.</p></noscript>
+      <noscript><style>{'.sf-controls, .sf-take, .sf-assumptions, .sf-brief { display: none } .sf-card button { pointer-events: none; cursor: default }'}</style><p className="sf-noscript">JavaScript is off, so you cannot change the numbers. The page shows the example of 12 hours a week, €2,000 a month and 400 people.</p></noscript>
       <StreamFinder blueprintNote={isCheckoutLive('blueprint') || checkoutUrl(getOffer('blueprint')!) ? '$67' : '$67, checkout closed'} />
       <section className="sf-limits">
         <h2>What the numbers leave out</h2>

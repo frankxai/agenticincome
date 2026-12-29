@@ -1,4 +1,15 @@
 {
+  "sales_plan": {
+    "date": "2026-12-29",
+    "surface": "/plan, with entry links on /start and /workbench",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "marketing_brief": "starlight-design-intelligence d2486a3, brand-packs/agentic-income/PRODUCT-MARKETING.md",
+    "baseline": "New route. Entry pages at main b50dcc8.",
+    "direction": "Questions on the left, a one-page plan that fills in on the right. Chosen over a centred form that asks for an email first and over a long sales letter with order bumps.",
+    "verification": "Local production build, Chromium at 375, 768 and 1440 px. All three questions, Back, reload of a shared link, copy, focus after each answer. No axe violations within the page, no sideways overflow, all buttons at least 44 px. web-guidelines-lint: 0 errors, 0 warnings. 39 answer combinations covered by tests.",
+    "limits": "No physical device or screen reader test. No review by another provider yet. Conversion is unmeasured: intake, checkout and analytics forwarding are off in production on this date.",
+    "screenshots": "design/evidence/2026-12-29-sales-plan/"
+  },
   "paid_community": {
     "date": "2026-12-25",
     "surface": "/workbench/paid-community, /workbench, /tools and /disclosure",

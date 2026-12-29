@@ -240,3 +240,9 @@ One sheet of paper on the existing dark workbench surface. The first thing on it
 ## Paid community, 2026-12-25
 
 Borrow the offer brief’s two-column workbench. A single time bar shows the remaining space for follow-up. Every result has a written equivalent. A narrow screen stacks the columns and links straight to the result. The worked example and manual alternative precede the clearly marked partner link. No new identity assets, media, animation or network dependencies.
+
+## One-week sales plan, 2026-12-29
+
+The buyer's path is the picture: five points on a line. Before any answer the line is grey and the sheet is blank.
+After the third answer the clear points turn green, the line breaks into gold dashes at the blocked point, and the
+steps are written below it in 200 ms. Under reduced motion the finished sheet appears at once.

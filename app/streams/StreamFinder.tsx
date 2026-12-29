@@ -361,7 +361,7 @@ export function StreamFinder({ blueprintNote }: { blueprintNote: string }) {
           <p role="status">
             {copied === 'copied' ? 'Copied as text, with your numbers and the assumptions.'
               : copied === 'failed' ? 'Your browser blocked copying. Select the text below.'
-                : 'A Markdown file. No account and no email. This page’s address keeps your numbers, so bookmark it to come back to them.'}
+                : 'One Markdown file: your plan, a seven-day test, buyer questions, a one-page offer and an evidence log. No account and no email. This page’s address keeps your numbers.'}
           </p>
           {copied === 'failed' && <textarea readOnly rows={12} aria-label="Your plan as text" value={plan} onFocus={(event) => event.currentTarget.select()} />}
         </div>

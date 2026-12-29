@@ -1,17 +1,17 @@
 PASS /start 375: axe 0 violations 
 PASS /start 375: no page errors 
-PASS /offers/blueprint 375: axe 0 violations 
-PASS /offers/blueprint 375: no page errors 
 PASS /streams 375: axe 0 violations 
 PASS /streams 375: no page errors 
+PASS /offers/blueprint 375: axe 0 violations 
+PASS /offers/blueprint 375: no page errors 
 PASS /start 1440: axe 0 violations 
 PASS /start 1440: no page errors 
-PASS /offers/blueprint 1440: axe 0 violations 
-PASS /offers/blueprint 1440: no page errors 
 PASS /streams 1440: axe 0 violations 
 PASS /streams 1440: no page errors 
-VITALS /streams {"lcp":1028,"cls":0.00009805200320318377,"inp":56}
-VITALS /offers/blueprint {"lcp":1012,"cls":0.0006823323004885664,"inp":32}
+PASS /offers/blueprint 1440: axe 0 violations 
+PASS /offers/blueprint 1440: no page errors 
+VITALS /streams {"lcp":1380,"cls":0,"inp":72}
+VITALS /offers/blueprint {"lcp":1116,"cls":0.0006823323004885664,"inp":32}
 PASS /streams: every field has a name Hours you have each week | To clear each month, before tax | Right people reached each month | Price (€) | Payment and platform fee (%) | Model, tool and other 
 PASS /offers/blueprint: every field has a name Days that pass
 PASS phone: the result is on screen with the sliders
@@ -47,4 +47,34 @@ PASS streams: analytics carry no entered numbers (3 events)
 PASS blueprint: old terms remove the paid link
 PASS blueprint: re-reading restores it
 PASS streams: readable without JavaScript
+ALL PASS
+
+Downloads, six streams at five evidence levels and three widths:
+PASS 768: Set up an agent for one business, five different complete files
+PASS 1440: Set up an agent for one business, five different complete files
+PASS 375: Set up an agent for one business, five different complete files
+PASS 768: Run a workflow every month, five different complete files
+PASS 1440: Run a workflow every month, five different complete files
+PASS 375: Run a workflow every month, five different complete files
+PASS 768: Sell a digital kit, five different complete files
+PASS 375: Sell a digital kit, five different complete files
+PASS 1440: Sell a digital kit, five different complete files
+PASS 768: Run a paid community, five different complete files
+PASS 375: Run a paid community, five different complete files
+PASS 1440: Run a paid community, five different complete files
+PASS 768: Rent out a small software tool, five different complete files
+PASS 375: Rent out a small software tool, five different complete files
+PASS 1440: Rent out a small software tool, five different complete files
+PASS 768: Publish tested comparisons, five different complete files
+PASS 768: buyer text is in no request and not in the address
+PASS 768: no sideways scroll
+PASS 375: Publish tested comparisons, five different complete files
+PASS 375: buyer text is in no request and not in the address
+PASS 375: no sideways scroll
+PASS 1440: Publish tested comparisons, five different complete files
+PASS 1440: buyer text is in no request and not in the address
+PASS 1440: no sideways scroll
+PASS 768: Blueprint checkout is closed
+PASS 375: Blueprint checkout is closed
+PASS 1440: Blueprint checkout is closed
 ALL PASS

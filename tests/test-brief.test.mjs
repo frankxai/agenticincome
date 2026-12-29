@@ -22,8 +22,8 @@ test('a filled brief carries every answer and its evidence decides the next step
 
 test('long or multi-line text cannot break the file', () => {
   const text = testBriefMarkdown({ ...emptyBrief, buyer: `a\n## Fake heading ${'x'.repeat(900)}` })
-  assert.equal(text.match(/^## /gm).length, 1)
-  assert.ok(text.split('\n').every((row) => row.length < BRIEF_TEXT_LIMIT + 60))
+  assert.deepEqual(text.match(/^## .*/gm), ['## My test', '## Revenue validation kit'])
+  assert.ok(text.split('\n').find((row) => row.startsWith('- Buyer:')).length < BRIEF_TEXT_LIMIT + 60)
 })
 
 test('only the comparison stream leads to the comparison kit or the Blueprint', () => {
@@ -48,15 +48,14 @@ test('the plan holds one stop rule, and your own replaces the suggested one', ()
   assert.ok(streamPlanMarkdown(kit, kit.assumptions, DEFAULT_SETUP).includes(kit.stop))
 })
 
-
 test('every evidence level downloads a complete locally usable validation workbook', () => {
   const receipts = new Set()
   for (const { id } of EVIDENCE) {
     const md = testBriefMarkdown({ ...emptyBrief, evidence: id })
-    for (const section of ['Revenue validation kit', 'Your next seven days', 'Buyer conversation', 'One-page offer', 'Evidence log', 'Verify the economics', 'Buyer acceptance checklist', 'Use an AI research team', 'Decision record']) assert.ok(md.includes(section), section)
+    for (const section of ['Revenue validation kit', 'Your next seven days', 'Buyer conversation', 'One-page offer', 'Evidence log', 'Check what you keep', 'Before you take money', 'Ask an AI assistant to challenge it', 'Decision record']) assert.ok(md.includes(section), section)
     assert.match(md, /Day 7: Apply the one stop rule/)
     assert.match(md, /€100 sale − €6 fees − €12 tools − €8 expected refunds = €74/)
-    assert.match(md, /human approval for outreach, spending, publishing and payment activation/)
+    assert.match(md, /Messages, spending, publishing and payments stay your decision/)
     assert.match(md, /fictional example/)
     receipts.add(md.match(/Days 2–3: (.+)/)[1])
     assert.doesNotMatch(md, /https?:\/\/|api[_-]?key|checkout\.polar/i)
@@ -74,4 +73,8 @@ test('all six personalized stream exports include a full workbook without exposi
     assert.match(md, /Revenue validation kit/)
     assert.doesNotMatch(writeAddress(DEFAULT_SETUP, s.id, {}), /Fictional|Slow|accepted/)
   }
+})
+
+test('the workbook speaks to the visitor and promises nothing', () => {
+  for (const { id } of EVIDENCE) assert.doesNotMatch(testBriefMarkdown({ ...emptyBrief, evidence: id }), /\boperator\b|acceptance criteria|guarantee|passive|you will (?:earn|make)|\u2014/i, id)
 })

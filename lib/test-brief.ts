@@ -2,9 +2,9 @@
 export const EVIDENCE = [
   { id: 'guess', label: 'Nothing yet, it is my guess', next: 'Talk to five people who fit before you build anything.' },
   { id: 'said', label: 'People told me they have the problem', next: 'Name a price and ask one of them for a date to start.' },
-  { id: 'committed', label: 'Someone agreed to a price or a date', next: 'Confirm the smallest deliverable, acceptance criteria and an approved payment route before accepting an order.' },
+  { id: 'committed', label: 'Someone agreed to a price or a date', next: 'Write down the smallest version, how you both will check it, and how they pay.' },
   { id: 'paid', label: 'Someone paid', next: 'Deliver it, write down the hours, and ask the next person.' },
-  { id: 'repeated', label: 'Someone paid again or sent another buyer', next: 'Check the margin and delivery quality before changing the price or adding customers.' },
+  { id: 'repeated', label: 'Someone paid again or sent another buyer', next: 'Check what you keep and how well it went before you raise the price or add customers.' },
 ] as const
 export type EvidenceId = (typeof EVIDENCE)[number]['id']
 
@@ -36,56 +36,55 @@ export function testBriefMarkdown(brief: TestBrief): string {
 
 type Action = { title: string; receipt: string }
 
-/** A bounded, evidence-led validation sprint. Inspired by the sales-stage sequence in PR #256.
- * The visitor decides the budget above; no outreach, purchases or publishing happen from this file. */
+/** What to do on days two to five, by the evidence the visitor already has. */
 const ACTIONS: Record<EvidenceId, readonly Action[]> = {
   guess: [
     { title: 'Find five relevant people and ask about the last time the problem occurred.', receipt: 'Five dated conversations or public, attributable problem observations.' },
-    { title: 'Describe a narrow result and ask whether they would buy it at a stated price.', receipt: 'Explicit yes, no or reason for hesitation; an expression of interest is not a purchase.' },
+    { title: 'Describe a narrow result and ask whether they would buy it at a stated price.', receipt: 'A yes, a no or the reason they hesitate. Interest is not a purchase.' },
   ],
   said: [
-    { title: 'Summarize the repeated problem in the buyer’s own words and confirm it with them.', receipt: 'Two independent observations of the same problem.' },
+    { title: 'Write the problem in the buyer’s own words and check it with them.', receipt: 'Two independent observations of the same problem.' },
     { title: 'Show one concrete sample, propose a price and ask for a decision date.', receipt: 'An explicit price response and dated next step.' },
   ],
   committed: [
-    { title: 'Agree on scope, delivery date, exclusions, acceptance criteria and refund terms.', receipt: 'Written agreement and a payment route approved by the operator.' },
-    { title: 'Deliver the smallest accepted version, only after the agreed terms are met.', receipt: 'Acceptance result, actual hours and variable cost.' },
+    { title: 'Agree on what is included, what is not, the date, how you both will check it, and refunds.', receipt: 'The agreement in writing, and a way to pay that you have tested.' },
+    { title: 'Deliver the smallest version you agreed on.', receipt: 'Whether they accepted it, your hours and what it cost you.' },
   ],
   paid: [
-    { title: 'Complete delivery and record support time, failures and acceptance.', receipt: 'Delivery receipt and actual contribution per purchase.' },
-    { title: 'Ask the buyer about their next problem and whether they would recommend the result.', receipt: 'Permissioned feedback; do not turn it into a testimonial without consent.' },
+    { title: 'Finish the delivery. Write down support time, mistakes and whether they accepted it.', receipt: 'What you kept from this sale after its costs.' },
+    { title: 'Ask the buyer about their next problem and whether they would recommend the result.', receipt: 'Their answer. Ask before you quote them anywhere.' },
   ],
   repeated: [
-    { title: 'Compare the last two deliveries and identify the biggest repeated bottleneck.', receipt: 'Actual hours, quality, cost and retention evidence for each.' },
-    { title: 'Test one change to price, acquisition or delivery before increasing volume.', receipt: 'A before/after comparison with the same quality acceptance criteria.' },
+    { title: 'Compare your last two deliveries and find what slowed both down.', receipt: 'Hours, cost and result for each one.' },
+    { title: 'Change one thing: the price, how people find you, or how you deliver.', receipt: 'The result before and after, checked the same way.' },
   ],
 }
 
-/** The actual free product: a reusable workbook appended to the personalized plan. */
+/** The free workbook that follows the visitor's own plan in the same file. */
 export function validationWorkbookMarkdown(brief: TestBrief): string {
   const actions = ACTIONS[brief.evidence]
   return [
-    '### Revenue validation kit · v1',
-    'Use this workbook with the assumptions and stop rule above. Keep the notes locally; review your own evidence before committing money or accepting an order. This educational tool does not run your business, guarantee sales or send messages.',
+    '## Revenue validation kit',
+    'Version 1. Use it with the numbers and the stop rule above. It cannot promise a sale, and it sends nothing to anyone.',
     '### Your next seven days',
-    '- [ ] Day 1: Choose one buyer and one painful recurring task. Record what you already know, not what an AI guessed.',
-    ...actions.map((action, i) => `- [ ] Days ${i === 0 ? '2–3' : '4–5'}: ${action.title} Evidence to keep: ${action.receipt}`),
-    '- [ ] Day 6: Replace assumptions with measured costs, time and buyer responses. Mark unknowns explicitly.',
-    '- [ ] Day 7: Apply the one stop rule above. Decide: continue, change one assumption, or stop. Do not spend beyond your declared limit.',
+    '- [ ] Day 1: Choose one buyer and one problem that keeps coming back. Write down what you know yourself. Leave out what an AI guessed.',
+    ...actions.map((action, i) => `- [ ] Days ${i === 0 ? '2–3' : '4–5'}: ${action.title} Keep: ${action.receipt}`),
+    '- [ ] Day 6: Replace your guesses with the costs, hours and answers you now have. Mark what you still do not know.',
+    '- [ ] Day 7: Apply the one stop rule above. Continue, change one thing, or stop. Keep to your limit.',
     '### Buyer conversation',
-    '- When did this problem last happen? What did you do? How long did it take?\n- What is the cost of leaving it unsolved? What have you already tried?\n- Who decides and pays? What would count as an acceptable result?\n- What would make you reject this offer? Ask permission before recording or using quotes.',
+    '- When did this problem last happen? What did you do? How long did it take?\n- What is the cost of leaving it unsolved? What have you already tried?\n- Who decides and pays? What would count as an acceptable result?\n- What would make you say no to this offer?\n\nAsk before you record someone or quote them.',
     '### One-page offer',
-    '- Buyer and buying trigger: ____\n- Deliverable and sample: ____\n- Outcome that can be inspected: ____\n- Price, included work and exclusions: ____\n- Delivery date and acceptance test: ____\n- Support limit, cancellation and refund terms: ____\n- What would make this offer unsuitable: ____',
+    '- Buyer, and what makes them look now: ____\n- What they receive, with a sample: ____\n- Result they can check: ____\n- Price, what is included and what is not: ____\n- Delivery date, and how you both check it: ____\n- Support, cancellation and refund: ____\n- Who should not buy it: ____',
     '### Evidence log',
-    '| Date | Observation or source | Fact / inference / hypothesis | Confidence | Assumption to revise |\n| --- | --- | --- | --- | --- |\n| | | | | |\n| | | | | |\n| | | | | |',
-    '### Verify the economics',
-    'Contribution per sale = price minus payment/platform fees, variable model/tool cost, fulfillment and expected refund cost. Track labor separately and value it at your own rate. Include support and fixed monthly costs. The calculator above excludes taxes, refunds and some operating costs; reconcile these before making a decision.',
-    'Illustrative arithmetic only: €100 sale − €6 fees − €12 tools − €8 expected refunds = €74 cash contribution before labor and fixed costs. At two hours of work valued at €30/hour, €14 remains before fixed costs and tax. This is a fictional example, not a result or provider fee quote.',
-    '### Buyer acceptance checklist',
-    '- [ ] The customer can describe the offer and inspect a representative sample.\n- [ ] Price, scope, delivery, support and refund terms match the offer.\n- [ ] A test delivery meets its written acceptance criteria, including a failure/recovery case.\n- [ ] A real payment, receipt and private delivery are separately verified before a paid launch.\n- [ ] Partner recommendations are relevant, dated, verified and disclosed; no partner is required to complete the test.',
-    '### Use an AI research team',
-    'Give your chosen AI assistant the offer and anonymized evidence log. Ask it to distinguish facts from hypotheses, identify the weakest assumption, propose three low-cost tests, and return source URLs, dates and counterevidence where available.\n\nRequire human approval for outreach, spending, publishing and payment activation. Then update the workbook yourself.',
+    '| Date | What I saw or heard, and where | Fact, reading or guess | How sure | Number it changes |\n| --- | --- | --- | --- | --- |\n| | | | | |\n| | | | | |\n| | | | | |',
+    '### Check what you keep',
+    'Kept from each sale = price minus fees, model and tool cost, delivery cost and the refunds you expect. Then take off your hours at your own rate, support and fixed monthly costs. The numbers above leave out tax and refunds, so add them here.',
+    'A fictional example: €100 sale − €6 fees − €12 tools − €8 expected refunds = €74. Two hours at €30 leave €14, before fixed costs and tax.',
+    '### Before you take money',
+    '- [ ] A buyer can say in their own words what they get, and has seen a sample.\n- [ ] Price, contents, support and refund are the same everywhere.\n- [ ] A test delivery passed its check, and you know what happens when one fails.\n- [ ] You have paid, received and refunded your own product once.\n- [ ] Any paid recommendation is dated, checked and disclosed. The test works without one.',
+    '### Ask an AI assistant to challenge it',
+    'Take names out first. Then paste your offer and evidence log with this request:\n\n> Separate facts from guesses. Name the weakest assumption. Suggest three cheap tests. Give a link and a date for every outside claim, and look for evidence against me.\n\nMessages, spending, publishing and payments stay your decision.',
     '### Decision record',
-    '- What changed in my assumptions? ____\n- What did the buyer actually do? ____\n- Actual spend, hours and delivery quality: ____\n- Decision and evidence: ____\n- Next review date: ____',
+    '- What the buyer did: ____\n- What I spent, in money and hours: ____\n- Which guess changed: ____\n- My decision, and why: ____\n- Next date: ____',
   ].join('\n\n') + '\n'
 }

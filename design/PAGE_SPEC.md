@@ -307,7 +307,7 @@ Surface: `/streams`, `lib/streams.ts`.
 - **Audience:** someone with a skill and a few hours a week who has not chosen how to earn with AI agents.
 - **Job:** compare six streams on their own month before they build anything.
 - **First view:** three controls and six cards. One square is one hour. The bar shows how many of the needed people they can reach.
-- **Conversion:** download or copy the plan. It needs no account and no email. An optional test adds the buyer, the problem, what is known so far, a budget, a date and a stop rule. Empty fields are printed as missing. Links lead to tools on this site where one exists.
+- **Conversion:** download or copy the plan. It needs no account and no email. An optional test adds the buyer, the problem, what is known so far, a budget, a date and a stop rule. Empty fields are printed as missing. The same file holds a free workbook: seven days that depend on the evidence, buyer questions, a one-page offer, an evidence log, a cost check and a decision record. Links lead to tools on this site where one exists.
 - **Truth:** every starting value is labelled as our guess. All of them can be edited. The page carries no partner link, because one would give us a stake in the answer.
 - **States:** fits, fits with no spare hours, over three years away, short on time, short on reach, short on both, no margin, invalid entry, blocked copy, no JavaScript.
 - **Phone:** the count of streams that fit waits at the bottom edge, so a slider always shows its effect.

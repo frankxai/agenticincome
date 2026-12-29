@@ -1,4 +1,24 @@
 {
+  "offers_page": {
+    "date": "2026-12-29",
+    "surface": "/offers, the free kit wording and the fit check wording",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "marketing_brief": "starlight-design-intelligence 66816b3, brand-packs/agentic-income/PRODUCT-MARKETING.md",
+    "baseline": "Live page captured on 2026-12-29 at 375 and 1440 px.",
+    "references": [
+      "shipfa.st",
+      "aihero.dev",
+      "refactoringui.com",
+      "designjoy.co",
+      "maven.com/parlance-labs/evals",
+      "upspirelabs.com"
+    ],
+    "direction": "Open with the two things a visitor can start today, the free kit and the page sprint, then show each paid kit beside something it really produced. Chosen over a comparison table, which asks people to compare eight things before they know what one does, and over opening with the quiz, which asks before it shows anything.",
+    "samples": "Free kit steps and partner records are copied from files in this repository and compared by a test. The claim check and the music prompt are real runs, with command and commit noted in lib/offer-samples.ts.",
+    "verification": "Local production build, Chromium at 375, 768 and 1440 px. No axe violations within the page, no sideways overflow, all links and buttons at least 44 px. 9 new tests.",
+    "limits": "No physical device or screen reader test. No review by another provider yet. The new security policy can only be proven on the live domain, because Cloudflare adds its script there.",
+    "screenshots": "design/evidence/2026-12-29-offers-page/"
+  },
   "page_sprint": {
     "date": "2026-12-29",
     "surface": "/offers/implementation-sprint and the copy on /build",

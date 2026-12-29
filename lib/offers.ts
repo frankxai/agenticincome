@@ -87,7 +87,7 @@ export const offers: Offer[] = [
     shortTitle: 'Vibe OS Pack',
     price: '$24',
     summary: 'Three Claude Code skills and four Python audio utilities for translating target focus or creative states into structured Suno prompts and local tone layers.',
-    promise: 'Translate target focus or creative states into structured Suno prompts and local tone layers with an MIT-licensed toolkit.',
+    promise: 'Translate target focus or creative states into structured Suno prompts and local tone layers with a toolkit whose source you can read.',
     cta: 'Request Vibe OS Pack access',
     audience: 'Creators, producers, and builders using Suno or local Python audio scripts who want repeatable prompt structure and acoustic layering.',
     firstWin: 'Run state_to_prompt.py for one focus or workout session and generate a structured Suno prompt with BPM, key, instrumentation, and vocal constraints.',
@@ -105,7 +105,7 @@ export const offers: Offer[] = [
       'Offline versioned archive ready to drop into any workspace',
     ],
     proof: [
-      'Underlying source is MIT-licensed and public in frankxai/vibe-os.',
+      'The source is public in frankxai/vibe-os under the FSL-1.1 licence.',
       'The PRODUCT.md package specification and expected archive layout are inspectable on this page.',
       'Explicitly excludes medical or therapeutic claims; music generation uses your own Suno account.',
     ],

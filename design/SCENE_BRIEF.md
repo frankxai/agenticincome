@@ -252,3 +252,9 @@ steps are written below it in 200 ms. Under reduced motion the finished sheet ap
 One picture carries the service: this page on a phone, before and after. It opens on the old page so the words can be
 read, with the handle at the edge as the invitation. Below it, one small page is drawn four times: listed, laid out,
 built, checked. The bars above the drawings are as long as the days they stand for. Nothing moves by itself.
+
+## Offers page, 2026-12-29
+
+First screen: two panels of equal weight. The free kit shows its five timed steps as a sheet of paper. The
+sprint shows the same page before and after. Below, words sit left and the sample sits right for every kit.
+No motion. Evidence: `design/evidence/2026-12-29-offers-page/`.

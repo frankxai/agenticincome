@@ -323,3 +323,11 @@ Surface: `/offers/implementation-sprint`. Mail text: `lib/sprint-brief.ts`.
 - **Price:** from €4,500 for one page, excluding VAT. Frank delegated the figure on 29 December 2026. It sits between the two nearest FrankX offers, the assessment from €3,000 and the architecture sprint from €8,000. `lib/offers.ts` holds the number and the page reads it.
 - **Privacy:** nothing is stored or posted. Analytics records that the button was used, never the text.
 - **Measure:** `implementation_request_clicked` with source `sprint-brief-email`, `sprint-brief-copy` or `sprint-form`.
+
+## Offers page, 2026-12-29
+
+Reader: someone with one proven skill who wants to sell it and does not yet know which offer fits.
+Primary action: open the free kit or look at the page sprint. Both can be started today.
+Order: the two starting points, four paid kits with a real sample each, the fit check, two products in
+preparation, answers before buying. Prices come from `lib/offers.ts`. A buy button appears only when
+checkout is live for that kit.

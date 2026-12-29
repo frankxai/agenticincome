@@ -1,222 +1,229 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { baseOpenGraph } from '@/lib/open-graph'
-import { checkoutPath, checkoutUrl, offers, type OfferStage } from '@/lib/offers'
-import { PACK_MANIFESTS } from '@/lib/pack-manifests'
+import { checkoutPath, checkoutUrl, getOffer, offers, type Offer } from '@/lib/offers'
+import { BUNDLE_PACKS, CLAIM_CHECK, MUSIC_PROMPT, PARTNER_RECORDS, STARTER_STEPS } from '@/lib/offer-samples'
 import { TrackedLink } from '@/components/TrackedLink'
 import { CheckoutLink } from '@/components/CheckoutLink'
 import { OperatorFitCheck } from '@/components/OperatorFitCheck'
 import { PolarCheckoutButton } from '@/components/PolarCheckoutButton'
 import { isCheckoutLive } from '@/lib/polar'
+import before from './implementation-sprint/before.webp'
+import after from './implementation-sprint/after.webp'
+import './offers.css'
+
+const title = 'Free kit, paid kits and the page sprint'
+const description = 'Plan your first product comparison with a free kit, use a paid kit for one job, or have your offer page built in ten days.'
 
 export const metadata: Metadata = {
-  title: 'Offers',
-  description: 'Inspectable skill packs, operating blueprints, monthly payer intelligence, and scoped implementation from Agentic Income.',
-  alternates: { canonical: '/offers' },
-  openGraph: {
-    ...baseOpenGraph,
-    title: 'Offers',
-    description: 'Inspectable digital packs, blueprints, and scoped implementation from Agentic Income.',
-    url: '/offers',
-  },
+  title, description, alternates: { canonical: '/offers' },
+  openGraph: { ...baseOpenGraph, title, description, url: '/offers' },
 }
 
-const STAGE_BANDS: {
-  stage: OfferStage
-  index: string
-  title: string
-  subtitle: string
-}[] = [
+function PartnerSample() {
+  return (
+    <figure className="of-sample">
+      <div className="of-records">
+        {PARTNER_RECORDS.map((record) => (
+          <dl key={record.tool}>
+            <div><dt>Tool</dt><dd><strong>{record.tool}</strong></dd></div>
+            <div><dt>What it pays you</dt><dd>{record.terms}</dd></div>
+            <div><dt>Option that pays you nothing</dt><dd>{record.alternative}</dd></div>
+            <div><dt>Terms checked</dt><dd><time dateTime={record.checked}>{record.checked}</time></dd></div>
+          </dl>
+        ))}
+      </div>
+      <figcaption>Two of the 12 partner records in the kit. Check current terms with the provider.</figcaption>
+    </figure>
+  )
+}
+
+function ClaimSample() {
+  return (
+    <figure className="of-sample">
+      <p className="of-paper">
+        {CLAIM_CHECK.draft.map(([text, finding]) => finding
+          ? <mark key={text}>{text}<sup>{finding}</sup></mark>
+          : text)}
+      </p>
+      <ol className="of-findings">{CLAIM_CHECK.findings.map((finding) => <li key={finding}>{finding}</li>)}</ol>
+      <figcaption>A test page written to fail. The free version found {CLAIM_CHECK.total} problems. Five are shown.</figcaption>
+    </figure>
+  )
+}
+
+function MusicSample() {
+  return (
+    <figure className="of-sample">
+      <code className="of-command">{MUSIC_PROMPT.command}</code>
+      <p className="of-prompt">{MUSIC_PROMPT.prompt}</p>
+      <dl className="of-facts">
+        <div><dt>Tempo</dt><dd>{MUSIC_PROMPT.tempo}</dd></div>
+        <div><dt>Key</dt><dd>{MUSIC_PROMPT.key}</dd></div>
+      </dl>
+      <figcaption>The prompt it wrote for deep focus, unedited.</figcaption>
+    </figure>
+  )
+}
+
+function BundleSample() {
+  return (
+    <figure className="of-sample">
+      <dl className="of-packs">
+        {BUNDLE_PACKS.map(([name, job]) => <div key={name}><dt>{name}</dt><dd>{job}</dd></div>)}
+      </dl>
+      <figcaption>The four packs in the bundle.</figcaption>
+    </figure>
+  )
+}
+
+const KITS: { slug: string; gain: string; text: string; look: string; sample: ReactNode }[] = [
   {
-    stage: 'entry',
-    index: '01',
-    title: 'Free entry loop',
-    subtitle: 'Prove one category, one honest comparison, and one email capture in 30 minutes before spending a cent.',
+    slug: 'blueprint', gain: 'Publish a tool comparison readers can check', sample: <PartnerSample />,
+    text: 'A scoring sheet, a page template and 12 partner records. Each record has an option that pays you nothing, so your readers see both.',
+    look: 'Read samples from the Blueprint',
   },
   {
-    stage: 'pack',
-    index: '02',
-    title: 'Focused skill packs ($24 to $39)',
-    subtitle: 'Single-purpose packaged editions built from public MIT repositories. Inspect each product specification before checkout opens.',
+    slug: 'claims-guard-pack', gain: 'Check a sales page before you publish it', sample: <ClaimSample />,
+    text: 'It flags risky promises, numbers with no source and paid links you forgot to disclose. You decide what to change.',
+    look: 'See what Claims Guard checks',
   },
   {
-    stage: 'system',
-    index: '03',
-    title: 'Operating systems and crews ($67 to $129)',
-    subtitle: 'Complete 7-file operating desks, 4-pack governance bundles, and multi-agent verification workflows.',
+    slug: 'vibe-os-pack', gain: 'Turn the mood you want into a music prompt', sample: <MusicSample />,
+    text: 'Name a mood such as deep focus or workout. It writes a Suno prompt with a tempo, a key and instruments. You need your own Suno account.',
+    look: 'See what is in Vibe OS',
   },
   {
-    stage: 'continuity',
-    index: '04',
-    title: 'Continuity and scoped delivery',
-    subtitle: 'Monthly partner-term diffs for active publishers, or a scope-first implementation sprint in your own repo.',
+    slug: 'abos-pack-bundle', gain: 'Give your AI tools your plans, costs and rules', sample: <BundleSample />,
+    text: 'Four sets of plain text files for Claude Code, Codex and similar tools. Claims Guard is included.',
+    look: 'See what is in the bundle',
   },
 ]
 
-export default function Offers() {
+const LATER: { slug: string; text: string; look: string }[] = [
+  { slug: 'private-intel', text: 'A monthly note on which partner programs changed their terms, with sources and dates.', look: 'Read a sample issue' },
+  { slug: 'agent-team-pro', text: 'Role files and review rules for running several coding agents. We are still putting it together.', look: 'Read the outline' },
+]
+
+const QUESTIONS = [
+  ['Which kits can I use for free?', 'The free kit opens on this site. Claims Guard, Vibe OS and the four-pack bundle are also public on GitHub, and you can use them there under each project\'s licence. Their price covers a packaged copy with a fixed version and install notes.'],
+  ['When can I buy a paid kit?', 'As soon as its listing shows a buy button. Until then we take no payment.'],
+  ['Can I get my money back?', 'Yes, for any kit you buy once, within 30 days. Polar handles the payment and the refund.'],
+  ['Will a kit earn me money?', 'We cannot promise that. It depends on what you sell and who sees it.'],
+] as const
+
+const once = (offer: Offer) => (offer.price.includes('/mo') ? offer.price.replace('/mo', ' a month') : `${offer.price} once`)
+const canBuy = (offer: Offer) => isCheckoutLive(offer.slug) || Boolean(checkoutUrl(offer))
+
+function OfferLink({ offer, className, children }: { offer: Offer; className: string; children: ReactNode }) {
+  const isScoped = offer.accessMode === 'scope-first'
   return (
-    <div className="py-16">
-      <section className="max-w-4xl">
-        <div className="kicker">Digital packs and scoped systems</div>
-        <h1 className="mt-3 text-5xl font-semibold text-ink">Choose the right depth.</h1>
-        <p className="mt-4 text-xl leading-8 text-muted">
-          Start with the free 30-minute kit, run the 60-second fit check to match your weekly hours, or inspect the deliverables and scope specifications across every offer.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a href="#fit-check" className="cta">
-            Run 60-second fit check
-          </a>
-          <a href="#pack-ladder" className="cta-secondary">
-            Browse all {offers.length} offers
-          </a>
-        </div>
-      </section>
+    <TrackedLink href={`/offers/${offer.slug}`} className={className}
+      event={isScoped ? 'implementation_request_clicked' : 'owned_offer_clicked'}
+      payload={isScoped ? { source: 'offers-index' } : { source: 'offers-index', tool: offer.slug }}>
+      {children}
+    </TrackedLink>
+  )
+}
 
-      <section className="mt-8 grid gap-4 rounded-2xl border border-border bg-surface/70 p-5 md:grid-cols-[1fr_auto] md:items-center">
-        <div>
-          <div className="text-sm font-semibold text-gold">Before you buy</div>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">
-            Download the free Starter Kit, read excerpts from the seven Blueprint files or review a sample of Private Intel. Each listing shows whether checkout is open.
-          </p>
-        </div>
-        <Link href="/trust" className="cta-secondary">
-          Read trust standard
-        </Link>
-      </section>
+function Buy({ offer }: { offer: Offer }) {
+  if (isCheckoutLive(offer.slug)) {
+    return (
+      <PolarCheckoutButton productId={offer.slug} source="offers-index" gatedHref={checkoutPath(offer)} gatedCta={offer.cta}
+        buyLabel={offer.checkout.buyLabel ?? offer.cta} className="cta" />
+    )
+  }
+  return checkoutUrl(offer)
+    ? <CheckoutLink href={checkoutPath(offer)} className="cta" offer={offer.slug} source="offers-index">{offer.checkout.buyLabel ?? offer.cta}</CheckoutLink>
+    : null
+}
 
-      <section id="fit-check" className="mt-12 scroll-mt-24">
-        <OperatorFitCheck />
-      </section>
+export default function Offers() {
+  const free = getOffer('starter-kit')
+  const sprint = getOffer('implementation-sprint')
+  const find = (slug: string) => offers.filter((offer) => offer.slug === slug)
+  const anyKitOnSale = KITS.some(({ slug }) => find(slug).some(canBuy))
 
-      <div id="pack-ladder" className="mt-16 space-y-16 scroll-mt-24">
-        {STAGE_BANDS.map((band) => {
-          const bandOffers = offers.filter((offer) => offer.ladderStage === band.stage)
-          return (
-            <section key={band.stage} aria-labelledby={`stage-${band.stage}`}>
-              <div className="border-b border-border pb-4">
-                <div className="font-mono text-xs font-semibold text-accent">
-                  Stage {band.index}
-                </div>
-                <h2 id={`stage-${band.stage}`} className="mt-1 text-3xl font-semibold text-ink">
-                  {band.title}
-                </h2>
-                <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">{band.subtitle}</p>
-              </div>
+  return (
+    <div className="of">
+      <header>
+        <h1>Get help selling what you know.</h1>
+        <p className="of-lead">Plan it yourself with the free kit, use a paid kit for one job, or have us build the page.</p>
+      </header>
 
-              <div className="mt-6 grid gap-6">
-                {bandOffers.map((offer) => {
-                  const isFree = offer.checkout.fallback === 'delivery'
-                  const isScoped = offer.accessMode === 'scope-first'
-                  const polarLive = isCheckoutLive(offer.slug)
-                  const staticLive = checkoutUrl(offer)
-                  const checkoutReady = polarLive || staticLive
-                  const manifest = PACK_MANIFESTS[offer.slug]
-
-                  return (
-                    <article
-                      key={offer.slug}
-                      className="rounded-2xl border border-border bg-surface/80 p-5 sm:p-6 motion-reveal"
-                    >
-                      <div className="grid gap-6 lg:grid-cols-[15rem_1fr_16rem] lg:items-center">
-                        {manifest ? (
-                          <Link
-                            href={`/offers/${offer.slug}`}
-                            className="group block overflow-hidden rounded-xl border border-border bg-bg/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                          >
-                            <Image
-                              src={manifest.plateSvg}
-                              alt={`${offer.title} schematic plate`}
-                              width={640}
-                              height={360}
-                              unoptimized
-                              className="aspect-video h-auto w-full transition-transform duration-150 motion-reduce:transition-none group-hover:scale-[1.015] motion-reduce:group-hover:scale-100"
-                            />
-                          </Link>
-                        ) : null}
-
-                        <div>
-                          <div className="flex flex-wrap items-center gap-2.5">
-                            <span className="font-mono text-xs font-semibold text-accent">{offer.tier}</span>
-                            {manifest ? (
-                              <span className="rounded-full border border-border bg-bg/60 px-2.5 py-0.5 font-mono text-[11px] text-muted">
-                                {manifest.totalFilesLabel} · {manifest.totalSizeLabel}
-                              </span>
-                            ) : null}
-                          </div>
-                          <h3 className="mt-1.5 text-2xl font-semibold text-ink sm:text-3xl">{offer.title}</h3>
-                          <div className="mt-1 font-mono text-xl font-semibold text-gold">{offer.price}</div>
-                          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">{offer.summary}</p>
-                          <ul className="mt-4 grid gap-2 text-sm text-muted sm:grid-cols-2">
-                            {offer.deliverables.slice(0, 4).map((item) => (
-                              <li key={item} className="flex gap-2">
-                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                                <span>{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <div className="grid gap-3">
-                          {!isFree && !checkoutReady ? (
-                            <TrackedLink href={`/offers/${offer.slug}`} className="cta text-center"
-                              event={isScoped ? 'implementation_request_clicked' : 'owned_offer_clicked'}
-                              payload={isScoped ? { source: 'offers-index' } : { source: 'offers-index', tool: offer.slug }}>
-                              {isScoped ? 'Review the project scope' : 'View preview and free kit'}
-                            </TrackedLink>
-                          ) : polarLive ? (
-                            <PolarCheckoutButton
-                              productId={offer.slug}
-                              source="offers-index"
-                              gatedHref={checkoutPath(offer)}
-                              gatedCta={offer.cta}
-                              buyLabel={offer.checkout.buyLabel ?? offer.cta}
-                              className="cta text-center"
-                            />
-                          ) : (
-                            <CheckoutLink
-                              href={checkoutPath(offer)}
-                              className="cta text-center"
-                              offer={offer.slug}
-                              source="offers-index"
-                            >
-                              {offer.cta}
-                            </CheckoutLink>
-                          )}
-                          <Link href={`/offers/${offer.slug}#inspect-files`} className="cta-secondary text-center">
-                            {manifest?.previewMode === 'deliverable-files'
-                              ? 'Inspect files'
-                              : manifest?.previewMode === 'sample-issue'
-                                ? 'Inspect sample brief'
-                                : 'Inspect specification'}
-                          </Link>
-                          <div className="text-center font-mono text-[11px] leading-5 text-muted">
-                            {isFree
-                              ? 'Instant on-site delivery'
-                              : isScoped
-                                ? 'No on-site payment · scope first'
-                                : checkoutReady
-                                  ? 'Checkout connected'
-                                  : 'List price · checkout closed'}
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  )
-                })}
-              </div>
-            </section>
-          )
-        })}
+      <div className="of-doors">
+        {free ? (
+          <section aria-labelledby="door-free" className="of-door">
+            <ol className="of-paper of-steps">
+              {STARTER_STEPS.map(([minutes, step]) => (
+                <li key={minutes}><span>{minutes.replace('-', ' to ').replace('00 to 05', '0 to 5').replace('05', '5')} min</span>{step}</li>
+              ))}
+            </ol>
+            <h2 id="door-free">Plan your first product comparison in 30 minutes</h2>
+            <p>Five short steps for a tool you already know. Read it here or download it. We do not ask for your email.</p>
+            <p className="of-price"><strong>Free</strong></p>
+            <CheckoutLink href={checkoutPath(free)} className="cta" offer={free.slug} source="offers-index">Open the free kit</CheckoutLink>
+          </section>
+        ) : null}
+        {sprint ? (
+          <section aria-labelledby="door-sprint" className="of-door">
+            <div className="of-pages">
+              <figure><Image src={before} alt="The old sprint page on a phone, headed Revenue System Implementation Sprint." sizes="220px" /><figcaption>Before</figcaption></figure>
+              <figure><Image src={after} alt="The same page rebuilt, headed Get your offer page built in ten days." sizes="220px" /><figcaption>After</figcaption></figure>
+            </div>
+            <h2 id="door-sprint">Have your offer page built in ten days</h2>
+            <p>We plan, write and build it in your own repository. You agree the price in writing first and keep everything.</p>
+            <p className="of-price"><strong>{sprint.price}</strong>, excluding VAT</p>
+            <OfferLink offer={sprint} className="cta">See the ten days</OfferLink>
+          </section>
+        ) : null}
       </div>
 
-      <section className="mt-16 max-w-4xl border-t border-border pt-8 text-sm leading-6 text-muted">
-        Every offer follows one standard: concrete scope, inspectable deliverables or product specifications before checkout, honest access state, and zero unsupported income claims.
-        <div className="mt-3">
-          <Link href="/start" className="text-accent">
-            Return to the free playbook
-          </Link>
+      <section id="pack-ladder" aria-labelledby="kits-title">
+        <h2 id="kits-title">Four kits, each for one job</h2>
+        <p className="of-intro">
+          {anyKitOnSale ? '' : 'The paid kits are not on sale yet. '}Every sample below is real, so you can judge them now.
+        </p>
+        {KITS.map(({ slug, gain, text, look, sample }) => find(slug).map((offer) => (
+          <article key={slug} className="of-kit">
+            <div>
+              <h3>{gain}</h3>
+              <p>{text}</p>
+              <p className="of-price"><strong>{once(offer)}</strong><span>{offer.title}</span></p>
+              <div className="of-go">
+                <Buy offer={offer} />
+                <OfferLink offer={offer} className="cta-secondary">{look}</OfferLink>
+              </div>
+            </div>
+            {sample}
+          </article>
+        )))}
+      </section>
+
+      <section id="fit-check"><OperatorFitCheck /></section>
+
+      <section aria-labelledby="later-title">
+        <h2 id="later-title">In preparation</h2>
+        <div className="of-later">
+          {LATER.map(({ slug, text, look }) => find(slug).map((offer) => (
+            <article key={slug}>
+              <h3>{offer.title}</h3>
+              <p>{text}</p>
+              <p className="of-price"><strong>{once(offer)}</strong></p>
+              <div className="of-go"><Buy offer={offer} /><OfferLink offer={offer} className="of-link">{look}</OfferLink></div>
+            </article>
+          )))}
         </div>
+      </section>
+
+      <section aria-labelledby="questions-title">
+        <h2 id="questions-title">Before you buy</h2>
+        <dl className="of-questions">
+          {QUESTIONS.map(([question, answer]) => <div key={question}><dt>{question}</dt><dd>{answer}</dd></div>)}
+        </dl>
+        <p className="of-more"><Link href="/trust">How we check what we publish</Link></p>
       </section>
     </div>
   )

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { EmailCapture } from '@/components/EmailCapture'
 import { TrackOnView } from '@/components/TrackOnView'
 import { isCheckoutLive } from '@/lib/polar'
 
@@ -11,7 +10,7 @@ export const metadata: Metadata = {
 }
 
 const installSteps = [
-  ['Confirm receipt', 'Use the payment-provider receipt as the access proof when checkout is live.'],
+  ['Confirm receipt', 'Your Polar receipt is your proof of purchase and holds the download link.'],
   ['Install the desk', 'Set up the catalog, comparison template, offer ladder, and disclosure language in that order.'],
   ['Publish one loop', 'Ship one citable comparison with the payer route, email capture, and product upgrade path connected.'],
   ['Review support boundary', 'Template-level support is included. Private implementation work is reserved for future partner packages.'],
@@ -28,7 +27,7 @@ export default function BlueprintDelivery() {
           <div className="kicker">Blueprint delivery</div>
           <h1 className="mt-3 max-w-4xl text-5xl font-semibold leading-[1.02] text-ink">Install the Agentic Income operating desk.</h1>
           <p className="mt-5 max-w-3xl text-xl leading-8 text-muted">
-            This is the post-checkout handoff route for the Blueprint. It is ready for the payment provider success redirect once the checkout URL is configured.
+            This page explains how to use the Blueprint. It holds no paid files and is not proof of purchase. Buyers download from the link in their Polar receipt.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/offers/blueprint" className="cta">
@@ -45,7 +44,7 @@ export default function BlueprintDelivery() {
           <p className="mt-3 text-sm leading-6 text-muted">
             {checkoutLive
               ? 'Checkout is open through Polar.sh, the merchant of record. Polar sends the receipt and download access to the email used at checkout; keep that email as proof of purchase.'
-              : 'Secure checkout must be connected before this product is sold publicly. Until then, the public CTA routes to request-access.'}
+              : 'Checkout is closed, so nothing can be bought or delivered yet.'}
           </p>
         </aside>
       </section>
@@ -69,13 +68,9 @@ export default function BlueprintDelivery() {
 
       {checkoutLive ? null : (
         <section className="section-band">
-          <EmailCapture
-            headline="Request Blueprint access"
-            sub="Get the launch notification and the current first-loop checklist while checkout is being connected."
-            source="delivery-blueprint"
-            buttonLabel="Request access"
-            successMessage="Request received. You are on the Blueprint access list."
-          />
+          <h2 className="text-2xl font-semibold text-ink">Start with the free sample</h2>
+          <p className="mt-3 text-muted">You can read the method and practise your first comparison today.</p>
+          <Link href="/delivery/starter-kit" className="cta mt-4">Open the free Starter Kit</Link>
         </section>
       )}
     </div>

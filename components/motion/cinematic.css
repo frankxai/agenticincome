@@ -42,7 +42,7 @@
 }
 
 @media (min-width: 1024px) {
-  .section-band.cine-chapter { padding: clamp(8rem, 17vh, 13rem) 0; }
+  .section-band.cine-chapter { padding: clamp(5.5rem, 11vh, 8rem) 0; }
 }
 
 /* ---- scene 1: opening stage ---- */
@@ -369,9 +369,8 @@
   margin: 0;
   border-top: 1px dotted var(--cine-rule);
   padding-top: 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1.7;
+  font-size: 0.95rem;
+  line-height: 1.55;
 }
 
 .cine-route-fields dt { color: var(--color-ink); font-weight: 600; }
@@ -414,7 +413,7 @@
 
 [data-pinned] .cine-route h3 { font-size: clamp(1.7rem, 2.4vw, 2.2rem); }
 [data-pinned] .cine-route-main p { font-size: 1rem; }
-[data-pinned] .cine-route-fields { border-top: 0; padding-top: 0; font-size: 0.78rem; }
+[data-pinned] .cine-route-fields { border-top: 0; padding-top: 0; font-size: 1rem; }
 [data-pinned] .cine-route-source { grid-column: 1 / -1; }
 
 /* ---- scene 4: partner economics board ---- */
@@ -551,7 +550,7 @@
 }
 
 /* Focus mode (desktop, motion allowed): the row on the reading line is lit; hover and keyboard focus always win. */
-.cine-rows.is-inspecting > .cine-row { opacity: 0.62; }
+.cine-rows.is-inspecting > .cine-row { opacity: 0.9; }
 
 .cine-rows.is-inspecting > .cine-row.is-focus,
 .cine-rows.is-inspecting > .cine-row:hover,
@@ -587,3 +586,25 @@
 
 .cine-close-actions .assembly-actions { margin-top: 0; }
 .cine-close .conversion-band { margin-top: 2.5rem; }
+
+/* ---- the tool call beside the MCP heading, and the closing line ---- */
+.cine-mcp-head { display: grid; align-items: center; gap: 2.5rem; }
+.cine-close-actions > h2 { font-family: var(--font-display), sans-serif; font-size: clamp(2.3rem, 5.6vw, 4.4rem); font-weight: 800; letter-spacing: -0.026em; line-height: 1.02; color: var(--color-ink); text-wrap: balance; }
+.cine-close-actions > h2 span { display: block; color: var(--color-accent); }
+.cine-close .conversion-band h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.1; }
+
+@media (min-width: 1024px) {
+  .cine-mcp-head { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 3.5rem; }
+}
+
+.cine-way-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.6rem; color: var(--color-green); text-decoration: underline; text-underline-offset: 4px; }
+.cine-way-link:hover { color: var(--color-ink); }
+
+/* The rates keep their check dates on a phone. Window and status are in the full catalog. */
+@media (max-width: 767px) {
+  .cine-rates :is(th, td):is(:nth-child(3), :nth-child(4)) { display: none; }
+  .cine-rates :is(th, td) { padding-inline: 0.75rem; }
+}
+@media (min-width: 768px) {
+  .cine-rates { min-width: 700px; }
+}

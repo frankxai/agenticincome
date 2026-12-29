@@ -796,5 +796,53 @@
     ],
     "evidence": "design/evidence/2026-12-22-site-review/ holds the workbench before the change, the new page and its closed state at 375 and 1440 pixels (the page also at 768), a running review and the ending of a finished one.",
     "limits": "Chromium only. No screen reader was run. Not yet reviewed by another provider or by a person."
+  },
+  "income_streams_and_blueprint_20261229": {
+    "surface": [
+      "/streams",
+      "/offers/blueprint"
+    ],
+    "constitution": "Starlight-Intelligence/starlight-design-intelligence@e25fab4 portfolio/frontier-experience-constitution.md",
+    "marketing_brief": "Starlight-Intelligence/starlight-design-intelligence@d2486a379b2eb57946e47c230e28e9b6c33d9aba brand-packs/agentic-income/PRODUCT-MARKETING.md",
+    "captures": "design/evidence/2026-12-29-income-streams/",
+    "checks": [
+      "axe WCAG 2.2 AA on /streams, /offers/blueprint and /start at 375 and 1440",
+      "keyboard, copied plan, shared link and no-JavaScript checks",
+      "purchase rehearsal in a browser against a simulated Polar sandbox"
+    ],
+    "limits": [
+      "Chromium only. No physical phone or screen reader.",
+      "The purchase was simulated. No Polar sandbox or live order was made.",
+      "The starting values on /streams are guesses and were not surveyed.",
+      "Reviewed by another model from the same provider. A review from a different provider is still needed."
+    ],
+    "decision": "draft for review"
+  },
+  "home_page_opening_20261229": {
+    "date": "2026-12-29",
+    "surface": "/",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "marketing_brief": "66816b36392583b5a054f0910e66a38bed9e894b",
+    "approval": "Frank, 29 December 2026: \"yes, add the proposed home page to #257\", then \"better design more excellence n vibe top marketing n conversion\".",
+    "chosen": "A working income-stream board in the opening, then the plan it produces. It beat a picture of the finished plan and the terminal with new wording.",
+    "captures": [
+      "design/evidence/2026-12-29-income-streams/home-before-375.webp",
+      "design/evidence/2026-12-29-income-streams/home-before-768.webp",
+      "design/evidence/2026-12-29-income-streams/home-before-1440.webp",
+      "design/evidence/2026-12-29-income-streams/home-after-375.webp",
+      "design/evidence/2026-12-29-income-streams/home-after-768.webp",
+      "design/evidence/2026-12-29-income-streams/home-after-1440.webp",
+      "design/evidence/2026-12-29-income-streams/home-plan-375.webp",
+      "design/evidence/2026-12-29-income-streams/home-plan-768.webp",
+      "design/evidence/2026-12-29-income-streams/home-plan-1440.webp"
+    ],
+    "checks": "design/evidence/2026-12-29-income-streams/browser-checks.txt",
+    "limits": [
+      "Chromium only.",
+      "Nobody from a different provider has judged the page on screen.",
+      "No visitor has used it, so there is no conversion evidence."
+    ],
+    "decision": "draft for review",
+    "independent_review": "Another model from the same provider judged two versions. First: revise, 11 findings. Second: revise with a short list, 2 of 3 on all eight scores. The items it ranked highest were fixed after that and it has not scored the final version. A review by a different provider is still needed."
   }
 }

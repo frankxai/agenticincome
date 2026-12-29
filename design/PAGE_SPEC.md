@@ -299,3 +299,61 @@ Example, running (named steps, stop button), finished, nothing found, stopped wi
 ## Paid community, 2026-12-25
 
 A coach has eight hours a month. Find a seat count that pays for the clinic and leaves enough time to keep the promise. Change net receipts, workload, costs or capacity. Inspect the result, challenge the assumptions with a longer review, then write the offer brief. The browser does the arithmetic without collecting inputs. Referrals are optional and have no influence on the model.
+
+## Income streams, 2026-12-29
+
+Surface: `/streams`, `lib/streams.ts`.
+
+- **Audience:** someone with a skill and a few hours a week who has not chosen how to earn with AI agents.
+- **Job:** compare six streams on their own month before they build anything.
+- **First view:** three controls and six cards. One square is one hour. The bar shows how many of the needed people they can reach.
+- **Conversion:** download or copy the plan. It needs no account and no email. An optional test adds the buyer, the problem, what is known so far, a budget, a date and a stop rule. Empty fields are printed as missing. The same file holds a free workbook: seven days that depend on the evidence, buyer questions, a one-page offer, an evidence log, a cost check and a decision record. Links lead to tools on this site where one exists.
+- **Truth:** every starting value is labelled as our guess. All of them can be edited. The page carries no partner link, because one would give us a stake in the answer.
+- **States:** fits, fits with no spare hours, over three years away, short on time, short on reach, short on both, no margin, invalid entry, blocked copy, no JavaScript.
+- **Phone:** the count of streams that fit waits at the bottom edge, so a slider always shows its effect.
+
+Directions compared:
+
+1. Six small months side by side. Chosen: the shortfall is visible before a word is read.
+2. A quiz that names one stream. Beaten: it hides the reasons and reads as advice we cannot back.
+3. A table sorted by income. Beaten: it ranks by our guesses and invites an earnings claim.
+
+## Blueprint page, 2026-12-29
+
+Surface: `/offers/blueprint`. Same URL, price, refund terms and closed state. The page now has its own file.
+
+- **Audience:** people who already test tools and write about them. The page sends everyone else to `/streams`.
+- **First view:** what the reader will be able to do, the seven files with sizes, the price and whether checkout is open.
+- **Proof:** one real rule from the package, run on three made-up tools. Move the days and the paid link goes away.
+- **Conversion:** buy when checkout is open. While it is closed, open the free Starter Kit.
+- **Truth:** the coding-tool file holds no test scores and the page says so. It also says that all twelve partner rows need another reading.
+
+Directions compared:
+
+1. The rule at work beside the page a reader sees. Chosen: it shows the product doing its job.
+2. A long file tour. Beaten: the file inspector already does this further down.
+3. A results calculator. Beaten: we have no customer results to base one on.
+
+## Home page, 2026-12-29
+
+Frank approved the wording on 29 December 2026 ("yes, add the proposed home page to #257") and then asked for "better design more excellence n vibe top marketing n conversion".
+
+**The problem.** The opening promised an income stream that fits your life and showed a developer terminal. The free plan was described and never shown. The page ended on a service button.
+
+**What a visitor does now**
+1. Moves three sliders and sees which of six streams fit. A stream that can reach the target turns green and says from which month. Everything else on the board stays grey, and gold marks what is missing.
+2. Presses the main button and lands on the plan for that stream, on two light pages with their numbers.
+3. Downloads it with one click, or opens the planner with the same numbers to add a buyer and prices.
+
+**Directions compared**
+- The working board in the opening. Chosen: the visitor uses the product before being asked for anything.
+- A picture of the finished plan in the opening. Beaten: it shows a result before the visitor has given a number.
+- The terminal with new wording. Beaten: it speaks to developers only. It moved to the MCP section, where they look for it.
+
+**Leaders opened on 29 December 2026.** Polar opens on its working dashboard. Gumroad repeats one action and ends on it. Both show the product as pictures. Here it can be used.
+
+**Kept:** build path, workflow proof, waitlist, routes, partner records, MCP tools, doctrine, products and the network link. The partner table shows 6 of 15 records and links to the rest. The Blueprint section moved next to the products.
+
+**Rewritten:** the three delivery routes are now three ways to get help, in plain words with a link each. The old cards showed internal field names, and one said partner terms are checked every quarter, which the dates below it contradict.
+
+**Independent look:** a reviewer on another model judged the first version "revise". It found that "fits this month" was false for monthly streams and that the main button left a plan already on the page. Both are fixed. On its second look it scored every area 2 of 3 and listed six smaller problems. The sticky header, the example label, the advice when nothing fits, the phone labels and the faded card are fixed. Some empty space around the pinned scenes remains.

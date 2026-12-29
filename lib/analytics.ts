@@ -30,6 +30,10 @@ const EVENT_PROPERTIES = {
   site_review_stopped: ['path', 'ts'],
   site_review_asked: ['path', 'ts'],
   site_review_help_asked: ['path', 'ts'],
+  streams_compared: ['path', 'ts'],
+  stream_opened: ['path', 'tool', 'state', 'ts'],
+  stream_plan_copied: ['path', 'tool', 'ts'],
+  blueprint_trial_used: ['path', 'ts'],
 } as const
 
 export type AnalyticsEventName = keyof typeof EVENT_PROPERTIES
@@ -90,6 +94,9 @@ export function normalizeAnalyticsEvent(input: unknown): AnalyticsEvent | null {
   // The address of a reviewed site is never recorded.
   if (record.event.startsWith('site_review_') && normalized.path !== '/workbench/site-review') return null
 
+  // Someone's hours, target and reach are never recorded, only which stream they opened.
+  if (record.event.startsWith('stream') && normalized.path !== '/streams') return null
+
   if (normalized.ts && Number.isNaN(Date.parse(normalized.ts))) return null
   return normalized
 }
@@ -132,4 +139,9 @@ export function toVercelEventProperties(event: AnalyticsEvent): Record<string, s
     if (typeof value === 'string' && value) properties[key] = value.slice(0, 96)
   }
   return properties
+}
+
+/** Drops everything after # from a page count before it leaves the browser. */
+export function withoutHash<T extends { url: string }>(event: T): T {
+  return { ...event, url: event.url.split('#', 1)[0] }
 }

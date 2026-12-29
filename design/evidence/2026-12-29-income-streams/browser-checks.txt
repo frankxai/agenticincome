@@ -1,0 +1,200 @@
+PASS /start 375: axe 0 violations 
+PASS /start 375: no page errors 
+PASS /offers/blueprint 375: axe 0 violations 
+PASS /offers/blueprint 375: no page errors 
+PASS /streams 375: axe 0 violations 
+PASS /streams 375: no page errors 
+PASS /start 1440: axe 0 violations 
+PASS /start 1440: no page errors 
+PASS /offers/blueprint 1440: axe 0 violations 
+PASS /offers/blueprint 1440: no page errors 
+PASS /streams 1440: axe 0 violations 
+PASS /streams 1440: no page errors 
+VITALS /streams {"lcp":1128,"cls":0,"inp":72}
+VITALS /offers/blueprint {"lcp":1128,"cls":0.0006823323004885664,"inp":40}
+PASS /streams: every field has a name Hours you have each week | To clear each month, before tax | Right people reached each month | Price (€) | Payment and platform fee (%) | Model, tool and other 
+PASS /offers/blueprint: every field has a name Days that pass
+PASS phone: the result is on screen with the sliders
+PASS phone: it changes while you move a slider
+PASS streams: 1,200 is read as twelve hundred
+PASS streams: letters are refused
+PASS streams: a blocked copy shows the plan
+PASS streams: a changed address updates the page
+PASS phone: sf-hours is not covered when focused
+PASS phone: sf-target is not covered when focused
+PASS phone: sf-people is not covered when focused
+PASS streams: a changed price survives a reload
+PASS 375: evidence changes the next step
+PASS 375: the file holds the plan, the test and what is missing
+PASS 375: the text is not sent and not in the address
+PASS 375: no sideways scroll
+PASS 375: zero margin exports no made-up number
+PASS 768: evidence changes the next step
+PASS 768: the file holds the plan, the test and what is missing
+PASS 768: the text is not sent and not in the address
+PASS 768: no sideways scroll
+PASS 768: zero margin exports no made-up number
+PASS 1440: evidence changes the next step
+PASS 1440: the file holds the plan, the test and what is missing
+PASS 1440: the text is not sent and not in the address
+PASS 1440: no sideways scroll
+PASS 1440: zero margin exports no made-up number
+PASS streams: hours to minimum changes "Three of the six fit this month" to "None of the six fit this month"
+PASS streams: card opens its detail
+PASS streams: copied plan carries the edited price
+PASS streams: shared link restores the stream h=2&t=2000&r=400&s=kit&kit.price=149
+PASS streams: analytics carry no entered numbers (3 events) 
+PASS blueprint: old terms remove the paid link
+PASS blueprint: re-reading restores it
+PASS streams: readable without JavaScript
+ALL PASS
+
+Downloads, six streams at five evidence levels and three widths:
+PASS 375: Set up an agent for one business, five different complete files
+PASS 768: Set up an agent for one business, five different complete files
+PASS 1440: Set up an agent for one business, five different complete files
+PASS 375: Run a workflow every month, five different complete files
+PASS 768: Run a workflow every month, five different complete files
+PASS 1440: Run a workflow every month, five different complete files
+PASS 375: Sell a digital kit, five different complete files
+PASS 768: Sell a digital kit, five different complete files
+PASS 1440: Sell a digital kit, five different complete files
+PASS 375: Run a paid community, five different complete files
+PASS 768: Run a paid community, five different complete files
+PASS 1440: Run a paid community, five different complete files
+PASS 375: Rent out a small software tool, five different complete files
+PASS 768: Rent out a small software tool, five different complete files
+PASS 1440: Rent out a small software tool, five different complete files
+PASS 375: Publish tested comparisons, five different complete files
+PASS 375: buyer text is in no request and not in the address
+PASS 375: no sideways scroll
+PASS 768: Publish tested comparisons, five different complete files
+PASS 768: buyer text is in no request and not in the address
+PASS 768: no sideways scroll
+PASS 1440: Publish tested comparisons, five different complete files
+PASS 1440: buyer text is in no request and not in the address
+PASS 1440: no sideways scroll
+PASS 375: Blueprint checkout is closed
+PASS 768: Blueprint checkout is closed
+PASS 1440: Blueprint checkout is closed
+ALL PASS
+
+Home page, production build:
+PASS without JavaScript the board and plan are readable
+PASS 1440: no sideways scroll
+PASS 1440: one h1
+PASS 1440: untouched plan is labelled an example
+PASS 1024: no sideways scroll
+PASS 1024: one h1
+PASS 1024: untouched plan is labelled an example
+PASS 1280: no sideways scroll
+PASS 768: no sideways scroll
+PASS 375: no sideways scroll
+PASS 1280: one h1
+PASS keyboard moves a slider
+PASS 1280: untouched plan is labelled an example
+PASS 768: one h1
+PASS 375: one h1
+PASS 768: untouched plan is labelled an example
+PASS 375: untouched plan is labelled an example
+PASS keyboard selects a stream
+PASS focus is visible
+PASS 1440: Free plan stays on screen
+PASS 1440: main button on the first screen
+INFO 1440:  board bottom 788 of 900
+PASS 1024: Free plan stays on screen
+PASS 1024: main button on the first screen
+INFO 1024:  board bottom 726 of 768
+PASS 1280: Free plan stays on screen
+PASS 768: Free plan stays on screen
+PASS 1280: main button on the first screen
+PASS 768: main button on the first screen
+PASS 375: Free plan stays on screen
+INFO 1280:  board bottom 702 of 720
+PASS 375: main button on the first screen
+PASS 1440: axe 0 violations
+PASS 1440: easy month: all six fit
+PASS 1440: hard month: none fit
+PASS 1440: extremes do not break the layout
+PASS 1440: hard month: names the closest
+PASS 1024: axe 0 violations
+PASS 1280: axe 0 violations
+PASS 1024: easy month: all six fit
+PASS 1280: easy month: all six fit
+PASS 375: axe 0 violations
+PASS 1024: hard month: none fit
+PASS 1024: extremes do not break the layout
+PASS 1024: hard month: names the closest
+PASS 768: axe 0 violations
+PASS 1280: hard month: none fit
+PASS 1280: extremes do not break the layout
+PASS 1280: hard month: names the closest
+PASS 375: easy month: all six fit
+PASS 768: easy month: all six fit
+PASS 1440: plan follows the chosen stream
+PASS 1440: file matches the page
+PASS 1440: says it was saved
+PASS 1440: events carry no visitor numbers (3 sent)
+PASS 768: hard month: none fit
+PASS 375: hard month: none fit
+PASS 768: extremes do not break the layout
+PASS 768: hard month: names the closest
+PASS 375: extremes do not break the layout
+PASS 375: hard month: names the closest
+PASS 1024: plan follows the chosen stream
+PASS 1280: plan follows the chosen stream
+PASS 1024: file matches the page
+PASS 1024: says it was saved
+PASS 1024: events carry no visitor numbers (3 sent)
+PASS 1280: file matches the page
+PASS 1280: says it was saved
+PASS 1280: events carry no visitor numbers (3 sent)
+PASS 768: plan follows the chosen stream
+PASS 375: plan follows the chosen stream
+PASS 768: file matches the page
+PASS 768: says it was saved
+PASS 768: events carry no visitor numbers (3 sent)
+PASS 375: file matches the page
+PASS 375: says it was saved
+PASS 375: events carry no visitor numbers (3 sent)
+PASS 1440: main button shows the plan
+PASS 1024: main button shows the plan
+PASS 1280: main button shows the plan
+PASS 768: main button shows the plan
+PASS 375: main button shows the plan
+PASS 1440: planner opens on the same month and stream
+PASS 1440: no script errors 
+PASS 1024: planner opens on the same month and stream
+PASS 1024: no script errors 
+PASS 1280: planner opens on the same month and stream
+PASS 1280: no script errors 
+PASS 768: planner opens on the same month and stream
+PASS 768: no script errors 
+PASS 375: planner opens on the same month and stream
+PASS 375: no script errors 
+VITALS / {"lcp":1380,"cls":0,"inp":72}
+PASS speed inside good limits
+ALL PASS
+
+Keyboard focus on the three help cards:
+PASS 1440 motion tab See the implementation sprint 1.00
+PASS 1440 motion tab Open the free Starter Kit 1.00
+PASS 1440 motion tab See the proof 1.00
+PASS 1440 motion back Open the free Starter Kit 1.00
+PASS 1440 motion back See the implementation sprint 1.00
+PASS 1024 motion tab See the implementation sprint 1.00
+PASS 1024 motion tab Open the free Starter Kit 1.00
+PASS 1024 motion tab See the proof 1.00
+PASS 1024 motion back Open the free Starter Kit 1.00
+PASS 1024 motion back See the implementation sprint 1.00
+PASS 1440 reduced tab See the implementation sprint 1.00
+PASS 1440 reduced tab Open the free Starter Kit 1.00
+PASS 1440 reduced tab See the proof 1.00
+PASS 1440 reduced back Open the free Starter Kit 1.00
+PASS 1440 reduced back See the implementation sprint 1.00
+PASS 375 motion tab See the implementation sprint 1.00
+PASS 375 motion tab Open the free Starter Kit 1.00
+PASS 375 motion tab See the proof 1.00
+PASS 375 motion back Open the free Starter Kit 1.00
+PASS 375 motion back See the implementation sprint 1.00
+ALL PASS

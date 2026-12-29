@@ -224,16 +224,16 @@ export function createStage(root: HTMLElement, canvas: HTMLCanvasElement, state:
       level: () => intro * (0.9 + 0.2 * clamp01(state.opening * 1.5)) + flare * 0.75,
       gold: 0,
       cover: 1,
-      // The light fills the stage around the terminal and stops short of everything that is read.
+      // The light fills the stage around the board and stops short of everything that is read.
       holds: [
         { element: copy, amount: 0.97, soft: 170, pad: 28 },
         { element: foot, amount: 0.93, soft: 56, pad: 10 },
         { element: header, amount: 0.8, soft: 36 },
-        { element: terminal, amount: 0.42, soft: 60 },
+        { element: object, amount: 0.42, soft: 60 },
       ],
       wave: () => {
-        if (!terminal || waveLevel <= 0) return NO_BOX
-        const rect = terminal.getBoundingClientRect()
+        if (!object || waveLevel <= 0) return NO_BOX
+        const rect = object.getBoundingClientRect()
         return [(rect.left + rect.right) / 2, (rect.top + rect.bottom) / 2, waveRadius, waveLevel]
       },
     })

@@ -2,21 +2,22 @@
 
 - **Product ID:** `vibe-os-pack`
 - **Price:** `$24` one-time (packaged edition; checkout gated pending Polar upload)
-- **Upstream Source:** `github.com/frankxai/vibe-os` (MIT licensed)
+- **Upstream Source:** `github.com/frankxai/vibe-os` (public, FSL-1.1-ALv2)
 - **Delivery Path:** `/delivery/vibe-os-pack`
 
 ## Included Package Tree
 
-- `skills/suno-prompt-architect/SKILL.md`: Structured prompt engineering for Suno v4 (`BPM`, key, arrangement metatags, vocal clarity fixes).
-- `skills/session-state-designer/SKILL.md`: Maps target work states (deep focus, sprint, decompression) to tempo, harmonic density, and instrumentation.
-- `skills/catalog-release-qc/SKILL.md`: Pre-release loudness, stem naming, and metadata checklist.
-- `tools/state_to_prompt.py`: Deterministic CLI generator turning session parameters into reproducible prompt strings.
-- `tools/stem_mixer.py` & `tools/tone_layer.py`: Local Python utilities for subtle ambient bed and tone layering.
-- `docs/state-change-whitepaper.md`: Research-cited notes on acoustic tempo, distraction reduction, and listening routines.
-- `examples/focus-session-run.md` & `examples/release-prep-run.md`: Two end-to-end worked transcripts.
+- `skills/vibe-os-master.md`: The state library, the musical settings behind each state and the working order.
+- `skills/suno-ai-mastery.md`: Suno v4.5 and later: prompt parts, tags and fixes.
+- `skills/suno-prompt-architect.md`: Longer Suno prompts for cinematic tracks.
+- `tools/vibe-prompt-generator.py`: Turns a named state into a prompt with tempo, key and instruments. Try `--state deep_focus`.
+- `tools/vibe-os-mixer.py`: Layers your finished track with tones.
+- `tools/frequency-generator-pro.py` & `tools/frequency-generator.py`: Write tone and binaural-beat WAV files.
+- `docs/`: Seven files, including the whitepaper, the research notes with citations and a quick reference.
+- `examples/generate_meditation_session.sh` & `examples/subliminal_528hz.sh`: Two complete sessions.
 
 ## Important Boundaries & Who Should Skip This
 
-- **Not medical or therapeutic software:** The documentation cites published acoustic literature for creative study; no health or clinical outcomes are claimed.
+- **Not medical or therapeutic software:** The documentation cites published research for creative study. No health or clinical outcome is claimed.
 - **Requires your own generation account:** Audio generation runs on your own Suno or local synth setup.
-- **Public MIT source:** You can assemble the raw files yourself from `frankxai/vibe-os` for free; buy this `$24` archive only if you want the versioned, checksummed single-download bundle with quickstart examples.
+- **Public source, with limits:** You can assemble the same files yourself from `frankxai/vibe-os` for free. The licence (FSL-1.1-ALv2) allows your own use and client work, and it does not allow a competing product. Names, music, designs, sample output and prompts the tools do not need are reserved: read `LICENSING.md`. Each version becomes Apache-2.0 two years after publication.

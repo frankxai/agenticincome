@@ -1,6 +1,19 @@
 import assert from 'node:assert/strict'
-import { after, beforeEach, test } from 'node:test'
+import { after, afterEach, beforeEach, test } from 'node:test'
 import { rpc } from './support/mcp-rpc.mjs'
+import catalog from '../products/catalog.json' with { type: 'json' }
+
+// The real catalog keeps the Blueprint closed. The release-switch test below
+// simulates a future "for sale" status on the shared catalog object so the
+// open path stays covered; afterEach always restores the real status.
+const blueprintEntry = catalog.products.find((product) => product.id === 'blueprint')
+const REAL_BLUEPRINT_STATUS = blueprintEntry.status
+function simulateBlueprintForSale() {
+  blueprintEntry.status = 'for sale - simulated in this test only'
+}
+afterEach(() => {
+  blueprintEntry.status = REAL_BLUEPRINT_STATUS
+})
 
 const ENV_KEYS = [
   'CHECKOUT_RELEASE',
@@ -46,13 +59,26 @@ test('configured Polar credentials without CHECKOUT_RELEASE report purchasable: 
   const blueprint = products.find((product) => product.id === 'blueprint')
   const starter = products.find((product) => product.id === 'starter-kit')
   assert.equal(blueprint.status, 'Checkout unavailable')
-  assert.match(blueprint.catalogStatus, /^for sale/i)
+  assert.match(blueprint.catalogStatus, /checkout closed$/)
+  assert.doesNotMatch(blueprint.catalogStatus, /^for sale/i)
   assert.equal(starter.purchasable, false)
   assert.match(starter.status, /^free/i)
   assert.equal(blueprint.purchasable, false, 'credentials alone must never open checkout')
 })
 
-test('a matching CHECKOUT_RELEASE opens purchasable for the configured product', async () => {
+test('a matching CHECKOUT_RELEASE does not open the Blueprint while the catalog keeps checkout closed', async () => {
+  configureBlueprint()
+  process.env.POLAR_SERVER = 'production'
+  process.env.CHECKOUT_RELEASE = 'live'
+  const blueprint = (await listProducts()).find((product) => product.id === 'blueprint')
+  assert.equal(blueprint.purchasable, false)
+  assert.equal(blueprint.status, 'Checkout unavailable')
+  assert.equal(blueprint.catalogStatus, REAL_BLUEPRINT_STATUS)
+  assert.doesNotMatch(JSON.stringify(blueprint), /polar\.sh|checkout_id/i, 'no checkout URL is exposed')
+})
+
+test('release switch mechanics: a simulated for-sale status plus a matching release opens purchasable', async () => {
+  simulateBlueprintForSale()
   configureBlueprint()
   process.env.POLAR_SERVER = 'production'
   process.env.CHECKOUT_RELEASE = 'live'

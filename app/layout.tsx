@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono, Bricolage_Grotesque } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import { SpeedInsights } from '@vercel/speed-insights/next'
+import { SiteAnalytics } from '@/components/SiteAnalytics'
 import { DatadogRum } from '@/components/DatadogRum'
 import './globals.css'
 import { Nav } from '@/components/Nav'
@@ -110,9 +109,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MotionRuntime />
         <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-6xl px-4 sm:px-6">{children}</main>
         <Footer />
-        <Analytics />
+        <SiteAnalytics />
         <DatadogRum />
-        <SpeedInsights />
       </body>
     </html>
   )

@@ -25,7 +25,7 @@
       "name": "Agentic Income Blueprint",
       "price_cents": 6700,
       "interval": null,
-      "status": "for sale — private delivery via Polar",
+      "status": "built - private file delivery pending a Polar test purchase; checkout closed",
       "description": "The complete 7-file Agentic Income Operating Desk: repository workspace and daily/weekly cadence, primary-sourced coding-tool comparison matrix and page template, 12-row verified recurring-payer CSV catalog, 4-stage offer and waitlist ladder with TypeScript/JSON schema, self-serve Polar.sh fail-closed fulfillment checklist, and SHA-256 MANIFEST.json. Every financial table is a labeled scenario with named assumptions, never an income promise.",
       "delivery": {
         "type": "polar-file-download",
@@ -113,7 +113,7 @@
       "price_cents": 2400,
       "interval": null,
       "status": "built in frankxai/vibe-os — checkout gated pending packaged zip, Polar product, and file upload",
-      "description": "The Vibe OS toolkit: three Claude Code skills for Suno-focused AI-music prompt engineering, four Python audio tools (state-to-prompt generator, mixer, two tone/binaural generators), research-cited documentation including the state-change whitepaper, and two example session scripts. Turns a target state (focus, workout, sleep, …) into a concrete music prompt plus optional tone layering. Not medical or therapeutic — the docs cite published research; no health outcomes are promised. Music generation itself requires your own Suno (or similar) account. Source is MIT and public on GitHub; this is the packaged edition — see PRODUCT.md in frankxai/vibe-os.",
+      "description": "The Vibe OS toolkit: three Claude Code skills for Suno-focused AI-music prompt engineering, four Python audio tools (state-to-prompt generator, mixer, two tone/binaural generators), research-cited documentation including the state-change whitepaper, and two example session scripts. Turns a target state (focus, workout, sleep, …) into a concrete music prompt plus optional tone layering. Not medical or therapeutic — the docs cite published research; no health outcomes are promised. Music generation itself requires your own Suno (or similar) account. Source is public on GitHub under FSL-1.1-ALv2; this is the packaged edition — see PRODUCT.md in frankxai/vibe-os.",
       "delivery": {
         "type": "polar-files",
         "path": "/delivery/vibe-os-pack",
@@ -121,7 +121,7 @@
           "vibe-os-pack.zip (assembled at packaging time from frankxai/vibe-os: skills/ + tools/ + docs/ + examples/ + requirements.txt + README.md + LICENSE + PRODUCT.md)"
         ]
       },
-      "license": "Underlying source is MIT-licensed and public (github.com/frankxai/vibe-os); the purchase is the packaged edition and MIT terms apply."
+      "license": "Underlying source is public under FSL-1.1-ALv2 (github.com/frankxai/vibe-os); the purchase is the packaged edition and FSL-1.1-ALv2 terms apply. Releases published earlier under MIT stay under MIT."
     }
   ]
 }

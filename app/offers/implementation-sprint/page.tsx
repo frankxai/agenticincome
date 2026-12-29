@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { getOffer } from '@/lib/offers'
 import { baseOpenGraph } from '@/lib/open-graph'
 import { BeforeAfter } from './BeforeAfter'
 import { BriefForm } from './BriefForm'
@@ -6,8 +7,10 @@ import { Stage, type StageName } from './Stage'
 import './sprint.css'
 
 const path = '/offers/implementation-sprint'
+// The catalog owns the number, so this page, /offers and /plan cannot disagree.
+const price = getOffer('implementation-sprint')?.price ?? ''
 const title = 'Your offer page, built in ten days'
-const description = 'We plan, write and build one offer page in your own repository, test it on phone and desktop, and hand it over with a live preview.'
+const description = `We plan, write and build one offer page in your own repository, test it on phone and desktop, and hand it over with a live preview. ${price}, excluding VAT.`
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: path },
@@ -36,7 +39,7 @@ const CHANGES = [
 ] as const
 
 const QUESTIONS = [
-  ['What does it cost?', 'It depends on the page, so there is no list price. You get the scope and the price in writing before work starts. If it does not suit you, say no. No payment is taken on this site.'],
+  ['What does it cost?', `${price}, excluding VAT. That covers one page and everything in the ten days above. If your page needs more, the price goes up and you see it in writing before work starts. If it does not suit you, say no. No payment is taken on this site.`],
   ['Will it increase my sales?', 'We cannot promise that. Sales also depend on your offer and on who visits. The plan names the number to watch and the point at which you would stop.'],
   ['Who owns the work?', 'You do: the code, the domain, the analytics and the payment accounts. We never hold your payment account, your domain settings or your customer email.'],
   ['What happens after day ten?', 'You can run the page without us. The handover has a weekly care checklist and a note of anything still open. Ongoing help is optional.'],
@@ -56,12 +59,14 @@ export default function SprintPage() {
             <a href="#brief" className="cta">Write your brief</a>
             <a href="#days" className="ps-link">See the ten days</a>
           </div>
-          <p className="ps-small">Five short questions. No account needed.</p>
+          <p className="ps-price"><strong>{price}</strong> for one page, excluding VAT</p>
         </div>
         <BeforeAfter />
       </header>
 
       <section id="days" aria-labelledby="days-title">
+        {/* Older links and the /offers cards still point at these two names. */}
+        <span id="inspect-files" className="ps-anchor" />
         <h2 id="days-title">What happens in ten days</h2>
         <ol className="ps-days">
           {DAYS.map(({ days, stage, name, does, get }) => (
@@ -125,6 +130,7 @@ export default function SprintPage() {
       </section>
 
       <section id="brief" className="ps-brief" aria-labelledby="brief-title">
+        <span id="request-access" className="ps-anchor" />
         <h2 id="brief-title">Write your brief</h2>
         <p className="ps-intro">Fill this in and it becomes an email to Frank Riemer, who runs Agentic Income. Nothing is saved here, and nothing is sent until you send it.</p>
         <BriefForm />

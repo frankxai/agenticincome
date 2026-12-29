@@ -319,6 +319,7 @@ Surface: `/offers/implementation-sprint`. Mail text: `lib/sprint-brief.ts`.
 - **Buyer:** someone who already sells something, or has people following their work, and can name one page that has to do better.
 - **Job:** see what the ten days produce, then send a brief that is good enough for a scope and a price.
 - **Primary action:** write the brief. It opens in the visitor's own mail program, so it works while on-site intake is off.
-- **Scope and price:** unchanged. The days and deliverables come from `products/implementation-sprint/PRODUCT.md`; a test compares them. No list price is shown because none is set.
+- **Scope:** unchanged. The days and deliverables come from `products/implementation-sprint/PRODUCT.md`; a test compares the days.
+- **Price:** from €4,500 for one page, excluding VAT. Frank delegated the figure on 29 December 2026. It sits between the two nearest FrankX offers, the assessment from €3,000 and the architecture sprint from €8,000. `lib/offers.ts` holds the number and the page reads it.
 - **Privacy:** nothing is stored or posted. Analytics records that the button was used, never the text.
 - **Measure:** `implementation_request_clicked` with source `sprint-brief-email`, `sprint-brief-copy` or `sprint-form`.

@@ -51,7 +51,16 @@ test('the days on the page match the written scope', () => {
   assert.match(page, /We cannot promise that/)
 })
 
-test('the page quotes no price while the offer has none', () => {
-  assert.equal(offers.find((offer) => offer.slug === 'implementation-sprint').price, 'Scoped proposal')
-  assert.doesNotMatch(page, /[$€£]\s?\d/)
+test('links made for the old page still land on the right section', () => {
+  for (const id of ['inspect-files', 'request-access']) assert.ok(page.includes(`id="${id}"`), id)
+})
+
+test('the catalog owns the starting price and the page says what it covers', () => {
+  const { price, summary, accessMode } = offers.find((offer) => offer.slug === 'implementation-sprint')
+  assert.equal(price, 'From €4,500')
+  assert.match(summary, /exclude VAT/)
+  assert.equal(accessMode, 'scope-first')
+  assert.doesNotMatch(page, /[$€£]\s?\d/, 'a typed price on the page could drift from the catalog')
+  assert.match(page, /\{price\}<\/strong> for one page, excluding VAT/)
+  assert.match(page, /in writing before work starts/)
 })

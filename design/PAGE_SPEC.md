@@ -311,3 +311,14 @@ Surface: `/plan`. Rules: `lib/sales-plan.ts`.
 - **Partner tools:** shown only where a step needs one, with the commission stated before the link and a free alternative named. Three of five points say no tool is needed.
 - **Closed states:** the plan is complete with checkout and email intake off. Each product line reads the same server check as its offer page.
 - **Measure:** `sales_plan_finished` by blocked point, then `owned_offer_clicked` and `affiliate_click` with source `sales-plan`.
+
+## Ten-day page sprint, 2026-12-29
+
+Surface: `/offers/implementation-sprint`. Mail text: `lib/sprint-brief.ts`.
+
+- **Buyer:** someone who already sells something, or has people following their work, and can name one page that has to do better.
+- **Job:** see what the ten days produce, then send a brief that is good enough for a scope and a price.
+- **Primary action:** write the brief. It opens in the visitor's own mail program, so it works while on-site intake is off.
+- **Scope and price:** unchanged. The days and deliverables come from `products/implementation-sprint/PRODUCT.md`; a test compares them. No list price is shown because none is set.
+- **Privacy:** nothing is stored or posted. Analytics records that the button was used, never the text.
+- **Measure:** `implementation_request_clicked` with source `sprint-brief-email`, `sprint-brief-copy` or `sprint-form`.

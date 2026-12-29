@@ -3,15 +3,15 @@ import { baseOpenGraph } from '@/lib/open-graph'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Build an Agentic Income System',
+  title: 'Turn customer requests into quotes',
   description:
-    'Turn one valuable customer request into a governed agent workflow, a reviewable offer, and a delivery system you own.',
+    'Set up agents that read a customer request, ask for what is missing and draft the scope. You approve the price and every message.',
   alternates: { canonical: '/build' },
   openGraph: {
     ...baseOpenGraph,
-    title: 'Build an Agentic Income System',
+    title: 'Turn customer requests into quotes',
     description:
-      'A practical path from customer request to governed workflow, reviewable quote, verified delivery, and owned operating system.',
+      'Set up agents that read a customer request, ask for what is missing and draft the scope. You approve the price and every message.',
     url: '/build',
   },
 }
@@ -19,35 +19,35 @@ export const metadata: Metadata = {
 const buildStages = [
   {
     number: '01',
-    title: 'Define the request',
-    body: 'Capture the customer job, current process, success condition, constraints, and authority boundary before choosing tools.',
+    title: 'Write down the request',
+    body: 'What the customer needs, how you handle it today, what a good result looks like and who may say yes.',
     artifact: 'Request brief',
   },
   {
     number: '02',
-    title: 'Design the system',
-    body: 'Map the agent work, human decisions, evidence, failure path, and customer handoff as one bounded outcome pack.',
-    artifact: 'Income system contract',
+    title: 'Decide who does what',
+    body: 'List the steps an agent can prepare, the steps you decide, and what happens when something goes wrong.',
+    artifact: 'Work plan',
   },
   {
     number: '03',
-    title: 'Implement the path',
-    body: 'Build the workflow and customer surface in a repository the principal owns. Keep production actions behind approval.',
-    artifact: 'Git-backed preview',
+    title: 'Build it',
+    body: 'Build the workflow and the customer page in a repository you own. Nothing goes live without your approval.',
+    artifact: 'Working preview',
   },
   {
     number: '04',
-    title: 'Verify the outcome',
-    body: 'Run acceptance checks, record limitations, and hand over the operating decision instead of declaring success from a demo.',
-    artifact: 'Evidence bundle',
+    title: 'Test it with a real request',
+    body: 'Run the checks you agreed, write down what it cannot do yet and decide whether to use it.',
+    artifact: 'Test record',
   },
 ] as const
 
 const outcomePack = [
-  ['Customer input', 'A structured request with explicit success and non-goals.'],
-  ['Agent work', 'Triage, missing-information detection, scope draft, and quote brief.'],
-  ['Human decision', 'Approve scope, pricing, contractual language, and any customer-facing send.'],
-  ['Evidence', 'Inputs, versions, checks, decision log, preview, and delivery receipt.'],
+  ['Customer sends', 'A request, in their own words.'],
+  ['Agent prepares', 'A list of missing details, a draft scope and a quote brief.'],
+  ['You decide', 'The scope, the price, the contract wording and every message sent.'],
+  ['You keep', 'The request, each version, the checks, your decisions and the delivery record.'],
 ] as const
 
 export default function BuildPage() {
@@ -55,37 +55,34 @@ export default function BuildPage() {
     <>
       <section className="section-band pt-20">
         <div className="max-w-4xl">
-          <div className="kicker">Build · active agentic income</div>
-          <h1 className="mt-3 text-5xl font-semibold leading-[1.02] text-ink sm:text-6xl">
-            Turn one customer request into a governed delivery system.
+          <h1 className="text-5xl font-semibold leading-[1.02] text-ink sm:text-6xl">
+            Turn a customer request into a quote you can approve.
           </h1>
           <p className="mt-5 max-w-3xl text-xl leading-8 text-muted">
-            Start with a valuable job, not an autonomous-agent promise. Define the authority,
-            build the workflow, verify the result, and keep the repository and operating knowledge.
+            Set up agents that read the request, ask for what is missing and draft the scope.
+            You approve the price and every message a customer receives.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/build/request-to-quote" className="cta">
-              Open the Request-to-Quote desk
+              Try it with one request
             </Link>
             <Link href="/workbench" className="cta-secondary">
-              Review the system in the workbench
+              See all free tools
             </Link>
             <Link href="/offers/implementation-sprint" className="cta-secondary">
-              Inspect the implementation sprint
+              Have a page built for you
             </Link>
           </div>
           <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
-            The reference desk runs in your browser and sends nothing. It produces a scoping artifact,
-            not a price, contract, customer message, or income prediction.
+            It runs in your browser and sends nothing. You get a draft scope to edit. You set the price yourself.
           </p>
         </div>
       </section>
 
       <section className="section-band" aria-labelledby="build-path-title">
         <div className="section-heading">
-          <div className="kicker">The build path</div>
-          <h2 id="build-path-title">Four stages. Four reviewable artifacts.</h2>
-          <p>Each stage makes the next decision easier to inspect, repeat, and improve.</p>
+          <h2 id="build-path-title">How to set it up</h2>
+          <p>Four steps. Each one leaves you with something you can check.</p>
         </div>
         <ol className="mt-8 grid gap-4 md:grid-cols-2">
           {buildStages.map((stage) => (
@@ -94,7 +91,7 @@ export default function BuildPage() {
               <h3 className="mt-4 text-2xl font-semibold text-ink">{stage.title}</h3>
               <p className="mt-3 text-sm leading-6 text-muted">{stage.body}</p>
               <div className="mt-5 border-t border-border pt-4 text-xs font-semibold uppercase tracking-[0.12em] text-gold">
-                Artifact · {stage.artifact}
+                You get · {stage.artifact}
               </div>
             </li>
           ))}
@@ -104,11 +101,10 @@ export default function BuildPage() {
       <section className="section-band" aria-labelledby="outcome-pack-title">
         <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr]">
           <div className="section-heading">
-            <div className="kicker">Reference Outcome Pack</div>
-            <h2 id="outcome-pack-title">Request-to-Quote Desk.</h2>
+            <h2 id="outcome-pack-title">What the agent does and what you decide</h2>
             <p>
-              A local-service or B2B request becomes a complete brief before an agent is allowed to
-              propose customer-facing scope.
+              The example is a service business. The request becomes a complete brief before the agent
+              drafts any scope for the customer.
             </p>
             <a
               href="https://github.com/frankxai/agentic-income-skills/tree/main/examples/request-to-quote-desk"
@@ -116,13 +112,13 @@ export default function BuildPage() {
               rel="noopener noreferrer"
               className="mt-6 inline-flex text-sm font-semibold text-accent underline underline-offset-4"
             >
-              Inspect the open reference contract
+              See the example on GitHub
             </a>
             <Link
               href="/build/request-to-quote#n8n-workflow-prompt"
               className="mt-3 block text-sm font-semibold text-accent underline underline-offset-4"
             >
-              Customize the n8n workflow planning prompt
+              Adapt the n8n planning prompt
             </Link>
           </div>
           <dl className="grid gap-3">

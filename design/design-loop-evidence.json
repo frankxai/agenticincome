@@ -1,4 +1,15 @@
 {
+  "page_sprint": {
+    "date": "2026-12-29",
+    "surface": "/offers/implementation-sprint and the copy on /build",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "marketing_brief": "starlight-design-intelligence 66816b3, brand-packs/agentic-income/PRODUCT-MARKETING.md",
+    "baseline": "Live pages captured on 2026-12-29 at 375 and 1440 px.",
+    "direction": "Open with a before and after of this page, then the ten days, then a brief that becomes an email. Chosen over opening with the brief, which asks before it shows anything, and over opening with the timeline, which explains the process before the result.",
+    "verification": "Local production build, Chromium at 375, 768 and 1440 px. Slider by key and by drag, empty form, filled form, copy, mail link. No axe violations within the page in either form state, no sideways overflow, all buttons and fields at least 44 px. web-guidelines-lint: 0 errors, 0 warnings. 7 new tests.",
+    "limits": "No physical device or screen reader test. No review by another provider yet. No test email was sent. The comparison pictures are screenshots and must be retaken when the first screen changes.",
+    "screenshots": "design/evidence/2026-12-29-page-sprint/"
+  },
   "sales_plan": {
     "date": "2026-12-29",
     "surface": "/plan, with entry links on /start and /workbench",

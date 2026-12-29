@@ -246,3 +246,9 @@ Borrow the offer brief’s two-column workbench. A single time bar shows the rem
 The buyer's path is the picture: five points on a line. Before any answer the line is grey and the sheet is blank.
 After the third answer the clear points turn green, the line breaks into gold dashes at the blocked point, and the
 steps are written below it in 200 ms. Under reduced motion the finished sheet appears at once.
+
+## Ten-day page sprint, 2026-12-29
+
+One picture carries the service: this page on a phone, before and after. It opens on the old page so the words can be
+read, with the handle at the edge as the invitation. Below it, one small page is drawn four times: listed, laid out,
+built, checked. The bars above the drawings are as long as the days they stand for. Nothing moves by itself.

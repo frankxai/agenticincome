@@ -346,9 +346,9 @@ export const offers: Offer[] = [
     title: 'Revenue System Implementation Sprint',
     shortTitle: 'Implementation Sprint',
     price: 'Scoped proposal',
-    summary: 'A focused engagement to audit one workflow, design the offer architecture, implement the customer path on an isolated git branch, and hand over a verified preview.',
-    promise: 'Turn one credible workflow into a working offer and product surface while keeping full ownership of your repository, process, and commercial decisions.',
-    cta: 'Request a scoped plan',
+    summary: 'One offer page planned, written, built and tested in your own repository in ten days. You agree the scope and the price in writing first.',
+    promise: 'Get one offer page built in ten days, and keep everything we make.',
+    cta: 'See the ten days',
     audience: 'Founder-led teams with domain expertise or an existing audience who want a working product surface built and verified rather than a slide deck.',
     firstWin: 'A written scope brief: customer job, commercial model, evidence standard, system boundary, delivery plan, and explicit stop conditions.',
     deliverables: [

@@ -100,9 +100,9 @@ const FREE_KITS: Kit[] = [
 ]
 
 const PAID_KIT: Kit = {
-  slug: 'blueprint', gain: 'Publish a comparison readers can check', sample: <PartnerSample />,
-  text: 'A scoring sheet, a page template and 12 partner records. Each record has an option that pays you nothing, so your readers see both.',
-  look: 'Read samples from the Blueprint',
+  slug: 'blueprint', gain: 'Find the income stream that fits your hours', sample: <PartnerSample />,
+  text: 'Put in your hours and prices. It compares three ways to be paid, prints a dated plan, and helps you do the work. It includes 12 partner records like these.',
+  look: 'See the desk',
 }
 
 const LATER: { slug: string; text: string; look: string }[] = [
@@ -113,7 +113,7 @@ const LATER: { slug: string; text: string; look: string }[] = [
 const QUESTIONS = [
   ['What does free mean here?', 'You download the files without a payment, a form or an account. Claims Guard and the four packs use the MIT licence. Vibe OS uses FSL-1.1: you may use and change it, but not to build a competing product.'],
   ['When can I buy the Blueprint?', 'As soon as its listing shows a buy button. Until then we take no payment.'],
-  ['Can I get my money back?', 'Yes, for any kit you buy once, within 30 days. Polar handles the payment and the refund.'],
+  ['Can I get my money back?', 'Yes, for any kit you buy once, within 30 days. Write to the address on your receipt.'],
   ['Will a kit earn me money?', 'We cannot promise that. It depends on what you sell and who sees it.'],
 ] as const
 

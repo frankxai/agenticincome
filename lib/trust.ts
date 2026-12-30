@@ -19,9 +19,9 @@ export const trustPrinciples = [
 
 export const supportPolicies = [
   ['Starter Kit', 'Self-serve, free, delivered instantly on-site.'],
-  ['Blueprint', 'Template-level support and update notes. No private implementation consulting at this tier.'],
+  ['Blueprint', 'Fixes for broken files, corrections, and every version 5 update. Consulting is separate.'],
   ['Private Intel', 'Monthly brief access, catalog updates, and private Q&A windows.'],
-  ['Refunds', 'Paid products use provider receipts. Blueprint has a 7-day review window when the walkthrough/support has not been used. Membership renewals are cancellable through the provider.'],
+  ['Refunds', 'Full refund within 30 days for anything you buy once. Keep your receipt. You can cancel a membership with the payment provider at any time.'],
 ]
 
 export const checkoutReadiness = [

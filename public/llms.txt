@@ -36,7 +36,7 @@ The baseline models ten historical quotes. All prices, costs and benefits are il
   go.agenticincome.ai; Agentic Income may earn a commission. The honest pick
   wins even when there is no payout route.
 - Products with honest status: the free Starter Kit is delivered on-site today;
-  paid products (Blueprint $67, Private Intel $19/mo, and pack editions) show
+  paid products (Blueprint €65, Private Intel $19/mo, and pack editions) show
   their real gated status until checkout is live. Nothing is purchasable that
   the catalog does not mark for sale.
 - Free MCP tools stay free; any paid capability will be announced on the

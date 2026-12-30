@@ -1,0 +1,14 @@
+# Which site generator should you use for a small comparison site?
+
+**Short answer:** Hugo. It asked for the least code, installed three packages and built the site in under a tenth of a second, and its pages carry no script.
+
+> None of the links on this page earn us anything. Nobody paid for a place on it.
+
+Written for someone running a small site of articles and tables alone, who can edit a template. Tested on 2026-12-22 by an AI agent working for FrankX, on a cloud computer. Prices were read on the dates shown in the table.
+
+## The result
+
+| Tool | Score out of 5 | Price | Licence | Skip it if |
+|---|---:|---|---|---|
+| [Hugo](https://gohugo.io) | 4.44 | Free, [read 2026-12-22](https://github.com/gohugoio/hugo/blob/master/LICENSE) | Apache-2.0 | You dislike Go templates. They are the only way to write a layout. |
+| [Eleventy](https://www.11ty.dev) | 3.91 | Free, [read 2026-12-22](https://github.com/11ty/eleventy/blob/main/LICENSE) | MIT | You already build in React and want to reuse those components as they are. |

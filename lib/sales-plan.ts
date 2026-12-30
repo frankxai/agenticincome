@@ -100,7 +100,7 @@ export const RULES: Record<Point, Rule> = {
     ],
     check: 'Clear answers received, yes or no. Aim for five.',
     tool: () => TOOLS.brief,
-    offer: { slug: 'blueprint', why: 'A workspace with an offer template, delivery checklist and a rule for when to stop.' },
+    offer: { slug: 'blueprint', why: 'Works out what one order leaves you, and sets the day you decide whether to go on.' },
     partner: () => null,
   },
   seen: {
@@ -115,7 +115,7 @@ export const RULES: Record<Point, Rule> = {
     ],
     check: 'Replies for every ten messages sent.',
     tool: () => TOOLS.starter,
-    offer: { slug: 'blueprint', why: 'Includes the comparison page template and a scoring sheet for tools you have tested.' },
+    offer: { slug: 'blueprint', why: 'Scores the tools you have tested and writes the comparison page with its sources.' },
     partner: (selling) => selling === 'product'
       ? {
           tool: 'Higgsfield',

@@ -1,4 +1,17 @@
 {
+  "blueprint_page": {
+    "date": "2026-12-30",
+    "surface": "/offers/blueprint and /offers/blueprint/chapter, with matching wording on /offers, /start, / and /delivery/blueprint",
+    "constitution": "d2486a3, portfolio/frontier-experience-constitution.md",
+    "marketing_brief": "starlight-design-intelligence d2486a3, brand-packs/agentic-income/PRODUCT-MARKETING.md",
+    "baseline": "main at 871c0d0, run locally at 375, 768 and 1440 px. The live domain could not be reached from the build machine.",
+    "direction": "Open with the plan the desk prints, then let the visitor do the first sum on the page, then show the desk itself. Chosen over opening with the file list, which asks people to value files before they know what they do, and over opening with the finished tool test, which speaks to one of three routes only.",
+    "samples": "Every picture is a capture of the real desk or of a page it wrote. The file list, sizes and SHA-256 values come from products/blueprint/paid-hashes.json. The calculator is lib/route-trial.ts and runs in the browser.",
+    "motion": "None added. Focus and hover states only.",
+    "verification": "Local production build, Chromium at 375, 768 and 1440 px: no sideways overflow, no control under 44 px, no page errors. Lint, type check, static link check and verify:public pass.",
+    "limits": "No physical device or screen reader test. No axe run or field speed data yet. No review by another provider yet. No customer results exist, and the page says so.",
+    "screenshots": "design/evidence/2026-12-30-blueprint-page/"
+  },
   "offers_page": {
     "date": "2026-12-29",
     "surface": "/offers, the free kit wording and the fit check wording",

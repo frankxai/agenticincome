@@ -331,3 +331,15 @@ Primary action: open the free kit or look at the page sprint. Both can be starte
 Order: the two starting points, three free kits with a real sample and a direct download each, one paid kit,
 a link to the one-week plan, two products in preparation, answers before buying. Prices come from `lib/offers.ts`. A buy button appears only when
 checkout is live for that kit.
+
+## Blueprint page, 2026-12-30
+
+Surface: `/offers/blueprint` and the free chapter at `/offers/blueprint/chapter`. Sum: `lib/route-trial.ts`.
+
+- **Buyer:** someone with a skill, a few hours a week and nothing on sale yet.
+- **Job:** decide whether the desk would help them choose, before paying.
+- **Primary action:** the first sum while the kit is closed, the Whop checkout once it is open. Second action: the free chapter, with no email asked.
+- **Order:** the printed plan, the sum, four views of the desk, one finished test with its limits, the contents, who should skip it, who made it, the terms, one last action.
+- **Price:** `lib/offers.ts` holds it and the page reads it. Euro, VAT included.
+- **Opening sales:** needs `CHECKOUT_RELEASE=live`, a whop.com address in `AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL` and the catalog status. Any one missing keeps the page closed.
+- **Paid files:** only names, sizes, checksums and short openings are in this repository. `scripts/sync-blueprint-edition.mjs` writes them from the private edition.

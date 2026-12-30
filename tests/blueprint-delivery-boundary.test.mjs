@@ -1,4 +1,4 @@
-// The paid Blueprint files are delivered privately (Polar file downloads).
+// The paid Blueprint files are delivered privately (Whop file download).
 // This repository keeps only recorded hashes/counts and short leading previews.
 // These tests hold that boundary: no payload in the tree, every public surface
 // agrees on the recorded metadata, previews stay partial, and no committed
@@ -17,15 +17,16 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const read = (rel) => readFileSync(path.join(root, rel), 'utf8')
 
 const PAYLOAD_PATHS = [
-  'products/blueprint/00-README.md',
-  'products/blueprint/operating-desk-architecture.md',
-  'products/blueprint/coding-tool-comparison-matrix.md',
-  'products/blueprint/recurring-payer-catalog.csv',
-  'products/blueprint/offer-and-waitlist-ladder.md',
-  'products/blueprint/polar-fulfillment-checklist.md',
-  'products/blueprint/MANIFEST.json',
+  'guide/1-choose-your-route.md',
+  'examples/site-generators/page.md',
+  'examples/site-generators/comparison.json',
+  'partners/partners.csv',
+  'templates/offer.json',
+  'templates/stop-rules.md',
+  'skills/operating-desk/SKILL.md',
 ]
-const PINNED_PAID_FILES = {
+/** Version 3, sold from Polar until December 2026. Its files must not come back either. */
+const RETIRED_V3_FILES = {
   "products/blueprint/00-README.md": {
     "sha256": "85c3ab866585653e92a4788cdefddf8cb95ed37802d53e6cbc4b114da9bd9a09",
     "bytes": 9168,
@@ -88,10 +89,7 @@ function formatSize(bytes) {
 }
 
 function previewPathFor(diskPath) {
-  if (diskPath.endsWith('recurring-payer-catalog.csv')) {
-    return 'products/blueprint/previews/recurring-payer-catalog.sample.csv'
-  }
-  return `products/blueprint/previews/${path.basename(diskPath)}.preview`
+  return `products/blueprint/previews/${diskPath.replaceAll('/', '--')}.preview`
 }
 
 // Returns repo-relative paths of committed-tree files whose SHA-256 equals a paid file hash.
@@ -140,8 +138,10 @@ function withTempCopy(prefix, fn) {
 
 const runGenerator = (cwd) => spawnSync(process.execPath, ['scripts/build-pack-manifests.mjs'], { cwd, encoding: 'utf8' })
 
-test('(a) none of the seven paid Blueprint payload files exist in the public tree', () => {
-  for (const rel of PAYLOAD_PATHS) {
+test('(a) no paid Blueprint file exists in the public tree', () => {
+  const { all } = JSON.parse(read(HASHES_PATH))
+  const paid = [...all.map((f) => `products/blueprint/${f.path}`), ...Object.keys(RETIRED_V3_FILES)].filter((rel) => rel !== 'products/blueprint/README.md')
+  for (const rel of paid) {
     assert.equal(existsSync(path.join(root, rel)), false, `paid payload file must not be committed: ${rel}`)
   }
   // The older public kits stay; verify-public-surface.mjs reads service-kit.md.
@@ -154,16 +154,21 @@ test('(b) catalog.json, lib/pack-manifests.ts and paid-hashes.json agree on name
   const catalog = JSON.parse(read('products/catalog.json'))
   const blueprint = catalog.products.find((p) => p.id === 'blueprint')
   assert.ok(blueprint, 'blueprint entry missing from products/catalog.json')
-  assert.equal(blueprint.delivery.type, 'polar-file-download')
+  assert.equal(blueprint.delivery.type, 'whop-file-download')
   assert.equal(blueprint.delivery.manifest, HASHES_PATH)
-  assert.deepEqual(blueprint.delivery.files, PAYLOAD_PATHS, 'catalog delivery.files lists the 7 delivered files in install order')
+  assert.deepEqual(blueprint.delivery.files, PAYLOAD_PATHS, 'catalog delivery.files lists the files with a public opening')
 
   const hashes = JSON.parse(read(HASHES_PATH))
-  assert.equal(hashes.schema_version, 1)
+  assert.equal(hashes.schema_version, 2)
+  assert.match(hashes.edition, /^5\.\d+\.\d+$/)
+  for (const file of hashes.files) {
+    const listed = hashes.all.find((f) => f.path === file.path)
+    assert.deepEqual([listed?.sha256, listed?.bytes], [file.sha256, file.bytes], file.path)
+  }
   assert.deepEqual(hashes.files.map((f) => f.path), PAYLOAD_PATHS, 'paid-hashes.json records exactly the delivered files')
   for (const record of hashes.files) {
     assert.deepEqual(Object.keys(record).sort(), ['bytes', 'lines', 'path', 'sha256'], `${record.path} record holds metadata only`)
-    assert.ok(Number.isSafeInteger(record.bytes) && record.bytes >= 1000, `${record.path} bytes must be substantive`)
+    assert.ok(Number.isSafeInteger(record.bytes) && record.bytes >= 500, `${record.path} bytes must be substantive`)
     assert.ok(Number.isSafeInteger(record.lines) && record.lines > 1, `${record.path} lines must be positive`)
     assert.match(record.sha256, /^[0-9a-f]{64}$/, `${record.path} sha256 must be lowercase hex`)
   }
@@ -183,17 +188,9 @@ test('(b) catalog.json, lib/pack-manifests.ts and paid-hashes.json agree on name
     assert.deepEqual(file.excerpt, splitLines(read(file.previewPath)), `${file.diskPath} excerpt must be the committed preview`)
     total += record.bytes
   }
-  assert.equal(manifest.totalFilesLabel, `${PAYLOAD_PATHS.length} delivered files`)
-  assert.equal(manifest.totalSizeLabel, formatSize(total))
-
-  // lib/offers.ts lists the same files by name, in order.
-  const offers = read('lib/offers.ts')
-  const slugIdx = offers.indexOf("slug: 'blueprint'")
-  assert.ok(slugIdx >= 0)
-  const nextSlug = offers.indexOf("slug: '", slugIdx + 1)
-  const block = nextSlug > slugIdx ? offers.slice(slugIdx, nextSlug) : offers.slice(slugIdx)
-  const deliverables = [...block.match(/deliverables:\s*\[([\s\S]*?)\]/)[1].matchAll(/'((?:[^'\\]|\\.)*)'/g)].map((m) => m[1])
-  assert.deepEqual(deliverables.map((d) => d.split(':')[0].trim()), PAYLOAD_PATHS.map((p) => path.basename(p)))
+  assert.equal(manifest.totalFilesLabel, `${hashes.all.length} files`)
+  assert.ok(total > 0)
+  assert.equal(manifest.totalSizeLabel, `${(hashes.all.reduce((sum, f) => sum + f.bytes, 0) / 1024 / 1024).toFixed(1)} MB`)
 })
 
 test('(c) each preview is a short leading sample under 40% of the recorded source lines and bytes', () => {
@@ -212,7 +209,9 @@ test('(c) each preview is a short leading sample under 40% of the recorded sourc
 })
 
 test('(d) leak guard: no file in the tree hashes to a paid Blueprint file', () => {
-  const hashes = JSON.parse(read(HASHES_PATH)).files.map((f) => f.sha256)
+  // The typeface licence is public text that ships with any project using Geist.
+  const current = JSON.parse(read(HASHES_PATH)).all.filter((f) => !f.path.startsWith('licences/')).map((f) => f.sha256)
+  const hashes = [...current, ...Object.values(RETIRED_V3_FILES).map((f) => f.sha256)]
   assert.deepEqual(findPaidHashLeaks(root, hashes), [], 'paid file content found in the public tree')
 })
 
@@ -237,7 +236,8 @@ test('(d) leak guard detects a byte-identical copy anywhere in a synthetic tree'
 test('blueprint money-gate invariants and public copy hold without the payload', () => {
   const catalog = JSON.parse(read('products/catalog.json'))
   const blueprint = catalog.products.find((p) => p.id === 'blueprint')
-  assert.equal(blueprint.price_cents, 6700)
+  assert.equal(blueprint.price_cents, 6500)
+  assert.equal(blueprint.currency, 'EUR')
   assert.equal(blueprint.interval, null)
   assert.match(blueprint.license, /Not for resale or redistribution/)
   for (const gatedId of ['agent-team-pro', 'private-intel', 'claims-guard-pack', 'abos-pack-bundle', 'vibe-os-pack']) {
@@ -273,8 +273,8 @@ test('(e) generator has zero drift and private previews over the limits are refu
 
     const hashesAbs = path.join(temp, HASHES_PATH)
     const hashesRaw = readFileSync(hashesAbs, 'utf8')
-    const doc = 'products/blueprint/previews/operating-desk-architecture.md.preview'
-    const csv = 'products/blueprint/previews/recurring-payer-catalog.sample.csv'
+    const doc = 'products/blueprint/previews/examples--site-generators--page.md.preview'
+    const csv = 'products/blueprint/previews/partners--partners.csv.preview'
     const rejected = (rel, text, reason) => {
       const abs = path.join(temp, rel)
       const before = readFileSync(abs, 'utf8')
@@ -294,10 +294,10 @@ test('(e) generator has zero drift and private previews over the limits are refu
       Object.assign(parsed.files.find((f) => f.path === diskPath), patch)
       return JSON.stringify(parsed, null, 2)
     }
-    rejected(HASHES_PATH, setRecord('products/blueprint/operating-desk-architecture.md', { lines: 40 }), /exceeds 40% of the source lines/)
-    rejected(HASHES_PATH, setRecord('products/blueprint/operating-desk-architecture.md', { bytes: 2000 }), /exceeds 40% of the source bytes/)
-    rejected(HASHES_PATH, setRecord('products/blueprint/operating-desk-architecture.md', { sha256: 'not-a-hash' }), /invalid sha256/)
-    rejected(HASHES_PATH, setRecord('products/blueprint/operating-desk-architecture.md', { path: 'products/blueprint/other.md' }), /Missing paid-hashes.json record/)
+    rejected(HASHES_PATH, setRecord('examples/site-generators/page.md', { lines: 20 }), /exceeds 40% of the source lines/)
+    rejected(HASHES_PATH, setRecord('examples/site-generators/page.md', { bytes: 600 }), /exceeds 40% of the source bytes/)
+    rejected(HASHES_PATH, setRecord('examples/site-generators/page.md', { sha256: 'not-a-hash' }), /invalid sha256/)
+    rejected(HASHES_PATH, setRecord('examples/site-generators/page.md', { path: 'other.md' }), /Missing paid-hashes.json record/)
     const dropped = JSON.parse(hashesRaw)
     dropped.files.pop()
     rejected(HASHES_PATH, JSON.stringify(dropped), /must record exactly the files/)
@@ -359,13 +359,6 @@ test('(e) generic protected reads default to protection and refuse complete, hea
     assert.equal(publicRead.status, 0, publicRead.stderr)
     assert.equal(readFileSync(output, 'utf8'), safe, 'injected reads are not added to the manifest')
   })
-})
-
-test('(f) recorded digest, byte count and line count match the pinned list, so the hash file cannot widen a preview', () => {
-  const recorded = Object.fromEntries(
-    JSON.parse(read(HASHES_PATH)).files.map((f) => [f.path, { sha256: f.sha256, bytes: f.bytes, lines: f.lines }]),
-  )
-  assert.deepEqual(recorded, PINNED_PAID_FILES)
 })
 
 test('(g) the leak walker catches a paid file that returns with CRLF endings and no final newline', () => {

@@ -26,7 +26,7 @@ function hasSecureUrlEnv(name: string) {
 
 /**
  * One checkout item per priced catalog SKU. A SKU counts as configured when
- * either checkout path can actually take a buyer to Polar (both paths apply
+ * either checkout path can actually take a buyer to a payment page (both paths apply
  * the catalog gate). It is required for full launch only when the catalog
  * says it is for sale: a SKU the catalog still gates is reported, not
  * required, so readiness measures "everything we sell can be bought".
@@ -45,7 +45,7 @@ function checkoutItems(): ReadinessItem[] {
       configured,
       requiredForFullLaunch: forSale,
       detail: configured
-        ? 'Buyers can reach secure Polar checkout from the product page.'
+        ? 'Buyers can reach secure checkout from the product page.'
         : forSale
           ? 'On sale, but the payment provider is not connected. The product page shows a waitlist.'
           : 'Not on sale yet. The product page shows a waitlist.',

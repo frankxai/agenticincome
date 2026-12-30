@@ -12,19 +12,19 @@ export const STARTER_STEPS = [
   ['25-30', 'Offer readers a reason to sign up'],
 ] as const
 
-/** products/blueprint/previews/recurring-payer-catalog.sample.csv, both sample rows. */
+/** products/blueprint/previews/partners--partners.csv.preview, both sample rows. */
 export const PARTNER_RECORDS = [
   {
     tool: 'Higgsfield',
-    terms: 'Up to 25% of plan price on subscriptions, renewals, and upgrades (tiered by qualifying revenue)',
-    alternative: 'Local ComfyUI / Wan open-weight video pipelines',
-    checked: '2026-09-28',
+    terms: '10% to 25% of eligible subscription payments, set by lifetime referred revenue (starts at 10%; 25% needs US$100,000 or more)',
+    alternative: 'ComfyUI (GPL-3.0) running Wan 2.2 (Apache-2.0) locally; needs your own GPU.',
+    checked: '2026-12-30',
   },
   {
     tool: 'Systeme.io',
-    terms: '60% lifetime recurring commission',
-    alternative: 'Self-hosted Ghost + Stripe Checkout',
-    checked: '2026-08-16',
+    terms: '60% for as long as the customer stays',
+    alternative: 'Ghost (MIT), self-hosted. You still pay for hosting.',
+    checked: '2026-12-30',
   },
 ] as const
 

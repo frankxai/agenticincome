@@ -109,7 +109,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
     "previewMode": "deliverable-files",
     "archiveName": "vibe-os-pack.zip",
     "totalFilesLabel": "22 files, 6 shown",
-    "totalSizeLabel": "73.2 KB",
+    "totalSizeLabel": "73.3 KB",
     "files": [
       {
         "path": "START-HERE.md",

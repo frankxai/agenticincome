@@ -258,3 +258,10 @@ built, checked. The bars above the drawings are as long as the days they stand f
 First screen: two panels of equal weight. The free kit shows its five timed steps as a sheet of paper. The
 sprint shows the same page before and after. Below, words sit left and the sample sits right for every kit.
 No motion. Evidence: `design/evidence/2026-12-29-offers-page/`.
+
+## Blueprint campaign page, 2026-12-30
+
+One idea twice: controls on the left, the page a reader would see on the right, always as light paper on the dark
+surface. Gold marks the price and the two lines the writer still has to fill in. Emerald marks controls and the main
+button. No image, video, new font or brand asset. Nothing moves by itself, so the reduced-motion frame is the same frame.
+Evidence: `design/evidence/2026-12-30-blueprint-page/`.

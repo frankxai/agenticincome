@@ -841,5 +841,39 @@
     ],
     "evidence": "design/evidence/2026-12-22-site-review/ holds the workbench before the change, the new page and its closed state at 375 and 1440 pixels (the page also at 768), a running review and the ending of a finished one.",
     "limits": "Chromium only. No screen reader was run. Not yet reviewed by another provider or by a person."
+  },
+  "blueprint_campaign_page": {
+    "date": "2026-12-30",
+    "route": "/offers/blueprint",
+    "scope": [
+      "app/offers/blueprint/page.tsx",
+      "app/offers/blueprint/ScoreDesk.tsx",
+      "app/offers/blueprint/LedgerTrial.tsx",
+      "app/offers/blueprint/blueprint.css",
+      "components/Nav.tsx",
+      "components/PackInspector.tsx",
+      "lib/comparison-draft.ts",
+      "lib/ledger-check.ts"
+    ],
+    "constitution_revision": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "marketing_brief_revision": "d2486a3",
+    "sources": [
+      "design/PAGE_SPEC.md",
+      "design/SCENE_BRIEF.md",
+      "DESIGN.md",
+      "TASTE.md",
+      "pull request #257"
+    ],
+    "decision": "Package first, then a working scoring sheet. It beat the sheet as first screen and a long letter with the files at the end.",
+    "browser_checks": [
+      "Local production build in headless Chromium at 375, 768 and 1440 pixels with reduced motion. Document scrollWidth equals the viewport width at all three.",
+      "axe-core 4.14.1 with the WCAG 2.2 AA and best-practice rules: 0 violations at the three widths.",
+      "Keyboard only: arrow keys change a score and the result, End moves the days to 120 and the paid link comes off. Every focused element on the page has an outline and none sits behind the header.",
+      "The copy button puts the full Markdown draft on the clipboard, also with a 32-character tool name.",
+      "Without JavaScript the example draft, the package list and the main button are still on the page."
+    ],
+    "guidelines_audit": "Vercel Web Interface Guidelines, read 2026-12-30. Fixed: a table heading that broke inside a word at 375 pixels, a copy button with a border too faint to see. Waived: Title Case, because this brand uses sentence case; state in the address, because the sheet holds the visitor's own text.",
+    "evidence": "design/evidence/2026-12-30-blueprint-page/ holds the page before and after at the three widths.",
+    "limits": "Chromium only. No screen reader was run. Not yet reviewed by another provider or by a person."
   }
 }

@@ -54,7 +54,7 @@ This 1-page packet defines the exact repository state, Vercel environment variab
 
 ### B. After Purchase: `/delivery/blueprint` (`app/delivery/blueprint/page.tsx`)
 1. Polar sends the buyer two things immediately upon payment:
-   - The **VAT-compliant receipt email** with the attached `agentic-income-blueprint-v1.zip` download link from Polar.
+   - The **VAT-compliant receipt email** with the attached `agentic-income-operating-desk-v3.0.2.zip` download link from Polar.
    - An automatic redirect (`success_url`) to `https://www.agenticincome.ai/delivery/blueprint`.
 2. On `/delivery/blueprint`, the buyer sees:
    - Firing of the privacy-safe `delivery_view` analytics event (`offer: 'blueprint'`).
@@ -80,11 +80,14 @@ This 1-page packet defines the exact repository state, Vercel environment variab
 ## 5. 5-Minute Execution Checklist for Frank (`exp-002` Human Gate)
 
 1. [ ] **Merge PR #121** (`fix/blueprint-v3-deliverables-reconciliation`) so all 7 files in `products/blueprint/` match `products/catalog.json`.
-2. [ ] **Build the release archive:**
+2. [ ] **Build the release archive** in the private `agenticincome-paid` repository, from exactly these 7 files:
    ```bash
-   zip -j /tmp/agentic-income-blueprint-v1.zip products/blueprint/*.md
+   (cd products/blueprint && zip -X /tmp/agentic-income-operating-desk-v3.0.2.zip \
+     00-README.md operating-desk-architecture.md coding-tool-comparison-matrix.md \
+     recurring-payer-catalog.csv offer-and-waitlist-ladder.md \
+     polar-fulfillment-checklist.md MANIFEST.json)
    ```
-3. [ ] **Create the Polar product:** In Polar dashboard -> Products -> New Product -> Name: `Agentic Income Blueprint`, Price: `$67.00` USD one-time, attach `/tmp/agentic-income-blueprint-v1.zip`, copy Product ID (`prod_...`).
+3. [ ] **Create the Polar product:** In Polar dashboard -> Products -> New Product -> Name: `Agentic Income Blueprint`, Price: `$67.00` USD one-time, attach `/tmp/agentic-income-operating-desk-v3.0.2.zip`, copy Product ID (`prod_...`).
 4. [ ] **Set Vercel Production env vars** (`agenticincome` project) and redeploy:
    - `POLAR_ACCESS_TOKEN` = `<polar_oat_...>`
    - `POLAR_PRODUCT_ID_BLUEPRINT` = `<prod_...>`

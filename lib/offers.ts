@@ -178,7 +178,7 @@ export const offers: Offer[] = [
       'operating-desk-architecture.md: workspace layout, daily/weekly cadence, scenario math, and 30-day / 90-day kill criteria',
       'coding-tool-comparison-matrix.md: dated matrix across Claude Code, Codex, Gemini CLI, and Cursor plus publishable MDX comparison template',
       'recurring-payer-catalog.csv: 12 dated partner records with commission terms, cookie windows, primary URLs, and non-affiliate alternatives',
-      'offer-and-waitlist-ladder.md: 4-stage offer and waitlist ladder ($0 starter to $19-$149 packs) with copyable TypeScript and JSON schema',
+      'offer-and-waitlist-ladder.md: 4-stage offer and waitlist ladder ($0 starter to $24-$129 packs) with copyable TypeScript and JSON schema',
       'polar-fulfillment-checklist.md: self-serve Polar.sh merchant-of-record setup, 3-gate fail-closed checkout pattern, and 12-point live card rehearsal',
       'MANIFEST.json: machine-readable package manifest with exact byte sizes, line counts, and SHA-256 checksums',
     ],

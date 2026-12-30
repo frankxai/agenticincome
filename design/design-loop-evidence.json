@@ -1,4 +1,49 @@
 {
+  "offers_page": {
+    "date": "2026-12-29",
+    "surface": "/offers, the free kit wording and the fit check wording",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "marketing_brief": "starlight-design-intelligence 66816b3, brand-packs/agentic-income/PRODUCT-MARKETING.md",
+    "baseline": "Live page captured on 2026-12-29 at 375 and 1440 px.",
+    "references": [
+      "shipfa.st",
+      "aihero.dev",
+      "refactoringui.com",
+      "designjoy.co",
+      "maven.com/parlance-labs/evals",
+      "upspirelabs.com"
+    ],
+    "direction": "Open with the two things a visitor can start today, the free kit and the page sprint, then show each paid kit beside something it really produced. Chosen over a comparison table, which asks people to compare eight things before they know what one does, and over opening with the quiz, which asks before it shows anything. The older fit check was replaced here by a link to /plan, because its result used internal names and ended on 'Access requests are paused'.",
+    "samples": "Free kit steps and partner records are copied from files in this repository and compared by a test. The claim check and the music prompt are real runs, with command and commit noted in lib/offer-samples.ts.",
+    "verification": "Local production build, Chromium at 375, 768 and 1440 px. No axe violations within the page, no sideways overflow, all links and buttons at least 44 px. 9 tests.",
+    "limits": "No physical device or screen reader test. No review by another provider yet. The new security policy can only be proven on the live domain, because Cloudflare adds its script there.",
+    "screenshots": "design/evidence/2026-12-29-offers-page/",
+    "review": "A separate visual review on 2026-12-30 by another agent of the same provider judged the pages 'revise' with 12 findings. Ten were applied. Left open: the site-wide navigation, which needs the owner, and proof from a finished client sprint, which does not exist yet."
+  },
+  "page_sprint": {
+    "date": "2026-12-29",
+    "surface": "/offers/implementation-sprint and the copy on /build",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "marketing_brief": "starlight-design-intelligence 66816b3, brand-packs/agentic-income/PRODUCT-MARKETING.md",
+    "baseline": "Live pages captured on 2026-12-29 at 375 and 1440 px.",
+    "direction": "Open with this page before and after, side by side, then the ten days, then who does the work, then a brief that becomes an email. Chosen over opening with the brief, which asks before it shows anything, and over opening with the timeline, which explains the process before the result. A slider was replaced after review: it hid one side and had to be dragged before it made sense.",
+    "verification": "Local production build, Chromium at 375, 768 and 1440 px. Empty form, filled form, copy and mail link. No axe violations within the page, no sideways overflow, all buttons and fields at least 44 px. 8 tests.",
+    "limits": "No physical device or screen reader test. No review by another provider yet. No test email was sent. The comparison pictures are screenshots and must be retaken when the first screen changes.",
+    "screenshots": "design/evidence/2026-12-29-page-sprint/",
+    "portrait": "app/offers/implementation-sprint/frank-riemer.webp is a plain crop of public/images/portraits/frank-presenting-oracle-2025.jpg in frankxai/frankx.ai-vercel-website, the photo on https://www.frankx.ai/about. Nothing in it was altered.",
+    "background_line": "'He designed enterprise AI Centers of Excellence across EMEA' is the cleared line recorded in AGENTS.md of frankxai/gencreator.ai."
+  },
+  "sales_plan": {
+    "date": "2026-12-29",
+    "surface": "/plan, with entry links on /start and /workbench",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "marketing_brief": "starlight-design-intelligence d2486a3, brand-packs/agentic-income/PRODUCT-MARKETING.md",
+    "baseline": "New route. Entry pages at main b50dcc8.",
+    "direction": "Questions on the left, a one-page plan that fills in on the right. Chosen over a centred form that asks for an email first and over a long sales letter with order bumps.",
+    "verification": "Local production build, Chromium at 375, 768 and 1440 px. All three questions, Back, reload of a shared link, copy, focus after each answer. No axe violations within the page, no sideways overflow, all buttons at least 44 px. web-guidelines-lint: 0 errors, 0 warnings. 39 answer combinations covered by tests.",
+    "limits": "No physical device or screen reader test. No review by another provider yet. Conversion is unmeasured: intake, checkout and analytics forwarding are off in production on this date.",
+    "screenshots": "design/evidence/2026-12-29-sales-plan/"
+  },
   "paid_community": {
     "date": "2026-12-25",
     "surface": "/workbench/paid-community, /workbench, /tools and /disclosure",

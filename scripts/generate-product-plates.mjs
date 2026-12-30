@@ -173,7 +173,7 @@ const plates = {
     code: 'PACKAGED · $24',
     title: 'State-to-Prompt Sonic Studio Pipeline',
     subtitle: '3 Claude skills, 4 Python audio utilities, and worked session scripts',
-    footerLeft: 'SOURCE: frankxai/vibe-os · MIT · OWN SUNO ACCOUNT REQ.',
+    footerLeft: 'SOURCE: frankxai/vibe-os · FSL-1.1 · OWN SUNO ACCOUNT REQ.',
     footerRight: '3 SKILLS · 4 PYTHON TOOLS',
     body: `
       <rect x="28" y="134" width="584" height="142" rx="10" fill="#0A0C14" stroke="#1A1F2E"/>

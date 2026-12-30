@@ -25,6 +25,8 @@ const EVENT_PROPERTIES = {
   offer_brief_exported: ['path', 'ts'],
   offer_brief_error: ['path', 'ts'],
   fit_check_completed: ['path', 'offer', 'source', 'state', 'ts'],
+  sales_plan_finished: ['path', 'offer', 'state', 'ts'],
+  sales_plan_copied: ['path', 'state', 'ts'],
   site_review_started: ['path', 'ts'],
   site_review_finished: ['path', 'ts'],
   site_review_stopped: ['path', 'ts'],

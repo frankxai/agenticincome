@@ -13,9 +13,13 @@ const DATADOG_RUM_CONNECT_SUFFIX = DATADOG_RUM_ENABLED
   ? ' https://browser-intake-datadoghq.eu https://*.browser-intake-datadoghq.eu'
   : ''
 
+// Cloudflare Web Analytics. Cloudflare adds this script at its edge because the domain is proxied there,
+// and the script sends its counts to /cdn-cgi/rum on this same domain, so connect-src stays as it is.
+const CLOUDFLARE_ANALYTICS = ' https://static.cloudflareinsights.com'
+
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${DATADOG_RUM_SCRIPT_SUFFIX}`,
+  `script-src 'self' 'unsafe-inline'${CLOUDFLARE_ANALYTICS}${DATADOG_RUM_SCRIPT_SUFFIX}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self' data:",

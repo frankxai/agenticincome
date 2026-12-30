@@ -34,7 +34,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
     "previewMode": "deliverable-files",
     "archiveName": "agentic-income-starter-kit.md",
     "totalFilesLabel": "2 delivered files",
-    "totalSizeLabel": "3.3 KB",
+    "totalSizeLabel": "3.4 KB",
     "licenseShort": "Free personal business use",
     "plateSvg": "/images/products/plate-starter-kit.svg",
     "skipIf": "Skip this if you want mass-generated articles for tools you have never tested or an automated revenue scheme.",
@@ -43,7 +43,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "downloads/agentic-income-starter-kit.md",
         "diskPath": "public/downloads/agentic-income-starter-kit.md",
-        "bytes": 2144,
+        "bytes": 2180,
         "sizeLabel": "2.1 KB",
         "kind": "markdown",
         "badge": "Live download",
@@ -61,7 +61,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "",
           "## The 30-Minute Sprint",
           "",
-          "### 00-05: Choose A Category",
+          "### 00-05: Pick a tool type you know",
           "",
           "Pick one AI-tool category you have touched directly:",
           "",
@@ -108,9 +108,9 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
     "slug": "vibe-os-pack",
     "previewMode": "product-specification",
     "archiveName": "products/vibe-os-pack/PRODUCT.md",
-    "totalFilesLabel": "Product specification · MIT source in frankxai/vibe-os",
-    "totalSizeLabel": "1.6 KB spec",
-    "licenseShort": "MIT source · Packaged edition",
+    "totalFilesLabel": "Product specification · FSL-1.1 source in frankxai/vibe-os",
+    "totalSizeLabel": "1.7 KB spec",
+    "licenseShort": "FSL-1.1 source · Packaged edition",
     "plateSvg": "/images/products/plate-vibe-os-pack.svg",
     "skipIf": "Skip this if you want medical or therapeutic claims, do not use Suno or local audio scripts, or prefer cloning frankxai/vibe-os from GitHub yourself for free.",
     "buyIf": "Pick this if you create AI music or focus sessions and want the versioned skills, Python prompt and mixer scripts, and release checklist in one ready archive.",
@@ -118,8 +118,8 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "products/vibe-os-pack/PRODUCT.md",
         "diskPath": "products/vibe-os-pack/PRODUCT.md",
-        "bytes": 1683,
-        "sizeLabel": "1.6 KB",
+        "bytes": 1697,
+        "sizeLabel": "1.7 KB",
         "kind": "markdown",
         "badge": "Package spec",
         "totalLines": 22,
@@ -128,7 +128,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "",
           "- **Product ID:** `vibe-os-pack`",
           "- **Price:** `$24` one-time (packaged edition; checkout gated pending Polar upload)",
-          "- **Upstream Source:** `github.com/frankxai/vibe-os` (MIT licensed)",
+          "- **Upstream Source:** `github.com/frankxai/vibe-os` (FSL-1.1 licence, public source)",
           "- **Delivery Path:** `/delivery/vibe-os-pack`",
           "",
           "## Included Package Tree",
@@ -145,7 +145,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "",
           "- **Not medical or therapeutic software:** The documentation cites published acoustic literature for creative study; no health or clinical outcomes are claimed.",
           "- **Requires your own generation account:** Audio generation runs on your own Suno or local synth setup.",
-          "- **Public MIT source:** You can assemble the raw files yourself from `frankxai/vibe-os` for free; buy this `$24` archive only if you want the versioned, checksummed single-download bundle with quickstart examples."
+          "- **Public source:** You can assemble the raw files yourself from `frankxai/vibe-os` for free; buy this `$24` archive only if you want the versioned, checksummed single-download bundle with quickstart examples."
         ]
       }
     ]

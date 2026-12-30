@@ -29,7 +29,12 @@ export default function Start() {
         document the tradeoffs, and give readers an honest next step they can verify for themselves.
       </p>
 
-      <ol className="mt-8 space-y-6">
+      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <Link href="/plan" className="cta">Get a one-week sales plan</Link>
+        <span className="text-muted">Three questions, no email.</span>
+      </div>
+
+      <ol className="mt-10 space-y-6">
         {[
           { t: 'Pick one tool category you actually use', d: 'Voice, video, writing, or coding: choose a workflow where you have real firsthand opinions. You can only recommend honestly what you have tested.' },
           { t: 'Write the comparison in an inspectable shape', d: 'Lead with the answer, show the criteria, name the tradeoffs, date the evidence, and disclose any material incentive.' },

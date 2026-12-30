@@ -234,7 +234,7 @@ test('a sandbox release opens the API path against sandbox only; static links st
 
 test('catalog-gated SKUs stay closed on both paths even with every env var set', async () => {
   configureEverything()
-  for (const id of ['private-intel', 'agent-team-pro', 'claims-guard-pack', 'abos-pack-bundle', 'vibe-os-pack']) {
+  for (const id of ['private-intel', 'agent-team-pro']) {
     assert.equal(isCheckoutLive(id), false, id)
     const response = await postCheckout(id)
     assert.equal(response.status, 503, id)
@@ -248,11 +248,18 @@ test('catalog-gated SKUs stay closed on both paths even with every env var set',
   assert.equal(calls.length, 0)
 })
 
-test('starter-kit is never sold', async () => {
+test('free products are never sold, and their checkout link leads to the download', async () => {
   configureEverything()
-  const response = await postCheckout('starter-kit')
-  assert.equal(response.status, 400)
-  assert.equal((await response.json()).reason, 'free_product')
+  for (const id of ['starter-kit', 'claims-guard-pack', 'abos-pack-bundle', 'vibe-os-pack']) {
+    assert.equal(isCheckoutLive(id), false, id)
+    const response = await postCheckout(id)
+    assert.equal(response.status, 400, id)
+    assert.equal((await response.json()).reason, 'free_product', id)
+    assert.equal(checkoutUrl(getOffer(id)), null, id)
+    const redirect = await GET(new Request(`https://agenticincome.ai/api/checkout?offer=${id}`))
+    assert.equal(new URL(redirect.headers.get('location')).pathname, getOffer(id).deliveryPath, id)
+  }
+  assert.equal(calls.length, 0)
 })
 
 // --- the live path: product page -> session -> success ---------------------

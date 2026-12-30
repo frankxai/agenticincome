@@ -1,22 +1,35 @@
-# Vibe OS Pack · Product Specification
+# Vibe OS
 
 - **Product ID:** `vibe-os-pack`
-- **Price:** `$24` one-time (packaged edition; checkout gated pending Polar upload)
-- **Upstream Source:** `github.com/frankxai/vibe-os` (FSL-1.1 licence, public source)
-- **Delivery Path:** `/delivery/vibe-os-pack`
+- **Price:** Free since 30 December 2026
+- **Download:** `/downloads/vibe-os-pack.zip`, 22 files, 73 KB
+- **Source:** `github.com/frankxai/vibe-os` at `dcc76c9`, FSL-1.1 licence
 
-## Included Package Tree
+Turns a named mood into a Suno prompt and mixes tones on your computer. Not medical or therapeutic.
 
-- `skills/suno-prompt-architect/SKILL.md`: Structured prompt engineering for Suno v4 (`BPM`, key, arrangement metatags, vocal clarity fixes).
-- `skills/session-state-designer/SKILL.md`: Maps target work states (deep focus, sprint, decompression) to tempo, harmonic density, and instrumentation.
-- `skills/catalog-release-qc/SKILL.md`: Pre-release loudness, stem naming, and metadata checklist.
-- `tools/state_to_prompt.py`: Deterministic CLI generator turning session parameters into reproducible prompt strings.
-- `tools/stem_mixer.py` & `tools/tone_layer.py`: Local Python utilities for subtle ambient bed and tone layering.
-- `docs/state-change-whitepaper.md`: Research-cited notes on acoustic tempo, distraction reduction, and listening routines.
-- `examples/focus-session-run.md` & `examples/release-prep-run.md`: Two end-to-end worked transcripts.
+## Files in the zip
 
-## Important Boundaries & Who Should Skip This
+- `LICENSE`
+- `LICENSING.md`
+- `NOTICE`
+- `README.md`
+- `START-HERE.md`
+- `docs/QUICK_REFERENCE.md`
+- `docs/README.md`
+- `docs/VERIFICATION_REPORT.md`
+- `docs/frequency-healing-research.md`
+- `docs/music-psychology-research.md`
+- `docs/vibe-os-production-system.md`
+- `docs/whitepaper-the-science-of-state-change.md`
+- `examples/generate_meditation_session.sh`
+- `examples/subliminal_528hz.sh`
+- `requirements.txt`
+- `skills/suno-ai-mastery.md`
+- `skills/suno-prompt-architect.md`
+- `skills/vibe-os-master.md`
+- `tools/frequency-generator-pro.py`
+- `tools/frequency-generator.py`
+- `tools/vibe-os-mixer.py`
+- `tools/vibe-prompt-generator.py`
 
-- **Not medical or therapeutic software:** The documentation cites published acoustic literature for creative study; no health or clinical outcomes are claimed.
-- **Requires your own generation account:** Audio generation runs on your own Suno or local synth setup.
-- **Public source:** You can assemble the raw files yourself from `frankxai/vibe-os` for free; buy this `$24` archive only if you want the versioned, checksummed single-download bundle with quickstart examples.
+The list comes from `products/free-kits.json`. Rebuild it with `node scripts/build-free-kits.mjs`.

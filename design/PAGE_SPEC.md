@@ -328,6 +328,6 @@ Surface: `/offers/implementation-sprint`. Mail text: `lib/sprint-brief.ts`.
 
 Reader: someone with one proven skill who wants to sell it and does not yet know which offer fits.
 Primary action: open the free kit or look at the page sprint. Both can be started today.
-Order: the two starting points, four paid kits with a real sample each, a link to the one-week plan, two
-products in preparation, answers before buying. Prices come from `lib/offers.ts`. A buy button appears only when
+Order: the two starting points, three free kits with a real sample and a direct download each, one paid kit,
+a link to the one-week plan, two products in preparation, answers before buying. Prices come from `lib/offers.ts`. A buy button appears only when
 checkout is live for that kit.

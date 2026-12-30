@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { baseOpenGraph } from '@/lib/open-graph'
 import { checkoutPath, checkoutUrl, getOffer, offers, type Offer } from '@/lib/offers'
 import { BUNDLE_PACKS, CLAIM_CHECK, MUSIC_PROMPT, PARTNER_RECORDS, STARTER_STEPS } from '@/lib/offer-samples'
+import { KitDownload } from '@/components/KitDownload'
 import { TrackedLink } from '@/components/TrackedLink'
 import { CheckoutLink } from '@/components/CheckoutLink'
 import { PolarCheckoutButton } from '@/components/PolarCheckoutButton'
@@ -13,8 +14,8 @@ import before from './implementation-sprint/before.webp'
 import after from './implementation-sprint/after.webp'
 import './offers.css'
 
-const title = 'Free kit, paid kits and the page sprint'
-const description = 'Plan your first product comparison with a free kit, use a paid kit for one job, or have your offer page built in ten days.'
+const title = 'Free kits, the Blueprint and the page sprint'
+const description = 'Download four free kits to plan, check and publish what you sell, or have your offer page built in ten days.'
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: '/offers' },
@@ -48,7 +49,7 @@ function ClaimSample() {
           : text)}
       </p>
       <ol className="of-findings">{CLAIM_CHECK.findings.map((finding) => <li key={finding}>{finding}</li>)}</ol>
-      <figcaption>A test page written to fail. The free version found {CLAIM_CHECK.total} problems. Five are shown.</figcaption>
+      <figcaption>A test page written to fail. Claims Guard found {CLAIM_CHECK.total} problems. Five are shown.</figcaption>
     </figure>
   )
 }
@@ -78,28 +79,31 @@ function BundleSample() {
   )
 }
 
-const KITS: { slug: string; gain: string; text: string; look: string; sample: ReactNode }[] = [
-  {
-    slug: 'blueprint', gain: 'Publish a comparison readers can check', sample: <PartnerSample />,
-    text: 'A scoring sheet, a page template and 12 partner records. Each record has an option that pays you nothing, so your readers see both.',
-    look: 'Read samples from the Blueprint',
-  },
+type Kit = { slug: string; gain: string; text: string; look: string; sample: ReactNode }
+
+const FREE_KITS: Kit[] = [
   {
     slug: 'claims-guard-pack', gain: 'Check a sales page before you publish it', sample: <ClaimSample />,
     text: 'It flags risky promises, numbers with no source and paid links you forgot to disclose. You decide what to change.',
-    look: 'See what Claims Guard checks',
+    look: 'Read the files first',
   },
   {
     slug: 'abos-pack-bundle', gain: 'Give your AI tools your plans, costs and rules', sample: <BundleSample />,
     text: 'Four sets of plain text files for Claude Code, Codex and similar tools. Claims Guard is included.',
-    look: 'See what is in the bundle',
+    look: 'Read the files first',
   },
   {
     slug: 'vibe-os-pack', gain: 'Turn the mood you want into a music prompt', sample: <MusicSample />,
     text: 'Name a mood such as deep focus or workout. It writes a Suno prompt with a tempo, a key and instruments. You need your own Suno account.',
-    look: 'See what is in Vibe OS',
+    look: 'Read the files first',
   },
 ]
+
+const PAID_KIT: Kit = {
+  slug: 'blueprint', gain: 'Publish a comparison readers can check', sample: <PartnerSample />,
+  text: 'A scoring sheet, a page template and 12 partner records. Each record has an option that pays you nothing, so your readers see both.',
+  look: 'Read samples from the Blueprint',
+}
 
 const LATER: { slug: string; text: string; look: string }[] = [
   { slug: 'private-intel', text: 'A monthly note on which partner programs changed their terms, with sources and dates.', look: 'Read a sample issue' },
@@ -107,8 +111,8 @@ const LATER: { slug: string; text: string; look: string }[] = [
 ]
 
 const QUESTIONS = [
-  ['Which kits can I use for free?', 'The free kit opens on this site. Claims Guard, Vibe OS and the four-pack bundle are also public on GitHub, and you can use them there under each project\'s licence. Their price covers a packaged copy with a fixed version and install notes.'],
-  ['When can I buy a paid kit?', 'As soon as its listing shows a buy button. Until then we take no payment.'],
+  ['What does free mean here?', 'You download the files without a payment, a form or an account. Claims Guard and the four packs use the MIT licence. Vibe OS uses FSL-1.1: you may use and change it, but not to build a competing product.'],
+  ['When can I buy the Blueprint?', 'As soon as its listing shows a buy button. Until then we take no payment.'],
   ['Can I get my money back?', 'Yes, for any kit you buy once, within 30 days. Polar handles the payment and the refund.'],
   ['Will a kit earn me money?', 'We cannot promise that. It depends on what you sell and who sees it.'],
 ] as const
@@ -147,13 +151,12 @@ export default function Offers() {
   const free = getOffer('starter-kit')
   const sprint = getOffer('implementation-sprint')
   const find = (slug: string) => offers.filter((offer) => offer.slug === slug)
-  const anyKitOnSale = KITS.some(({ slug }) => find(slug).some(canBuy))
 
   return (
     <div className="of">
       <header>
         <h1>Get help selling what you know.</h1>
-        <p className="of-lead">Plan it yourself with the free kit, use a paid kit for one job, or have us build the page.</p>
+        <p className="of-lead">Do it yourself with four free kits, or have us build the page.</p>
       </header>
 
       <div className="of-doors">
@@ -185,24 +188,40 @@ export default function Offers() {
       </div>
 
       <section id="pack-ladder" aria-labelledby="kits-title">
-        <h2 id="kits-title">Four kits, each for one job</h2>
-        <p className="of-intro">
-          {anyKitOnSale ? 'Every sample below is real.' : 'None is on sale yet. Every sample below is real, so you can judge each kit now.'}
-        </p>
-        {KITS.map(({ slug, gain, text, look, sample }) => find(slug).map((offer) => (
+        <h2 id="kits-title">Three more free kits</h2>
+        <p className="of-intro">One click downloads the files. There is no form and no account.</p>
+        {FREE_KITS.map(({ slug, gain, text, look, sample }) => find(slug).map((offer) => (
           <article key={slug} className="of-kit">
             <div>
               <h3>{gain}</h3>
               <p>{text}</p>
-              <p className="of-price"><Price offer={offer} /><span>{offer.title}</span></p>
+              <p className="of-price"><strong>{offer.price}</strong><span>{offer.title}</span></p>
               <div className="of-go">
-                <Buy offer={offer} />
-                <OfferLink offer={offer} className="cta-secondary">{look}</OfferLink>
+                <KitDownload offer={offer} source="offers-index" className="cta" />
+                <OfferLink offer={offer} className="of-link">{look}</OfferLink>
               </div>
             </div>
             {sample}
           </article>
         )))}
+      </section>
+
+      <section aria-labelledby="paid-title">
+        <h2 id="paid-title">One paid kit</h2>
+        {find(PAID_KIT.slug).map((offer) => (
+          <article key={offer.slug} className="of-kit">
+            <div>
+              <h3>{PAID_KIT.gain}</h3>
+              <p>{PAID_KIT.text}</p>
+              <p className="of-price"><Price offer={offer} /><span>{offer.title}</span></p>
+              <div className="of-go">
+                <Buy offer={offer} />
+                <OfferLink offer={offer} className="cta-secondary">{PAID_KIT.look}</OfferLink>
+              </div>
+            </div>
+            {PAID_KIT.sample}
+          </article>
+        ))}
       </section>
 
       <section id="fit-check" className="of-plan" aria-labelledby="plan-title">

@@ -172,29 +172,33 @@ const starterFiles = [
 ]
 const starterTotalBytes = starterFiles.reduce((sum, f) => sum + f.bytes, 0)
 
-const vibeFiles = [
-  readDiskItem('products/vibe-os-pack/PRODUCT.md', {
-    protectedDeliverable: false,
-    badge: 'Package spec',
-    excerptLines: 22,
-  }),
-]
+const freeKits = JSON.parse(readFileSync(path.join(root, 'products/free-kits.json'), 'utf8')).kits
+// The files worth reading first. The zip holds every file named in products/free-kits.json.
+function readKit(slug, badges) {
+  const kit = freeKits.find((item) => item.slug === slug)
+  return {
+    archiveName: `${slug}.zip`,
+    totalFilesLabel: `${kit.files.length} files, ${Object.keys(badges).length} shown`,
+    totalSizeLabel: formatSize(kit.bytes),
+    files: Object.entries(badges).map(([file, badge]) => {
+      if (!kit.files.includes(file)) throw new Error(`${file} is not in ${slug}.zip`)
+      return readDiskItem(`products/${slug}/kit/${file}`, { protectedDeliverable: false, displayPath: file, kind: inferKind(file), badge, excerptLines: 24 })
+    }),
+  }
+}
 
-const claimsFiles = [
-  readDiskItem('products/claims-guard-pack/PRODUCT.md', {
-    protectedDeliverable: false,
-    badge: 'Package spec',
-    excerptLines: 25,
-  }),
-]
-
-const abosFiles = [
-  readDiskItem('products/abos-pack-bundle/PRODUCT.md', {
-    protectedDeliverable: false,
-    badge: 'Bundle spec',
-    excerptLines: 19,
-  }),
-]
+const vibeKit = readKit('vibe-os-pack', {
+  'START-HERE.md': 'Start here', 'tools/vibe-prompt-generator.py': 'Prompt generator', 'skills/suno-prompt-architect.md': 'Prompt guide',
+  'docs/QUICK_REFERENCE.md': 'Quick reference', 'docs/music-psychology-research.md': 'Research notes', 'examples/generate_meditation_session.sh': 'Example session',
+})
+const claimsKit = readKit('claims-guard-pack', {
+  'START-HERE.md': 'Start here', 'SKILL.md': 'The five checks', 'scripts/claims-guard.mjs': 'Command',
+  'fixtures/failing-launch-page.md': 'Page that fails', 'fixtures/clean-launch-page.md': 'Page that passes', 'ci/claims-guard.yml': 'GitHub check',
+})
+const abosKit = readKit('abos-pack-bundle', {
+  'START-HERE.md': 'Start here', 'claims-guard-pack/SKILL.md': 'Claims Guard', 'business-intelligence-pack/SKILL.md': 'Business Intelligence',
+  'design-contract-pack/SKILL.md': 'Design Contract', 'weekly-rhythm-pack/SKILL.md': 'Weekly Rhythm', 'registry.json': 'Index',
+})
 
 const teamFiles = [
   readDiskItem('products/agent-team-pro/PRODUCT.md', {
@@ -237,31 +241,25 @@ const manifests = {
   },
   'vibe-os-pack': {
     slug: 'vibe-os-pack',
-    previewMode: 'product-specification',
-    archiveName: 'products/vibe-os-pack/PRODUCT.md',
-    totalFilesLabel: 'Product specification · FSL-1.1 source in frankxai/vibe-os',
-    totalSizeLabel: `${vibeFiles[0].sizeLabel} spec`,
-    licenseShort: 'FSL-1.1 source · Packaged edition',
+    previewMode: 'deliverable-files',
+    ...vibeKit,
+    licenseShort: 'FSL-1.1 licence',
     plateSvg: '/images/products/plate-vibe-os-pack.svg',
     skipIf:
-      'Skip this if you want medical or therapeutic claims, do not use Suno or local audio scripts, or prefer cloning frankxai/vibe-os from GitHub yourself for free.',
+      'Skip this if you want a tool that makes the music itself, or any medical or therapeutic effect. It writes prompts and mixes tones.',
     buyIf:
-      'Pick this if you create AI music or focus sessions and want the versioned skills, Python prompt and mixer scripts, and release checklist in one ready archive.',
-    files: vibeFiles,
+      'Pick this if you make music with Suno and want the same prompt structure every time.',
   },
   'claims-guard-pack': {
     slug: 'claims-guard-pack',
-    previewMode: 'product-specification',
-    archiveName: 'products/claims-guard-pack/PRODUCT.md',
-    totalFilesLabel: 'Product specification · MIT source in frankxai/agentic-business-os',
-    totalSizeLabel: `${claimsFiles[0].sizeLabel} spec`,
-    licenseShort: 'MIT source · Packaged edition',
+    previewMode: 'deliverable-files',
+    ...claimsKit,
+    licenseShort: 'MIT licence',
     plateSvg: '/images/products/plate-claims-guard-pack.svg',
     skipIf:
-      'Skip this if you require formal legal review from a licensed attorney (this is an editorial audit skill, never legal advice) or prefer pulling the MIT source from GitHub.',
+      'Skip this if you need a lawyer. It checks wording and never gives legal advice.',
     buyIf:
-      'Pick this if you publish comparisons, product pages, or newsletters and want deterministic checks for earnings claims, dated citations, voice restraint, and disclosures.',
-    files: claimsFiles,
+      'Pick this if you publish sales pages, posts or emails and want risky claims marked before they go out.',
   },
   blueprint: {
     slug: 'blueprint',
@@ -279,17 +277,14 @@ const manifests = {
   },
   'abos-pack-bundle': {
     slug: 'abos-pack-bundle',
-    previewMode: 'product-specification',
-    archiveName: 'products/abos-pack-bundle/PRODUCT.md',
-    totalFilesLabel: 'Bundle specification · 4 MIT packs in frankxai/agentic-business-os',
-    totalSizeLabel: `${abosFiles[0].sizeLabel} spec`,
-    licenseShort: 'MIT source · Packaged bundle',
+    previewMode: 'deliverable-files',
+    ...abosKit,
+    licenseShort: 'MIT licence',
     plateSvg: '/images/products/plate-abos-pack-bundle.svg',
     skipIf:
-      'Skip this if you expect a hosted SaaS web app with user logins, or if you prefer assembling the four MIT folders yourself from frankxai/agentic-business-os.',
+      'Skip this if you want an app with a login. These are files your AI tool reads.',
     buyIf:
-      'Pick this if you run your business out of local Markdown and JSON repos and want Claims Guard, Business Intelligence, Design Contract, and Weekly Rhythm together.',
-    files: abosFiles,
+      'Pick this if you already work with an AI coding tool and want it to follow your rules.',
   },
   'agent-team-pro': {
     slug: 'agent-team-pro',

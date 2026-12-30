@@ -5,13 +5,13 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Free assets',
   description:
-    'The free layer: a revenue loop model with its assumptions, and what is still being built before the audit, prompt patterns and plugin kernel are published.',
+    'The free layer: a revenue loop model with its assumptions, Claims Guard as a download, and what is still being built.',
   alternates: { canonical: '/gifts' },
   openGraph: {
     ...baseOpenGraph,
     title: 'Free assets',
     description:
-      'The free layer: a revenue loop model with its assumptions, and what is still being built before the audit, prompt patterns and plugin kernel are published.',
+      'The free layer: a revenue loop model with its assumptions, Claims Guard as a download, and what is still being built.',
     url: '/gifts',
   },
 }
@@ -49,13 +49,13 @@ const gifts: Gift[] = [
   },
   {
     id: 'business-pack',
-    name: 'One pack out of four',
-    promise: 'The Claims Guard pack, described file by file.',
+    name: 'Claims Guard',
+    promise: 'Checks a page for claims you cannot support before you publish it.',
     detail:
-      'What the pack does, what the skill instructs, and what the manifest declares. The separation of detection from editing is the design decision worth copying: an agent that both finds and fixes a claim will quietly soften it into something it can defend. Not yet a standalone download; it currently ships inside the bundle.',
-    href: '/offers/abos-pack-bundle',
-    cta: 'Inspect the bundle',
-    state: 'building',
+      'What the pack does, what the skill instructs, and what the manifest declares. The separation of detection from editing is the design decision worth copying: an agent that both finds and fixes a claim will quietly soften it into something it can defend. It is a free download.',
+    href: '/offers/claims-guard-pack',
+    cta: 'Open Claims Guard',
+    state: 'ready',
   },
   {
     id: 'prompt-patterns',

@@ -10,7 +10,7 @@ import {
   type Answers, type SalesPlan,
 } from '@/lib/sales-plan'
 
-export type OfferCard = { title: string; price: string; live: boolean; scoped: boolean }
+export type OfferCard = { title: string; price: string; live: boolean; scoped: boolean; free: boolean }
 
 type Key = keyof Answers
 type Option = { id: string; label: string; detail: string }
@@ -220,15 +220,15 @@ export function SalesPlanner({ cards, partnerLinks, captureOpen }: {
             <section aria-label="Tools"><h3>Tools to buy</h3><p>None. You can finish this week’s steps with what you have.</p></section>
           )}
           {card && (
-            <section aria-label="Paid help">
-              <h3>{card.scoped ? 'Get it built with you' : 'A paid pack for this step'}</h3>
+            <section aria-label={card.free ? 'Free kit' : 'Paid help'}>
+              <h3>{card.scoped ? 'Get it built with you' : card.free ? 'A free kit for this step' : 'A paid pack for this step'}</h3>
               <p><strong>{card.title}</strong> <span className="sp-price">{card.price}</span></p>
               <p>{plan.offer.why}</p>
               <TrackedLink href={`/offers/${plan.offer.slug}`} event="owned_offer_clicked"
                 payload={{ source: 'sales-plan', state: card.live ? 'open' : 'closed' }}>
                 {card.scoped ? 'See what is included' : card.live ? 'See the files and buy' : 'See what is inside'}
               </TrackedLink>
-              {!card.live && !card.scoped && <p className="sp-small">Checkout is closed for now. You can inspect it for free.</p>}
+              {!card.live && !card.scoped && !card.free && <p className="sp-small">Checkout is closed for now. You can inspect it for free.</p>}
             </section>
           )}
         </div>

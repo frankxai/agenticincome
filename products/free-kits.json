@@ -1,0 +1,88 @@
+{
+  "kits": [
+    {
+      "slug": "claims-guard-pack",
+      "source": "frankxai/agentic-business-os",
+      "commit": "ba404c30d0d3aff49586a1257b2e441f005aaf6e",
+      "download": "/downloads/claims-guard-pack.zip",
+      "bytes": 9537,
+      "sha256": "25362c448d4f5538ac7f18f2a0917e2ef6f445ddfa87423ec3aad8c9fc4fa837",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "START-HERE.md",
+        "ci/claims-guard.yml",
+        "fixtures/clean-launch-page.md",
+        "fixtures/failing-launch-page.md",
+        "manifest.json",
+        "scripts/claims-guard.mjs",
+        "tests/claims-guard.test.mjs"
+      ]
+    },
+    {
+      "slug": "abos-pack-bundle",
+      "source": "frankxai/agentic-business-os",
+      "commit": "ba404c30d0d3aff49586a1257b2e441f005aaf6e",
+      "download": "/downloads/abos-pack-bundle.zip",
+      "bytes": 26326,
+      "sha256": "abe3ac532d25d9dd59eea2b5830a0d59c28de22093427cdf1ccaec950882a843",
+      "files": [
+        "LICENSE",
+        "MANIFEST.json",
+        "README.md",
+        "START-HERE.md",
+        "business-intelligence-pack/SKILL.md",
+        "business-intelligence-pack/manifest.json",
+        "business-intelligence-pack/scripts/bi-vault.mjs",
+        "claims-guard-pack/SKILL.md",
+        "claims-guard-pack/ci/claims-guard.yml",
+        "claims-guard-pack/fixtures/clean-launch-page.md",
+        "claims-guard-pack/fixtures/failing-launch-page.md",
+        "claims-guard-pack/manifest.json",
+        "claims-guard-pack/scripts/claims-guard.mjs",
+        "claims-guard-pack/tests/claims-guard.test.mjs",
+        "design-contract-pack/SKILL.md",
+        "design-contract-pack/manifest.json",
+        "design-contract-pack/scripts/check-design-contract.mjs",
+        "registry.json",
+        "scripts/abos-check.mjs",
+        "tests/bundle.test.mjs",
+        "weekly-rhythm-pack/SKILL.md",
+        "weekly-rhythm-pack/manifest.json",
+        "weekly-rhythm-pack/scripts/weekly-rhythm.mjs"
+      ]
+    },
+    {
+      "slug": "vibe-os-pack",
+      "source": "frankxai/vibe-os",
+      "commit": "dcc76c975f2ad03a64734a3f60e3ad046679792d",
+      "download": "/downloads/vibe-os-pack.zip",
+      "bytes": 74767,
+      "sha256": "a316da65df26c677e19a6f8db51b51374020c8bd0dd5938dd34894266b7ae44c",
+      "files": [
+        "LICENSE",
+        "LICENSING.md",
+        "NOTICE",
+        "README.md",
+        "START-HERE.md",
+        "docs/QUICK_REFERENCE.md",
+        "docs/README.md",
+        "docs/VERIFICATION_REPORT.md",
+        "docs/frequency-healing-research.md",
+        "docs/music-psychology-research.md",
+        "docs/vibe-os-production-system.md",
+        "docs/whitepaper-the-science-of-state-change.md",
+        "examples/generate_meditation_session.sh",
+        "examples/subliminal_528hz.sh",
+        "requirements.txt",
+        "skills/suno-ai-mastery.md",
+        "skills/suno-prompt-architect.md",
+        "skills/vibe-os-master.md",
+        "tools/frequency-generator-pro.py",
+        "tools/frequency-generator.py",
+        "tools/vibe-os-mixer.py",
+        "tools/vibe-prompt-generator.py"
+      ]
+    }
+  ]
+}

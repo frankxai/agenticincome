@@ -47,6 +47,12 @@ const nextConfig = {
       './node_modules/axe-core/axe.min.js',
     ],
   },
+  // These kits became free on 30 December 2026. Their old delivery pages now lead to the download.
+  async redirects() {
+    return ['claims-guard-pack', 'abos-pack-bundle', 'vibe-os-pack'].map((slug) => ({
+      source: `/delivery/${slug}`, destination: `/offers/${slug}`, permanent: false,
+    }))
+  },
   async headers() {
     return [
       {

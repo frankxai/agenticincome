@@ -25,6 +25,7 @@ export default function PlanPage() {
     // The same server-side test the offer page uses, so the two never disagree.
     live: Boolean(checkoutUrl(offer) || isCheckoutLive(offer.slug)),
     scoped: offer.accessMode === 'scope-first',
+    free: offer.price === 'Free',
   }]))
   const partnerLinks = Object.fromEntries(['Higgsfield', 'ElevenLabs', 'Circle'].map((tool) => [tool, getLink(tool)]))
 

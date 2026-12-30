@@ -46,7 +46,7 @@ export async function GET(req: Request) {
   }
 
   if (offer.checkout.fallback === 'delivery') {
-    const target = appendTrackingParams(new URL('/delivery/starter-kit', req.url), url.searchParams)
+    const target = appendTrackingParams(new URL(offer.deliveryPath, req.url), url.searchParams)
     await forwardAnalyticsEvent({
       event: 'checkout_redirect',
       offer: offer.slug,

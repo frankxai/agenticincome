@@ -53,9 +53,8 @@ const STEPS: {
     question: 'How much do you want to spend?',
     helper: 'You will not be charged. You can look inside any kit first.',
     options: [
-      { id: '0', keycap: '1', label: 'Free Starter Kit ($0)', detail: 'Give me the 30-minute first-loop checklist on-site right now.' },
-      { id: '39', keycap: '2', label: 'Focused single pack ($24 to $39)', detail: 'One targeted skill pack (Claims Guard or Vibe OS).' },
-      { id: '67', keycap: '3', label: 'Complete operating desk ($67 to $99)', detail: 'Full 7-file Operating Desk Blueprint or 4-pack Business OS bundle.' },
+      { id: '0', keycap: '1', label: 'Nothing for now', detail: 'The Starter Kit, Claims Guard, Vibe OS and the business packs are free.' },
+      { id: '67', keycap: '2', label: 'Up to $67', detail: 'The Blueprint: a scoring sheet, a page template and 12 partner records.' },
     ],
   },
 ]
@@ -91,21 +90,14 @@ function computeRecommendation(answers: Record<string, string>): Recommendation 
   let matchedOfferPrice = 'Free ($0)'
   let matchedReason = 'Best zero-cost starting loop before committing to any paid template.'
 
-  if (isAudio && upfrontBudgetUsd > 0) {
+  if (isAudio) {
     matchedOfferSlug = 'vibe-os-pack'
-    matchedOfferTitle = 'Vibe OS Pack'
-    matchedOfferPrice = '$24'
-    matchedReason = 'Matches your audio/media workflow with 3 Suno skills and 4 Python utilities.'
-  } else if (upfrontBudgetUsd === 39) {
-    matchedOfferSlug = 'claims-guard-pack'
-    matchedOfferTitle = 'Claims Guard Pack'
-    matchedOfferPrice = '$39'
-    matchedReason = 'Gives your pages and offers a 5-gate claim, citation, and disclosure check before publish.'
-  } else if (upfrontBudgetUsd >= 67 && canCode && hasAudience) {
+    matchedOfferTitle = 'Vibe OS'
+    matchedReason = 'Turns the mood you want into a Suno prompt with a tempo, a key and instruments.'
+  } else if (upfrontBudgetUsd === 0 && canCode && hasAudience) {
     matchedOfferSlug = 'abos-pack-bundle'
-    matchedOfferTitle = 'Agentic Business OS Pack Bundle'
-    matchedOfferPrice = '$99'
-    matchedReason = 'Combines Claims Guard, Business Intelligence, Design Contract, and Weekly Rhythm for repo-native builders.'
+    matchedOfferTitle = 'Agentic Business OS packs'
+    matchedReason = 'Gives your coding tool your plans, costs and design rules in files you own.'
   } else if (upfrontBudgetUsd >= 67) {
     matchedOfferSlug = 'blueprint'
     matchedOfferTitle = 'Agentic Income Blueprint'

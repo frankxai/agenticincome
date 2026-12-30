@@ -42,6 +42,8 @@ test('empty names fall back, and a pipe or a line break cannot break the table',
   assert.match(draftComparison({ ...exampleComparison, names: { a: ' ', b: '' } }).title, /^Tool A or Tool B\?$/)
   const { markdown } = draftComparison({ ...exampleComparison, names: { a: 'X|Y', b: 'Z\nQ' } })
   assert.ok(markdown.includes('| Criterion | Weight | X\\|Y | Z Q |'))
+  const slash = draftComparison({ ...exampleComparison, names: { a: 'X\\|Y', b: 'Z' } }).markdown
+  assert.ok(slash.includes('| Weight | X\\\\\\|Y | Z |'))
 })
 
 test('Blueprint page events carry the page and nothing the visitor typed', () => {

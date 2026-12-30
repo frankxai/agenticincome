@@ -96,7 +96,7 @@ export function draftComparison(input: Comparison) {
   const rows = CRITERIA.map((criterion, i) => ({
     name: criterion.name, weight: `${criterion.weight}%`, a: input.scores.a[i], b: input.scores.b[i],
   }))
-  const cell = (text: string) => text.replace(/\|/g, '\\|')
+  const cell = (text: string) => text.replace(/[\\|]/g, '\\$&')
 
   const markdown = [
     `# ${title}`, pick, `> ${disclosure}`, method,

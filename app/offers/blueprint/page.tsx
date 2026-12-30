@@ -175,7 +175,7 @@ export default function BlueprintPage() {
       <section className="bp-section" aria-labelledby="bp-terms">
         <h2 id="bp-terms">Before you pay</h2>
         <dl className="bp-terms">
-          <div><dt>Delivery</dt><dd>{open ? 'Polar emails a receipt and a download link after payment.' : 'Checkout is closed. When it opens, Polar will email a receipt and a private download link.'}</dd></div>
+          <div><dt>Delivery</dt><dd>{open ? 'Polar emails a receipt and a download link after payment.' : 'Checkout is closed. When it opens, you get a receipt and a private download link after payment.'}</dd></div>
           <div><dt>Refund</dt><dd>{offer.refundPolicy}</dd></div>
           <div><dt>Licence</dt><dd>Use it in your own business. Do not resell or publish the files.</dd></div>
           <div><dt>Support</dt><dd>Broken files, wrong checksums and corrections. Consulting is separate.</dd></div>

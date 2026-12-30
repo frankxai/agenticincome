@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function PlanPage() {
   const cards = Object.fromEntries(offers.map((offer): [string, OfferCard] => [offer.slug, {
-    title: offer.title,
+    title: offer.accessMode === 'scope-first' ? 'Page sprint' : offer.title,
     price: offer.price,
     // The same server-side test the offer page uses, so the two never disagree.
     live: Boolean(checkoutUrl(offer) || isCheckoutLive(offer.slug)),

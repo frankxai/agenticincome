@@ -7,7 +7,6 @@ import { checkoutPath, checkoutUrl, getOffer, offers, type Offer } from '@/lib/o
 import { BUNDLE_PACKS, CLAIM_CHECK, MUSIC_PROMPT, PARTNER_RECORDS, STARTER_STEPS } from '@/lib/offer-samples'
 import { TrackedLink } from '@/components/TrackedLink'
 import { CheckoutLink } from '@/components/CheckoutLink'
-import { OperatorFitCheck } from '@/components/OperatorFitCheck'
 import { PolarCheckoutButton } from '@/components/PolarCheckoutButton'
 import { isCheckoutLive } from '@/lib/polar'
 import before from './implementation-sprint/before.webp'
@@ -81,7 +80,7 @@ function BundleSample() {
 
 const KITS: { slug: string; gain: string; text: string; look: string; sample: ReactNode }[] = [
   {
-    slug: 'blueprint', gain: 'Publish a tool comparison readers can check', sample: <PartnerSample />,
+    slug: 'blueprint', gain: 'Publish a comparison readers can check', sample: <PartnerSample />,
     text: 'A scoring sheet, a page template and 12 partner records. Each record has an option that pays you nothing, so your readers see both.',
     look: 'Read samples from the Blueprint',
   },
@@ -91,14 +90,14 @@ const KITS: { slug: string; gain: string; text: string; look: string; sample: Re
     look: 'See what Claims Guard checks',
   },
   {
-    slug: 'vibe-os-pack', gain: 'Turn the mood you want into a music prompt', sample: <MusicSample />,
-    text: 'Name a mood such as deep focus or workout. It writes a Suno prompt with a tempo, a key and instruments. You need your own Suno account.',
-    look: 'See what is in Vibe OS',
-  },
-  {
     slug: 'abos-pack-bundle', gain: 'Give your AI tools your plans, costs and rules', sample: <BundleSample />,
     text: 'Four sets of plain text files for Claude Code, Codex and similar tools. Claims Guard is included.',
     look: 'See what is in the bundle',
+  },
+  {
+    slug: 'vibe-os-pack', gain: 'Turn the mood you want into a music prompt', sample: <MusicSample />,
+    text: 'Name a mood such as deep focus or workout. It writes a Suno prompt with a tempo, a key and instruments. You need your own Suno account.',
+    look: 'See what is in Vibe OS',
   },
 ]
 
@@ -116,6 +115,10 @@ const QUESTIONS = [
 
 const once = (offer: Offer) => (offer.price.includes('/mo') ? offer.price.replace('/mo', ' a month') : `${offer.price} once`)
 const canBuy = (offer: Offer) => isCheckoutLive(offer.slug) || Boolean(checkoutUrl(offer))
+
+function Price({ offer }: { offer: Offer }) {
+  return <span><strong>{once(offer)}</strong>{canBuy(offer) ? null : ' · not on sale yet'}</span>
+}
 
 function OfferLink({ offer, className, children }: { offer: Offer; className: string; children: ReactNode }) {
   const isScoped = offer.accessMode === 'scope-first'
@@ -174,9 +177,9 @@ export default function Offers() {
               <figure><Image src={after} alt="The same page rebuilt, headed Get your offer page built in ten days." sizes="220px" /><figcaption>After</figcaption></figure>
             </div>
             <h2 id="door-sprint">Have your offer page built in ten days</h2>
-            <p>We plan, write and build it in your own repository. You agree the price in writing first and keep everything.</p>
+            <p>We plan, write and build it in your own repository. You work with Frank Riemer, agree the price in writing first and keep everything.</p>
             <p className="of-price"><strong>{sprint.price}</strong>, excluding VAT</p>
-            <OfferLink offer={sprint} className="cta">See the ten days</OfferLink>
+            <OfferLink offer={sprint} className="cta-secondary">See the ten days</OfferLink>
           </section>
         ) : null}
       </div>
@@ -184,14 +187,14 @@ export default function Offers() {
       <section id="pack-ladder" aria-labelledby="kits-title">
         <h2 id="kits-title">Four kits, each for one job</h2>
         <p className="of-intro">
-          {anyKitOnSale ? '' : 'The paid kits are not on sale yet. '}Every sample below is real, so you can judge them now.
+          {anyKitOnSale ? 'Every sample below is real.' : 'None is on sale yet. Every sample below is real, so you can judge each kit now.'}
         </p>
         {KITS.map(({ slug, gain, text, look, sample }) => find(slug).map((offer) => (
           <article key={slug} className="of-kit">
             <div>
               <h3>{gain}</h3>
               <p>{text}</p>
-              <p className="of-price"><strong>{once(offer)}</strong><span>{offer.title}</span></p>
+              <p className="of-price"><Price offer={offer} /><span>{offer.title}</span></p>
               <div className="of-go">
                 <Buy offer={offer} />
                 <OfferLink offer={offer} className="cta-secondary">{look}</OfferLink>
@@ -202,7 +205,11 @@ export default function Offers() {
         )))}
       </section>
 
-      <section id="fit-check"><OperatorFitCheck /></section>
+      <section id="fit-check" className="of-plan" aria-labelledby="plan-title">
+        <h2 id="plan-title">Get a plan for this week</h2>
+        <p className="of-intro">Say what you sell, where buyers stop and how much time you have. You get steps that fit, a number to check and a free tool to start with.</p>
+        <Link href="/plan" className="cta-secondary">Answer three questions</Link>
+      </section>
 
       <section aria-labelledby="later-title">
         <h2 id="later-title">In preparation</h2>
@@ -211,7 +218,7 @@ export default function Offers() {
             <article key={slug}>
               <h3>{offer.title}</h3>
               <p>{text}</p>
-              <p className="of-price"><strong>{once(offer)}</strong></p>
+              <p className="of-price"><Price offer={offer} /></p>
               <div className="of-go"><Buy offer={offer} /><OfferLink offer={offer} className="of-link">{look}</OfferLink></div>
             </article>
           )))}

@@ -15,17 +15,11 @@
 .ps-go .ps-link { display: inline-flex; min-height: 46px; align-items: center; color: var(--color-ink); }
 
 .ps-hero { display: grid; gap: 48px; }
-.ps-compare { width: min(100%, 420px); margin: 0 auto; }
-.ps-frame { position: relative; overflow: hidden; border: 1px solid #3a4459; border-radius: 26px; background: var(--color-bg); }
-.ps-frame img { display: block; width: 100%; height: auto; }
-.ps-frame .ps-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
-.ps-tag { position: absolute; top: 14px; left: 16px; padding: 5px 12px; border-radius: 999px; background: #05060aE6; border: 1px solid #3a4459; font-size: .8125rem; font-weight: 600; }
-.ps-tag[data-side=after] { border-color: var(--color-accent); }
-.ps-handle { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 2px; margin-left: -1px; background: var(--color-ink); pointer-events: none; }
-.ps-handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px; border-radius: 50%; background: var(--color-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%2305060a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 14l-6 6 6 6M24 14l6 6-6 6'/%3E%3C/svg%3E"); }
-.ps-frame input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
-.ps-frame:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 4px; }
-.ps-compare figcaption { margin-top: 12px; color: var(--color-muted); font-size: .925rem; text-align: center; }
+.ps-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(100%, 520px); margin: 0 auto; }
+.ps-compare img { width: 100%; height: auto; border: 1px solid #3a4459; border-radius: 18px; }
+.ps-compare [data-now] img { border-color: var(--color-accent); }
+.ps-compare figcaption { margin-top: 10px; color: var(--color-muted); font-size: .925rem; }
+.ps-compare [data-now] figcaption { color: var(--color-ink); font-weight: 600; }
 
 .ps-days { display: grid; gap: 40px; margin-top: 40px; }
 .ps-days li { display: grid; align-content: start; gap: 8px; color: var(--ps-soft); line-height: 1.6; }
@@ -46,6 +40,13 @@
 .ps-scope summary { min-height: 56px; padding: 15px 0; font-weight: 600; cursor: pointer; }
 .ps-scope ul { padding-bottom: 14px; }
 .ps-scope li { padding: 9px 0; color: var(--ps-soft); line-height: 1.6; }
+
+.ps-who { display: grid; gap: 32px; }
+.ps-who img { width: 100%; height: auto; border: 1px solid var(--ps-line); border-radius: 22px; }
+.ps-who p { max-width: 54ch; margin-top: 16px; color: var(--ps-soft); font-size: 1.05rem; line-height: 1.65; }
+.ps-who ul { margin-top: 24px; border-top: 1px solid var(--ps-line); }
+.ps-who li { padding: 14px 0; border-bottom: 1px solid var(--ps-line); color: var(--ps-soft); line-height: 1.6; }
+.ps-who b { color: var(--color-ink); font-weight: 600; }
 
 .ps-changes, .ps-questions { margin-top: 32px; border-top: 1px solid var(--ps-line); }
 .ps-changes > div { display: grid; gap: 14px; padding: 26px 0; border-bottom: 1px solid var(--ps-line); }
@@ -90,10 +91,11 @@
   .ps-fit { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 900px) {
-  .ps-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: center; gap: 64px; }
+  .ps-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 500px); align-items: center; gap: 56px; }
   .ps-days { grid-template-columns: 2fr 2fr 4fr 2fr; gap: 20px; }
   .ps-changes > div { grid-template-columns: 9rem 1fr 1.2fr 1fr; gap: 28px; }
   .ps-questions > div { grid-template-columns: 1fr 1.6fr; gap: 28px; }
+  .ps-who { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: center; gap: 64px; }
   .ps-desk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 52px; }
   .ps-letter { position: sticky; top: 92px; }
 }

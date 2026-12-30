@@ -41,7 +41,8 @@ export type Answers = { selling?: Selling; blocked?: Blocked; hours?: Hours }
 type Step = { title: string; detail: string; minutes: number }
 type Tool = { href: string; label: string; what: string }
 type Pick = { slug: string; why: string }
-type Partner = { tool: string; use: string; alternative: string; alternativeHref?: string }
+/** `step` is the step the tool helps with. The plan leaves the tool out when that step does not fit this week. */
+type Partner = { tool: string; use: string; alternative: string; alternativeHref?: string; step?: number }
 
 export type SalesPlan = {
   point: Point
@@ -119,12 +120,14 @@ export const RULES: Record<Point, Rule> = {
       ? {
           tool: 'Higgsfield',
           use: 'Makes a short product clip when there is nothing to film.',
+          step: 3,
           alternative: 'OBS Studio records your screen for free.',
           alternativeHref: 'https://obsproject.com',
         }
       : {
           tool: 'ElevenLabs',
           use: 'Reads your script aloud when you do not want to record your own voice.',
+          step: 3,
           alternative: 'Your phone’s voice recorder is free and sounds like you.',
         },
   },
@@ -220,10 +223,12 @@ export function buildSalesPlan({ selling, blocked, hours }: Answers): SalesPlan 
   let count = 0
   while (count < steps.length && minutes + steps[count].minutes <= budget) minutes += steps[count++].minutes
 
+  const partner = rule.partner(selling)
   return {
     point, headline: rule.headline, why: rule.why,
     now: steps.slice(0, count), later: steps.slice(count), minutes,
-    check: rule.check, tool: rule.tool(selling), offer: rule.offer, partner: rule.partner(selling),
+    check: rule.check, tool: rule.tool(selling), offer: rule.offer,
+    partner: partner && (partner.step ?? 0) <= count ? partner : null,
   }
 }
 

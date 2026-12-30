@@ -85,7 +85,7 @@ export function BriefForm() {
           <button type="button" className="ps-copy" onClick={() => void copy()}>Copy the brief</button>
         </div>
         <p className="ps-small" role="status">{notice}</p>
-        <p className="ps-small">Leave customer data and passwords out. You can also use <a href="https://www.frankx.ai/work-with-me" onClick={() => trackClientEvent('implementation_request_clicked', { source: 'sprint-form', href: 'https://www.frankx.ai/work-with-me' })}>the contact form on frankx.ai</a>.</p>
+        <p className="ps-small">Leave customer data and passwords out. If your email program does not open, copy the brief and send it to frank@frankx.ai.</p>
       </form>
 
       <div className="ps-letter" role="region" aria-label="Your email so far">

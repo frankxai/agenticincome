@@ -57,6 +57,17 @@ test('every tool, product and partner a plan names exists', () => {
   }
 })
 
+test('a partner tool appears only when the step it helps with fits the week', () => {
+  assert.equal(buildSalesPlan({ selling: 'product', blocked: 'seen', hours: '2' }).partner, null)
+  assert.equal(buildSalesPlan({ selling: 'product', blocked: 'seen', hours: '5' }).partner.tool, 'Higgsfield')
+})
+
+test('on a phone the free tool comes before anything paid', () => {
+  const css = read('app/plan/plan.css')
+  const order = (name) => Number(css.match(new RegExp(`\\.${name} \\{ order: (\\d)`))[1])
+  assert.ok(order('sp-next') < order('sp-extra'))
+})
+
 test('the page discloses beside the partner link, before it', () => {
   const view = read('app/plan/SalesPlanner.tsx')
   assert.ok(view.indexOf('We earn a commission if you subscribe through this link') < view.indexOf('event="affiliate_click"'))

@@ -57,15 +57,18 @@
 .sp-sheet summary { min-height: 48px; padding: 12px 0; color: var(--sp-soft); cursor: pointer; }
 .sp-check { margin-top: 24px; padding: 18px 20px; border-radius: 12px; background: var(--color-surface-2); }
 .sp-check p { margin-top: 4px; font-size: 1.1rem; line-height: 1.5; }
-.sp-extra { display: grid; gap: 26px; margin-top: 30px; padding-top: 26px; border-top: 1px solid #2b3345; }
+.sp-extra { display: grid; gap: 26px; padding-top: 26px; border-top: 1px solid #2b3345; }
 .sp-extra p, .sp-extra a { margin-top: 6px; line-height: 1.55; }
+.sp-extra h3 { font-weight: 600; }
 .sp-extra p:not(.sp-small) { color: var(--sp-soft); }
 .sp-extra strong { color: var(--color-ink); font-weight: 600; }
 .sp-extra section > a { display: inline-flex; min-height: 44px; align-items: center; }
 
 .sp-blank-title { margin-top: 32px; color: var(--sp-soft); font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 600; letter-spacing: -.03em; }
-.sp-blank { display: grid; gap: 28px; margin-top: 24px; color: var(--color-muted); font-size: .925rem; }
-.sp-blank dd { height: 34px; border-bottom: 1px solid #2b3345; }
+.sp-blank { display: grid; gap: 18px; margin-top: 24px; color: var(--color-muted); font-size: .925rem; }
+.sp-blank div { padding-top: 16px; border-top: 1px solid #2b3345; }
+.sp-blank dt { color: var(--sp-soft); font-size: 1rem; font-weight: 600; }
+.sp-blank dd { margin-top: 4px; }
 
 .sp-rules { margin-top: clamp(56px, 8vw, 96px); padding-top: 36px; border-top: 1px solid var(--color-border); }
 .sp-rules h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; }
@@ -78,11 +81,13 @@
 .sp-rules dd strong { font-weight: 500; }
 .sp-rules dd a { display: inline-block; padding: 10px 0; }
 
-/* On one column the plan comes before the button that acts on it. */
+/* On one column: the plan, the free tool that starts it, then anything paid. */
 @media (max-width: 899px) {
   .sp-ask { display: contents; }
   .sp-next { order: 1; }
-  .sp-capture { order: 2; }
+  .sp-extra { order: 2; }
+  .sp-capture { order: 3; }
+  .sp-sheet:not([data-ready]) { display: none; }
   .sp-answers { margin-bottom: 0; }
 }
 @media (min-width: 700px) {
@@ -91,7 +96,8 @@
 }
 @media (min-width: 900px) {
   .sp-grid { grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); align-items: start; gap: 44px; }
-  .sp-ask { position: sticky; top: 92px; }
+  .sp-ask { position: sticky; top: 92px; grid-row: 1 / span 2; }
+  .sp-extra { grid-column: 2; }
   .sp-capture { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: no-preference) {

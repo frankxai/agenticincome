@@ -48,6 +48,9 @@
 .of-packs dt { color: var(--color-ink); font-size: 1.1rem; }
 .of-packs dd { color: var(--of-soft); }
 
+.of-plan { padding: clamp(24px, 4vw, 48px); border: 1px solid var(--of-line); border-radius: 22px; background: var(--color-surface); }
+.of-plan .cta-secondary { margin-top: 24px; }
+
 .of-later { display: grid; gap: 36px; margin-top: 32px; }
 .of-later article { padding-top: 22px; border-top: 1px solid var(--of-line); }
 .of-later h3 { font-size: 1.25rem; font-weight: 600; }
@@ -59,6 +62,11 @@
 .of-questions dd { max-width: 66ch; color: var(--of-soft); line-height: 1.65; }
 .of-more { margin-top: 18px; }
 
+/* On a phone the offer, its price and its button come before the picture. */
+@media (max-width: 767px) {
+  .of-door > .of-paper, .of-door > .of-pages { order: 1; margin-top: 26px; }
+  .of-door h2 { margin-top: 0; }
+}
 @media (min-width: 620px) {
   .of-findings, .of-later { grid-template-columns: 1fr 1fr; }
   .of-records dl > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 16px; }

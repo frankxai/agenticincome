@@ -179,57 +179,60 @@ export function SalesPlanner({ cards, partnerLinks, captureOpen }: {
               </details>
             )}
             <div className="sp-check"><h3>Check this number</h3><p>{plan.check}</p></div>
-
-            <div className="sp-extra">
-              {plan.partner && (
-                <section aria-label="Partner tool">
-                  <h3>If you need a tool</h3>
-                  <p><strong translate="no">{plan.partner.tool}</strong></p>
-                  <p>{plan.partner.use}</p>
-                  {partnerHref && (
-                    <>
-                      <p className="sp-small">We earn a commission if you subscribe through this link.</p>
-                      <TrackedLink href={partnerHref} target="_blank" rel="sponsored nofollow noopener"
-                        event="affiliate_click" payload={{ tool: plan.partner.tool, source: 'sales-plan' }}>
-                        Try {plan.partner.tool} (affiliate)
-                      </TrackedLink>
-                    </>
-                  )}
-                  <p>
-                    Free alternative: {plan.partner.alternativeHref
-                      ? <a href={plan.partner.alternativeHref} target="_blank" rel="noopener">{plan.partner.alternative}</a>
-                      : plan.partner.alternative}
-                  </p>
-                </section>
-              )}
-              {!plan.partner && (
-                <section aria-label="Tools"><h3>Tools to buy</h3><p>None. You can finish this week’s steps with what you have.</p></section>
-              )}
-              {card && (
-                <section aria-label="Paid help">
-                  <h3>{card.scoped ? 'Get it built with you' : 'A paid pack for this step'}</h3>
-                  <p><strong>{card.title}</strong> <span className="sp-price">{card.price}</span></p>
-                  <p>{plan.offer.why}</p>
-                  <TrackedLink href={`/offers/${plan.offer.slug}`} event="owned_offer_clicked"
-                    payload={{ source: 'sales-plan', state: card.live ? 'open' : 'closed' }}>
-                    {card.scoped ? 'See what is included' : card.live ? 'See the files and buy' : 'See what is inside'}
-                  </TrackedLink>
-                  {!card.live && !card.scoped && <p className="sp-small">Checkout is closed for now. You can inspect it for free.</p>}
-                </section>
-              )}
-            </div>
           </>
         ) : (
           <>
             <p className="sp-blank-title">Your plan for this week</p>
             <dl className="sp-blank">
-              <div><dt>Where buyers stop</dt><dd /></div>
-              <div><dt>This week’s steps</dt><dd /><dd /><dd /></div>
-              <div><dt>The number to check</dt><dd /></div>
+              <div><dt>Where buyers stop</dt><dd>The one point to work on first, and why.</dd></div>
+              <div><dt>This week’s steps</dt><dd>What to do, in order, with the time each step takes.</dd></div>
+              <div><dt>The number to check</dt><dd>One figure that tells you whether it worked.</dd></div>
+              <div><dt>A free tool</dt><dd>It helps with the plan, and it is on this site.</dd></div>
             </dl>
           </>
         )}
       </article>
+
+      {plan && (
+        <div className="sp-extra">
+          {plan.partner && (
+            <section aria-label="Partner tool">
+              <h3>If you need a tool</h3>
+              <p><strong translate="no">{plan.partner.tool}</strong></p>
+              <p>{plan.partner.use}</p>
+              {partnerHref && (
+                <>
+                  <p className="sp-small">We earn a commission if you subscribe through this link.</p>
+                  <TrackedLink href={partnerHref} target="_blank" rel="sponsored nofollow noopener"
+                    event="affiliate_click" payload={{ tool: plan.partner.tool, source: 'sales-plan' }}>
+                    Try {plan.partner.tool} (affiliate)
+                  </TrackedLink>
+                </>
+              )}
+              <p>
+                Free alternative: {plan.partner.alternativeHref
+                  ? <a href={plan.partner.alternativeHref} target="_blank" rel="noopener">{plan.partner.alternative}</a>
+                  : plan.partner.alternative}
+              </p>
+            </section>
+          )}
+          {!plan.partner && (
+            <section aria-label="Tools"><h3>Tools to buy</h3><p>None. You can finish this week’s steps with what you have.</p></section>
+          )}
+          {card && (
+            <section aria-label="Paid help">
+              <h3>{card.scoped ? 'Get it built with you' : 'A paid pack for this step'}</h3>
+              <p><strong>{card.title}</strong> <span className="sp-price">{card.price}</span></p>
+              <p>{plan.offer.why}</p>
+              <TrackedLink href={`/offers/${plan.offer.slug}`} event="owned_offer_clicked"
+                payload={{ source: 'sales-plan', state: card.live ? 'open' : 'closed' }}>
+                {card.scoped ? 'See what is included' : card.live ? 'See the files and buy' : 'See what is inside'}
+              </TrackedLink>
+              {!card.live && !card.scoped && <p className="sp-small">Checkout is closed for now. You can inspect it for free.</p>}
+            </section>
+          )}
+        </div>
+      )}
 
       {plan && captureOpen && (
         <div className="sp-capture">

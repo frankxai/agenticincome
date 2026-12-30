@@ -2,7 +2,7 @@
 
 - **Product ID:** `vibe-os-pack`
 - **Price:** `$24` one-time (packaged edition; checkout gated pending Polar upload)
-- **Upstream Source:** `github.com/frankxai/vibe-os` (MIT licensed)
+- **Upstream Source:** `github.com/frankxai/vibe-os` (FSL-1.1 licence, public source)
 - **Delivery Path:** `/delivery/vibe-os-pack`
 
 ## Included Package Tree
@@ -19,4 +19,4 @@
 
 - **Not medical or therapeutic software:** The documentation cites published acoustic literature for creative study; no health or clinical outcomes are claimed.
 - **Requires your own generation account:** Audio generation runs on your own Suno or local synth setup.
-- **Public MIT source:** You can assemble the raw files yourself from `frankxai/vibe-os` for free; buy this `$24` archive only if you want the versioned, checksummed single-download bundle with quickstart examples.
+- **Public source:** You can assemble the raw files yourself from `frankxai/vibe-os` for free; buy this `$24` archive only if you want the versioned, checksummed single-download bundle with quickstart examples.

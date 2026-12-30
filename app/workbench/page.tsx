@@ -61,6 +61,7 @@ export default function WorkbenchPage() {
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link href="/workbench/offer-brief" className="cta">Build an offer brief <span aria-hidden="true">→</span></Link>
+            <Link href="/plan" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Get a one-week sales plan</Link>
             <Link href="/workbench/quote-review" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Price a quote-review pilot</Link>
             <Link href="/workbench/app-builder-cost" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Compare app builder costs</Link>
             <Link href="/workbench/site-review" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Review your website</Link>

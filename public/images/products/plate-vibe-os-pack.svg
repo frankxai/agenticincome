@@ -53,6 +53,6 @@
 
   <!-- Bottom Receipt Footer -->
   <line x1="0" y1="316" x2="640" y2="316" stroke="#1A1F2E" stroke-width="1"/>
-  <text x="24" y="341" fill="#8A90A8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">SOURCE: frankxai/vibe-os · MIT · OWN SUNO ACCOUNT REQ.</text>
+  <text x="24" y="341" fill="#8A90A8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">SOURCE: frankxai/vibe-os · FSL-1.1 · OWN SUNO ACCOUNT REQ.</text>
   <text x="616" y="341" text-anchor="end" fill="#10B981" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">3 SKILLS · 4 PYTHON TOOLS</text>
 </svg>

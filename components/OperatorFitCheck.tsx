@@ -22,7 +22,7 @@ const STEPS: {
   {
     id: 'hours',
     question: 'How many focused hours per week can you put into building?',
-    helper: 'Used by the deterministic fit-check selector to filter unrealistic maintenance loads.',
+    helper: 'This rules out kits that need more upkeep than you have time for.',
     options: [
       { id: '4', keycap: '1', label: 'Under 8 hours per week', detail: 'Evenings or one weekend block alongside a full-time role.' },
       { id: '10', keycap: '2', label: '8 to 14 hours per week', detail: 'Two to three dedicated build sessions every week.' },
@@ -32,7 +32,7 @@ const STEPS: {
   {
     id: 'audience',
     question: 'Do people already read your technical notes, repos, or comparisons?',
-    helper: 'Self-serve products convert fastest when distribution already exists.',
+    helper: 'A product is easier to sell when people already follow your work.',
     options: [
       { id: 'no', keycap: '1', label: 'Starting from zero audience', detail: 'Need search-intent pages or direct scoped outreach first.' },
       { id: 'yes', keycap: '2', label: 'Yes, an existing list, channel, or active repo', detail: 'Readers already ask how my workflow or stack is configured.' },
@@ -41,7 +41,7 @@ const STEPS: {
   {
     id: 'stack',
     question: 'How do you build and verify artifacts today?',
-    helper: 'Determines whether to match you with CLI skill packs, Markdown kits, or audio tools.',
+    helper: 'The kits differ: some run in a terminal, some are plain documents, some are for music.',
     options: [
       { id: 'code', keycap: '1', label: 'Terminal coding tools (Claude Code, Codex, OpenCode, Cursor)', detail: 'Comfortable running git branches, Node scripts, and Markdown skills.' },
       { id: 'nocode', keycap: '2', label: 'Web chat + Markdown notes (Claude.ai, ChatGPT, Obsidian)', detail: 'Prefer plain-text playbooks, checklists, and prompt templates.' },
@@ -50,8 +50,8 @@ const STEPS: {
   },
   {
     id: 'budget',
-    question: 'What starting depth fits your current stage?',
-    helper: 'Nothing here opens live billing automatically; paid packs show inspectable files first.',
+    question: 'How much do you want to spend?',
+    helper: 'You will not be charged. You can look inside any kit first.',
     options: [
       { id: '0', keycap: '1', label: 'Free Starter Kit ($0)', detail: 'Give me the 30-minute first-loop checklist on-site right now.' },
       { id: '39', keycap: '2', label: 'Focused single pack ($24 to $39)', detail: 'One targeted skill pack (Claims Guard or Vibe OS).' },
@@ -215,10 +215,10 @@ export function OperatorFitCheck() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
         <div>
           <div className="font-mono text-xs font-semibold text-accent">
-            {isComplete ? 'Fit check complete · deterministic match' : `Starting-kit fit check · Step 0${stepIndex + 1} of 0${STEPS.length}`}
+            {isComplete ? 'Your match' : `Question ${stepIndex + 1} of ${STEPS.length}`}
           </div>
           <h2 className="mt-1 text-2xl font-semibold text-ink">
-            {isComplete ? 'Your Week-1 build lane is ready.' : 'Match your hours and workflow to the right starting kit'}
+            {isComplete ? 'Your plan for week one is ready' : 'Find the kit that fits you'}
           </h2>
         </div>
         {stepIndex > 0 ? (

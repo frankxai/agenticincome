@@ -239,9 +239,9 @@ const manifests = {
     slug: 'vibe-os-pack',
     previewMode: 'product-specification',
     archiveName: 'products/vibe-os-pack/PRODUCT.md',
-    totalFilesLabel: 'Product specification · MIT source in frankxai/vibe-os',
+    totalFilesLabel: 'Product specification · FSL-1.1 source in frankxai/vibe-os',
     totalSizeLabel: `${vibeFiles[0].sizeLabel} spec`,
-    licenseShort: 'MIT source · Packaged edition',
+    licenseShort: 'FSL-1.1 source · Packaged edition',
     plateSvg: '/images/products/plate-vibe-os-pack.svg',
     skipIf:
       'Skip this if you want medical or therapeutic claims, do not use Suno or local audio scripts, or prefer cloning frankxai/vibe-os from GitHub yourself for free.',

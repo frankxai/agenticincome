@@ -56,7 +56,7 @@ export default function ChapterPage() {
       <p>When all three routes are out of reach, change something real. Raise the price, shorten the job, or pick a question with fewer readers who need it more.</p>
 
       <h2>Write down when you will stop</h2>
-      <p>Choose a date 30 days after your page goes live. Then write how many people must have seen it, how many must have asked, and what you will do on the date. Decide this today, before you have a result to defend.</p>
+      <p>Choose a date 30 days after your page goes live, or later if you need longer to reach enough people. Then write how many people must have seen it, how many must have asked, and what you will do on the date. Decide this today, before you have a result to defend.</p>
 
       <div className="bp-next">
         <h2>Let the desk do the sums</h2>

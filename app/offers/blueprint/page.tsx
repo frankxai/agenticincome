@@ -43,9 +43,9 @@ const VIEWS: { name: string; text: string; image: StaticImageData; alt: string; 
   },
   {
     name: 'Choose partners whose terms you can use',
-    text: 'Twelve partner programs, each with its rate, its catch, a free alternative and a link to the terms. Five were clear enough to use as they stand.',
+    text: 'Twelve partner programs, each with its rate, its catch, a free alternative and a link to the terms. Four were clear enough to use as they stand.',
     image: deskPartner, note: 'Terms read on 30 December 2026. Read them again before you rely on one.',
-    alt: 'The partner record for Kit, with its commission, how long it pays, how long a click counts, a free alternative and the date its terms were read.',
+    alt: 'The partner record for Framer: 50% of subscription payments for the first 12 months, a click counts for 90 days, a free alternative, what is banned and the date the terms were read.',
   },
   {
     name: 'See what one order leaves you',
@@ -65,6 +65,7 @@ const FILES = [
   ['The desk', 'Plan, compare, check a page, choose partners, price an offer and decide. It opens in your browser, needs no account and works offline.'],
   ['A handbook of eight guides', 'Each one ends with something finished. It comes as a PDF and a web page.'],
   ['One finished service', 'A real job done before and after, with the page and its price, the messages, the plan and the count. The seller and the numbers are invented.'],
+  ['One finished product offer', 'A small product offered before it was built, rewritten once and then stopped, with both pages and both counts. The seller and the numbers are invented.'],
   ['Help with your first 20 people', 'Seven messages to adapt, a sheet for the names, and a guide on where to look.'],
   ['Two finished comparisons', 'Real tests of free tools, with the raw results and the scripts to run them again.'],
   ['Twelve partner records', 'A spreadsheet with the terms, the source and the day each page was read.'],
@@ -169,7 +170,7 @@ export default function BlueprintPage() {
           </figure>
         </div>
         <dl className="bp-scores bp-measured">
-          <div><dt>Words in the whole notice</dt><dd>1,075 to 466</dd></div>
+          <div><dt>Words in the whole notice</dt><dd>1,075 to 475</dd></div>
           <div><dt>Longest sentence, in words</dt><dd>58 to 24</dd></div>
           <div><dt>US school grade needed to read it</dt><dd>12 to 4</dd></div>
         </dl>

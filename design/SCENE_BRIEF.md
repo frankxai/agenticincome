@@ -265,3 +265,9 @@ First screen: Mini Frank and two robots build a brass model at a night workshop 
 of the window and the words sit on its dark side. Then real screenshots of live products, two large and three small. Then the
 one warm section: the record of a change on paper, with a red mark where a check stopped it. The proposal is a paper document
 that fills in while the visitor chooses. Motion: the first picture settles once, and a screenshot lifts by 3px on hover. Both stop under reduced motion.
+
+### Services guide, 2026-12-30
+
+The question sits on the dark side of the workshop scene, so the first screen already asks about the visitor. The result drops the
+scene: one large priority on the left, and on the right a sheet of paper that fills in while the visitor types, held by the robot
+with the drawings. For a page, their words appear as a small first screen above the file.

@@ -5,14 +5,19 @@ import { getOffer } from './offers.ts'
  * starting prices already published at https://www.frankx.ai/work-with-me (read 30 December 2026):
  * Architecture Assessment, Architecture Sprint and Architecture Partner. The page price comes from lib/offers.ts.
  * All prices exclude VAT.
+ *
+ * The written check is new. It is the small paid step between the free file and a sprint, and its
+ * price comes off a page sprint or agent setup booked within CHECK_CREDIT_DAYS.
  */
-export type ServiceId = 'review' | 'page' | 'agents' | 'partner'
+export type ServiceId = 'check' | 'review' | 'page' | 'agents' | 'partner'
 
 export type Service = {
   id: ServiceId
   name: string
   from: number
   monthly?: true
+  /** A set price. Without it, the price is where the work starts. */
+  fixed?: true
   time: string
   gets: string[]
   needs: string[]
@@ -21,7 +26,17 @@ export type Service = {
 
 const pagePrice = Number(getOffer('implementation-sprint')!.price.replace(/\D/g, ''))
 
+export const CHECK_CREDIT_DAYS = 30
+/** The services the price of the check comes off. */
+export const CREDITED: ServiceId[] = ['page', 'agents']
+
 export const SERVICES: Service[] = [
+  {
+    id: 'check', name: 'Written check', from: 290, fixed: true, time: '3 working days',
+    gets: ['Frank reads one page, one change made with AI, or one task you want to hand over', 'The three things to change first, with the new words or the new rule written out', 'A plain answer on whether you need more help'],
+    needs: ['A link, a file, or read access to one repository'],
+    done: ['You have the written answer, and your questions about it are answered'],
+  },
   {
     id: 'review', name: 'Code and team review', from: 3000, time: '1 to 2 days',
     gets: ['A written review of your code, checks and how your team works with AI', 'The five changes worth making first, in order', 'A cost and time estimate for each'],
@@ -56,4 +71,4 @@ export const SERVICES: Service[] = [
 ]
 
 export const euro = (amount: number) => `€${amount.toLocaleString('en-GB')}`
-export const priceOf = (service: Service) => `From ${euro(service.from)}${service.monthly ? ' a month' : ''}`
+export const priceOf = (service: Service) => `${service.fixed ? '' : 'From '}${euro(service.from)}${service.monthly ? ' a month' : ''}`

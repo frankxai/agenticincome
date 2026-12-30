@@ -10,11 +10,15 @@
       "worth.agency",
       "datocms.com/partners/showcase",
       "superr.ai",
-      "caserne.com/en/info"
+      "caserne.com/en/info",
+      "Refero flow 9794, Microsoft 365 plan finder",
+      "Refero flow 9471, Polaroid gift finder",
+      "metaview.ai interview quality evaluation",
+      "mora.com"
     ],
-    "direction": "See PAGE_SPEC.md, Services, 2026-12-30: three directions and why this one.",
-    "verification": "Local production build, Chromium at 375x667, 768 and 1440 px with reduced motion. Empty form, several services, long text, keyboard. No axe violations in the page, no sideways overflow, buttons and fields at least 44 px. 9 tests.",
-    "limits": "No physical device or screen reader test. No review by another provider yet. No test email was sent.",
+    "direction": "See PAGE_SPEC.md, Services guide, 2026-12-30, which replaces the first screen described under Services.",
+    "verification": "Local production build, Chromium at 375x667, 768 and 1440 px with reduced motion. All three topics, typed text, download, Back, reload, shared link, small task, proposal with and without the check. No axe violations, no sideways overflow, buttons and fields at least 44 px, layout shift 0 on a shared result. 20 tests for the guide and the proposal.",
+    "limits": "No physical device or screen reader test. No review by another provider yet. No test email was sent. The after-*.webp pictures show the page before the guide.",
     "screenshots": "design/evidence/2026-12-30-services/",
     "assets": {
       "workshop.webp": "flagship-preview/brass-wireframe-studio.png in frankxai/frankx.ai-vercel-website, sha256 c875c087. Its record: made with ChatGPT gpt-image on 9 October 2026, rights first-party-generated-unverified-lineage, shown in the study Frank chose on 22 December 2026. Converted, not altered.",

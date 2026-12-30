@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { getOffer } from '../lib/offers.ts'
-import { buildProposal, EMPTY_REQUEST, missing, price, proposalMailto, proposalText } from '../lib/proposal.ts'
+import { addition, buildProposal, EMPTY_REQUEST, missing, price, proposalMailto, proposalText } from '../lib/proposal.ts'
 import { priceOf, SERVICES } from '../lib/services.ts'
 import { site } from '../lib/site.ts'
 
@@ -15,14 +15,38 @@ test('the page sprint costs the same here as on its own page', () => {
 })
 
 test('prices are never typed into the page or the form', () => {
-  for (const source of [page, read('app/services/ProposalForm.tsx')]) assert.doesNotMatch(source, /[$€]\s?\d/)
+  for (const source of [page, read('app/services/ProposalForm.tsx'), read('app/services/Guide.tsx'), read('lib/first-fix.ts')]) assert.doesNotMatch(source, /[$€]\s?\d/)
 })
 
 test('one-time and monthly prices are added up separately', () => {
-  assert.deepEqual(price({ ...EMPTY_REQUEST, services: ['page', 'agents', 'partner'] }), { once: 12500, monthly: 3000 })
+  assert.deepEqual(price({ ...EMPTY_REQUEST, services: ['page', 'agents', 'partner'] }), { once: 12500, monthly: 3000, credit: 0 })
   assert.deepEqual(buildProposal({ ...EMPTY_REQUEST, services: ['page', 'partner'] }).total, ['One-off, from €4,500', 'Monthly partner, from €3,000 a month'])
   assert.deepEqual(buildProposal({ ...EMPTY_REQUEST, services: ['partner'] }).total, ['Monthly partner, from €3,000 a month'])
   assert.deepEqual(buildProposal({ ...EMPTY_REQUEST, services: [] }).total, [])
+})
+
+test('the price of the written check comes off a page or a setup, and off nothing else', () => {
+  const total = (...services) => buildProposal({ ...EMPTY_REQUEST, services })
+  assert.deepEqual(total('check').total, ['One-off, €290'])
+  assert.match(total('check').credit, /within 30 days/)
+  assert.deepEqual(total('check', 'page').total, total('page').total)
+  assert.equal(total('check', 'agents').off, '−€290')
+  assert.equal(total('check', 'agents').credit, '')
+  assert.match(proposalText({ ...EMPTY_REQUEST, services: ['check', 'page'] }), /Written check, taken off: −€290/)
+  assert.deepEqual(price({ ...EMPTY_REQUEST, services: ['check', 'review'] }), { once: 3290, monthly: 0, credit: 0 })
+  assert.equal(total('page').credit, '')
+  for (const services of [['check'], ['check', 'page']]) {
+    const request = { ...EMPTY_REQUEST, services, goal: 'A page' }
+    assert.ok(proposalText(request).includes(buildProposal(request).credit))
+    assert.ok(new URL(proposalMailto(request)).searchParams.get('body').includes(buildProposal(request).credit))
+  }
+})
+
+test('one addition is suggested at most, and never something already chosen', () => {
+  for (const services of [['page'], ['agents'], ['review'], ['page', 'agents'], ['check', 'page']]) {
+    assert.ok(!services.includes(addition(services).service.id))
+  }
+  for (const services of [[], ['check'], ['partner'], ['page', 'partner']]) assert.equal(addition(services), null)
 })
 
 test('the proposal lists work in order, with a finish line for each part', () => {

@@ -1,23 +1,25 @@
 'use client'
 
-import { useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, useSyncExternalStore, type FormEvent } from 'react'
 import { trackClientEvent } from '@/lib/client-analytics'
-import { buildProposal, EMPTY_REQUEST, LIMITS, missing, proposalMailto, proposalText, START_TIMES, type Request } from '@/lib/proposal'
+import { addition, buildProposal, LIMITS, missing, proposalMailto, proposalText, START_TIMES, type Request } from '@/lib/proposal'
 import { priceOf, SERVICES, type ServiceId } from '@/lib/services'
 import { HELP_ADDRESS } from '@/lib/site-review/text'
+import { draft } from './draft'
 
 const PROBLEM = { services: 'Choose at least one service.', goal: 'Say what you want built or changed, in a few words.' }
 
 export function ProposalForm() {
-  const [request, setRequest] = useState<Request>(EMPTY_REQUEST)
+  const request = useSyncExternalStore(draft.listen, draft.read, draft.empty)
   const [tried, setTried] = useState(false)
   const [notice, setNotice] = useState('')
   const form = useRef<HTMLFormElement>(null)
   const gaps = missing(request)
   const wrong = (key: 'services' | 'goal') => tried && gaps.includes(key)
   const proposal = buildProposal(request)
+  const extra = addition(request.services)
 
-  const change = (next: Partial<Request>) => { setNotice(''); setRequest((now) => ({ ...now, ...next })) }
+  const change = (next: Partial<Request>) => { setNotice(''); draft.change(next) }
   const toggle = (id: ServiceId) => change({
     services: request.services.includes(id) ? request.services.filter((item) => item !== id) : [...request.services, id],
   })
@@ -57,7 +59,7 @@ export function ProposalForm() {
           {SERVICES.map((service) => (
             <label key={service.id} className="sv-pick">
               <input type="checkbox" name="services" checked={request.services.includes(service.id)} onChange={() => toggle(service.id)} />
-              <span><b>{service.name}</b>{priceOf(service)}, {service.time.toLowerCase()}</span>
+              <span><b>{service.name}</b>{service.time}</span>
             </label>
           ))}
           {wrong('services') && <p id="sv-services-problem" className="sv-problem">{PROBLEM.services}</p>}
@@ -103,11 +105,19 @@ export function ProposalForm() {
             </div>
           </section>
         ))}
+        {extra && (
+          <aside className="sv-extra" aria-label="You could add">
+            <div><h4>You could add: {extra.service.name}</h4><p className="sv-fact">{extra.why} {priceOf(extra.service)}.</p></div>
+            <button type="button" className="sv-copy" onClick={() => toggle(extra.service.id)}>Add it</button>
+          </aside>
+        )}
         <footer>
+          {proposal.off && <p className="sv-off"><span>Written check, taken off</span><span>{proposal.off}</span></p>}
           <div className="sv-total">
-            <p>Starting price, excluding VAT</p>
+            <p>Price, excluding VAT</p>
             <div>{proposal.total.map((line) => <strong key={line}>{line}</strong>)}{proposal.total.length === 0 && <strong>Choose a service</strong>}</div>
           </div>
+          {proposal.credit && <p className="sv-fact">{proposal.credit}</p>}
           <div className="sv-send">
             <button type="submit" form="sv-form" className="cta">Open it in my email</button>
             <button type="button" className="sv-copy" onClick={() => void copy()}>Copy it</button>

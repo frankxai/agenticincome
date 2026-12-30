@@ -1,6 +1,6 @@
 ---
 name: operating-desk
-description: Use when asked to choose between partner comparisons, a digital product and a service, compare tools for a public page, check a comparison or affiliate page before publishing, choose or re-check partner programmes, work out what an order leaves after tax and fees, or rehearse checkout delivery, refunds and access. Runs the commands in this folder and never invents a result.
+description: Use when asked to choose between partner comparisons, a digital product and a service, compare tools for a public page, check a comparison or affiliate page before publishing, choose or re-check partner programmes, work out what an order leaves after tax and fees, prepare first messages to possible clients, decide from real counts whether to go on, or rehearse checkout delivery, refunds and access. Runs the commands in this folder and never invents a result.
 ---
 
 # Operating Desk
@@ -9,3 +9,4 @@ Run commands from the folder that holds `desk.mjs`. Add `--json` for output you 
 
 | Asked to | Run | Then read |
 |---|---|---|
+| Choose a route | `node desk.mjs plan <plan.json>` | `guide/1-choose-your-route.md` |

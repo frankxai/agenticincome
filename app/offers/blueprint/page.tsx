@@ -13,6 +13,7 @@ import deskCompare from './desk-compare.webp'
 import deskCheck from './desk-check.webp'
 import deskPartner from './desk-partner.webp'
 import deskPrice from './desk-price.webp'
+import deskDecide from './desk-decide.webp'
 import printedPlan from './printed-plan.webp'
 import finishedPage from './finished-page.webp'
 import './blueprint.css'
@@ -52,11 +53,19 @@ const VIEWS: { name: string; text: string; image: StaticImageData; alt: string; 
     image: deskPrice, note: 'Example numbers with Whop’s published rates.',
     alt: 'The price view. A buyer pays 39 euros. After tax, fees, refunds and support time each order leaves 21.82 euros.',
   },
+  {
+    name: 'Count what happens, then decide',
+    text: 'Set your own lines first. Add a count each week, and the desk tells you to go on, change the offer once or stop. It also says how far off a small count can be.',
+    image: deskDecide, note: 'Example counts from the service in the package.',
+    alt: 'The Decide view says Take the work, because 3 people asked to start and the line was 3. Below, 1 client from 21 people could mean anything from 0.1 to 2.3 in every 10.',
+  },
 ]
 
 const FILES = [
-  ['The desk', 'Plan, compare, check a page, choose partners and price an offer. It opens in your browser, needs no account and works offline.'],
-  ['A handbook of seven guides', 'Each one ends with something finished. It comes as a PDF and a web page.'],
+  ['The desk', 'Plan, compare, check a page, choose partners, price an offer and decide. It opens in your browser, needs no account and works offline.'],
+  ['A handbook of eight guides', 'Each one ends with something finished. It comes as a PDF and a web page.'],
+  ['One finished service', 'A real job done before and after, with the page and its price, the messages, the plan and the count. The seller and the numbers are invented.'],
+  ['Help with your first 20 people', 'Seven messages to adapt, a sheet for the names, and a guide on where to look.'],
   ['Two finished comparisons', 'Real tests of free tools, with the raw results and the scripts to run them again.'],
   ['Twelve partner records', 'A spreadsheet with the terms, the source and the day each page was read.'],
   ['A checkout rehearsal', 'Runs your delivery code through 27 situations, such as a refund or a payment message that arrives twice. This part needs Node 20 and some coding.'],
@@ -111,9 +120,9 @@ export default function BlueprintPage() {
         </div>
         <figure className="bp-stage">
           <Image className="bp-sheet" src={printedPlan} priority sizes="(max-width: 959px) 88vw, 460px"
-            alt="A printed one-page Blueprint: who it is for, what each sale leaves, the visitors needed, five dated steps and the lines that decide whether to go on." />
+            alt="A printed one-page Blueprint: who it is for, what each sale leaves, the conversations needed, five dated steps and the lines that decide whether to go on." />
           <Image className="bp-panel" src={deskPlan} priority sizes="(max-width: 959px) 62vw, 330px"
-            alt="The Plan view. Three routes sorted by the visitors each needs: fixed service 1,667, comparisons 9,400, digital product 10,800." />
+            alt="The Plan view. Three routes sorted by how long each takes to repay you: fixed service 4 months, comparisons 20, digital product 23." />
           <figcaption>The desk and the plan it prints. The numbers are an example.</figcaption>
         </figure>
       </header>
@@ -121,14 +130,14 @@ export default function BlueprintPage() {
       <section id="try" aria-labelledby="try-title">
         <h2 id="try-title">Try the first sum now</h2>
         <p className="bp-intro">
-          See how many visitors one route needs before it repays your time. The full desk puts all three side by side, adds
-          fees and running costs, and turns your choice into dates.
+          See how many people one route needs before it repays your time. The full desk puts all three side by side, adds fees
+          and running costs, shows how long it takes with the people you can reach, and turns your choice into dates.
         </p>
         <RouteTrial />
       </section>
 
       <section id="inspect-files" aria-labelledby="views-title">
-        <h2 id="views-title">After the plan, do the work in the same desk</h2>
+        <h2 id="views-title">After the plan, the desk helps with the work</h2>
         <div className="bp-views">
           {VIEWS.map(({ name, text, image, alt, note }) => (
             <article key={name}>
@@ -137,6 +146,37 @@ export default function BlueprintPage() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section aria-labelledby="service-title">
+        <h2 id="service-title">One finished service, from the job to the count</h2>
+        <p className="bp-intro">
+          A service needs no code and no audience. The package shows one with every piece in place. The job is real: the
+          notice US airlines hand to passengers who lose their seat, rewritten in plain words.
+        </p>
+        <div className="bp-pair">
+          <figure>
+            <figcaption>Before</figcaption>
+            <blockquote cite="https://www.ecfr.gov/current/title-14/section-250.9">
+              Except as provided below, the airline must give each passenger who qualifies for involuntary denied boarding
+              compensation a payment by cash or check for the amount specified above, on the day and at the place the
+              involuntary denied boarding occurs.
+            </blockquote>
+          </figure>
+          <figure>
+            <figcaption>After</figcaption>
+            <blockquote>You get cash or a check on the same day, at the airport.</blockquote>
+          </figure>
+        </div>
+        <dl className="bp-scores bp-measured">
+          <div><dt>Words in the whole notice</dt><dd>1,075 to 466</dd></div>
+          <div><dt>Longest sentence, in words</dt><dd>58 to 24</dd></div>
+          <div><dt>US school grade needed to read it</dt><dd>12 to 4</dd></div>
+        </dl>
+        <p className="bp-soft">
+          An AI assistant did the rewrite for this example, and nobody paid for it. You also get the page with the price, the
+          messages to possible clients and the count that decides, with an invented seller and invented numbers.
+        </p>
       </section>
 
       <section className="bp-proof" aria-labelledby="proof-title">

@@ -56,6 +56,15 @@
 .bp-scores div:first-child dd { color: var(--color-green); }
 .bp-paper img { width: 100%; height: auto; border-radius: 10px; }
 
+.bp-pair { display: grid; gap: 18px; margin-top: 34px; }
+.bp-pair figure { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: 18px; background: var(--color-surface); }
+.bp-pair figure:last-child { border-color: var(--color-accent); }
+.bp-pair figcaption { margin: 0 0 12px; font-weight: 600; }
+.bp-pair blockquote { margin: 0; color: var(--soft); font-size: 1.08rem; line-height: 1.65; }
+.bp-pair figure:last-child blockquote { color: var(--color-ink); font-size: clamp(1.35rem, 2.4vw, 1.8rem); line-height: 1.35; letter-spacing: -.01em; }
+.bp-measured { grid-template-columns: 1fr; gap: 18px 44px; }
+.bp-measured div:first-child dd { color: inherit; }
+.bp-measured + .bp-soft { max-width: 68ch; margin-top: 24px; }
 .bp-list { margin-top: 30px; border-top: 1px solid var(--line); }
 .bp-list > div { display: grid; gap: 4px 36px; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .bp-list dt { font-size: 1.08rem; font-weight: 600; }
@@ -100,6 +109,9 @@
 @media (min-width: 720px) {
   .bp-views { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bp-views article { grid-row: span 2; grid-template-rows: subgrid; }
+  .bp-views article:last-child:nth-child(odd) { grid-column: 1 / -1; grid-row: auto; grid-template: auto / repeat(2, minmax(0, 1fr)); gap: 22px 56px; }
+  .bp-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bp-measured { grid-template-columns: repeat(3, auto); }
   .bp-list > div { grid-template-columns: 16rem 1fr; }
   .bp-fit { grid-template-columns: 1fr 1fr; gap: 64px; }
   .bp-who { grid-template-columns: 340px 1fr; gap: 56px; align-items: center; }

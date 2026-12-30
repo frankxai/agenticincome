@@ -8,7 +8,7 @@ const FIELDS: { key: FieldKey; label: string; hint: string }[] = [
   { key: 'hours', label: 'Hours you will put in first', hint: 'Making it, publishing it and telling people' },
   { key: 'rate', label: 'What an hour of yours is worth, in €', hint: 'What someone would pay you for it' },
   { key: 'leaves', label: 'What one sale leaves you, in €', hint: 'After tax, fees and refunds' },
-  { key: 'buyers', label: 'Buyers in every 1,000 visitors', hint: 'A guess until you have counted' },
+  { key: 'buyers', label: '', hint: 'A guess until you have counted' },
 ]
 const count = (value: number) => value.toLocaleString('en-GB')
 const startText = (route: RouteKey) =>
@@ -19,9 +19,9 @@ export function RouteTrial() {
   const [text, setText] = useState(() => startText('product'))
   const counted = useRef(false)
 
-  const numbers = Object.fromEntries(FIELDS.map(({ key }) => [key, clampField(key, Number.parseFloat(text[key]))])) as Record<FieldKey, number>
-  const { repay, sales, visitors, visitorsIfHalf } = runTrial(numbers)
-  const { sale, sales: many } = ROUTES[route]
+  const numbers = Object.fromEntries(FIELDS.map(({ key }) => [key, clampField(key, Number.parseFloat(text[key]), ROUTES[route].per)])) as Record<FieldKey, number>
+  const { sale, sales: many, people: who, per, guess } = ROUTES[route]
+  const { repay, sales, people, peopleIfHalf } = runTrial(numbers, per)
 
   function used() {
     if (counted.current) return
@@ -45,8 +45,8 @@ export function RouteTrial() {
         <div className="bp-fields">
           {FIELDS.map(({ key, label, hint }) => (
             <label key={key}>
-              <span>{label}</span>
-              <input type="number" inputMode="decimal" min={LIMITS[key].min} max={LIMITS[key].max} step="any" value={text[key]}
+              <span>{key === 'buyers' ? guess : label}</span>
+              <input type="number" inputMode="decimal" min={LIMITS[key].min} max={key === 'buyers' ? per : LIMITS[key].max} step="any" value={text[key]}
                 aria-describedby={`bp-hint-${key}`}
                 onChange={(event) => { setText({ ...text, [key]: event.target.value }); used() }}
                 onBlur={() => setText({ ...text, [key]: String(numbers[key]) })} />
@@ -57,10 +57,10 @@ export function RouteTrial() {
       </form>
       <div className="bp-answer">
         <div aria-live="polite" aria-atomic="true">
-          <p className="bp-big"><strong>{count(visitors)}</strong> visitors</p>
+          <p className="bp-big"><strong>{count(people)}</strong> {who}</p>
           <p>
             You need {count(sales)} {sales === 1 ? sale : many} to repay €{count(repay)} of your time. If only half as many
-            people buy, that becomes {count(visitorsIfHalf)} visitors.
+            people say yes, that becomes {count(peopleIfHalf)} {who}.
           </p>
         </div>
         <p className="bp-soft">

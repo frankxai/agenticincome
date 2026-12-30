@@ -522,8 +522,8 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
     "slug": "blueprint",
     "previewMode": "deliverable-files",
     "archiveName": "agentic-income-blueprint-5.1.0.zip",
-    "totalFilesLabel": "129 files",
-    "totalSizeLabel": "5.4 MB",
+    "totalFilesLabel": "148 files",
+    "totalSizeLabel": "6.1 MB",
     "licenseShort": "Your own business and clients",
     "plateSvg": "/images/products/plate-blueprint.svg",
     "skipIf": "Skip this if you want video lessons, coaching or a promise of income. Every sum inside uses numbers you can see and change.",
@@ -533,11 +533,11 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
         "path": "guide/1-choose-your-route.md",
         "diskPath": "guide/1-choose-your-route.md",
         "previewPath": "products/blueprint/previews/guide--1-choose-your-route.md.preview",
-        "bytes": 3009,
-        "sizeLabel": "2.9 KB",
+        "bytes": 3384,
+        "sizeLabel": "3.3 KB",
         "kind": "markdown",
         "badge": "First guide",
-        "totalLines": 52,
+        "totalLines": 46,
         "excerpt": [
           "# Choose your route",
           "",
@@ -625,14 +625,15 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
         "path": "templates/offer.json",
         "diskPath": "templates/offer.json",
         "previewPath": "products/blueprint/previews/templates--offer.json.preview",
-        "bytes": 1188,
+        "bytes": 1225,
         "sizeLabel": "1.2 KB",
         "kind": "json",
         "badge": "Offer template",
-        "totalLines": 33,
+        "totalLines": 35,
         "excerpt": [
           "{",
           "  \"name\": \"My first pack\",",
+          "  \"kind\": \"product\",",
           "  \"currency\": \"EUR\",",
           "  \"price\": 39,",
           "  \"priceIncludesTax\": true,",
@@ -648,11 +649,11 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
         "path": "templates/stop-rules.md",
         "diskPath": "templates/stop-rules.md",
         "previewPath": "products/blueprint/previews/templates--stop-rules.md.preview",
-        "bytes": 1135,
-        "sizeLabel": "1.1 KB",
+        "bytes": 1489,
+        "sizeLabel": "1.5 KB",
         "kind": "markdown",
         "badge": "Stop rules",
-        "totalLines": 34,
+        "totalLines": 38,
         "excerpt": [
           "# Stop rules",
           "",
@@ -664,22 +665,24 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "",
           "## What I will have done by then",
           "",
-          "- [ ] Published at least three comparisons, each tested by me"
+          "Keep the lines for your route and cross out the rest.",
+          "",
+          "- [ ] Comparisons: published three, each tested by me"
         ]
       },
       {
         "path": "skills/operating-desk/SKILL.md",
         "diskPath": "skills/operating-desk/SKILL.md",
         "previewPath": "products/blueprint/previews/skills--operating-desk--SKILL.md.preview",
-        "bytes": 2493,
-        "sizeLabel": "2.4 KB",
+        "bytes": 2975,
+        "sizeLabel": "2.9 KB",
         "kind": "markdown",
         "badge": "AI instructions",
-        "totalLines": 34,
+        "totalLines": 36,
         "excerpt": [
           "---",
           "name: operating-desk",
-          "description: Use when asked to choose between partner comparisons, a digital product and a service, compare tools for a public page, check a comparison or affiliate page before publishing, choose or re-check partner programmes, work out what an order leaves after tax and fees, or rehearse checkout delivery, refunds and access. Runs the commands in this folder and never invents a result.",
+          "description: Use when asked to choose between partner comparisons, a digital product and a service, compare tools for a public page, check a comparison or affiliate page before publishing, choose or re-check partner programmes, work out what an order leaves after tax and fees, prepare first messages to possible clients, decide from real counts whether to go on, or rehearse checkout delivery, refunds and access. Runs the commands in this folder and never invents a result.",
           "---",
           "",
           "# Operating Desk",
@@ -687,7 +690,8 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "Run commands from the folder that holds `desk.mjs`. Add `--json` for output you can parse. Exit code 0 means fine, 1 means there is something to fix, 2 means the command was used wrongly.",
           "",
           "| Asked to | Run | Then read |",
-          "|---|---|---|"
+          "|---|---|---|",
+          "| Choose a route | `node desk.mjs plan <plan.json>` | `guide/1-choose-your-route.md` |"
         ]
       }
     ]

@@ -45,13 +45,14 @@ export default function ChapterPage() {
       <ol>
         <li><b>What one sale leaves you.</b> Start with the price. Take off tax, the merchant’s fee, refunds and any hours the sale costs you.</li>
         <li><b>How many sales repay you.</b> Multiply the hours you put in first by what an hour of yours is worth. Divide that by the first number.</li>
-        <li><b>How many visitors that takes.</b> Guess how many of every 1,000 visitors buy, and divide.</li>
+        <li><b>How many people that takes.</b> For a page, guess how many of every 1,000 visitors buy. For a service, guess how many of every 10 people you talk with become a client. Then divide.</li>
       </ol>
       <p className="bp-example">An example: 34 hours at €60 is €2,040. If an order leaves you €22, you need 93 orders. If 10 of every 1,000 visitors buy, that is 9,300 visitors.</p>
+      <p className="bp-example">The same for a service: 12 hours at €60 is €720. If a client leaves you €250, you need 3 clients. If 2 of every 10 people say yes, that is 15 conversations.</p>
       <p>The guess about buyers is the weakest number here. Nobody can look it up for you, because it depends on your readers and your offer. So cut it in half and do the sum again. If your first choice no longer leads, pick the work you would rather do.</p>
 
       <h2>Compare the answer with the people you can reach</h2>
-      <p>A route that needs 10,000 visitors can still be a good one. It is a hard first route for someone who can reach 200. Count the people you can reach this month: your newsletter, the groups you already take part in, the people who write to you. Put that number beside the one you just worked out.</p>
+      <p>A route that needs 10,000 visitors can still be a good one. It is a hard first route for someone who can reach 200. Count the people you can reach this month: your newsletter, the groups you already take part in, the people who write to you. Divide the number you worked out by it, and you know how many months the route takes.</p>
       <p>When all three routes are out of reach, change something real. Raise the price, shorten the job, or pick a question with fewer readers who need it more.</p>
 
       <h2>Write down when you will stop</h2>
@@ -59,7 +60,7 @@ export default function ChapterPage() {
 
       <div className="bp-next">
         <h2>Let the desk do the sums</h2>
-        <p>The Blueprint compares all three routes on your numbers, adds fees and running costs, and prints a plan with every date on it.</p>
+        <p>The Blueprint compares all three routes on your numbers, adds fees and running costs, and prints a plan with every date on it. Its other guides cover the work that follows, from the first 20 people to the count that decides.</p>
         <div className="bp-go">
           <Link href="/offers/blueprint#try" className="cta">Try the first sum</Link>
           <Link href="/offers/blueprint" className="cta-secondary">See the Blueprint</Link>

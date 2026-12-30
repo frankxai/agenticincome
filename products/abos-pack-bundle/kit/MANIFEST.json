@@ -24,9 +24,9 @@
     },
     {
       "filename": "claims-guard-pack/ci/claims-guard.yml",
-      "bytes": 448,
+      "bytes": 442,
       "lines": 20,
-      "sha256": "10131234384cdc3614692dacbccd8494b54e8ba7835ace46322aa99835849fe4"
+      "sha256": "851e0b44fc858c76308404aa7c791fb50488f24a5561d6770ce3424d87f47570"
     },
     {
       "filename": "claims-guard-pack/fixtures/clean-launch-page.md",
@@ -48,9 +48,9 @@
     },
     {
       "filename": "claims-guard-pack/scripts/claims-guard.mjs",
-      "bytes": 8352,
-      "lines": 199,
-      "sha256": "1ae9bf22298ab765b36e98e0d8af5f3c0fd087f19bc8d8383e487b3388670879"
+      "bytes": 8443,
+      "lines": 200,
+      "sha256": "9c0aea5d775568c5287190d42de3435ccaa67519c6dac83dfe1875d5c7e3742d"
     },
     {
       "filename": "claims-guard-pack/SKILL.md",
@@ -108,9 +108,9 @@
     },
     {
       "filename": "START-HERE.md",
-      "bytes": 1052,
-      "lines": 28,
-      "sha256": "8bd9c127beb0baf89ef3c44e88c2f439949263eb1347bd89f7004ea0353fccf1"
+      "bytes": 1306,
+      "lines": 29,
+      "sha256": "5ce2d6495082ad1650dd27f4cd946b2ccc1d7748b30b113ec7e4376d62fc0c24"
     },
     {
       "filename": "tests/bundle.test.mjs",

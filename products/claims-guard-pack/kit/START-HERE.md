@@ -20,7 +20,7 @@ node scripts/claims-guard.mjs fixtures/failing-launch-page.md
 
 - **Claude.ai:** upload `SKILL.md` to a project and ask it to check your page.
 - **Claude Code, Codex or Cursor:** put this folder in your project's skills folder.
-- **GitHub:** copy `ci/claims-guard.yml` to check every change.
+- **GitHub:** put the `claims-guard-pack` folder at the top of your repository and copy `ci/claims-guard.yml` to `.github/workflows/`. It checks the `content` and `docs` folders. Change those two names if your pages are somewhere else.
 
 It is an editing check and not legal advice. A pass does not prove a page is compliant.
 

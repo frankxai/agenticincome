@@ -149,11 +149,11 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "tools/vibe-prompt-generator.py",
         "diskPath": "products/vibe-os-pack/kit/tools/vibe-prompt-generator.py",
-        "bytes": 23278,
-        "sizeLabel": "22.7 KB",
+        "bytes": 23331,
+        "sizeLabel": "22.8 KB",
         "kind": "markdown",
         "badge": "Prompt generator",
-        "totalLines": 624,
+        "totalLines": 625,
         "excerpt": [
           "#!/usr/bin/env python3",
           "\"\"\"",
@@ -332,13 +332,13 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
     "previewMode": "deliverable-files",
     "archiveName": "claims-guard-pack.zip",
     "totalFilesLabel": "9 files, 6 shown",
-    "totalSizeLabel": "9.3 KB",
+    "totalSizeLabel": "9.4 KB",
     "files": [
       {
         "path": "START-HERE.md",
         "diskPath": "products/claims-guard-pack/kit/START-HERE.md",
-        "bytes": 844,
-        "sizeLabel": "844 B",
+        "bytes": 1016,
+        "sizeLabel": "1016 B",
         "kind": "markdown",
         "badge": "Start here",
         "totalLines": 27,
@@ -365,7 +365,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "",
           "- **Claude.ai:** upload `SKILL.md` to a project and ask it to check your page.",
           "- **Claude Code, Codex or Cursor:** put this folder in your project's skills folder.",
-          "- **GitHub:** copy `ci/claims-guard.yml` to check every change.",
+          "- **GitHub:** put the `claims-guard-pack` folder at the top of your repository and copy `ci/claims-guard.yml` to `.github/workflows/`. It checks the `content` and `docs` folders. Change those two names if your pages are somewhere else.",
           ""
         ]
       },
@@ -407,11 +407,11 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "scripts/claims-guard.mjs",
         "diskPath": "products/claims-guard-pack/kit/scripts/claims-guard.mjs",
-        "bytes": 8352,
+        "bytes": 8443,
         "sizeLabel": "8.2 KB",
         "kind": "markdown",
         "badge": "Command",
-        "totalLines": 199,
+        "totalLines": 200,
         "excerpt": [
           "#!/usr/bin/env node",
           "/**",
@@ -484,8 +484,8 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "ci/claims-guard.yml",
         "diskPath": "products/claims-guard-pack/kit/ci/claims-guard.yml",
-        "bytes": 448,
-        "sizeLabel": "448 B",
+        "bytes": 442,
+        "sizeLabel": "442 B",
         "kind": "markdown",
         "badge": "GitHub check",
         "totalLines": 20,
@@ -509,7 +509,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "        with:",
           "          node-version: '22'",
           "      - name: Run Claims Guard audit",
-          "        run: node packs/claims-guard-pack/scripts/claims-guard.mjs content docs --strict"
+          "        run: node claims-guard-pack/scripts/claims-guard.mjs content docs --strict"
         ]
       }
     ],
@@ -743,16 +743,16 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
     "previewMode": "deliverable-files",
     "archiveName": "abos-pack-bundle.zip",
     "totalFilesLabel": "23 files, 6 shown",
-    "totalSizeLabel": "25.7 KB",
+    "totalSizeLabel": "25.9 KB",
     "files": [
       {
         "path": "START-HERE.md",
         "diskPath": "products/abos-pack-bundle/kit/START-HERE.md",
-        "bytes": 1052,
-        "sizeLabel": "1.0 KB",
+        "bytes": 1306,
+        "sizeLabel": "1.3 KB",
         "kind": "markdown",
         "badge": "Start here",
-        "totalLines": 28,
+        "totalLines": 29,
         "excerpt": [
           "# Agentic Business OS packs",
           "",
@@ -769,6 +769,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "",
           "- **Claude.ai:** upload one folder's `SKILL.md` to a project.",
           "- **Claude Code, Codex or Cursor:** put a folder in your project's skills folder.",
+          "- **GitHub:** put the `claims-guard-pack` folder at the top of your repository and copy `claims-guard-pack/ci/claims-guard.yml` to `.github/workflows/`. It checks the `content` and `docs` folders. Change those two names if your pages are somewhere else.",
           "- **On your computer:** the scripts need Node 20 or newer. Nothing else is installed.",
           "",
           "```bash",
@@ -776,8 +777,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "```",
           "",
           "Check that every file arrived intact:",
-          "",
-          "```bash"
+          ""
         ]
       },
       {

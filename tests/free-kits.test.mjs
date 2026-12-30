@@ -1,7 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { inflateRawSync } from 'node:zlib'
 import { getOffer } from '../lib/offers.ts'
 import { PACK_MANIFESTS } from '../lib/pack-manifests.ts'
@@ -46,3 +49,46 @@ for (const kit of kits) {
     assert.doesNotMatch(readFileSync(`products/${kit.slug}/kit/START-HERE.md`, 'utf8') + JSON.stringify(offer), /\$\d+ (one-time|once)|polar/i)
   })
 }
+
+for (const [slug, guard] of [['claims-guard-pack', 'claims-guard-pack'], ['abos-pack-bundle', 'claims-guard-pack']]) {
+  const folder = slug === guard ? `products/${slug}/kit` : `products/${slug}/kit/${guard}`
+
+  test(`${slug}: a partner link does not count as its own disclosure`, async () => {
+    const { auditCopy } = await import(`../${folder}/scripts/claims-guard.mjs`)
+    const rules = (text) => auditCopy(text).gates.aiSlopAndTrust.findings.map(({ rule }) => rule)
+    for (const link of ['https://example.com/?affiliate=123', '[Buy](https://example.com/?ref=affiliate)', 'https://commission.example/?via=1']) {
+      assert.deepEqual(rules(`# Tool\n\nBuy it: ${link}`), ['undisclosed-affiliate'], link)
+      assert.deepEqual(rules(`# Tool\n\nThis is an affiliate link.\n\nBuy it: ${link}`), [], link)
+    }
+  })
+
+  test(`${slug}: the GitHub check runs from where START-HERE puts it`, () => {
+    const repo = mkdtempSync(join(tmpdir(), 'kit-repo-'))
+    try {
+      cpSync(folder, join(repo, guard), { recursive: true })
+      for (const name of ['content', 'docs']) {
+        mkdirSync(join(repo, name))
+        writeFileSync(join(repo, name, 'page.md'), '# Notes\n\nRead the guide at https://example.com and start today.\n')
+      }
+      const [, command] = readFileSync(join(repo, guard, 'ci/claims-guard.yml'), 'utf8').match(/run: node (.+)/)
+      const result = spawnSync('node', command.trim().split(' '), { cwd: repo, encoding: 'utf8' })
+      assert.equal(result.status, 0, result.stdout + result.stderr)
+      assert.match(readFileSync(`products/${slug}/kit/START-HERE.md`, 'utf8'), /`claims-guard-pack` folder at the top of your repository/)
+    } finally {
+      rmSync(repo, { recursive: true, force: true })
+    }
+  })
+}
+
+test('vibe-os-pack: the reported key is the key in the prompt', () => {
+  const script = [
+    'import importlib.util, random, sys',
+    'spec = importlib.util.spec_from_file_location("g", sys.argv[1]); g = importlib.util.module_from_spec(spec); spec.loader.exec_module(g)',
+    'for seed in range(40):',
+    '    for state in g.VIBE_STATES.values():',
+    '        random.seed(seed); out = g.generate_full_prompt(state, False)',
+    '        assert out["key"] in out["music_prompt"].split(", "), (seed, out["key"], out["music_prompt"])',
+  ].join('\n')
+  const result = spawnSync('python3', ['-B', '-c', script, 'products/vibe-os-pack/kit/tools/vibe-prompt-generator.py'], { encoding: 'utf8' })
+  assert.equal(result.status, 0, result.stderr)
+})

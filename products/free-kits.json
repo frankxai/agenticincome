@@ -5,8 +5,8 @@
       "source": "frankxai/agentic-business-os",
       "commit": "ba404c30d0d3aff49586a1257b2e441f005aaf6e",
       "download": "/downloads/claims-guard-pack.zip",
-      "bytes": 9537,
-      "sha256": "25362c448d4f5538ac7f18f2a0917e2ef6f445ddfa87423ec3aad8c9fc4fa837",
+      "bytes": 9663,
+      "sha256": "65a22a91858ae574eb17a47502464d73b9b90f9e2527101bdd10a1ef7c9b2a83",
       "files": [
         "LICENSE",
         "SKILL.md",
@@ -24,8 +24,8 @@
       "source": "frankxai/agentic-business-os",
       "commit": "ba404c30d0d3aff49586a1257b2e441f005aaf6e",
       "download": "/downloads/abos-pack-bundle.zip",
-      "bytes": 26326,
-      "sha256": "abe3ac532d25d9dd59eea2b5830a0d59c28de22093427cdf1ccaec950882a843",
+      "bytes": 26480,
+      "sha256": "581ceab5f574aa0f9891e2e3276f7836a5d78a9d6ec1b8bbbdc27187b34893a7",
       "files": [
         "LICENSE",
         "MANIFEST.json",
@@ -57,8 +57,8 @@
       "source": "frankxai/vibe-os",
       "commit": "dcc76c975f2ad03a64734a3f60e3ad046679792d",
       "download": "/downloads/vibe-os-pack.zip",
-      "bytes": 74767,
-      "sha256": "a316da65df26c677e19a6f8db51b51374020c8bd0dd5938dd34894266b7ae44c",
+      "bytes": 74746,
+      "sha256": "a4b4aa68425df68f9b50f3ef202468d63e1faca326bdd6ad4a1eb9cbd38bdcf8",
       "files": [
         "LICENSE",
         "LICENSING.md",

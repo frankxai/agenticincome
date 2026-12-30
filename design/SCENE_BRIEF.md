@@ -258,3 +258,10 @@ built, checked. The bars above the drawings are as long as the days they stand f
 First screen: two panels of equal weight. The free kit shows its five timed steps as a sheet of paper. The
 sprint shows the same page before and after. Below, words sit left and the sample sits right for every kit.
 No motion. Evidence: `design/evidence/2026-12-29-offers-page/`.
+
+## Services, 2026-12-30
+
+First screen: Mini Frank and two robots build a brass model at a night workshop table in Amsterdam. The scene runs to the edge
+of the window and the words sit on its dark side. Then real screenshots of live products, two large and three small. Then the
+one warm section: the record of a change on paper, with a red mark where a check stopped it. The proposal is a paper document
+that fills in while the visitor chooses. Motion: the first picture settles once, and a screenshot lifts by 3px on hover. Both stop under reduced motion.

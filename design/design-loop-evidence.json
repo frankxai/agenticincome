@@ -1,4 +1,29 @@
 {
+  "services": {
+    "date": "2026-12-30",
+    "surface": "/services, the menu and the footer",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "marketing_brief": "starlight-design-intelligence 66816b3, brand-packs/agentic-income/PRODUCT-MARKETING.md",
+    "baseline": "New page. The old menu is in design/evidence/2026-12-29-offers-page/.",
+    "references": [
+      "dosu.dev/about",
+      "worth.agency",
+      "datocms.com/partners/showcase",
+      "superr.ai",
+      "caserne.com/en/info"
+    ],
+    "direction": "See PAGE_SPEC.md, Services, 2026-12-30: three directions and why this one.",
+    "verification": "Local production build, Chromium at 375x667, 768 and 1440 px with reduced motion. Empty form, several services, long text, keyboard. No axe violations in the page, no sideways overflow, buttons and fields at least 44 px. 9 tests.",
+    "limits": "No physical device or screen reader test. No review by another provider yet. No test email was sent.",
+    "screenshots": "design/evidence/2026-12-30-services/",
+    "assets": {
+      "workshop.webp": "flagship-preview/brass-wireframe-studio.png in frankxai/frankx.ai-vercel-website, sha256 c875c087. Its record: made with ChatGPT gpt-image on 9 October 2026, rights first-party-generated-unverified-lineage, shown in the study Frank chose on 22 December 2026. Converted, not altered.",
+      "decide.webp": "partnerships/universities/source-check.webp in the same repository, sha256 bc4661dd. Cropped.",
+      "draws.webp, checks.webp": "Two figures cropped from flagship-preview/core-cast-sheet.png in the same repository, sha256 09bb7331. Background lightened so it blends with the paper colour. No provenance record exists for this sheet.",
+      "work-*.webp": "Screenshots of the five live products, 1440x900, taken on 30 December 2026. Retake them when a first screen changes.",
+      "frank-riemer.webp": "Reused from the page sprint."
+    }
+  },
   "offers_page": {
     "date": "2026-12-29",
     "surface": "/offers, the free kit wording and the fit check wording",

@@ -8,7 +8,7 @@ export function Footer() {
         <div className="grid gap-8 sm:grid-cols-2">
           <div>
             <div className="font-bold text-ink">{site.name}</div>
-            <p className="mt-2 max-w-sm text-sm text-muted">{site.description}</p>
+            <p className="mt-2 max-w-sm text-sm text-muted">Websites, AI agent setup and free tools from Frank Riemer. Claims are dated and sourced. We never promise income.</p>
           </div>
           <div>
             <div className="text-xs font-semibold uppercase text-muted">Related research</div>
@@ -16,15 +16,15 @@ export function Footer() {
               {site.network.map((n) => (
                 <li key={n.url}>
                   <a href={n.url} target="_blank" rel="noopener noreferrer" className="text-ink hover:text-accent">{n.name}</a>
-                  <span className="text-muted"> — {n.blurb}</span>
+                  <span className="text-muted">: {n.blurb}</span>
                 </li>
               ))}
             </ul>
           </div>
           <div className="sm:col-span-2">
-            <div className="text-xs font-semibold uppercase text-muted">Operating system</div>
+            <div className="text-xs font-semibold uppercase text-muted">Pages</div>
             <div className="mt-3 flex flex-wrap gap-3 text-sm">
-              {site.nav.map((item) => (
+              {[...site.nav, ...site.more].map((item) => (
                 <Link key={item.href} href={item.href} className="text-ink hover:text-accent">
                   {item.label}
                 </Link>

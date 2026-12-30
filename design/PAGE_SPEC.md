@@ -331,3 +331,19 @@ Primary action: open the free kit or look at the page sprint. Both can be starte
 Order: the two starting points, three free kits with a real sample and a direct download each, one paid kit,
 a link to the one-week plan, two products in preparation, answers before buying. Prices come from `lib/offers.ts`. A buy button appears only when
 checkout is live for that kit.
+
+## Services, 2026-12-30
+
+Surface: `/services`. Services and prices: `lib/services.ts`. Proposal text: `lib/proposal.ts`.
+
+- **Buyer:** a founder or product lead who needs a better page, or whose developers want to build with AI agents without breaking things.
+- **Job:** see real work, understand what each service produces and costs, and leave with a written proposal.
+- **Primary action:** write the proposal. It names the price, the result, what we need and the finish line, and can be copied for a colleague before anything is sent.
+- **Prices:** the page sprint reads `lib/offers.ts`. The review, the agent setup and the monthly partner use the starting prices already public at `frankx.ai/work-with-me`, read on 30 December 2026.
+- **Proof:** our own five live products, labelled as such, and the dated record of pull request 256 with its failed build. No client work is shown because none has been cleared.
+- **Privacy:** nothing is stored or posted. Analytics records that a button was used, never the text.
+- **Measure:** `implementation_request_clicked` with source `proposal-email` or `proposal-copy`.
+- **Menu:** Services, Plan, Free kits, Proof. MCP, Build, Operate, Trust and Pack moved to the footer. No address changed.
+- **Directions compared:** (1) the workshop scene, then live products, then services: chosen, because it shows people and finished work before asking for anything. (2) The proposal form as the first screen: beaten, it asks before it shows. (3) A grid of screenshots as the first screen: beaten, five different brands hide what is for sale.
+- **Independent review:** a separate reviewer read the first version cold and said revise. Changed after it: buyer and price on the first screen, the red design check added to the record, the buttons moved to the end of the document, one-off and monthly prices kept apart, a photo and background of Frank, and two promises the page could not support removed.
+- **Open, for Frank:** deposit and stop rule, reply time, hours in the monthly partner, legal business name, whether the record may link to GitHub (a test forbids links to this repository, which is public today), and whether the lobster stays (it can be mistaken for another company's mascot).

@@ -53,13 +53,13 @@
     },
     {
       "path": "LICENSE.md",
-      "sha256": "1b39a1b1e56c481ad560b28f77256052d4327daf761040ec4ffc477b685caa3b",
-      "bytes": 1113
+      "sha256": "ca0d87a4844a3d713835f84a195aa6fed8aa3fb82161611a7f3c258061f2610b",
+      "bytes": 1370
     },
     {
       "path": "MANIFEST.json",
-      "sha256": "f9a2dd24d1a37b3604faca11b4baf49a9729652224657348ea851c496c2cb87e",
-      "bytes": 14263
+      "sha256": "05b3a169951d2f609e48647fbf0029c19963eafdfee72a30f19d7d792e83d0d8",
+      "bytes": 22421
     },
     {
       "path": "README.md",
@@ -80,6 +80,231 @@
       "path": "desk.mjs",
       "sha256": "a48486e6546657892841ac6337a64a47c2d34714a4bc64b5e7bc6b50589c0ec2",
       "bytes": 20740
+    },
+    {
+      "path": "examples/guide-to-pdf/comparison.json",
+      "sha256": "e39756daaae249a7483c988d2391a0bcf006573941fa6cd800ec65acc52eb53b",
+      "bytes": 12679
+    },
+    {
+      "path": "examples/guide-to-pdf/page.html",
+      "sha256": "b0e3777851e737cdfd4caebb6dde664b414928cd3314561a3649c32cfa9ae26e",
+      "bytes": 19182
+    },
+    {
+      "path": "examples/guide-to-pdf/page.md",
+      "sha256": "cc85464d8e882edd8700e39b96d630652d4afa7ea5aae7ac7fb76817f1595ed1",
+      "bytes": 10321
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/README.md",
+      "sha256": "20c2d9bd647a565bc7bd76fa564ebae42210077beec8fb70610f8f137b6e4180",
+      "bytes": 4511
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/changes-after-testing.md",
+      "sha256": "80ba40d991d57d10f38f709fda8a0f01b8a6f800848f28b4a7859b8321a4949d",
+      "bytes": 2136
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/criteria-before-testing.md",
+      "sha256": "5b0cde014087ca70180f0ffda9616c3e61c0f9d4ccdfe2e0468f64ee4bf229ac",
+      "bytes": 4996
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/look.md",
+      "sha256": "325f7c53d677864a0275737edf6fe8bed7da0bef6784a00dc0183b55fa70286b",
+      "bytes": 2274
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/pass-1/chrome.json",
+      "sha256": "c300cffb505316c3b0de16b27bd10c1ad48e70b83ffb82fc54a67fdb3764a170",
+      "bytes": 6068
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/pass-1/environment.json",
+      "sha256": "6ab30bad0a38deee9bba853dd2d64ffda0b1796fe081d8ee2c10e9d353ce34a3",
+      "bytes": 389
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/pass-1/typst.json",
+      "sha256": "2f8d41cd8aca4075f69246d32300c3dd646540a510dca23439ccd2ac22f11a0b",
+      "bytes": 4266
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/pass-1/vivliostyle.json",
+      "sha256": "c497341becdf360b9f457747edd30acc54e1a5dbf760536eb3859c2dc183a77d",
+      "bytes": 25255
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/pass-1/weasyprint.json",
+      "sha256": "a79f8e8214a6e8dd018a9aef0aedbaaa9d7b2181b4dc206420076f4448c70b32",
+      "bytes": 4710
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/pass-2/chrome.json",
+      "sha256": "f7d6916abbed1ce0c9e961c4b11288479969e6dbd0011d87ed8b49d9dfece051",
+      "bytes": 6066
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/pass-2/environment.json",
+      "sha256": "3775dabb6a21cbd92e989505f582f6d08ef351ffe07a502906e0e056a6d835a7",
+      "bytes": 389
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/pass-2/typst.json",
+      "sha256": "45f76f50dd084aa96c6b1f5fcb249705101cdaf96bdb0935255ed4bcf3072f8d",
+      "bytes": 4271
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/pass-2/vivliostyle.json",
+      "sha256": "a5e8666ddf55a4c1ee002c1ecdd99eee906eac13a69660d14b3d058913bf1604",
+      "bytes": 25258
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/pass-2/weasyprint.json",
+      "sha256": "fae6d83dce5dc1941b9fb38e59c152aa5cf89a6bd24ad8c72eaeba8e358cb0a1",
+      "bytes": 4707
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/pdfs/chrome.pdf",
+      "sha256": "92ceff69f6bced938c62824726e4627252b1379484223d8f3964223965d723c9",
+      "bytes": 302932
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/pdfs/typst.pdf",
+      "sha256": "6e612629c4ed89bc4391bd2c0761516631d84ce9c4d5df01f01d8de3fabdc242",
+      "bytes": 223995
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/pdfs/vivliostyle.pdf",
+      "sha256": "69e9170ebcb7fa7c2daa4658ba20f1ad6ba994505b0190d3db72a734c92456e7",
+      "bytes": 387529
+    },
+    {
+      "path": "examples/guide-to-pdf/receipts/pdfs/weasyprint.pdf",
+      "sha256": "a017b1822329be3acabce7d73080c2bd517608c1207b70b29388c71b96680b2c",
+      "bytes": 167873
+    },
+    {
+      "path": "examples/guide-to-pdf/run/bench.py",
+      "sha256": "5b7ddeb4cf4f707d627cde646a4839c8c4863a7aadfc9585b07095f3fec2c04e",
+      "bytes": 9303
+    },
+    {
+      "path": "examples/guide-to-pdf/run/chrome/build.sh",
+      "sha256": "ca08d780dc1c87ef2d096cacd744eecf5d01287aa5cf39256ecb97d86d2547cb",
+      "bytes": 288
+    },
+    {
+      "path": "examples/guide-to-pdf/run/chrome/package-lock.json",
+      "sha256": "a7d9850a25d3b6a84087eeb349fbd2cf9e126b408e767b88dcd67d16e54c584c",
+      "bytes": 1100
+    },
+    {
+      "path": "examples/guide-to-pdf/run/chrome/package.json",
+      "sha256": "4cb798420a61a38b92e08270327a03fff195382e861785ab3f9954881da978df",
+      "bytes": 94
+    },
+    {
+      "path": "examples/guide-to-pdf/run/chrome/print.mjs",
+      "sha256": "d7e212ce3a330d431a712df813bd088c03c2a61f67e83813237c4f6c34d41266",
+      "bytes": 370
+    },
+    {
+      "path": "examples/guide-to-pdf/run/chrome/requirements.txt",
+      "sha256": "24115c67debe3447780c0ff78febbd88d571ed7bdcc33c79676423ff704ffb81",
+      "bytes": 22
+    },
+    {
+      "path": "examples/guide-to-pdf/run/chrome/style.css",
+      "sha256": "17b1088f65180974ddbb3f7fbcc3ad3fe959d508bed538c992e913953bcdb052",
+      "bytes": 1286
+    },
+    {
+      "path": "examples/guide-to-pdf/run/input/guide.md",
+      "sha256": "bff05f4cc9ac1fdb44862442ea7153a4c17a288c00b43eb1c028ac26daf811c9",
+      "bytes": 19264
+    },
+    {
+      "path": "examples/guide-to-pdf/run/input/table-plan.png",
+      "sha256": "c6c8c535b909aeb5dda3fb7a2e69c69107330ce470ae048ab71ecfa7d737912d",
+      "bytes": 8928
+    },
+    {
+      "path": "examples/guide-to-pdf/run/make-image.py",
+      "sha256": "506bfd9f2bb0664aef4c91517f8b57a6f26dc585599245ca339ace51e65cd97e",
+      "bytes": 992
+    },
+    {
+      "path": "examples/guide-to-pdf/run/measure.py",
+      "sha256": "3050c4f0c99593a39c193f7815652338f7e413dd25aabf91d9e56069e3db3c09",
+      "bytes": 9752
+    },
+    {
+      "path": "examples/guide-to-pdf/run/requirements-measure.txt",
+      "sha256": "d1c629ea25ea8cf182b9df82119f808e6334c826229bfd92ef6653485fb91556",
+      "bytes": 164
+    },
+    {
+      "path": "examples/guide-to-pdf/run/typst/build.sh",
+      "sha256": "aeffc78aa557cdd9ac153a6ff428dfa734537618957661cdc9a22a4ec0a7ff56",
+      "bytes": 376
+    },
+    {
+      "path": "examples/guide-to-pdf/run/typst/filter.lua",
+      "sha256": "dad22f0c3b085945046f9112ed92606071af6aa07a2fd948c3a0e1e357a93cae",
+      "bytes": 770
+    },
+    {
+      "path": "examples/guide-to-pdf/run/typst/requirements.txt",
+      "sha256": "997092b0c3607ddf3ce0d25f1e985501bf79bb28be6042c93648288f07d1243c",
+      "bytes": 36
+    },
+    {
+      "path": "examples/guide-to-pdf/run/typst/template.typ",
+      "sha256": "e0b046f62f17eda4a52cc39638f9b4a7888c7a2c91557a44d0c7d2538c45ae86",
+      "bytes": 1584
+    },
+    {
+      "path": "examples/guide-to-pdf/run/vivliostyle/build.sh",
+      "sha256": "7bdfdf8b8051665b15a68d40d2b2f0496495c13e10b45ff43462c7aa54d5ec8d",
+      "bytes": 236
+    },
+    {
+      "path": "examples/guide-to-pdf/run/vivliostyle/package-lock.json",
+      "sha256": "3f68870b579585b6840514cad8b26c2b47f0abf478457f4289d5f0aa82976c8d",
+      "bytes": 344362
+    },
+    {
+      "path": "examples/guide-to-pdf/run/vivliostyle/package.json",
+      "sha256": "2ec41cfd3b9a2bca44c06a9dcc04a5396518518097142326a1d3b48904b0591d",
+      "bytes": 105
+    },
+    {
+      "path": "examples/guide-to-pdf/run/vivliostyle/style.css",
+      "sha256": "b0441d44664789ac7e9b9617f48159842f38ec29cbb5d8b23096b58f4d7472e7",
+      "bytes": 1438
+    },
+    {
+      "path": "examples/guide-to-pdf/run/vivliostyle/vivliostyle.config.js",
+      "sha256": "a6f4a8926d6428d02ac8a37b7d34f33686841f9f501e3169be06c4bb6ea9af70",
+      "bytes": 165
+    },
+    {
+      "path": "examples/guide-to-pdf/run/weasyprint/build.sh",
+      "sha256": "01d3805cbc39a906c983638f2853d99e3f551fe3eef8db9d0ef7116bceb6b17d",
+      "bytes": 299
+    },
+    {
+      "path": "examples/guide-to-pdf/run/weasyprint/requirements.txt",
+      "sha256": "24612733d0342d284efc6cb803c837465b8b2d0965db5e991464bef565accd56",
+      "bytes": 229
+    },
+    {
+      "path": "examples/guide-to-pdf/run/weasyprint/style.css",
+      "sha256": "bd1304a14059ee2976d5422549ccff914308cc2bbccc2db172de72afccc84663",
+      "bytes": 1369
     },
     {
       "path": "examples/paid-link/comparison.json",
@@ -328,8 +553,8 @@
     },
     {
       "path": "guide/2-run-a-fair-test.md",
-      "sha256": "1f35b47a562a3a378513cfbccf5c33c06e95b8a93c8d70ba0b09e3d4ae0af033",
-      "bytes": 3260
+      "sha256": "b786234dec128a0bdbeedaebf9a15261549aea583f9400ef27e1264b1499c5da",
+      "bytes": 3293
     },
     {
       "path": "guide/3-publish-the-page.md",
@@ -343,8 +568,8 @@
     },
     {
       "path": "guide/5-price-your-offer.md",
-      "sha256": "9762ba1d0b814fbf53adb7e650dcb30407f2de73a8698a042c62661116c595ea",
-      "bytes": 2843
+      "sha256": "0c182434a3a003dbb0830a0dcecc6e440ab7ba870b660ec9418bc34be076c8c1",
+      "bytes": 2935
     },
     {
       "path": "guide/6-open-your-checkout.md",
@@ -358,13 +583,13 @@
     },
     {
       "path": "handbook.html",
-      "sha256": "76582760774e55e971f1cfc645a3af8b47b8054edcaaa8566244d4d045be4194",
-      "bytes": 834349
+      "sha256": "1d61419292d7b2aaa9999360fa513074a26a890b41efc699fb44a85961621373",
+      "bytes": 1705207
     },
     {
       "path": "handbook.pdf",
-      "sha256": "96cc90a09e10e0e79637c3231d8fed1f08bea958326f188a56ad8b56c0ad3346",
-      "bytes": 753122
+      "sha256": "385eae3b2586dc53f3ee0b933ec737792d1c50b604ead6d740c3a7c6e176185c",
+      "bytes": 1473999
     },
     {
       "path": "lib/check.mjs",

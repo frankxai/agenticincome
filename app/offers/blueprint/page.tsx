@@ -152,7 +152,11 @@ export default function BlueprintPage() {
             <div><dt>Astro</dt><dd>3.75</dd></div>
             <div><dt>Next.js</dt><dd>2.37</dd></div>
           </dl>
-          <h3>What the test does not show</h3>
+          <p>
+            The second test compares four free tools that turn a guide into a PDF. Typst scored 4.69 and WeasyPrint 4.67, so
+            its page calls the result close and says when to pick the other one.
+          </p>
+          <h3>What the site generator test does not show</h3>
           <ul>
             <li>It says nothing about sites much larger than 50 pages.</li>
             <li>We chose the weights after seeing the results. The page says so, and you can move them.</li>

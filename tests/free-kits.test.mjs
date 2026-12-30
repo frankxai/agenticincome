@@ -62,6 +62,13 @@ for (const [slug, guard] of [['claims-guard-pack', 'claims-guard-pack'], ['abos-
     }
   })
 
+  test(`${slug}: a number needs a source the reader can find`, async () => {
+    const { auditCopy } = await import(`../${folder}/scripts/claims-guard.mjs`)
+    const uncited = (line) => auditCopy(`# Page\n\n${line}`).gates.citations.findings.length
+    for (const line of ['Our study found a 40% increase in sales.', 'According to a recent study, 40% more sales.', '40% faster, according to our team.', 'Source: \n\n40% faster.']) assert.equal(uncited(line), 1, line)
+    for (const line of ['40% faster ([report](https://example.com)).', '40% faster, according to Gartner.', '40% faster. Source: checkout logs, May.', 'We measured it in May 2026: 40% faster.', 'The 2025 Baymard survey shows a 40% increase.']) assert.equal(uncited(line), 0, line)
+  })
+
   test(`${slug}: the GitHub check runs from where START-HERE puts it`, () => {
     const repo = mkdtempSync(join(tmpdir(), 'kit-repo-'))
     try {
@@ -91,4 +98,27 @@ test('vibe-os-pack: the reported key is the key in the prompt', () => {
   ].join('\n')
   const result = spawnSync('python3', ['-B', '-c', script, 'products/vibe-os-pack/kit/tools/vibe-prompt-generator.py'], { encoding: 'utf8' })
   assert.equal(result.status, 0, result.stderr)
+})
+
+test('abos-pack-bundle: the age limit for decisions is read', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'kit-decision-'))
+  try {
+    const file = join(folder, 'plan.md')
+    writeFileSync(file, '# Plan\n\n**Date:** 2026-01-01\n\n## Decision\n\nA.\n\n## Why\n\nB.\n')
+    const check = (...args) => spawnSync('node', ['products/abos-pack-bundle/kit/business-intelligence-pack/scripts/bi-vault.mjs', file, ...args], { encoding: 'utf8' })
+    assert.match(check('--max-age-days', '1').stdout, /WARN/)
+    assert.doesNotMatch(check('--max-age-days', '99999').stdout, /WARN/)
+    assert.equal(check('--max-age-days').status, 2)
+  } finally {
+    rmSync(folder, { recursive: true, force: true })
+  }
+})
+
+test('vibe-os-pack: custom prompts work and an unknown state is an error', () => {
+  const run = (...args) => spawnSync('python3', ['-B', 'products/vibe-os-pack/kit/tools/vibe-prompt-generator.py', ...args], { encoding: 'utf8' })
+  assert.equal(run('--custom', '--bpm', '120', '--key', 'D Major', '--mood', 'triumphant').stdout.trim(), 'triumphant, 120 BPM, D Major')
+  assert.equal(JSON.parse(run('--custom', '--mood', 'calm', '--json').stdout).music_prompt, 'calm')
+  assert.equal(run('--custom').status, 2)
+  assert.equal(run('--state', 'nonsense', '--json').status, 2)
+  assert.equal(JSON.parse(run('--state', 'deep_focus', '--json').stdout).state, 'Deep Focus')
 })

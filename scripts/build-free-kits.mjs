@@ -2,8 +2,8 @@
 /**
  * Zips products/<slug>/kit into public/downloads/<slug>.zip and records the
  * result in products/free-kits.json. Needs the `zip` command.
- * The kits also carry fixes made here on 30 December 2026 to the claims check, its GitHub workflow,
- * the mixer and the prompt generator. Keep them until the source commit has them.
+ * The kits also carry fixes made here on 30 December 2026 to the claims check, its GitHub workflow, the decision check,
+ * the audio tools and the prompt generator. Keep them until the source commit has them.
  * Update a kit: copy its files from the source commit, change `commit` below, run this,
  * then scripts/build-pack-manifests.mjs.
  */

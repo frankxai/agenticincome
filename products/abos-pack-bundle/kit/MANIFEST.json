@@ -12,9 +12,9 @@
     },
     {
       "filename": "business-intelligence-pack/scripts/bi-vault.mjs",
-      "bytes": 2985,
-      "lines": 78,
-      "sha256": "8f4ae5b9fee94eb17a73199869b38f1639357173c7e43dd4ce371d43b19079cf"
+      "bytes": 3209,
+      "lines": 80,
+      "sha256": "3bf94fca1420a12c8fc6e8212ba0afba74dd7c3148b1bb98fb8dc73ad1f7ce65"
     },
     {
       "filename": "business-intelligence-pack/SKILL.md",
@@ -48,9 +48,9 @@
     },
     {
       "filename": "claims-guard-pack/scripts/claims-guard.mjs",
-      "bytes": 8443,
-      "lines": 200,
-      "sha256": "9c0aea5d775568c5287190d42de3435ccaa67519c6dac83dfe1875d5c7e3742d"
+      "bytes": 8726,
+      "lines": 203,
+      "sha256": "775748bf8bb9014ea4ff1fc61af9dcedc91c10d4bb6e76229db0ec1967668ba1"
     },
     {
       "filename": "claims-guard-pack/SKILL.md",

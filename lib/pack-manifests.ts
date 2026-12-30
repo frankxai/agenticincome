@@ -109,7 +109,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
     "previewMode": "deliverable-files",
     "archiveName": "vibe-os-pack.zip",
     "totalFilesLabel": "22 files, 6 shown",
-    "totalSizeLabel": "73.0 KB",
+    "totalSizeLabel": "73.2 KB",
     "files": [
       {
         "path": "START-HERE.md",
@@ -149,11 +149,11 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "tools/vibe-prompt-generator.py",
         "diskPath": "products/vibe-os-pack/kit/tools/vibe-prompt-generator.py",
-        "bytes": 23331,
-        "sizeLabel": "22.8 KB",
+        "bytes": 23632,
+        "sizeLabel": "23.1 KB",
         "kind": "markdown",
         "badge": "Prompt generator",
-        "totalLines": 625,
+        "totalLines": 629,
         "excerpt": [
           "#!/usr/bin/env python3",
           "\"\"\"",
@@ -167,9 +167,8 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "- Goal-specific optimization",
           "",
           "Usage:",
-          "    python vibe-prompt-generator.py --state focus",
-          "    python vibe-prompt-generator.py --goal \"morning energy\" --with-lyrics",
-          "    python vibe-prompt-generator.py --from anxious --to calm",
+          "    python vibe-prompt-generator.py --state deep_focus",
+          "    python vibe-prompt-generator.py --state morning_energy --with-lyrics",
           "    python vibe-prompt-generator.py --custom --bpm 120 --key \"D Major\" --mood triumphant",
           "\"\"\"",
           "",
@@ -178,7 +177,8 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
           "import random",
           "from typing import Dict, List, Optional, Tuple",
           "from dataclasses import dataclass",
-          ""
+          "",
+          "# ============================================================================"
         ]
       },
       {
@@ -332,7 +332,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
     "previewMode": "deliverable-files",
     "archiveName": "claims-guard-pack.zip",
     "totalFilesLabel": "9 files, 6 shown",
-    "totalSizeLabel": "9.4 KB",
+    "totalSizeLabel": "9.6 KB",
     "files": [
       {
         "path": "START-HERE.md",
@@ -407,11 +407,11 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
       {
         "path": "scripts/claims-guard.mjs",
         "diskPath": "products/claims-guard-pack/kit/scripts/claims-guard.mjs",
-        "bytes": 8443,
-        "sizeLabel": "8.2 KB",
+        "bytes": 8726,
+        "sizeLabel": "8.5 KB",
         "kind": "markdown",
         "badge": "Command",
-        "totalLines": 200,
+        "totalLines": 203,
         "excerpt": [
           "#!/usr/bin/env node",
           "/**",
@@ -743,7 +743,7 @@ export const PACK_MANIFESTS: Record<string, PackManifest> = {
     "previewMode": "deliverable-files",
     "archiveName": "abos-pack-bundle.zip",
     "totalFilesLabel": "23 files, 6 shown",
-    "totalSizeLabel": "25.9 KB",
+    "totalSizeLabel": "26.1 KB",
     "files": [
       {
         "path": "START-HERE.md",

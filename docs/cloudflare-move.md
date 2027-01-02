@@ -85,8 +85,8 @@ Crons: none.
 
 1. Merge, and point the build trigger to `main`.
 2. On the zone, add a Worker route for `www.agenticincome.ai/*`. DNS stays as it is.
-3. Add two routes without a Worker, `www.agenticincome.ai/api/*` and `www.agenticincome.ai/checkout/*`. Checkout, webhooks, sign-up and delivery then stay on the current Vercel deployment with its variables. The offer pages read those variables too, so compare each offer page with Vercel before the switch.
-4. The way back is deleting the three routes.
+3. Add one route without a Worker, `www.agenticincome.ai/api/*`. Starting a checkout, webhooks, sign-up and delivery then stay on the current Vercel deployment with its variables. Keep every page, `/checkout/success` included, on the Worker: a page sent from Vercel would ask for its `/_next/static` files on the Worker, which has a different build. That page and the offer pages read the Polar variables, so set those on the Worker before checkout opens, and make a test purchase. On 2 January 2027 the live site reports checkout as not connected.
+4. The way back is deleting the two routes.
 
 Checked again on 2 January 2027 after merging `main`: 67 paths compared with `next start`. The remaining differences are the `vercel.json` headers, which `next start` does not send, the privacy wording, timestamps in the sitemap and the encoding of one preview picture.
 

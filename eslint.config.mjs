@@ -7,5 +7,5 @@ export default defineConfig([
   ...nextTs,
   // lib/demand-capture/handler.ts is a byte-for-byte upstream copy (PROVENANCE.md); its unused `hasAnswers` warning is fixed upstream, not here.
   // products/*/kit holds unchanged copies of the public kits; their own repositories check them.
-  globalIgnores(['products/*/kit/**', '.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'lib/demand-capture/handler.ts']),
+  globalIgnores(['products/*/kit/**', '.next/**', 'dist/**', '.wrangler/**', 'out/**', 'build/**', 'next-env.d.ts', 'lib/demand-capture/handler.ts']),
 ])

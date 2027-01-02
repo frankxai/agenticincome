@@ -10,7 +10,7 @@ Use this kit to build the first complete revenue loop:
 
 ## The 30-Minute Sprint
 
-### 00-05: Choose A Category
+### 00-05: Pick a tool type you know
 
 Pick one AI-tool category you have touched directly:
 
@@ -23,7 +23,7 @@ Pick one AI-tool category you have touched directly:
 
 The category must have real search demand and at least one tool with a recurring-payer route.
 
-### 05-12: Name The Query
+### 05-12: Write the question people ask
 
 Use one of these shapes:
 
@@ -35,7 +35,7 @@ Use one of these shapes:
 
 Write the query as a human would ask it. Do not start with the affiliate program.
 
-### 12-20: Draft The Comparison Shape
+### 12-20: Draft the comparison
 
 Use this page structure:
 
@@ -50,7 +50,7 @@ Use this page structure:
 
 The recommendation has to survive the sentence: "Some links may pay us, but the best-fit tool still wins."
 
-### 20-25: Route The Payer
+### 20-25: Check which tools pay you
 
 Check the catalog:
 
@@ -62,7 +62,7 @@ Check the catalog:
 
 If no payer fits, publish the truth and capture the audience instead.
 
-### 25-30: Capture The Relationship
+### 25-30: Offer readers a reason to sign up
 
 Use an email promise tied to the workflow:
 

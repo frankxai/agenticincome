@@ -10,7 +10,7 @@ export const site = {
   role: 'hub', // 'hub' (flagship) | 'spoke'
   tagline: 'Earn with agents. Keep the judgment.',
   description:
-    'The operating system for people who build income with AI agent teams: playbooks, partner economics, working code — and a live MCP server your agents can query. Claims are dated and sourced. We never promise income.',
+    'The operating system for people who build income with AI agent teams: playbooks, partner economics, working code and an MCP integration guide. Claims are dated and sourced. We never promise income.',
   author: 'Frank Riemer',
   // Hub links down to its spokes; spokes link up to the hub. Topical authority + referral flow.
   network: [

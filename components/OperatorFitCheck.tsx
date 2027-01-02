@@ -22,7 +22,7 @@ const STEPS: {
   {
     id: 'hours',
     question: 'How many focused hours per week can you put into building?',
-    helper: 'Used by the deterministic fit-check selector to filter unrealistic maintenance loads.',
+    helper: 'This rules out kits that need more upkeep than you have time for.',
     options: [
       { id: '4', keycap: '1', label: 'Under 8 hours per week', detail: 'Evenings or one weekend block alongside a full-time role.' },
       { id: '10', keycap: '2', label: '8 to 14 hours per week', detail: 'Two to three dedicated build sessions every week.' },
@@ -32,7 +32,7 @@ const STEPS: {
   {
     id: 'audience',
     question: 'Do people already read your technical notes, repos, or comparisons?',
-    helper: 'Self-serve products convert fastest when distribution already exists.',
+    helper: 'A product is easier to sell when people already follow your work.',
     options: [
       { id: 'no', keycap: '1', label: 'Starting from zero audience', detail: 'Need search-intent pages or direct scoped outreach first.' },
       { id: 'yes', keycap: '2', label: 'Yes, an existing list, channel, or active repo', detail: 'Readers already ask how my workflow or stack is configured.' },
@@ -41,7 +41,7 @@ const STEPS: {
   {
     id: 'stack',
     question: 'How do you build and verify artifacts today?',
-    helper: 'Determines whether to match you with CLI skill packs, Markdown kits, or audio tools.',
+    helper: 'The kits differ: some run in a terminal, some are plain documents, some are for music.',
     options: [
       { id: 'code', keycap: '1', label: 'Terminal coding tools (Claude Code, Codex, OpenCode, Cursor)', detail: 'Comfortable running git branches, Node scripts, and Markdown skills.' },
       { id: 'nocode', keycap: '2', label: 'Web chat + Markdown notes (Claude.ai, ChatGPT, Obsidian)', detail: 'Prefer plain-text playbooks, checklists, and prompt templates.' },
@@ -50,12 +50,11 @@ const STEPS: {
   },
   {
     id: 'budget',
-    question: 'What starting depth fits your current stage?',
-    helper: 'Nothing here opens live billing automatically; paid packs show inspectable files first.',
+    question: 'How much do you want to spend?',
+    helper: 'You will not be charged. You can look inside any kit first.',
     options: [
-      { id: '0', keycap: '1', label: 'Free Starter Kit ($0)', detail: 'Give me the 30-minute first-loop checklist on-site right now.' },
-      { id: '39', keycap: '2', label: 'Focused single pack ($24 to $39)', detail: 'One targeted skill pack (Claims Guard or Vibe OS).' },
-      { id: '67', keycap: '3', label: 'Complete operating desk ($67 to $99)', detail: 'Full 7-file Operating Desk Blueprint or 4-pack Business OS bundle.' },
+      { id: '0', keycap: '1', label: 'Nothing for now', detail: 'The Starter Kit, Claims Guard, Vibe OS and the business packs are free.' },
+      { id: '67', keycap: '2', label: 'Up to $67', detail: 'The Blueprint: a scoring sheet, a page template and 12 partner records.' },
     ],
   },
 ]
@@ -91,26 +90,19 @@ function computeRecommendation(answers: Record<string, string>): Recommendation 
   let matchedOfferPrice = 'Free ($0)'
   let matchedReason = 'Best zero-cost starting loop before committing to any paid template.'
 
-  if (isAudio && upfrontBudgetUsd > 0) {
+  if (isAudio) {
     matchedOfferSlug = 'vibe-os-pack'
-    matchedOfferTitle = 'Vibe OS Pack'
-    matchedOfferPrice = '$24'
-    matchedReason = 'Matches your audio/media workflow with 3 Suno skills and 4 Python utilities.'
-  } else if (upfrontBudgetUsd === 39) {
-    matchedOfferSlug = 'claims-guard-pack'
-    matchedOfferTitle = 'Claims Guard Pack'
-    matchedOfferPrice = '$39'
-    matchedReason = 'Gives your pages and offers a 5-gate claim, citation, and disclosure check before publish.'
-  } else if (upfrontBudgetUsd >= 67 && canCode && hasAudience) {
+    matchedOfferTitle = 'Vibe OS'
+    matchedReason = 'Turns the mood you want into a Suno prompt with a tempo, a key and instruments.'
+  } else if (upfrontBudgetUsd === 0 && canCode && hasAudience) {
     matchedOfferSlug = 'abos-pack-bundle'
-    matchedOfferTitle = 'Agentic Business OS Pack Bundle'
-    matchedOfferPrice = '$99'
-    matchedReason = 'Combines Claims Guard, Business Intelligence, Design Contract, and Weekly Rhythm for repo-native builders.'
+    matchedOfferTitle = 'Agentic Business OS packs'
+    matchedReason = 'Gives your coding tool your plans, costs and design rules in files you own.'
   } else if (upfrontBudgetUsd >= 67) {
     matchedOfferSlug = 'blueprint'
     matchedOfferTitle = 'Agentic Income Blueprint'
     matchedOfferPrice = '$67'
-    matchedReason = 'Gives you the 7-file operating desk: comparison matrix, verified recurring-payer CSV, 4-stage offer ladder, Polar checklist, and 30-day kill criteria.'
+    matchedReason = 'Gives you the 7-file operating desk: comparison matrix, dated partner CSV, 4-stage offer ladder, Polar checklist, and 30-day kill criteria.'
   }
 
   const weekOneArtifact =
@@ -118,7 +110,7 @@ function computeRecommendation(answers: Record<string, string>): Recommendation 
       ? '1 inspectable digital pack outline + 30-minute comparison bridge'
       : base.model === 'services'
         ? '1 fixed-scope audit offer with written acceptance gates'
-        : '1 citable tool comparison page with verified recurring-payer disclosure'
+        : '1 citable tool comparison page with a disclosure of partner terms'
 
   const checklist = [
     `Lock entry lane: ${modelLabels[base.model]} (${hoursPerWeek}h/wk calendar ceiling).`,
@@ -215,10 +207,10 @@ export function OperatorFitCheck() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
         <div>
           <div className="font-mono text-xs font-semibold text-accent">
-            {isComplete ? 'Fit check complete · deterministic match' : `Starting-kit fit check · Step 0${stepIndex + 1} of 0${STEPS.length}`}
+            {isComplete ? 'Your match' : `Question ${stepIndex + 1} of ${STEPS.length}`}
           </div>
           <h2 className="mt-1 text-2xl font-semibold text-ink">
-            {isComplete ? 'Your Week-1 build lane is ready.' : 'Match your hours and workflow to the right starting kit'}
+            {isComplete ? 'Your plan for week one is ready' : 'Find the kit that fits you'}
           </h2>
         </div>
         {stepIndex > 0 ? (

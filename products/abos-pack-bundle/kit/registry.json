@@ -1,0 +1,45 @@
+{
+  "registryVersion": "1.1",
+  "packs": [
+    {
+      "id": "claims-guard-pack",
+      "name": "Claims Guard",
+      "version": "0.2.0",
+      "kind": "gate",
+      "summary": "Zero-tolerance 5-gate pre-publish CLI + skill for regulated claims, citations, brand voice, AI-tone, and page structure.",
+      "coworkCompatible": true,
+      "harnessVersion": "v0.2.0",
+      "cli": "claims-guard-pack/scripts/claims-guard.mjs"
+    },
+    {
+      "id": "business-intelligence-pack",
+      "name": "Business Intelligence",
+      "version": "0.2.0",
+      "kind": "memory",
+      "summary": "File-based business memory with decision record, freshness, and secret-guard validator CLI.",
+      "coworkCompatible": true,
+      "harnessVersion": "v0.2.0",
+      "cli": "business-intelligence-pack/scripts/bi-vault.mjs"
+    },
+    {
+      "id": "design-contract-pack",
+      "name": "Design Contract",
+      "version": "0.2.0",
+      "kind": "authoring",
+      "summary": "Author and validate design.md + taste.md two-file brand design contracts with automated checker CLI.",
+      "coworkCompatible": true,
+      "harnessVersion": "v0.2.0",
+      "cli": "design-contract-pack/scripts/check-design-contract.mjs"
+    },
+    {
+      "id": "weekly-rhythm-pack",
+      "name": "Weekly Rhythm",
+      "version": "0.2.0",
+      "kind": "workflow",
+      "summary": "Founder-sized operating loop with automated Monday 3-item cap & Friday reflection checker CLI.",
+      "coworkCompatible": true,
+      "harnessVersion": "v0.2.0",
+      "cli": "weekly-rhythm-pack/scripts/weekly-rhythm.mjs"
+    }
+  ]
+}

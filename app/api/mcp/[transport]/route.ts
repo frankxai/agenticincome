@@ -6,6 +6,7 @@ import { z } from 'zod'
 import incomeModels from '@/data/income-models.json'
 import programsData from '@/data/programs.json'
 import { site } from '@/lib/site'
+import { isAllowedMcpOrigin } from '@/lib/mcp-origin'
 import { fitCheck, AUTOMATION_POINTER } from '@/lib/fit-check'
 import { programSlug, type Program } from '@/lib/affiliate'
 import { withSource } from '@/lib/link-source'
@@ -54,6 +55,14 @@ function json(data: unknown) {
   return { content: [{ type: 'text' as const, text: JSON.stringify(data, null, 2) }] }
 }
 
+/** Same JSON body as `json`, marked so a client knows the call did not succeed. */
+function toolError(data: unknown) {
+  return { ...json(data), isError: true }
+}
+
+/** No tool writes, calls a provider or reaches outside this server. */
+const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+
 function priceLabel(product: CatalogProduct): string {
   if (product.price_cents === 0) return 'Free'
   const dollars = `$${(product.price_cents / 100).toFixed(0)}`
@@ -100,7 +109,7 @@ const handler = createMcpHandler(
       {
         title: 'Draft a costed offer experiment',
         description: 'Create one portable OfferBrief.v1 from a redacted, user-supplied source and explicit assumptions. Returns a Markdown export, its SHA-256 and structured brief. No source fetching, shared data, provider call or external action.',
-        annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+        annotations: READ_ONLY,
         inputSchema: z.strictObject({
           sourceTitle: z.string().min(1).max(OFFER_TEXT_LIMITS.sourceTitle),
           sourceUrl: z.string().max(OFFER_TEXT_LIMITS.sourceUrl).optional(),
@@ -141,19 +150,21 @@ const handler = createMcpHandler(
 
     server.registerTool(
       'list_income_models',
-      { description: 'The three operator income models — services, products, systems — with honest economics.' },
+      { title: 'List income models', annotations: READ_ONLY, description: 'The three operator income models — services, products, systems — with honest economics.' },
       async () => json({ updatedAt: incomeModels.updatedAt, models: MODELS }),
     )
 
     server.registerTool(
       'get_income_model',
       {
+        title: 'Get an income model',
+        annotations: READ_ONLY,
         description: 'One income model in full, including which playbook to read first.',
         inputSchema: { id: z.enum(['services', 'products', 'systems']) },
       },
       async ({ id }) => {
         const model = MODELS.find((m) => m.id === id)
-        if (!model) return json({ error: `Unknown model: ${id}` })
+        if (!model) return toolError({ error: `Unknown model: ${id}` })
         return json(model)
       },
     )
@@ -161,6 +172,8 @@ const handler = createMcpHandler(
     server.registerTool(
       'search_partner_programs',
       {
+        title: 'Search partner programs',
+        annotations: READ_ONLY,
         description:
           'Search the verified AI-tool partner program registry. Filter by category or recurring-only.',
         inputSchema: {
@@ -189,13 +202,15 @@ const handler = createMcpHandler(
     server.registerTool(
       'get_partner_program',
       {
+        title: 'Get a partner program',
+        annotations: READ_ONLY,
         description:
           'Full record for one partner program by slug, including commission note, source URL, and verification date.',
         inputSchema: { slug: z.string().describe('e.g. systeme-io, elevenlabs, heygen') },
       },
       async ({ slug }) => {
         const p = PROGRAMS.find((prog) => programSlug(prog) === slug.trim().toLowerCase())
-        if (!p) return json({ error: `Unknown program slug: ${slug}` })
+        if (!p) return toolError({ error: `Unknown program slug: ${slug}` })
         return json({
           disclosure: AFFILIATE_DISCLOSURE,
           ...publicProgram(p),
@@ -212,6 +227,8 @@ const handler = createMcpHandler(
     server.registerTool(
       'list_products',
       {
+        title: 'List products',
+        annotations: READ_ONLY,
         description:
           'Product availability through the Polar API checkout. Read status and purchasable for current availability. catalogStatus is editorial metadata. Free resources do not require checkout.',
       },
@@ -237,6 +254,8 @@ const handler = createMcpHandler(
     server.registerTool(
       'fit_check',
       {
+        title: 'Check which income model fits',
+        annotations: READ_ONLY,
         description:
           'Deterministic recommendation: which income model fits your hours, budget, audience, and code skills.',
         inputSchema: {
@@ -260,6 +279,8 @@ const handler = createMcpHandler(
     server.registerTool(
       'get_playbook',
       {
+        title: 'Get a playbook',
+        annotations: READ_ONLY,
         description:
           "Playbook content by slug: 'starter-kit' returns the full free starter kit; knowledge slugs (e.g. '02-income-models') return dated track summaries.",
         inputSchema: { slug: z.string() },
@@ -275,7 +296,7 @@ const handler = createMcpHandler(
         }
         const known = KNOWLEDGE_SLUGS.find((s) => s.toLowerCase() === clean)
         if (!known) {
-          return json({
+          return toolError({
             error: `Unknown playbook slug: ${slug}`,
             available: ['starter-kit', ...KNOWLEDGE_SLUGS],
           })
@@ -293,6 +314,8 @@ const handler = createMcpHandler(
     server.registerTool(
       'describe_income_graph_schema',
       {
+        title: 'Describe the income graph schema',
+        annotations: READ_ONLY,
         description:
           'The IncomeGraph.v1 vocabulary: the 18 node types, the legal edges between them, the fields every node and edge must carry, and the settlement rails. Read this before drafting a graph.',
       },
@@ -328,6 +351,8 @@ const handler = createMcpHandler(
     server.registerTool(
       'get_reference_income_graph',
       {
+        title: 'Get the reference income graph',
+        annotations: READ_ONLY,
         description:
           'An illustrative request-to-quote IncomeGraph with an untested buyer hypothesis. Effort and the review window are example assumptions. Contains no customer or payment evidence.',
       },
@@ -337,6 +362,8 @@ const handler = createMcpHandler(
     server.registerTool(
       'review_income_graph',
       {
+        title: 'Review an income graph',
+        annotations: READ_ONLY,
         description:
           'Run the workbench over an IncomeGraph: structure, completeness, honest economics, four adversarial checks, and the settlement rail. A chain offer is refused unless it is a right a stranger must enforce after the seller is gone. Returns findings, an activation verdict, one settlement verdict per offer, and cost and founder-hour arithmetic. It never predicts revenue.',
         inputSchema: {
@@ -353,6 +380,8 @@ const handler = createMcpHandler(
     server.registerTool(
       'draft_income_graph',
       {
+        title: 'Draft an income graph',
+        annotations: READ_ONLY,
         description:
           'Start here. Turn a plain-text business thesis into the smallest well-formed IncomeGraph, and lead with the refusal: which claims in the founder’s own sentence nothing supports, what evidence would settle each one, and what that evidence costs in founder hours. Invents no evidence, no revenue, and no buyer — every assumed value is returned in `assumptions`.',
         inputSchema: {
@@ -379,6 +408,8 @@ const handler = createMcpHandler(
     server.registerTool(
       'draft_income_system_manifest',
       {
+        title: 'Draft an income system manifest',
+        annotations: READ_ONLY,
         description:
           'Project an IncomeGraph into a draft IncomeSystem.v1 manifest and list every required field the graph cannot know. The draft is not valid until the open-core validator in frankxai/agentic-income-skills passes it.',
         inputSchema: { graph: incomeGraphSchema },
@@ -389,6 +420,8 @@ const handler = createMcpHandler(
     server.registerTool(
       'export_income_system_tasks',
       {
+        title: 'Export income system tasks',
+        annotations: READ_ONLY,
         description:
           'Export the installable operating tasks for an IncomeGraph — workflow steps with their human gates, maintenance cadences, kill-criterion review dates, and experiment decisions — as JSON and as a markdown checklist.',
         inputSchema: { graph: incomeGraphSchema },
@@ -403,6 +436,8 @@ const handler = createMcpHandler(
     server.registerTool(
       'search_digital_economies',
       {
+        title: 'Search digital economies',
+        annotations: READ_ONLY,
         description:
           'Query sourced platform and marketplace rows from the Economy Vault (GMV, developer payouts, take rates, source URLs, and verification verdicts). Defaults to confirmedOnly: true so only rows verified by source fetch or reviewer receipt are returned unless confirmedOnly is explicitly false.',
         inputSchema: {
@@ -429,6 +464,8 @@ const handler = createMcpHandler(
     server.registerTool(
       'list_supply_costs',
       {
+        title: 'List supply costs',
+        annotations: READ_ONLY,
         description:
           'List sourced unit costs and transaction fee rows from the Economy Vault supply chain (inference tokens, audio, image, video, merchant-of-record fees, payment rails) with source URLs and verification verdicts. Defaults to confirmedOnly: true.',
         inputSchema: {
@@ -451,6 +488,8 @@ const handler = createMcpHandler(
     server.registerTool(
       'calculate_unit_margin',
       {
+        title: 'Calculate unit margin',
+        annotations: READ_ONLY,
         description:
           'Compute unit gross margin from sourced Economy Vault supply-chain and marketplace take-rate rows for a hypothesis selling price (priceUsd). Returns costs for the supplied lines only. Marketplace deductions require reviewed transaction terms. Unconfirmed terms are refused. Never forecasts volume or revenue.',
         inputSchema: {
@@ -479,7 +518,8 @@ const handler = createMcpHandler(
       },
       async ({ priceUsd, costLines, feeSupplyIds, takeRateFrom }) => {
         const result = unitMargin(publicVault, { priceUsd, costLines, feeSupplyIds, takeRateFrom })
-        return json({ priceIsHypothesis: true, ...result })
+        const body = { priceIsHypothesis: true, ...result }
+        return result.ok ? json(body) : toolError(body)
       },
     )
   },
@@ -494,4 +534,14 @@ const handler = createMcpHandler(
 // mcp-handler 2.x serves every request it receives and takes two arguments;
 // routing and the time limit (maxDuration, above) belong to the host framework.
 
-export { handler as GET, handler as POST }
+function serve(request: Request) {
+  if (!isAllowedMcpOrigin(request)) {
+    return Response.json(
+      { jsonrpc: '2.0', id: null, error: { code: -32000, message: 'Forbidden origin.' } },
+      { status: 403, headers: { 'cache-control': 'no-store' } },
+    )
+  }
+  return handler(request)
+}
+
+export { serve as GET, serve as POST }

@@ -23,7 +23,7 @@ It is data first. Pages, articles, MCP tools and the internal atlas read from th
 | `verification.json` | receipt from `scripts/vault-verify.mjs`: every source re-fetched and checked for the row's number | generated; never hand-edited |
 | `verification-manual.json` | reviewer receipts for sources a plain fetch cannot read | names who read it, when, and what they saw |
 
-`lib/vault.ts` is the read side for agent tools: economy search, supply costs and a unit-margin calculator that refuses any input whose source is not confirmed. It is built and tested but not yet registered on `/api/mcp`. Registering it publishes these numbers, which is a public claim and needs Frank's approval once the remaining rows pass a browser read.
+`lib/vault.ts` is the read side for agent tools: economy search, supply costs and a unit-margin calculator that refuses any input whose source is not confirmed. `app/api/mcp/[transport]/route.ts` registers it on `/api/mcp` as `search_digital_economies`, `list_supply_costs` and `calculate_unit_margin`, so these numbers are public wherever that route is deployed.
 
 ## Verification state
 

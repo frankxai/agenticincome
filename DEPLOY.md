@@ -95,3 +95,20 @@ Checkout, subscribe, and analytics URL env vars must use `https:`. Non-secure pr
 Vercel instant rollback from dashboard. Revert catalog only after verifying payouts still correct.
 
 Last updated: 2026-06-26 (production visual upgrade live; commerce readiness still gated)
+
+## Website review (`/workbench/site-review`)
+
+On production the form opens an email to Frank until all of this is in place. To answer one, run the skill in `frankxai/claude-skills-library` (`packs/web-excellence/skills/site-review`) on that address and reply with the result. Previews and local runs do the work in place, without the reading step unless it is configured.
+
+A review opens a stranger's page in Chromium without its sandbox, because serverless hosts do not offer one. It must not run next to payment, mail or database keys, so production uses two Vercel projects built from this repository:
+
+| Project | Variables | Role |
+|---|---|---|
+| The live site | `SITE_REVIEW_WORKER_URL` (https), `SITE_REVIEW_WORKER_KEY` (32 or more characters), a KV store | Checks the request, counts, forwards, streams the answer |
+| A second project, no other variables | `SITE_REVIEW_ROLE=worker`, the same `SITE_REVIEW_WORKER_KEY`, `SITE_REVIEW_AI_KEY`, `SITE_REVIEW_AI_MODEL` | Runs the browser and the reading step |
+
+- `SITE_REVIEW_AI_KEY` is an AI Gateway key made only for this, with a monthly limit set at the provider. No other key is used, and there is no fallback.
+- The worker refuses to run when it finds a payment, mail or database key among its variables, or when the reading step is not set up.
+- Limits per day: 3 per visitor, 4 per site, 60 in all (`lib/site-review/gate.ts`). When the counter does not answer, no review starts.
+- The page is static, so redeploy the live site after changing its variables. To close reviews again, remove `SITE_REVIEW_WORKER_URL` and redeploy.
+- A run takes one to four minutes and up to 2 GB of memory. The function limit is 300 seconds.

@@ -1,0 +1,20 @@
+# Coding-tool vendor-pricing and capability comparison, plus a publishable page template
+
+> **Part of the Agentic Income Operating Desk Blueprint v3.0 · Personal commercial license.**
+
+AI coding tools are one of the highest-intent comparison categories for technical builders, and they also expose the biggest trap in affiliate publishing: **the four leading tools have zero public cash affiliate programs**. Listicles that rank inferior wrappers first just to collect a bounty lose technical readers immediately.
+
+This file gives you two working assets:
+1. A **dated vendor-pricing and capability comparison** across **Claude Code, OpenAI Codex, Google Gemini CLI, and Cursor** (plus **OpenCode** as the open-source multi-provider baseline), primary-sourced as of 2026-09-28. It is a pricing and capability summary, not a benchmark: no tool in it has been run on the rubric below, and it ships no scores.
+2. A **copy-pasteable Markdown/MDX comparison page template** with the weighted scoring rubric, inline FTC disclosures, and a workflow-specific upgrade bridge. The scoring and the benchmark run are yours to execute and publish.
+
+---
+
+## 1. Dated vendor-pricing and capability comparison (as of 2026-09-28)
+
+*Verification note: Prices, licenses, install paths, and partner terms below were checked against official vendor documentation as of September 28, 2026. Re-verify each vendor URL before publishing your own dated comparison.*
+
+*Scope note: this table records what each vendor publishes about price, license, surface, and partner terms. It contains no hands-on benchmark output, no token spend, and no 1-to-5 scores. The rubric in Section 2 is the instrument you run yourself; nothing in this file substitutes for it.*
+
+| Criterion | Claude Code (Anthropic) | Codex CLI & App (OpenAI) | Gemini CLI (Google) | Cursor (Anysphere) | OpenCode (Anomaly · OSS slot) |
+|---|---|---|---|---|---|

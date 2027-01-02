@@ -13,9 +13,13 @@ const DATADOG_RUM_CONNECT_SUFFIX = DATADOG_RUM_ENABLED
   ? ' https://browser-intake-datadoghq.eu https://*.browser-intake-datadoghq.eu'
   : ''
 
+// Cloudflare Web Analytics. Cloudflare adds this script at its edge because the domain is proxied there,
+// and the script sends its counts to /cdn-cgi/rum on this same domain, so connect-src stays as it is.
+const CLOUDFLARE_ANALYTICS = ' https://static.cloudflareinsights.com'
+
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${DATADOG_RUM_SCRIPT_SUFFIX}`,
+  `script-src 'self' 'unsafe-inline'${CLOUDFLARE_ANALYTICS}${DATADOG_RUM_SCRIPT_SUFFIX}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self' data:",
@@ -35,12 +39,35 @@ const nextConfig = {
     '/api/mcp/[transport]': ['./knowledge/*.md', './public/downloads/*.md'],
     '/api/mcp': ['./knowledge/*.md', './public/downloads/*.md'],
     '/atlas': ['./vault/atlas.html'],
+    // The packaged browser, its driver and the accessibility rules are read from disk while a review runs.
+    '/api/site-review': [
+      './node_modules/@sparticuz/chromium/bin/**',
+      './node_modules/playwright-core/*.json',
+      './node_modules/playwright-core/lib/**',
+      './node_modules/axe-core/axe.min.js',
+    ],
+  },
+  // These kits became free on 30 December 2026. Their old delivery pages now lead to the download.
+  async redirects() {
+    return ['claims-guard-pack', 'abos-pack-bundle', 'vibe-os-pack'].map((slug) => ({
+      source: `/delivery/${slug}`, destination: `/offers/${slug}`, permanent: false,
+    }))
   },
   async headers() {
     return [
       {
         source: '/(.*)',
         headers: [{ key: 'Content-Security-Policy', value: CONTENT_SECURITY_POLICY }],
+      },
+      // The gate catalog's completion claim is verifiable only if these two static resources can be
+      // read from another origin. Scoped to the exact paths the catalog advertises, nothing wider.
+      {
+        source: '/schemas/gate-catalog-v1.json',
+        headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }],
+      },
+      {
+        source: '/downloads/agentic-income-starter-kit.md',
+        headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }],
       },
     ]
   },

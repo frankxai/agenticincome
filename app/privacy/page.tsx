@@ -26,6 +26,10 @@ export default function PrivacyPage() {
         <div className="kicker">Privacy</div>
         <h1 className="mt-3 text-5xl font-semibold leading-[1.02] text-ink">Data boundaries you can inspect.</h1>
         <p className="mt-5 text-xl leading-8 text-muted">
+          Agentic Income is published by Frank Riemer, proprietor of Starlight Intelligence, a Dutch eenmanszaak in Amsterdam. For questions about the site or your data, use the contact details in the{' '}
+          <a href="https://www.frankx.ai/legal/imprint" className="underline underline-offset-4">business imprint</a>.
+        </p>
+        <p className="mt-3 text-xl leading-8 text-muted">
           Agentic Income uses minimal first-party events to understand which public routes are useful. Access requests are handled according to the runtime state shown below.
         </p>
       </section>
@@ -40,7 +44,13 @@ export default function PrivacyPage() {
         <div>
           <h2 className="text-2xl font-semibold text-ink">Analytics</h2>
           <p className="mt-3">
-            Interaction events can include the page, the destination link, offer, source label, and an opaque request ID. Raw email addresses are not placed in analytics events. Page views and these interaction events are measured with Vercel Web Analytics, which does not use third-party cookies: Vercel counts visitors with a hash of the incoming request that it discards after 24 hours, and reports only aggregated statistics. Interaction events sent to Vercel carry at most two labels (for example the tool and source) and never the destination URL, request ID, or email address. Speed Insights measures page performance under Vercel&apos;s own terms.
+            Interaction events can include the page, the destination link, offer, source label, and an opaque request ID. Raw email addresses are not placed in analytics events. Page views and these interaction events are measured with Vercel Web Analytics, which does not use third-party cookies: Vercel counts visitors with a hash of the incoming request that it discards after 24 hours, and reports only aggregated statistics. Interaction events sent to Vercel carry at most two labels (for example the tool and source) and never the destination URL, request ID, or email address. Speed Insights measures page performance under Vercel&apos;s own terms. Cloudflare Web Analytics also counts page views and loading times. It sets no cookies and does not follow you to other sites.
+          </p>
+        </div>
+        <div>
+          <h2 className="text-2xl font-semibold text-ink">Site reviews</h2>
+          <p className="mt-3">
+            When you start a <Link href="/workbench/site-review" className="underline underline-offset-4">site review</Link>, a browser on our server opens up to three public pages of the address you enter. It fills in forms with made-up details and stops them before anything is sent. The pages&apos; words and screenshots are sent to an AI model through Vercel AI Gateway to be read. The result goes to your browser and is not stored here. To limit use, we keep a scrambled form of your internet address and of the site&apos;s name for one day. The reviewed address is never placed in analytics events. If you ask for a review or for help by email, Frank gets your message and uses it only to answer you.
           </p>
         </div>
         <div>
@@ -48,6 +58,10 @@ export default function PrivacyPage() {
           <p className="mt-3">
             GitHub repositories, tool providers, and future payment providers operate under their own privacy terms. A disclosed affiliate route may identify Agentic Income as the referrer; the recommendation standard remains available on the Trust page.
           </p>
+        </div>
+        <div>
+          <h2 className="text-2xl font-semibold text-ink">Your privacy rights</h2>
+          <p className="mt-3">For privacy requests, <a href="mailto:frank@frankx.ai?subject=Agentic%20Income%20privacy%20request">email Frank Riemer</a>. You can request access, correction, erasure, restriction or portability where applicable, object to processing, or withdraw consent. You may lodge a complaint with the <a href="https://www.autoriteitpersoonsgegevens.nl/">Dutch Data Protection Authority</a>.</p>
         </div>
         <div>
           <h2 className="text-2xl font-semibold text-ink">Current runtime state</h2>

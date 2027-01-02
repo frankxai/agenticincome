@@ -73,7 +73,7 @@ export function PackInspector({ manifest }: { manifest: PackManifest }) {
           <span className="text-muted">·</span>
           <span className="font-mono text-muted">{manifest.totalSizeLabel}</span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <span className="rounded-full border border-border bg-surface px-2.5 py-1 font-mono text-[11px] text-muted">
             {manifest.licenseShort}
           </span>
@@ -87,7 +87,7 @@ export function PackInspector({ manifest }: { manifest: PackManifest }) {
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-[17rem_1fr]">
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] lg:grid-cols-[17rem_minmax(0,1fr)]">
         <div
           role="tablist"
           aria-label="Inspectable files in this package"
@@ -126,18 +126,24 @@ export function PackInspector({ manifest }: { manifest: PackManifest }) {
           id={`${baseId}-panel-${activeIndex}`}
           role="tabpanel"
           aria-labelledby={`${baseId}-tab-${activeIndex}`}
-          className="flex flex-col justify-between bg-bg/60"
+          className="flex min-w-0 flex-col justify-between bg-bg/60"
         >
-          <div className="border-b border-border/70 px-4 py-2.5 font-mono text-xs text-muted sm:px-5">
+          <div className="[overflow-wrap:anywhere] border-b border-border/70 px-4 py-2.5 font-mono text-xs text-muted sm:px-5">
             {activeFile.path}
+            {activeFile.kind === 'csv' && (
+              <p className="mt-2 font-sans text-sm leading-6 text-ink">
+                Preview of {activeFile.excerpt.length - 1} data rows. Full CSV contains {activeFile.totalLines - 1} data rows
+                plus a header ({activeFile.bytes.toLocaleString('en-US')} bytes). Check the date and source for each program before relying on its terms.
+              </p>
+            )}
           </div>
 
           <pre className="overflow-x-auto p-4 font-mono text-xs leading-6 text-ink/95 sm:p-5">
             <code>
               {activeFile.excerpt.map((line, lineIdx) => (
                 <div key={`${activeFile.path}-${lineIdx}`} className="grid grid-cols-[2rem_1fr] gap-3">
-                  <span className="select-none text-right text-muted/50">{lineIdx + 1}</span>
-                  <span className="whitespace-pre-wrap break-words">{line || ' '}</span>
+                  <span className="select-none text-right text-muted">{lineIdx + 1}</span>
+                  <span className="min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]">{line || ' '}</span>
                 </div>
               ))}
             </code>

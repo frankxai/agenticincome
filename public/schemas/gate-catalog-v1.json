@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.agenticincome.ai/schemas/gate-catalog-v1.json",
+  "title": "Constellation Gate catalog v1",
+  "description": "Publisher-owned discovery projection. A declared completion event identifies evidence the receiver must verify. Reading this document does not emit the event or grant an entitlement. Null cost means unmeasured or quote-only. The next experience is optional and carries no grant.",
+  "type": "object",
+  "required": [
+    "protocolVersion",
+    "gates"
+  ],
+  "properties": {
+    "protocolVersion": {
+      "const": "1.0.0"
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/gate"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "gate": {
+      "type": "object",
+      "required": [
+        "id",
+        "displayName",
+        "productRef",
+        "audience",
+        "purpose",
+        "entryConditions",
+        "interaction",
+        "requiredCapabilities",
+        "completion",
+        "customerOutcome",
+        "cost",
+        "entitlement"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "productRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entryConditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "interaction": {
+          "type": "object",
+          "required": [
+            "type",
+            "url"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            }
+          },
+          "additionalProperties": false
+        },
+        "requiredCapabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "completion": {
+          "type": "object",
+          "required": [
+            "criteria",
+            "event"
+          ],
+          "properties": {
+            "criteria": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "event": {
+              "type": "string",
+              "minLength": 1
+            },
+            "artifact": {
+              "type": "object",
+              "required": [
+                "url",
+                "mediaType",
+                "bytes",
+                "digestAlgorithm",
+                "sha256"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "mediaType": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "digestAlgorithm": {
+                  "const": "sha256"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "if": {
+            "properties": {
+              "event": {
+                "const": "artifact.verified"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "artifact"
+            ]
+          },
+          "additionalProperties": false
+        },
+        "customerOutcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cost": {
+          "type": "object",
+          "required": [
+            "currency",
+            "customerMinorUnits",
+            "operatorMinorUnits"
+          ],
+          "properties": {
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "customerMinorUnits": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "operatorMinorUnits": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "entitlement": {
+          "type": "object",
+          "required": [
+            "type",
+            "scope"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "nextExperience": {
+          "type": "object",
+          "required": [
+            "label",
+            "url"
+          ],
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

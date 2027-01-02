@@ -1,4 +1,92 @@
 {
+  "offers_page": {
+    "date": "2026-12-29",
+    "surface": "/offers, the free kit wording and the fit check wording",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "marketing_brief": "starlight-design-intelligence 66816b3, brand-packs/agentic-income/PRODUCT-MARKETING.md",
+    "baseline": "Live page captured on 2026-12-29 at 375 and 1440 px.",
+    "references": [
+      "shipfa.st",
+      "aihero.dev",
+      "refactoringui.com",
+      "designjoy.co",
+      "maven.com/parlance-labs/evals",
+      "upspirelabs.com"
+    ],
+    "direction": "Open with the two things a visitor can start today, the free kit and the page sprint, then show each paid kit beside something it really produced. Chosen over a comparison table, which asks people to compare eight things before they know what one does, and over opening with the quiz, which asks before it shows anything. The older fit check was replaced here by a link to /plan, because its result used internal names and ended on 'Access requests are paused'.",
+    "samples": "Free kit steps and partner records are copied from files in this repository and compared by a test. The claim check and the music prompt are real runs, with command and commit noted in lib/offer-samples.ts.",
+    "verification": "Local production build, Chromium at 375, 768 and 1440 px. No axe violations within the page, no sideways overflow, all links and buttons at least 44 px. 9 tests.",
+    "limits": "No physical device or screen reader test. No review by another provider yet. The new security policy can only be proven on the live domain, because Cloudflare adds its script there.",
+    "screenshots": "design/evidence/2026-12-29-offers-page/",
+    "review": "A separate visual review on 2026-12-30 by another agent of the same provider judged the pages 'revise' with 12 findings. Ten were applied. Left open: the site-wide navigation, which needs the owner, and proof from a finished client sprint, which does not exist yet."
+  },
+  "page_sprint": {
+    "date": "2026-12-29",
+    "surface": "/offers/implementation-sprint and the copy on /build",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "marketing_brief": "starlight-design-intelligence 66816b3, brand-packs/agentic-income/PRODUCT-MARKETING.md",
+    "baseline": "Live pages captured on 2026-12-29 at 375 and 1440 px.",
+    "direction": "Open with this page before and after, side by side, then the ten days, then who does the work, then a brief that becomes an email. Chosen over opening with the brief, which asks before it shows anything, and over opening with the timeline, which explains the process before the result. A slider was replaced after review: it hid one side and had to be dragged before it made sense.",
+    "verification": "Local production build, Chromium at 375, 768 and 1440 px. Empty form, filled form, copy and mail link. No axe violations within the page, no sideways overflow, all buttons and fields at least 44 px. 8 tests.",
+    "limits": "No physical device or screen reader test. No review by another provider yet. No test email was sent. The comparison pictures are screenshots and must be retaken when the first screen changes.",
+    "screenshots": "design/evidence/2026-12-29-page-sprint/",
+    "portrait": "app/offers/implementation-sprint/frank-riemer.webp is a plain crop of public/images/portraits/frank-presenting-oracle-2025.jpg in frankxai/frankx.ai-vercel-website, the photo on https://www.frankx.ai/about. Nothing in it was altered.",
+    "background_line": "'He designed enterprise AI Centers of Excellence across EMEA' is the cleared line recorded in AGENTS.md of frankxai/gencreator.ai."
+  },
+  "sales_plan": {
+    "date": "2026-12-29",
+    "surface": "/plan, with entry links on /start and /workbench",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "marketing_brief": "starlight-design-intelligence d2486a3, brand-packs/agentic-income/PRODUCT-MARKETING.md",
+    "baseline": "New route. Entry pages at main b50dcc8.",
+    "direction": "Questions on the left, a one-page plan that fills in on the right. Chosen over a centred form that asks for an email first and over a long sales letter with order bumps.",
+    "verification": "Local production build, Chromium at 375, 768 and 1440 px. All three questions, Back, reload of a shared link, copy, focus after each answer. No axe violations within the page, no sideways overflow, all buttons at least 44 px. web-guidelines-lint: 0 errors, 0 warnings. 39 answer combinations covered by tests.",
+    "limits": "No physical device or screen reader test. No review by another provider yet. Conversion is unmeasured: intake, checkout and analytics forwarding are off in production on this date.",
+    "screenshots": "design/evidence/2026-12-29-sales-plan/"
+  },
+  "paid_community": {
+    "date": "2026-12-25",
+    "surface": "/workbench/paid-community, /workbench, /tools and /disclosure",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline": "39dcf87, existing app-builder-cost workbench HTML and shared styles",
+    "candidate": "New route with existing workbench styles and affiliate renderer. No identity changes.",
+    "verification": "Local React 19.3.1 fixture using the deployed global CSS and an anchor substitute for Next Link. Chromium at 320, 375, 768 and 1440 px, reduced motion. No horizontal overflow or axe violations within main. Inputs, buttons and summaries at least 44 px. Keyboard focus, invalid input recovery, stress test, reset, FAQ, direct URL and sponsored rel checked. Five Node tests, static links and scoped TypeScript passed. A second reviewer verified both layouts, the worked example and fee crossover, and caught per-seat rounding on fractional minutes of pay. The revised model preserves fractional cents through the seat and payback calculations with a regression test.",
+    "limits": "Fixture excludes site chrome, production analytics and Next routing. No physical device or screen reader test. Check CI and Git preview in the PR.",
+    "sources": [
+      "https://circle.so/pricing",
+      "https://circle.so/affiliate-terms-and-conditions",
+      "https://github.com/frankxai/affiliate-agent-skills/blob/3387415811bc8d596ef201b4fea26f624d575625/data/programs.json"
+    ]
+  },
+  "mobile_navigation": {
+    "date": "2026-12-22",
+    "surface": "components/Nav.tsx on every page, footer links and the network card heading",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline": "main at 9797e84, local production build",
+    "candidate": "7eae86f, local production build, Chromium at 375, 768 and 1440 px",
+    "acceptance": "Main navigation is at least 44px tall on phones, the current section is marked for sight and assistive technology, and the network domain stays inside its card at 375px.",
+    "measured": "Targets under 24px at 375px: home, /offers and /start went from 18 to 0, /build from 20 to 2, the offer page from 19 to 1. axe results are the same before and after this repair.",
+    "verification": "After merging main at 13fbcd4: type-check, lint, 345 tests and production build passed locally. Header links measured 44px at 375px with reduced motion on, no sideways overflow at 375, 768 or 1440px on /, /offers, /offers/blueprint, /start and /build. Tab reached all header links on /offers at 375 and 1440px, each with a visible outline.",
+    "not_verified": [
+      "physical phone",
+      "screen reader"
+    ],
+    "artifacts": "design/evidence/2026-12-22-mobile-navigation/"
+  },
+  "offer_access_20261215": {
+    "date": "2026-12-15",
+    "constitution": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "baseline": "2a3e790ab0e77e026f756542be4de2bd18f7e887",
+    "routes": [
+      "/offers",
+      "/offers/blueprint",
+      "/offers/implementation-sprint",
+      "/delivery/starter-kit"
+    ],
+    "candidate": "Local production build. Chromium at 320, 390, 768 and 1440. No page overflow. Reduced motion on phone and tablet. Keyboard selects the two-row sample. Download verified against production SHA-256 3193b31a39041a0fbbed174709f53c3f5c005c413d5c82cb4051554854a234c9. Automated WCAG A/AA scan at 390 and 1440 returned no violations after line number contrast fix.",
+    "provenance": "Existing plate and generator, text correction only. No new identity assets.",
+    "pending": "Independent review, hosted preview inspection and owner approval. No provider transaction."
+  },
   "app_builder_cost": {
     "date": "2026-11-29",
     "route": "/workbench/app-builder-cost",
@@ -65,7 +153,7 @@
       "scripts/build-pack-manifests.mjs",
       "lib/pack-manifests.ts",
       "products/blueprint/previews/recurring-payer-catalog.sample.csv",
-      "tests/blueprint-payload-contract.test.mjs"
+      "tests/blueprint-delivery-boundary.test.mjs"
     ],
     "checks": [
       {
@@ -110,7 +198,7 @@
           "scripts/build-pack-manifests.mjs",
           "lib/pack-manifests.ts",
           "products/blueprint/previews/recurring-payer-catalog.sample.csv",
-          "tests/blueprint-payload-contract.test.mjs"
+          "tests/blueprint-delivery-boundary.test.mjs"
         ],
         "checks": [
           {
@@ -667,5 +755,91 @@
       "author": "Codex (maker): PR-body verification record and the original entry.",
       "recorder": "opencode (GLM), 2026-11-29: independent route/capture verification and this recording, made during cross-harness review of PR 193."
     }
+  },
+  "freedom_engine_email_capture": {
+    "author": "Antigravity (Gemini)",
+    "created_at": "2026-12-07",
+    "scope": [
+      "components/EmailCapture.tsx",
+      "tests/email-capture-contract.test.mjs",
+      "design/PAGE_SPEC.md",
+      "design/SCENE_BRIEF.md"
+    ],
+    "constitution_revision": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "sources": [
+      "DESIGN.md",
+      "design/PAGE_SPEC.md",
+      "design/SCENE_BRIEF.md",
+      "app/api/subscribe/route.ts"
+    ],
+    "direction": "Align EmailCapture with the estate Freedom Engine dispatch identity, calm border-y hairline framing, min-h-[44px] mobile touch targets, and crisp emerald focus-visible rings while preserving /api/subscribe availability checks and /delivery/starter-kit fallback.",
+    "checks": [
+      {
+        "name": "email-capture-contract",
+        "status": "pass",
+        "evidence": "tests/email-capture-contract.test.mjs verifies default Freedom Engine headline, min-h-[44px] and focus-visible:outline-2 on input/submit button, /delivery/starter-kit fallback, and absence of apologetic disclaimers."
+      },
+      {
+        "name": "rendered_inspection",
+        "status": "pending",
+        "evidence": "Central CDP multiplexer hub at http://localhost:9223/wsEndpoint was unreachable during this verification pass; desktop (1440px), tablet (768px), mobile (390px), and prefers-reduced-motion visual inspection on the Vercel preview remains pending."
+      }
+    ],
+    "decision": "draft-review",
+    "known_risks": [
+      "Visual inspection in a real browser at 390px/768px/1440px and reduced motion remains pending until CDP hub or hosted preview inspection runs.",
+      "Availability continues to fail closed to /delivery/starter-kit when SUBSCRIBE_WEBHOOK_URL and ACCESS_REQUEST_EMAIL are unset."
+    ]
+  },
+  "mcp_playground_honesty": {
+    "date": "2026-12-22",
+    "route": "/mcp",
+    "scope": [
+      "components/McpPlayground.tsx"
+    ],
+    "constitution_revision": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "sources": [
+      "design/PAGE_SPEC.md",
+      "design/SCENE_BRIEF.md",
+      "DESIGN.md",
+      "TASTE.md"
+    ],
+    "decision": "Say what the panel does: it runs the fit_check function in the browser and sends nothing to /api/mcp. Remove the timed loading state and the simulated JSON-RPC status.",
+    "browser_checks": [
+      "Local production build in headless Chromium at 375x812 with reduced motion, 768x1024 and 1440x900. Document scrollWidth equals the viewport width at all three, with a result on screen.",
+      "Keyboard only: the hours slider moves from 10 to 11 with the right arrow, and Enter on Check fit shows the result.",
+      "The page made no request to /api/mcp at any width.",
+      "Both sliders resolve to their visible label. The button is 46px high."
+    ],
+    "evidence": "design/evidence/2026-12-22-mcp-playground/ holds the captured panel at the three widths.",
+    "limits": "Chromium only. No screen reader was run. The result is announced through aria-live, which was checked in the markup."
+  },
+  "website_review": {
+    "date": "2026-12-22",
+    "route": "/workbench/site-review",
+    "scope": [
+      "app/workbench/site-review/page.tsx",
+      "app/workbench/site-review/site-review.css",
+      "components/SiteReview.tsx",
+      "app/workbench/page.tsx",
+      "app/privacy/page.tsx"
+    ],
+    "constitution_revision": "e25fab4c5a0dac2ea8c7b91e9397972f5af4b454",
+    "sources": [
+      "design/PAGE_SPEC.md",
+      "design/SCENE_BRIEF.md",
+      "DESIGN.md",
+      "TASTE.md"
+    ],
+    "decision": "One sheet that opens with this website's own review and becomes the visitor's own. It beat a split form and result, and a live view of the browser.",
+    "browser_checks": [
+      "Local production build in headless Chromium at 375, 768 and 1440 pixels. Document scrollWidth equals the viewport width at all three.",
+      "Keyboard only: an empty address and a missing tick each show a message and move focus to that field. When a review ends, focus moves to its heading.",
+      "A real review of www.agenticincome.ai ran through the form without the reading step. It wrongly called a scroll scene on the homepage invisible; the cause was fixed and the check no longer reports it.",
+      "Closed state, built with production variables: the form opens an email that names the site, nothing is posted to the review route, and the API answers 503.",
+      "Finished state, with a prepared answer: the help button opens an email holding the three fixes, 998 characters long. Analytics events carry the path and the time, never the site."
+    ],
+    "evidence": "design/evidence/2026-12-22-site-review/ holds the workbench before the change, the new page and its closed state at 375 and 1440 pixels (the page also at 768), a running review and the ending of a finished one.",
+    "limits": "Chromium only. No screen reader was run. Not yet reviewed by another provider or by a person."
   }
 }

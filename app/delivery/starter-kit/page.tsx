@@ -1,20 +1,21 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { payingPrograms } from '@/lib/affiliate'
+import { TrackedLink } from '@/components/TrackedLink'
 import { TrackOnView } from '@/components/TrackOnView'
 
 export const metadata: Metadata = {
   title: 'Starter Kit Delivery',
-  description: 'The Agentic Income first-loop starter kit: choose a category, write the comparison, route the payer, and capture the audience.',
+  description: 'The Agentic Income first-loop starter kit: pick a tool type you know, write the comparison, check which tools pay you and offer readers a reason to sign up.',
   robots: { index: false, follow: false },
 }
 
 const sprint = [
-  ['00-05', 'Choose a category', 'Pick one tool category you have real experience with and where people already compare options.'],
-  ['05-12', 'Name the question', 'Write the exact query the page will answer: best X for Y, X vs Y, or is X worth it.'],
-  ['12-20', 'Draft the answer shape', 'Short answer, comparison table, honest pick, alternatives, FAQ, disclosure.'],
-  ['20-25', 'Route the payer', 'Map the honest winner to the catalog and only add a paid route when it fits.'],
-  ['25-30', 'Capture the next step', 'Add one email promise that helps the reader finish the same workflow.'],
+  ['00-05', 'Pick a tool type you know', 'Pick one tool category you have real experience with and where people already compare options.'],
+  ['05-12', 'Write the question people ask', 'Write the exact query the page will answer: best X for Y, X vs Y, or is X worth it.'],
+  ['12-20', 'Draft the comparison', 'Short answer, comparison table, honest pick, alternatives, FAQ, disclosure.'],
+  ['20-25', 'Check which tools pay you', 'Look up your honest winner in the partner list. Add a paid link only when it fits.'],
+  ['25-30', 'Offer readers a reason to sign up', 'Add one email promise that helps the reader finish the same workflow.'],
 ]
 
 export default function StarterKitDelivery() {
@@ -28,14 +29,15 @@ export default function StarterKitDelivery() {
           <div className="kicker">Delivery</div>
           <h1 className="mt-3 max-w-4xl text-5xl font-semibold leading-[1.02] text-ink">Income Flywheel Starter Kit</h1>
           <p className="mt-5 max-w-3xl text-xl leading-8 text-muted">
-            Use this to build the first loop: one comparison, one honest recommendation, one recurring-payer route, and one owned-audience capture.
+            Use this to build the first loop: one comparison, one honest recommendation, one partner link if it fits, and one reason to sign up.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href="/downloads/agentic-income-starter-kit.md" className="cta" download>
-              Download markdown kit
-            </a>
+            <TrackedLink href="/downloads/agentic-income-starter-kit.md" className="cta" download
+              event="unpaid_route_clicked" payload={{ source: 'starter-download', tool: 'starter-kit' }}>
+              Download Markdown kit
+            </TrackedLink>
             <Link href="/offers/blueprint" className="cta-secondary">
-              Upgrade to Blueprint
+              Preview the Blueprint
             </Link>
           </div>
         </div>
@@ -43,7 +45,7 @@ export default function StarterKitDelivery() {
         <aside className="rounded-2xl border border-border bg-surface/80 p-5">
           <div className="text-sm font-semibold text-gold">First win</div>
           <p className="mt-3 text-sm leading-6 text-muted">
-            By the end of this kit, you should know what page to publish first, which payer route belongs behind it, and what the email capture should promise.
+            By the end of this kit, you should know what page to publish first, which partner link belongs on it, and what to offer readers who sign up.
           </p>
         </aside>
       </section>

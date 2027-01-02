@@ -239,3 +239,95 @@ Build → reference desk → create a browser-local brief → inspect and copy a
 planning prompt. The prompt requests a node plan, approval boundary, recovery path
 and synthetic acceptance cases. The public reference contract and n8n documentation
 appear beside the artifact. Sales and delivery commitments remain with the reviewer.
+
+## Freedom Engine email capture refresh — 2026-12-07
+
+Surface: `components/EmailCapture.tsx` shared across `/start`, `/offers/*`, and `/delivery/*`.
+
+- **Job & Copy:** Aligns the shared email capture banner with the estate **Freedom Engine** dispatch identity (`Biweekly teardowns of AI tool margins, open product stacks, and inspectable solo-operator systems`), replacing apologetic opt-in disclaimers while leaving `/challenge` capture-free per the 18 November truth repair.
+- **Availability Contract:** Retains the `/api/subscribe` mode probe (`checking` -> `webhook` | `manual_email` | `unwired` | `unavailable`), `/delivery/starter-kit` direct fallback on paused/unavailable intake, and `<noscript>` link.
+- **Accessibility & Touch Targets:** Preserves `min-h-[44px]` (`py-3`) on both the email `<input>` and submit `<button>` plus `focus-visible:outline-2` (`#10b981` accent) rings per `DESIGN.md`.
+
+## Offer access · 15 December 2026
+
+A visitor with no access can still draft one tool comparison. Lead closed digital offers to the existing free Markdown kit, keep the full price labelled and preserve the original fallback anchor. Route scoped work to the existing founder studio even when intake is unavailable.
+
+## MCP playground honesty, 22 December 2026
+
+Surface: `components/McpPlayground.tsx` on `/mcp`. Not a protected surface. The form, the `fit_check` logic and the links stay as they are.
+
+The panel used to say "HTTP MCP Live", "JSON-RPC 2.0 Response" and "Status: 200 OK" after a 200 ms timer, but it never called the server. It now says it runs in the browser, that no request goes to `/api/mcp`, and that the result was calculated on this page. The button reads "Check fit" and answers at once. Both sliders have a label tied to the control, and the result is announced to screen readers.
+
+## Mobile navigation and network card · 22 December 2026
+
+Surface: `components/Nav.tsx` on every page, the footer links and the network card heading (`app/globals.css`). Copy, destinations, prices and checkout stay as they are.
+
+- **Job:** a phone reader reaches any main section with a thumb and can see which section they are in.
+- **Targets:** below 640px each section link is at least 44px tall and 36px wide, and footer links get a 44px row (`DESIGN.md` §5). From 640px up the header keeps its previous height.
+- **Current section:** the link for the current route and its child routes carries `aria-current="page"`, ink text and a 2px accent underline. A route outside the menu, such as `/`, marks nothing.
+- **Network card:** the heading scales down and may wrap, so the domain name stays inside the card at 375px.
+- **Landmarks:** the desktop bar is labelled Main and the phone row Sections.
+
+## Website review, 2026-12-22
+
+Surface: `/workbench/site-review`, `components/SiteReview.tsx`, `POST /api/site-review`.
+
+### Audience
+
+A founder with a live website who asks "what should I fix first?" and wants an answer before a sales call.
+
+### Conversion
+
+Primary: start a review and read three fixes with pictures. No email is asked. Secondary, after the result: take the list along, or ask Frank to fix them. That email already holds the three fixes. It replaced a link to `frankx.ai/work-with-me`, which sells AI architecture from €3,000 and never mentions a website. No price is shown because none has been set.
+
+### Scene order
+
+1. The question as headline, what happens, one address field, one confirmation, one button.
+2. One sheet. It opens with the review of this website from 22 December 2026, shows progress while running, then holds the visitor's own review.
+3. What the review can and cannot tell.
+
+### States
+
+Example, running (named steps, stop button), finished, nothing found, stopped with a reason, closed. The closed state is what the live site shows until the service is set up. The same form then opens an email to Frank, who runs the review by hand and replies. That tests whether anyone wants it before a second project, a key and a store are paid for and looked after.
+
+### Directions compared
+
+1. One sheet: the example becomes the result. Chosen: it shows the value before asking for anything, and screenshots get the full width.
+2. Form left, result right, as in the offer brief. Beaten: there is one field to fill in, so half the width would stay empty while pictures shrink.
+3. A live picture of the browser at work. Beaten: it entertains during the wait and says nothing about what to fix.
+
+## Paid community, 2026-12-25
+
+A coach has eight hours a month. Find a seat count that pays for the clinic and leaves enough time to keep the promise. Change net receipts, workload, costs or capacity. Inspect the result, challenge the assumptions with a longer review, then write the offer brief. The browser does the arithmetic without collecting inputs. Referrals are optional and have no influence on the model.
+
+## One-week sales plan, 2026-12-29
+
+Surface: `/plan`. Rules: `lib/sales-plan.ts`.
+
+- **Buyer:** someone with one proven skill who is trying to make a sale this week.
+- **Job:** find the first point where buyers stop and leave with steps that fit the hours available.
+- **Primary action:** the free tool for that point. The paid pack and any partner tool come after the plan.
+- **Order:** offer, seen, asked, paid, back. A visitor without an offer always starts at the offer.
+- **Partner tools:** shown only where a step needs one, with the commission stated before the link and a free alternative named. Three of five points say no tool is needed.
+- **Closed states:** the plan is complete with checkout and email intake off. Each product line reads the same server check as its offer page.
+- **Measure:** `sales_plan_finished` by blocked point, then `owned_offer_clicked` and `affiliate_click` with source `sales-plan`.
+
+## Ten-day page sprint, 2026-12-29
+
+Surface: `/offers/implementation-sprint`. Mail text: `lib/sprint-brief.ts`.
+
+- **Buyer:** someone who already sells something, or has people following their work, and can name one page that has to do better.
+- **Job:** see what the ten days produce, then send a brief that is good enough for a scope and a price.
+- **Primary action:** write the brief. It opens in the visitor's own mail program, so it works while on-site intake is off.
+- **Scope:** unchanged. The days and deliverables come from `products/implementation-sprint/PRODUCT.md`; a test compares the days.
+- **Price:** from €4,500 for one page, excluding VAT. Frank delegated the figure on 29 December 2026. It sits between the two nearest FrankX offers, the assessment from €3,000 and the architecture sprint from €8,000. `lib/offers.ts` holds the number and the page reads it.
+- **Privacy:** nothing is stored or posted. Analytics records that the button was used, never the text.
+- **Measure:** `implementation_request_clicked` with source `sprint-brief-email`, `sprint-brief-copy` or `sprint-form`.
+
+## Offers page, 2026-12-29
+
+Reader: someone with one proven skill who wants to sell it and does not yet know which offer fits.
+Primary action: open the free kit or look at the page sprint. Both can be started today.
+Order: the two starting points, three free kits with a real sample and a direct download each, one paid kit,
+a link to the one-week plan, two products in preparation, answers before buying. Prices come from `lib/offers.ts`. A buy button appears only when
+checkout is live for that kit.

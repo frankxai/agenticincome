@@ -1,19 +1,36 @@
-# Agentic Business OS Pack Bundle · Product Specification
+# Agentic Business OS packs
 
 - **Product ID:** `abos-pack-bundle`
-- **Price:** `$99` one-time (packaged 4-skill bundle; checkout gated pending Polar upload)
-- **Upstream Source:** `github.com/frankxai/agentic-business-os` (`packs/`, MIT licensed)
-- **Delivery Path:** `/delivery/abos-pack-bundle`
+- **Price:** Free since 30 December 2026
+- **Download:** `/downloads/abos-pack-bundle.zip`, 23 files, 26 KB
+- **Source:** `github.com/frankxai/agentic-business-os` at `ba404c3`, MIT licence
 
-## Four Skill Packs Included
+Four packs: `claims-guard-pack`, `business-intelligence-pack`, `design-contract-pack` and `weekly-rhythm-pack`. No app, no account.
 
-1. **`claims-guard-pack/` (`$39` standalone):** Five-gate pre-publish audit for earnings claims, dated citations, affiliate disclosures, and editorial restraint.
-2. **`business-intelligence-pack/`:** File-based business memory: decision log, offer ledger, tool-spend tracker, and quarterly review schema stored in plain Markdown and JSON.
-3. **`design-contract-pack/`:** Guided workflow for authoring `DESIGN.md` and `taste.md` contracts with non-averaged reference locks and 30-point visual QA checklists.
-4. **`weekly-rhythm-pack/`:** Founder-sized Monday planning and Friday verification ritual that keeps shipping focused on one verifiable slice per week.
-5. **`registry.json` + `PRODUCT-BUNDLE.md`:** Multi-tool installation map for Claude Code, Codex, OpenCode, Grok, and Cursor.
+## Files in the zip
 
-## Transparent Bundle Math & Boundaries
+- `LICENSE`
+- `MANIFEST.json`
+- `README.md`
+- `START-HERE.md`
+- `business-intelligence-pack/SKILL.md`
+- `business-intelligence-pack/manifest.json`
+- `business-intelligence-pack/scripts/bi-vault.mjs`
+- `claims-guard-pack/SKILL.md`
+- `claims-guard-pack/ci/claims-guard.yml`
+- `claims-guard-pack/fixtures/clean-launch-page.md`
+- `claims-guard-pack/fixtures/failing-launch-page.md`
+- `claims-guard-pack/manifest.json`
+- `claims-guard-pack/scripts/claims-guard.mjs`
+- `claims-guard-pack/tests/claims-guard.test.mjs`
+- `design-contract-pack/SKILL.md`
+- `design-contract-pack/manifest.json`
+- `design-contract-pack/scripts/check-design-contract.mjs`
+- `registry.json`
+- `scripts/abos-check.mjs`
+- `tests/bundle.test.mjs`
+- `weekly-rhythm-pack/SKILL.md`
+- `weekly-rhythm-pack/manifest.json`
+- `weekly-rhythm-pack/scripts/weekly-rhythm.mjs`
 
-- **Skill files, not hosted SaaS:** These files instruct your local AI coding tools. There is no hosted dashboard, no login wall, and no recurring fee.
-- **Public MIT source:** Every underlying file lives openly in `frankxai/agentic-business-os`. Purchase this bundle when you want the tested, version-pinned `.zip` archive ready to drop into a fresh repository in two minutes.
+The list comes from `products/free-kits.json`. Rebuild it with `node scripts/build-free-kits.mjs`.

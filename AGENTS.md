@@ -23,7 +23,7 @@ It names the buyer, the one action per page, three leading sites to compare with
 - Sample headlines, in the brief or anywhere else in the brand pack, are candidates. Never publish one as approved copy.
 - A new headline says what the reader gets. Proof sits beside it and is never the headline. No question headlines, riddles or invented scenarios.
 - This section covers new and requested work. It is not a reason to rewrite a page Frank has approved. If a live page breaks the brief, report it.
-- If the brief cannot be opened, say so and stop the copy work. Do not write it from memory.
+- If the brief will not open, work from this repo's own voice files and the live site, and say so in the PR.
 - Name the brief's commit in the handoff and in any delegated task.
 
 ## Before Editing

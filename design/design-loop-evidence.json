@@ -881,7 +881,17 @@
       "verdict": "block",
       "finding": "With Polar's test server, the page described a real payment, sale and refund.",
       "correction": "The page now has its own test checkout wording at every place that states price, payment or delivery. It also keeps the refund row tied to checkout state. Built and read in the browser with test and live settings.",
-      "status": "The corrected revision has not been reviewed yet."
+      "status": "Codex has reviewed the page as built. Frank has not reviewed it yet.",
+      "follow_up": [
+        {
+          "revision": "ca1ecb0236feb1513968fa005896df859af56b55",
+          "result": "One finding: the refund row still read as a real refund during a test. Corrected in 6f4fe65."
+        },
+        {
+          "revision": "6f4fe65fe432fae0c849ab4f7ac233c80461a95d",
+          "result": "Codex code review: no major issues found."
+        }
+      ]
     }
   }
 }

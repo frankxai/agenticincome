@@ -17,11 +17,16 @@ export const site = {
     { name: 'Agentic Passive Income', url: 'https://www.agenticpassiveincome.com', stage: 'AUTOMATE', pack: '/api', blurb: 'Streams that run on inspectable loops — content engines, product lines, honest affiliate systems.' },
   ],
   nav: [
+    { label: 'Services', href: '/services' },
+    { label: 'Plan', href: '/plan' },
+    { label: 'Free kits', href: '/offers' },
+    { label: 'Proof', href: '/proof' },
+  ],
+  // For people who already build with us. Shown in the footer.
+  more: [
     { label: 'MCP', href: '/mcp' },
     { label: 'Build', href: '/build' },
     { label: 'Operate', href: '/operate' },
-    { label: 'Proof', href: '/proof' },
-    { label: 'Offers', href: '/offers' },
     { label: 'Trust', href: '/trust' },
     { label: 'Pack', href: '/pack' },
   ],

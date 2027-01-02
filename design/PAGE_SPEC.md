@@ -331,3 +331,35 @@ Primary action: open the free kit or look at the page sprint. Both can be starte
 Order: the two starting points, three free kits with a real sample and a direct download each, one paid kit,
 a link to the one-week plan, two products in preparation, answers before buying. Prices come from `lib/offers.ts`. A buy button appears only when
 checkout is live for that kit.
+
+## Services, 2026-12-30
+
+Surface: `/services`. Services and prices: `lib/services.ts`. Proposal text: `lib/proposal.ts`.
+
+- **Buyer:** a founder or product lead who needs a better page, or whose developers want to build with AI agents without breaking things.
+- **Job:** see real work, understand what each service produces and costs, and leave with a written proposal.
+- **Primary action:** write the proposal. It names the price, the result, what we need and the finish line, and can be copied for a colleague before anything is sent.
+- **Prices:** the page sprint reads `lib/offers.ts`. The review, the agent setup and the monthly partner use the starting prices already public at `frankx.ai/work-with-me`, read on 30 December 2026.
+- **Proof:** our own five live products, labelled as such, and the dated record of pull request 256 with its failed build. No client work is shown because none has been cleared.
+- **Privacy:** nothing is stored or posted. Analytics records that a button was used, never the text.
+- **Measure:** `implementation_request_clicked` with source `proposal-email` or `proposal-copy`.
+- **Menu:** Services, Plan, Free kits, Proof. MCP, Build, Operate, Trust and Pack moved to the footer. No address changed.
+- **Directions compared:** (1) the workshop scene, then live products, then services: chosen, because it shows people and finished work before asking for anything. (2) The proposal form as the first screen: beaten, it asks before it shows. (3) A grid of screenshots as the first screen: beaten, five different brands hide what is for sale.
+- **Independent review:** a separate reviewer read the first version cold and said revise. Changed after it: buyer and price on the first screen, the red design check added to the record, the buttons moved to the end of the document, one-off and monthly prices kept apart, a photo and background of Frank, and two promises the page could not support removed.
+- **Open, for Frank:** deposit and stop rule, reply time, hours in the monthly partner, legal business name, whether the record may link to GitHub (a test forbids links to this repository, which is public today), and whether the lobster stays (it can be mistaken for another company's mascot).
+
+## Services guide, 2026-12-30
+
+Replaces the first screen of `/services` described above and its first-screen prices. Rules and files: `lib/first-fix.ts`. Screen: `app/services/Guide.tsx`.
+
+- **Order of the page:** two questions, one priority with a file, one recommended next step, proof, proposal with the price. Something useful comes before anything is asked for.
+- **Free part:** three topics and twelve situations. Each gives one priority, three timed steps and a file that differs per situation: a page brief, an AGENTS.md or a handover sheet. No email is asked for. No AI writes it, so the same answers always give the same result.
+- **Small paid step:** the written check, new, €290, three working days. It comes off a page sprint or agent setup booked within 30 days of receiving it. The amount, the days and the discount are proposals until Frank approves them.
+- **Advice:** fixed rules, one recommendation, always with the reason. No check is offered when there is no page or no first change yet. A task under six hours a month gets free advice only.
+- **Price:** beside the step it belongs to, in the proposal, and in the last question on the page. Not on the first screen.
+- **Addition:** one, at the end of the proposal, never something already chosen.
+- **History:** the two choices are in the address and the result is rendered on the server, so a shared link, Back and reload work. Typed words stay in memory and never reach the address or analytics.
+- **References (Refero):** Microsoft 365 plan finder, flow 9794 (one question at a time, one plan marked as advice); Metaview interview evaluation (result first, then detail, then one offer); Polaroid gift finder, flow 9471 (few steps, visible answers); Mora (the product itself on the first screen).
+- **Directions compared:** (1) question on the first screen beside the workshop scene: chosen, no extra click before the first answer. (2) A button that opens a separate quiz page: beaten, one more step and the scene says nothing about the visitor. (3) A form asking for a website address: beaten, the live review answers by email, so nothing useful would appear at once.
+- **Independent review:** a separate reviewer walked the first version and said revise. Changed after it: Back and typed words are kept, results no longer offer to check something that does not exist, the visitor's own text is never overwritten, no service is chosen in advance, the server renders the result (the page jumped before), the file depends on both answers, the discount has its own line, small numbers read correctly, and three claims were toned down.
+- **Measure:** `service_guide_finished`, `service_guide_file_taken`, `service_guide_step_chosen`, then `implementation_request_clicked`.

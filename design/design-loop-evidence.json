@@ -880,7 +880,7 @@
       "revision": "d9bc7e7d43fd2bdc7960bd0dac629ed303a3c112",
       "verdict": "block",
       "finding": "With Polar's test server, the page described a real payment, sale and refund.",
-      "correction": "The page now has its own test checkout wording at every place that states price, payment or delivery. Built and read in the browser with test and live settings.",
+      "correction": "The page now has its own test checkout wording at every place that states price, payment or delivery. It also keeps the refund row tied to checkout state. Built and read in the browser with test and live settings.",
       "status": "The corrected revision has not been reviewed yet."
     }
   }

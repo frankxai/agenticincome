@@ -180,7 +180,7 @@ export default function BlueprintPage() {
         <h2 id="bp-terms">Before you pay</h2>
         <dl className="bp-terms">
           <div><dt>Delivery</dt><dd>{open ? 'Polar emails a receipt and a download link after payment.' : testing ? 'This is a test checkout, so no purchase is made. When sales open, you get a receipt and a private download link after payment.' : 'Checkout is closed. When it opens, you get a receipt and a private download link after payment.'}</dd></div>
-          <div><dt>Refund</dt><dd>{offer.refundPolicy}</dd></div>
+          <div><dt>Refund</dt><dd>{open ? offer.refundPolicy : testing ? 'Test payments cannot be refunded. The 30-day policy applies to future real purchases only.' : 'No purchase is available today. The 30-day policy applies to future real purchases only.'}</dd></div>
           <div><dt>Licence</dt><dd>Use it in your own business. Do not resell or publish the files.</dd></div>
           <div><dt>Support</dt><dd>Broken files, wrong checksums and corrections. Consulting is separate.</dd></div>
           <div><dt>Results</dt><dd>The money tables inside are worked examples. We make no income promise.</dd></div>

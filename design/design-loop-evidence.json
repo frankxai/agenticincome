@@ -874,6 +874,14 @@
     ],
     "guidelines_audit": "Vercel Web Interface Guidelines, read 2026-12-30. Fixed: a table heading that broke inside a word at 375 pixels, a copy button with a border too faint to see. Waived: Title Case, because this brand uses sentence case; state in the address, because the sheet holds the visitor's own text.",
     "evidence": "design/evidence/2026-12-30-blueprint-page/ holds the page before and after at the three widths.",
-    "limits": "Chromium only. No screen reader was run. Not yet reviewed by another provider or by a person."
+    "limits": "Chromium only. No screen reader was run. No person has reviewed the page yet.",
+    "independent_review": {
+      "reviewer": "Codex",
+      "revision": "d9bc7e7d43fd2bdc7960bd0dac629ed303a3c112",
+      "verdict": "block",
+      "finding": "With Polar's test server, the page described a real payment, sale and refund.",
+      "correction": "The page now has its own test checkout wording at every place that states price, payment or delivery. Built and read in the browser with test and live settings.",
+      "status": "The corrected revision has not been reviewed yet."
+    }
   }
 }

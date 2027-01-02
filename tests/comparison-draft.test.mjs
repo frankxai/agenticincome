@@ -59,5 +59,6 @@ test('the Blueprint page keeps its anchors, its closed state and its links to re
   assert.match(page, /id="request-access"/)
   assert.match(page, /isCheckoutLive\(offer\.slug\)/)
   assert.match(page, /checkoutUrl\(offer\)/)
+  assert.match(page, /const open = !testing && /)
   assert.doesNotMatch(page, /\/streams|whop\.com|buy\.polar\.sh|\u2014/)
 })

@@ -7,7 +7,7 @@ import { TrackedLink } from '@/components/TrackedLink'
 import { baseOpenGraph } from '@/lib/open-graph'
 import { checkoutPath, checkoutUrl, getOffer } from '@/lib/offers'
 import { PACK_MANIFESTS } from '@/lib/pack-manifests'
-import { isCheckoutLive } from '@/lib/polar'
+import { checkoutRelease, isCheckoutLive } from '@/lib/polar'
 import { LedgerTrial } from './LedgerTrial'
 import { ScoreDesk } from './ScoreDesk'
 import './blueprint.css'
@@ -51,13 +51,15 @@ export default function BlueprintPage() {
   const manifest = PACK_MANIFESTS.blueprint
   const liveCheckout = checkoutUrl(offer)
   const polarCheckoutLive = isCheckoutLive(offer.slug)
-  const open = Boolean(liveCheckout || polarCheckoutLive)
+  // isCheckoutLive is also true against Polar's sandbox, where no money moves.
+  const testing = polarCheckoutLive && checkoutRelease() === 'sandbox'
+  const open = !testing && Boolean(liveCheckout || polarCheckoutLive)
 
   function mainAction(source: string) {
     if (polarCheckoutLive) {
       return (
         <PolarCheckoutButton productId={offer.slug} source={source} gatedHref="/trust" gatedCta="Support and refunds"
-          buyLabel={`${offer.checkout.buyLabel ?? offer.cta}, ${offer.price}`} />
+          buyLabel={testing ? 'Open the test checkout' : `${offer.checkout.buyLabel ?? offer.cta}, ${offer.price}`} />
       )
     }
     if (liveCheckout) {
@@ -78,7 +80,7 @@ export default function BlueprintPage() {
     <div className="bp">
       <section className="bp-hero">
         <div>
-          <p className="bp-name">{offer.title}, {offer.price}{open ? '' : '. Checkout closed'}</p>
+          <p className="bp-name">{offer.title}, {offer.price}{open ? '' : testing ? '. Test checkout' : '. Checkout closed'}</p>
           <h1>Publish tool comparisons your readers can check</h1>
           <p className="bp-lead">
             Seven files for people who test tools and write about them. They cover how you score, how you record partner terms, how you state a commission and when you stop.
@@ -90,14 +92,16 @@ export default function BlueprintPage() {
           <p className="bp-state">
             {open
               ? 'One payment. Polar is the seller and adds VAT or sales tax where it applies. Full refund within 30 days.'
-              : 'Checkout is closed, so nothing can be bought today. The Starter Kit covers the first comparison at no cost.'}
+              : testing
+                ? 'This is a test checkout for test cards. No money is taken, and nothing is sold or refunded.'
+                : 'Checkout is closed, so nothing can be bought today. The Starter Kit covers the first comparison at no cost.'}
           </p>
         </div>
 
         <div className="bp-package">
           <div className="bp-package-head">
             <p>What arrives</p>
-            <p className="bp-price">{offer.price}<small>{open ? 'one payment' : 'list price, checkout closed'}</small></p>
+            <p className="bp-price">{offer.price}<small>{open ? 'one payment' : testing ? 'list price, test checkout' : 'list price, checkout closed'}</small></p>
           </div>
           <ol>
             {manifest.files.map((file) => {
@@ -175,7 +179,7 @@ export default function BlueprintPage() {
       <section className="bp-section" aria-labelledby="bp-terms">
         <h2 id="bp-terms">Before you pay</h2>
         <dl className="bp-terms">
-          <div><dt>Delivery</dt><dd>{open ? 'Polar emails a receipt and a download link after payment.' : 'Checkout is closed. When it opens, you get a receipt and a private download link after payment.'}</dd></div>
+          <div><dt>Delivery</dt><dd>{open ? 'Polar emails a receipt and a download link after payment.' : testing ? 'This is a test checkout, so no purchase is made. When sales open, you get a receipt and a private download link after payment.' : 'Checkout is closed. When it opens, you get a receipt and a private download link after payment.'}</dd></div>
           <div><dt>Refund</dt><dd>{offer.refundPolicy}</dd></div>
           <div><dt>Licence</dt><dd>Use it in your own business. Do not resell or publish the files.</dd></div>
           <div><dt>Support</dt><dd>Broken files, wrong checksums and corrections. Consulting is separate.</dd></div>
@@ -184,11 +188,13 @@ export default function BlueprintPage() {
       </section>
 
       <section id="request-access" className="bp-section bp-last">
-        <h2>{open ? 'Publish your first comparison this week' : 'Try one comparison for free'}</h2>
+        <h2>{open ? 'Publish your first comparison this week' : testing ? 'Check payment and delivery' : 'Try one comparison for free'}</h2>
         <p>
           {open
             ? 'You have seen the opening of every file, the first hour and the refund rule. Trouble with checkout? Write to customer support, linked at the bottom of this page.'
-            : 'Pick two tools you know. Use the Starter Kit to write a recommendation and say when you would choose the other one. If that feels like work you want to repeat, the Blueprint is the next step.'}
+            : testing
+              ? 'Use a Polar test card to run one purchase from payment to download. No money is taken.'
+              : 'Pick two tools you know. Use the Starter Kit to write a recommendation and say when you would choose the other one. If that feels like work you want to repeat, the Blueprint is the next step.'}
         </p>
         {mainAction('blueprint-end')}
       </section>

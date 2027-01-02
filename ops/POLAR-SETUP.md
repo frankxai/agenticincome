@@ -30,11 +30,11 @@ Dashboard → Products → **New Product**, once per catalog entry. Copy `name`,
 | `blueprint` | Digital product | $67.00 (6700¢) | One-time |
 | `agent-team-pro` | Digital product | $129.00 (12900¢) | One-time |
 | `private-intel` | Subscription | $19.00/mo (1900¢) | Monthly recurring |
-| `claims-guard-pack` | Digital product | $39.00 (3900¢) | One-time |
-| `abos-pack-bundle` | Digital product | $99.00 (9900¢) | One-time |
-| `vibe-os-pack` | Digital product | $24.00 (2400¢) | One-time |
+| `claims-guard-pack` | **Skip**: free since 30 December 2026, downloaded on-site | — | — |
+| `abos-pack-bundle` | **Skip**: free since 30 December 2026, downloaded on-site | — | — |
+| `vibe-os-pack` | **Skip**: free since 30 December 2026, downloaded on-site | — | — |
 
-**Cross-repo packs (added 2026-08-07):** the three pack products' payloads live in sibling repos, not this one — `claims-guard-pack` and `abos-pack-bundle` in `frankxai/agentic-business-os` (see `packs/claims-guard-pack/PRODUCT.md` and `packs/PRODUCT-BUNDLE.md` there), `vibe-os-pack` in `frankxai/vibe-os` (see its root `PRODUCT.md`). Each PRODUCT.md carries the exact zip recipe. Both source repos are MIT and public; the catalog descriptions already say so — do not add exclusivity language in the Polar fields. Before creating these Polar products: assemble the zip per the PRODUCT.md, upload it as the File Downloads benefit, then set the env var (§5.1) and flip the catalog status (§5.4). Until all three happen, checkout stays refused by construction.
+**Free kits (30 December 2026):** Claims Guard, the four-pack bundle and Vibe OS are free downloads at `/downloads/<id>.zip`. Do not create Polar products for them. If one exists already, archive it there. `scripts/build-free-kits.mjs` builds the zips from the pinned public source.
 
 For each product:
 

@@ -299,3 +299,35 @@ Example, running (named steps, stop button), finished, nothing found, stopped wi
 ## Paid community, 2026-12-25
 
 A coach has eight hours a month. Find a seat count that pays for the clinic and leaves enough time to keep the promise. Change net receipts, workload, costs or capacity. Inspect the result, challenge the assumptions with a longer review, then write the offer brief. The browser does the arithmetic without collecting inputs. Referrals are optional and have no influence on the model.
+
+## One-week sales plan, 2026-12-29
+
+Surface: `/plan`. Rules: `lib/sales-plan.ts`.
+
+- **Buyer:** someone with one proven skill who is trying to make a sale this week.
+- **Job:** find the first point where buyers stop and leave with steps that fit the hours available.
+- **Primary action:** the free tool for that point. The paid pack and any partner tool come after the plan.
+- **Order:** offer, seen, asked, paid, back. A visitor without an offer always starts at the offer.
+- **Partner tools:** shown only where a step needs one, with the commission stated before the link and a free alternative named. Three of five points say no tool is needed.
+- **Closed states:** the plan is complete with checkout and email intake off. Each product line reads the same server check as its offer page.
+- **Measure:** `sales_plan_finished` by blocked point, then `owned_offer_clicked` and `affiliate_click` with source `sales-plan`.
+
+## Ten-day page sprint, 2026-12-29
+
+Surface: `/offers/implementation-sprint`. Mail text: `lib/sprint-brief.ts`.
+
+- **Buyer:** someone who already sells something, or has people following their work, and can name one page that has to do better.
+- **Job:** see what the ten days produce, then send a brief that is good enough for a scope and a price.
+- **Primary action:** write the brief. It opens in the visitor's own mail program, so it works while on-site intake is off.
+- **Scope:** unchanged. The days and deliverables come from `products/implementation-sprint/PRODUCT.md`; a test compares the days.
+- **Price:** from €4,500 for one page, excluding VAT. Frank delegated the figure on 29 December 2026. It sits between the two nearest FrankX offers, the assessment from €3,000 and the architecture sprint from €8,000. `lib/offers.ts` holds the number and the page reads it.
+- **Privacy:** nothing is stored or posted. Analytics records that the button was used, never the text.
+- **Measure:** `implementation_request_clicked` with source `sprint-brief-email`, `sprint-brief-copy` or `sprint-form`.
+
+## Offers page, 2026-12-29
+
+Reader: someone with one proven skill who wants to sell it and does not yet know which offer fits.
+Primary action: open the free kit or look at the page sprint. Both can be started today.
+Order: the two starting points, three free kits with a real sample and a direct download each, one paid kit,
+a link to the one-week plan, two products in preparation, answers before buying. Prices come from `lib/offers.ts`. A buy button appears only when
+checkout is live for that kit.

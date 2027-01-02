@@ -29,9 +29,9 @@ const PRODUCTS = [
 ]
 
 const FOCUSED_PACKS = [
-  { name: 'Vibe OS Pack', price: '$24', href: '/offers/vibe-os-pack', note: '3 Suno skills + 4 Python tools' },
-  { name: 'Claims Guard Pack', price: '$39', href: '/offers/claims-guard-pack', note: '5-gate pre-publish copy audit' },
-  { name: 'ABOS Pack Bundle', price: '$99', href: '/offers/abos-pack-bundle', note: '4-pack founder governance archive' },
+  { name: 'Vibe OS', price: 'Free', href: '/offers/vibe-os-pack', note: 'turns a mood into a music prompt' },
+  { name: 'Claims Guard', price: 'Free', href: '/offers/claims-guard-pack', note: 'checks a page before you publish' },
+  { name: 'Business packs', price: 'Free', href: '/offers/abos-pack-bundle', note: 'four sets of files for your AI tools' },
 ]
 
 export function ProductLadder() {
@@ -63,7 +63,7 @@ export function ProductLadder() {
 
       <div className="motion-reveal mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface/60 p-4">
         <div className="flex flex-wrap items-center gap-3 text-xs text-[color:var(--color-muted)]">
-          <span className="font-mono font-semibold text-[color:var(--color-ink)]">Focused skill packs:</span>
+          <span className="font-mono font-semibold text-[color:var(--color-ink)]">Free kits:</span>
           {FOCUSED_PACKS.map((pack) => (
             <Link
               key={pack.href}

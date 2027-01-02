@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import { TrackedLink } from '@/components/TrackedLink'
 import { CheckoutLink } from '@/components/CheckoutLink'
 import { EmailCapture } from '@/components/EmailCapture'
+import { KitDownload } from '@/components/KitDownload'
 import { PackInspector } from '@/components/PackInspector'
 import { PolarCheckoutButton } from '@/components/PolarCheckoutButton'
 import { checkoutPath, checkoutUrl, getOffer, offers } from '@/lib/offers'
@@ -55,6 +56,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
   const polarCheckoutLive = isCheckoutLive(offer.slug)
   const anyLiveCheckout = Boolean(liveCheckout || polarCheckoutLive)
   const isFree = offer.checkout.fallback === 'delivery'
+  const isKit = isFree && offer.deliveryPath.endsWith('.zip')
   const isScoped = offer.accessMode === 'scope-first'
   const previewOnly = !isFree && !isScoped && !anyLiveCheckout
   const accessSteps = [
@@ -86,6 +88,8 @@ export default async function OfferDetail({ params }: OfferPageProps) {
                 payload={{ source: 'offer-detail' }}>
                 Prepare a project enquiry
               </TrackedLink>
+            ) : isKit ? (
+              <KitDownload offer={offer} source="offer-detail" className="cta" />
             ) : polarCheckoutLive ? (
               <PolarCheckoutButton
                 productId={offer.slug}
@@ -109,7 +113,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
                 Inspect package files
               </a>
             ) : null}
-            {isFree ? (
+            {isFree && !isKit ? (
               <Link href={offer.deliveryPath} className="cta-secondary">
                 View delivery path
               </Link>
@@ -140,7 +144,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
             <div className="mt-3 font-mono text-3xl font-semibold text-ink">{offer.price}</div>
             <p className="mt-3 text-sm leading-6 text-muted">
               {isFree
-                ? 'Delivered immediately on-site.'
+                ? isKit ? 'One zip file. It downloads at once.' : 'Delivered immediately on-site.'
                 : isScoped
                   ? 'Scope, acceptance checks, and commercial terms are agreed before implementation.'
                 : polarCheckoutLive
@@ -151,7 +155,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
             </p>
             <div className="mt-5 rounded-xl border border-border bg-bg/60 p-4 text-xs leading-6 text-muted">
               {isFree
-                ? 'Open the guide and save the Markdown file.'
+                ? isKit ? 'No form, no account and no payment.' : 'Open the guide and save the Markdown file.'
                 : isScoped
                   ? 'No payment is taken here. The intake route records interest only when the configured service is available.'
                 : anyLiveCheckout
@@ -238,7 +242,7 @@ export default async function OfferDetail({ params }: OfferPageProps) {
         </div>
       </section>
 
-      {!previewOnly && (
+      {!previewOnly && !isKit && (
         <section className="section-band">
           <div className="section-heading motion-reveal">
             <div className="kicker">After the click</div>

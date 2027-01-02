@@ -13,9 +13,13 @@ const DATADOG_RUM_CONNECT_SUFFIX = DATADOG_RUM_ENABLED
   ? ' https://browser-intake-datadoghq.eu https://*.browser-intake-datadoghq.eu'
   : ''
 
+// Cloudflare Web Analytics. Cloudflare adds this script at its edge because the domain is proxied there,
+// and the script sends its counts to /cdn-cgi/rum on this same domain, so connect-src stays as it is.
+const CLOUDFLARE_ANALYTICS = ' https://static.cloudflareinsights.com'
+
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${DATADOG_RUM_SCRIPT_SUFFIX}`,
+  `script-src 'self' 'unsafe-inline'${CLOUDFLARE_ANALYTICS}${DATADOG_RUM_SCRIPT_SUFFIX}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self' data:",
@@ -29,6 +33,9 @@ const CONTENT_SECURITY_POLICY = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // scripts/build-cloudflare.mjs sets CLOUDFLARE_BUILD; Vercel never does. There every page is rendered on
+  // request, and this keeps titles and descriptions in <head> for all visitors, as in the prerendered pages.
+  ...(process.env.CLOUDFLARE_BUILD === '1' ? { htmlLimitedBots: /.*/ } : {}),
   pageExtensions: ['ts', 'tsx', 'mdx'],
   experimental: { mdxRs: true },
   outputFileTracingIncludes: {
@@ -42,6 +49,12 @@ const nextConfig = {
       './node_modules/playwright-core/lib/**',
       './node_modules/axe-core/axe.min.js',
     ],
+  },
+  // These kits became free on 30 December 2026. Their old delivery pages now lead to the download.
+  async redirects() {
+    return ['claims-guard-pack', 'abos-pack-bundle', 'vibe-os-pack'].map((slug) => ({
+      source: `/delivery/${slug}`, destination: `/offers/${slug}`, permanent: false,
+    }))
   },
   async headers() {
     return [

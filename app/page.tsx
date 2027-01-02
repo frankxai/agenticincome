@@ -425,8 +425,8 @@ export default function Home() {
           <h2 className="display-h2">Choose a field guide or toolkit.</h2>
           <p className="mt-3 max-w-xl text-[color:var(--color-muted)]">
             {someOnSale
-              ? 'Download the free starter kit or inspect a paid pack’s contents and checkout availability.'
-              : 'The starter kit is free to download. The paid packs are not on sale yet, but you can read what each one contains.'}
+              ? 'Download a free kit or inspect a paid pack’s contents and checkout availability.'
+              : 'The free kits are ready to download. The paid packs are not on sale yet, but you can read what each one contains.'}
           </p>
         </div>
         <div className="cine-inspector mt-8" data-cine-reveal>

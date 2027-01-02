@@ -43,3 +43,10 @@ test('Agent Team Pro deliveryPath is the catalog desk, and #request-access still
   assert.match(previewFallback, /href="\/delivery\/starter-kit"/)
   assert.doesNotMatch(previewFallback, /EmailCapture|waitlist/i)
 })
+
+test('the home page speaks of free kits in the plural while more than one is free', () => {
+  const home = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8')
+  assert.ok(catalog.products.filter((product) => product.price_cents === 0).length > 1)
+  assert.match(home, /The free kits are ready to download\./)
+  assert.doesNotMatch(home, /The starter kit is free to download/)
+})

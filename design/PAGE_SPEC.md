@@ -331,3 +331,19 @@ Primary action: open the free kit or look at the page sprint. Both can be starte
 Order: the two starting points, three free kits with a real sample and a direct download each, one paid kit,
 a link to the one-week plan, two products in preparation, answers before buying. Prices come from `lib/offers.ts`. A buy button appears only when
 checkout is live for that kit.
+
+## Blueprint campaign page, 2026-12-30
+
+Surface: `/offers/blueprint`. Draft rules: `lib/comparison-draft.ts`. Ledger rules: `lib/ledger-check.ts`.
+
+- **Buyer:** someone who tests tools for their own work and wants to publish what they find.
+- **Job:** score two tools on one real job and leave with a comparison that states who pays.
+- **Primary action:** the buy button when `isCheckoutLive` or `checkoutUrl` allows it, otherwise the free Starter Kit. Nothing on the page opens checkout by itself.
+- **Order:** promise and package, scoring sheet with its draft, file openings, the 90-day rule, free kit beside the paid package, first hour, fit, terms, last action.
+- **Header:** the logo and one link to the free kit. The footer keeps the disclosure, privacy and support links.
+- **Base:** the page, ledger trial and file list come from pull request #257. The scoring sheet, the free and paid table, the header and the v3.0.2 facts are new.
+- **Three directions compared:**
+  1. Package first, then a working sheet. Chosen: price, contents and the state of checkout are clear before anyone types.
+  2. The sheet as the first screen. Beaten: it reads as a free tool and hides that a package is for sale. Reopen if fewer than one visitor in ten uses the sheet.
+  3. A long letter with the files at the end. Beaten: it asks for trust before it shows anything. Reopen if visitors reach the terms and still ask what the package is.
+- **Measure:** `blueprint_draft_used`, `blueprint_draft_copied`, `blueprint_trial_used`, `unpaid_route_clicked` and `checkout_click`. No event carries what a visitor typed.

@@ -27,8 +27,8 @@ const PAYLOAD_PATHS = [
 ]
 const PINNED_PAID_FILES = {
   "products/blueprint/00-README.md": {
-    "sha256": "85c3ab866585653e92a4788cdefddf8cb95ed37802d53e6cbc4b114da9bd9a09",
-    "bytes": 9168,
+    "sha256": "347d0db6869e756b1f3b80c4f8897bf422d4467ff084bc5a71630b4d81554762",
+    "bytes": 9445,
     "lines": 107
   },
   "products/blueprint/operating-desk-architecture.md": {
@@ -42,8 +42,8 @@ const PINNED_PAID_FILES = {
     "lines": 149
   },
   "products/blueprint/recurring-payer-catalog.csv": {
-    "sha256": "777e62c4f9f0e63c9cf02a2737ac9169fbf3f579adaa7c3807e15015cbd78c3d",
-    "bytes": 4126,
+    "sha256": "36343e61751a51a1efc41ebc4a74a39bf8a675e37b459bb7a18c7f007a0b5710",
+    "bytes": 4635,
     "lines": 13
   },
   "products/blueprint/offer-and-waitlist-ladder.md": {
@@ -52,12 +52,12 @@ const PINNED_PAID_FILES = {
     "lines": 166
   },
   "products/blueprint/polar-fulfillment-checklist.md": {
-    "sha256": "875acc49dc9fa04dbcd0935bd7ce7215dae5cb96722171ec8b137c28577ad833",
+    "sha256": "3eba5dd6c5fa930aff6d4ee67efff18f2cd18b34c54694702c817a6dfee94ceb",
     "bytes": 16951,
     "lines": 218
   },
   "products/blueprint/MANIFEST.json": {
-    "sha256": "763e7bf1f5feede0f1ff77ab459bd7988e247581f84fbefb1ce4272b5fdbd508",
+    "sha256": "9ceb8df1f6de0e9cb9a5ad65162f994a406cdf20b016bc64adb1242b415e2e8a",
     "bytes": 3277,
     "lines": 71
   }

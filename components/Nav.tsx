@@ -22,6 +22,23 @@ export function Nav() {
       )
     })
 
+  // A campaign page keeps one way home and one free next step.
+  if (pathname === '/offers/blueprint') {
+    return (
+      <header className="sticky top-0 z-50 border-b border-border/60 glass">
+        <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-2">
+          <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2 font-bold text-ink">
+            <LogoMark />
+            {site.name}
+          </Link>
+          <Link href="/delivery/starter-kit" className="inline-flex min-h-11 shrink-0 items-center text-base text-ink underline decoration-accent decoration-2 underline-offset-8 hover:text-green">
+            Free kit
+          </Link>
+        </nav>
+      </header>
+    )
+  }
+
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 glass">
       <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center justify-between px-6 py-2 sm:py-3.5">

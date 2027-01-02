@@ -95,6 +95,8 @@ test('public funnel UI avoids prohibited internal vocabulary, preserves #request
     'components/ProductLadder.tsx',
     'app/offers/page.tsx',
     'app/offers/[slug]/page.tsx',
+    'app/offers/blueprint/page.tsx',
+    'app/offers/blueprint/ScoreDesk.tsx',
   ]
 
   for (const rel of authoredUiFiles) {

@@ -16,15 +16,15 @@ export const STARTER_STEPS = [
 export const PARTNER_RECORDS = [
   {
     tool: 'Higgsfield',
-    terms: 'Up to 25% of plan price on subscriptions, renewals, and upgrades (tiered by qualifying revenue)',
+    terms: 'Up to 25% of plan price on subscriptions, renewals, and upgrades (lifetime revenue tiers: 10% below $2,500, then 12%, 15%, 20%, 25%)',
     alternative: 'Local ComfyUI / Wan open-weight video pipelines',
-    checked: '2026-09-28',
+    checked: '2026-12-30',
   },
   {
     tool: 'Systeme.io',
     terms: '60% lifetime recurring commission',
     alternative: 'Self-hosted Ghost + Stripe Checkout',
-    checked: '2026-08-16',
+    checked: '2026-12-30',
   },
 ] as const
 

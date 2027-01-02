@@ -3,7 +3,7 @@
 import { useId, useState } from 'react'
 import type { PackManifest } from '@/lib/pack-manifests'
 
-export function PackInspector({ manifest }: { manifest: PackManifest }) {
+export function PackInspector({ manifest, showFit = true }: { manifest: PackManifest; showFit?: boolean }) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [copied, setCopied] = useState(false)
   const baseId = useId()
@@ -153,21 +153,23 @@ export function PackInspector({ manifest }: { manifest: PackManifest }) {
             <span>
               Previewing lines 1-{activeFile.excerpt.length} of {activeFile.totalLines}
             </span>
-            <span>Inspectable before checkout or access request</span>
+            <span>{showFit ? 'Inspectable before checkout or access request' : 'Free to read before you buy'}</span>
           </div>
         </div>
       </div>
 
-      <div className="grid gap-4 border-t border-border bg-surface/70 p-4 sm:grid-cols-2 sm:p-5">
-        <div className="rounded-xl border border-border bg-bg/50 p-3.5">
-          <div className="font-mono text-[11px] font-semibold text-accent">Good fit if</div>
-          <p className="mt-1.5 text-xs leading-5 text-muted">{manifest.buyIf}</p>
+      {showFit && (
+        <div className="grid gap-4 border-t border-border bg-surface/70 p-4 sm:grid-cols-2 sm:p-5">
+          <div className="rounded-xl border border-border bg-bg/50 p-3.5">
+            <div className="font-mono text-[11px] font-semibold text-accent">Good fit if</div>
+            <p className="mt-1.5 text-xs leading-5 text-muted">{manifest.buyIf}</p>
+          </div>
+          <div className="rounded-xl border border-border bg-bg/50 p-3.5">
+            <div className="font-mono text-[11px] font-semibold text-gold">Skip this if</div>
+            <p className="mt-1.5 text-xs leading-5 text-muted">{manifest.skipIf}</p>
+          </div>
         </div>
-        <div className="rounded-xl border border-border bg-bg/50 p-3.5">
-          <div className="font-mono text-[11px] font-semibold text-gold">Skip this if</div>
-          <p className="mt-1.5 text-xs leading-5 text-muted">{manifest.skipIf}</p>
-        </div>
-      </div>
+      )}
     </div>
   )
 }

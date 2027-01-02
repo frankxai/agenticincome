@@ -5,6 +5,7 @@ import './support/alias.mjs'
 
 import catalog from '../products/catalog.json' with { type: 'json' }
 import {
+  catalogPrice,
   catalogRefusal,
   checkoutReadiness,
   createCheckoutSession,
@@ -50,7 +51,13 @@ const realFetch = globalThis.fetch
 let calls = []
 let polarReply = () => new Response('{}', { status: 500 })
 
+// Whop sells the Blueprint. The Polar path stays for the other priced products, none of which is on sale,
+// so these tests hand the Blueprint back to Polar while they run.
+const blueprintDelivery = catalog.products.find((p) => p.id === 'blueprint').delivery
+const seller = blueprintDelivery.type
+
 beforeEach(() => {
+  blueprintDelivery.type = 'polar-file-download'
   for (const key of ENV_KEYS) {
     savedEnv[key] = process.env[key]
     delete process.env[key]
@@ -63,6 +70,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  blueprintDelivery.type = seller
   for (const key of ENV_KEYS) {
     if (savedEnv[key] === undefined) delete process.env[key]
     else process.env[key] = savedEnv[key]
@@ -116,8 +124,8 @@ test('every priced catalog SKU has an offer page whose price matches the catalog
   for (const product of priced) {
     const offer = getOffer(product.id)
     assert.ok(offer, `${product.id} needs an offer entry in lib/offers.ts`)
-    const dollars = `$${product.price_cents / 100}`
-    const expected = product.interval === 'month' ? `${dollars}/mo` : dollars
+    const price = catalogPrice(product)
+    const expected = product.interval === 'month' ? `${price}/mo` : price
     assert.equal(offer.price, expected, `${product.id} price must match products/catalog.json`)
     // A SKU the catalog still gates may point its handoff at its own waitlist;
     // once for sale, the offer and the catalog must agree on the delivery desk.
@@ -178,7 +186,7 @@ test('GET /api/checkout sends an unconfigured SKU to its waitlist section', asyn
 
 test('production credentials without CHECKOUT_RELEASE refuse on both paths', async () => {
   credentialsOnly()
-  process.env.AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL = 'https://buy.polar.sh/static-blueprint'
+  process.env.AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL = 'https://whop.com/checkout/plan_test'
 
   assert.equal(isCheckoutLive('blueprint'), false)
   assert.deepEqual(checkoutReadiness('blueprint'), {
@@ -222,7 +230,7 @@ test('a sandbox release opens the API path against sandbox only; static links st
   credentialsOnly()
   process.env.POLAR_SERVER = 'sandbox'
   process.env.CHECKOUT_RELEASE = 'sandbox'
-  process.env.AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL = 'https://buy.polar.sh/static-blueprint'
+  process.env.AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL = 'https://whop.com/checkout/plan_test'
   polarReply = () => Response.json({ url: 'https://sandbox.polar.sh/checkout/polar_c_x' })
 
   assert.equal(await createCheckoutSession('blueprint'), 'https://sandbox.polar.sh/checkout/polar_c_x')
@@ -299,9 +307,9 @@ test('provider redirects reach the buyer without sending checkout URLs to analyt
   assert.equal((await created.json()).url, hostedUrl)
   assert.match(created.headers.get('cache-control'), /no-store/)
 
-  process.env.AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL = 'https://buy.polar.sh/static-blueprint'
+  process.env.AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL = 'https://whop.com/checkout/plan_test'
   const redirected = await GET(new Request('https://agenticincome.ai/api/checkout?offer=blueprint&ref=private-click'))
-  assert.equal(redirected.headers.get('location'), 'https://buy.polar.sh/static-blueprint?ref=private-click')
+  assert.equal(redirected.headers.get('location'), 'https://whop.com/checkout/plan_test?ref=private-click')
 
   const events = calls.filter((call) => call.url === telemetry).map((call) => JSON.parse(call.init.body))
   assert.equal(events.length, 2)
@@ -447,4 +455,27 @@ test('success page asserts no settlement, email, or download facts and gates the
 test('every offer slug is unique', () => {
   const slugs = offers.map((offer) => offer.slug)
   assert.equal(new Set(slugs).size, slugs.length)
+})
+
+// --- Whop sells the Blueprint --------------------------------------------------
+
+test('a leftover Polar setup cannot open a second Blueprint checkout', async () => {
+  blueprintDelivery.type = seller
+  configureEverything()
+  assert.equal(isCheckoutLive('blueprint'), false)
+  assert.equal(await createCheckoutSession('blueprint'), null)
+  assert.equal((await postCheckout('blueprint')).status, 503)
+  assert.equal(calls.length, 0)
+})
+
+test('the Blueprint opens only with a release and a link on whop.com', () => {
+  blueprintDelivery.type = seller
+  const link = (value) => {
+    process.env.AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL = value
+    return checkoutUrl(getOffer('blueprint'))
+  }
+  assert.equal(link('https://whop.com/checkout/plan_test'), null, 'a link alone opens nothing')
+  process.env.CHECKOUT_RELEASE = 'live'
+  assert.equal(link('https://whop.com/checkout/plan_test'), 'https://whop.com/checkout/plan_test')
+  for (const bad of ['https://buy.polar.sh/x', 'https://whop.com.example.test/x', 'http://whop.com/x', 'whop']) assert.equal(link(bad), null, bad)
 })

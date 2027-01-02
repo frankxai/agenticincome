@@ -74,7 +74,7 @@ export default function Start() {
       </div>
 
       <div className="mt-10 flex flex-wrap items-center gap-y-2">
-        <Link href="/offers/blueprint" className="font-semibold text-accent hover:underline">Inspect the Blueprint ($67)</Link>
+        <Link href="/offers/blueprint" className="font-semibold text-accent hover:underline">See the Blueprint (€65)</Link>
         <span className="mx-3 text-muted/40">·</span>
         <Link href="/delivery/starter-kit" className="font-medium text-accent hover:underline">Open the starter kit</Link>
         <span className="mx-3 text-muted/40">·</span>

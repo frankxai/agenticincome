@@ -258,3 +258,9 @@ built, checked. The bars above the drawings are as long as the days they stand f
 First screen: two panels of equal weight. The free kit shows its five timed steps as a sheet of paper. The
 sprint shows the same page before and after. Below, words sit left and the sample sits right for every kit.
 No motion. Evidence: `design/evidence/2026-12-29-offers-page/`.
+
+## Blueprint page, 2026-12-30
+
+First screen: the plan as a sheet of white paper with the desk panel laid over its corner. The sum below repeats that
+pair, dark inputs left and a light answer right. The finished test is the third sheet of paper. Everything else is
+quiet text and rules. No motion. Evidence: `design/evidence/2026-12-30-blueprint-page/`.

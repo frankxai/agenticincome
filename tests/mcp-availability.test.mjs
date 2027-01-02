@@ -8,6 +8,7 @@ const ENV_KEYS = [
   'POLAR_SERVER',
   'POLAR_SUCCESS_URL',
   'POLAR_PRODUCT_ID_BLUEPRINT',
+  'AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL',
 ]
 
 const saved = {}
@@ -52,12 +53,16 @@ test('configured Polar credentials without CHECKOUT_RELEASE report purchasable: 
   assert.equal(blueprint.purchasable, false, 'credentials alone must never open checkout')
 })
 
-test('a matching CHECKOUT_RELEASE opens purchasable for the configured product', async () => {
+test('the Blueprint reads as purchasable only with a release and its Whop link', async () => {
   configureBlueprint()
   process.env.POLAR_SERVER = 'production'
   process.env.CHECKOUT_RELEASE = 'live'
-  const blueprint = (await listProducts()).find((product) => product.id === 'blueprint')
-  assert.equal(blueprint.purchasable, true)
-  assert.equal(blueprint.status, blueprint.catalogStatus)
-  assert.match(blueprint.status, /^for sale/i)
+  const blueprint = async () => (await listProducts()).find((product) => product.id === 'blueprint')
+  assert.equal((await blueprint()).purchasable, false, 'Polar settings do not sell a Whop product')
+  process.env.AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL = 'https://whop.com/checkout/plan_test'
+  const open = await blueprint()
+  assert.equal(open.purchasable, true)
+  assert.equal(open.price, '€65')
+  assert.equal(open.status, open.catalogStatus)
+  assert.match(open.status, /^for sale/i)
 })

@@ -27,6 +27,8 @@ export type Offer = {
   checkout: {
     provider: 'internal' | 'external'
     envKey?: string
+    /** When set, a checkout link on any other host is refused. */
+    host?: string
     fallback: 'delivery' | 'request-access'
     /**
      * Label shown once Polar checkout is live for this offer (see lib/polar.ts).
@@ -69,7 +71,7 @@ export const offers: Offer[] = [
       'Delivered immediately on-site with a direct Markdown download.',
     ],
     support: 'Self-serve. Run the 30-minute sprint first, then inspect paid packs only when you want pre-built templates.',
-    upgradePath: 'Next, check your page with the free Claims Guard. The Blueprint ($67) adds the scoring sheet, page template and partner records.',
+    upgradePath: 'Next, check your page with the free Claims Guard. The Blueprint (€65) compares three routes on your numbers and prints a dated plan.',
     deliveryPath: '/delivery/starter-kit',
     checkoutOutcome: 'The checkout route opens the Starter Kit delivery page immediately with zero payment step.',
     refundPolicy: 'Free product. No payment or refund flow required.',
@@ -163,45 +165,45 @@ export const offers: Offer[] = [
   },
   {
     slug: 'blueprint',
-    tier: 'Operating system',
+    tier: 'Paid kit',
     ladderStage: 'system',
     title: 'Agentic Income Blueprint',
     shortTitle: 'Blueprint',
-    price: '$67',
-    summary: 'The complete 7-file operating desk: repository workspace and cadence, coding-tool comparison matrix and page template, dated partner CSV, 4-stage offer ladder, and fail-closed Polar.sh fulfillment checklist.',
-    promise: 'Turn a tool comparison into an offer. Use the scoring template, check the partner terms and set a 30-day rule for deciding whether to continue.',
-    cta: 'Reserve Blueprint access',
-    audience: 'Independent builders and technical founders who want a git-ready operating desk (Markdown, CSV, and JSON) for turning firsthand tool evaluations into honest comparisons and self-serve digital packs.',
-    firstWin: 'Verify the 7-file package via SHA-256 MANIFEST.json, lock your weekly build cadence and 30-day stop rule, and draft one disclosure-safe tool comparison connected to a waitlist-first offer rung.',
+    price: '€65',
+    summary: 'A desk in your browser that compares three ways to be paid for what you know, prints a dated plan, and helps you test, publish and price the first one.',
+    promise: 'Find the income stream that fits your hours, then plan the first one.',
+    cta: 'See the Blueprint',
+    audience: 'Someone with a skill, a few hours a week and nothing on sale yet.',
+    firstWin: 'Put in your hours and prices, choose a route and print a one-page plan with every date on it.',
     deliverables: [
-      '00-README.md: installation guide, SHA-256 verification snippet, and license boundaries',
-      'operating-desk-architecture.md: workspace layout, daily/weekly cadence, scenario math, and 30-day / 90-day kill criteria',
-      'coding-tool-comparison-matrix.md: dated matrix across Claude Code, Codex, Gemini CLI, and Cursor plus publishable MDX comparison template',
-      'recurring-payer-catalog.csv: 12 dated partner records with commission terms, cookie windows, primary URLs, and non-affiliate alternatives',
-      'offer-and-waitlist-ladder.md: 4-stage offer and waitlist ladder ($0 starter to $19-$149 packs) with copyable TypeScript and JSON schema',
-      'polar-fulfillment-checklist.md: self-serve Polar.sh merchant-of-record setup, 3-gate fail-closed checkout pattern, and 12-point live card rehearsal',
-      'MANIFEST.json: machine-readable package manifest with exact byte sizes, line counts, and SHA-256 checksums',
+      'A browser desk: plan, compare, check a page, choose partners and price an offer',
+      'A handbook of seven short guides, as a PDF and a web page',
+      'Two finished tool comparisons with raw results and the scripts to repeat them',
+      'Twelve partner records with terms, sources and the day each was read',
+      'A rehearsal of 27 checkout situations for your delivery code',
+      'Templates for a plan, a comparison, an offer and your stop rules',
     ],
     outcomes: [
-      'One structured git workspace for research, comparison drafts, partner ledgers, and digital offers',
-      'A publishable comparison template with inline FTC/EU disclosures and a first-class non-affiliate option',
-      'A 4-stage offer and waitlist architecture wired for fail-closed Polar.sh fulfillment',
-      'Written 30-day and 90-day stop conditions with labeled scenario economics before scaling',
+      'One route chosen on your own numbers',
+      'A printed plan with dates and a day to decide',
+      'A comparison page that shows its sources',
+      'A price that covers tax, fees, refunds and your time',
     ],
     proof: [
-      'Every deliverable promised above maps 1:1 to a verified file in products/catalog.json and MANIFEST.json.',
-      'Every financial table inside the desk is labeled as an illustrative scenario rather than an income promise.',
-      'The checklist covers Polar checkout and delivery of Markdown, CSV and JSON files.',
+      'The pictures on the page come from the real desk.',
+      'Raw results for both comparisons are in the package.',
+      'Every sum uses numbers you can see and change. We do not promise income.',
     ],
-    support: 'Template-level documentation and update notes. Private consulting is scoped separately under Implementation Sprint.',
-    upgradePath: 'Pair it with the free Agentic Business OS packs. Private Intel ($19/mo) will add monthly updates on partner terms.',
+    support: 'Broken files and corrections. Consulting is separate.',
+    upgradePath: 'When you know what to sell and want the page built, see the page sprint.',
     deliveryPath: '/delivery/blueprint',
-    checkoutOutcome: 'When the Polar product configuration is active, checkout routes buyers directly to the Blueprint delivery desk.',
-    refundPolicy: 'We offer a full refund, no questions asked, within 30 days of purchase. Reply to your receipt. Polar processes the refund.',
-    receiptInstruction: 'Keep your Polar receipt. The delivery desk walks through file download, install order, and support boundaries.',
+    checkoutOutcome: 'Whop takes the payment and gives you the download in your account.',
+    refundPolicy: 'We refund you in full within 30 days of purchase, even if you have downloaded the files. Write to the address on your receipt.',
+    receiptInstruction: 'Keep your Whop receipt.',
     checkout: {
       provider: 'external',
       envKey: 'AGENTIC_INCOME_BLUEPRINT_CHECKOUT_URL',
+      host: 'whop.com',
       fallback: 'request-access',
       buyLabel: 'Get the Blueprint',
     },
@@ -386,8 +388,8 @@ export function checkoutPath(offer: Offer): string {
 }
 
 /**
- * The static checkout link for an offer, or null. Static links point at live
- * Polar checkout, so they open only on CHECKOUT_RELEASE=live (lib/polar.ts),
+ * The static checkout link for an offer, or null. Static links point at a live
+ * checkout, so they open only on CHECKOUT_RELEASE=live (lib/polar.ts),
  * and an offer backed by a catalog product also needs the catalog to permit
  * the sale. A link pasted into the environment cannot open checkout alone.
  */
@@ -401,6 +403,7 @@ export function checkoutUrl(offer: Offer): string | null {
 
   try {
     const url = new URL(value)
+    if (offer.checkout.host && url.hostname !== offer.checkout.host) return null
     return url.protocol === 'https:' ? url.toString() : null
   } catch {
     return null

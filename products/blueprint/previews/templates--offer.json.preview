@@ -1,0 +1,12 @@
+{
+  "name": "My first pack",
+  "kind": "product",
+  "currency": "EUR",
+  "price": 39,
+  "priceIncludesTax": true,
+  "taxRatePct": 21,
+  "fees": {
+    "pct": 5.5,
+    "fixed": 0.36,
+    "foreignCardPct": 2.5,
+    "foreignCardSharePct": 30,

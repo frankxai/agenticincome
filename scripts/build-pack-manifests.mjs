@@ -71,13 +71,13 @@ const catalog = JSON.parse(readFileSync(path.join(root, 'products/catalog.json')
 const blueprintCatalog = catalog.products.find((p) => p.id === 'blueprint')
 const blueprintPreviewRecords = 2
 const blueprintBadges = {
-  'products/blueprint/00-README.md': 'Entry guide',
-  'products/blueprint/operating-desk-architecture.md': 'Desk & cadence',
-  'products/blueprint/coding-tool-comparison-matrix.md': 'Tool matrix & MDX',
-  'products/blueprint/recurring-payer-catalog.csv': `${blueprintPreviewRecords}-row CSV sample`,
-  'products/blueprint/offer-and-waitlist-ladder.md': 'Offer ladder & schema',
-  'products/blueprint/polar-fulfillment-checklist.md': 'Polar gate checklist',
-  'products/blueprint/MANIFEST.json': 'SHA-256 manifest',
+  'guide/1-choose-your-route.md': 'First guide',
+  'examples/site-generators/page.md': 'Finished comparison',
+  'examples/site-generators/comparison.json': 'Its scores',
+  'partners/partners.csv': `${blueprintPreviewRecords} of 12 partners`,
+  'templates/offer.json': 'Offer template',
+  'templates/stop-rules.md': 'Stop rules',
+  'skills/operating-desk/SKILL.md': 'AI instructions',
 }
 
 function inferKind(diskPath) {
@@ -86,17 +86,15 @@ function inferKind(diskPath) {
   return 'markdown'
 }
 
-// The paid Blueprint files are delivered privately (Polar file downloads) and are
+// The paid Blueprint files are delivered privately (Whop file download) and are
 // not in the current tree. Each item is built from a committed leading-line preview
 // plus the recorded byte/line counts in products/blueprint/paid-hashes.json.
 const BLUEPRINT_PREVIEW_MAX_LINES = 20
 const BLUEPRINT_PREVIEW_MAX_RATIO = 0.4
 
+/** Keep in step with previewPath in sync-blueprint-edition.mjs. */
 function blueprintPreviewPath(diskPath) {
-  if (diskPath === 'products/blueprint/recurring-payer-catalog.csv') {
-    return 'products/blueprint/previews/recurring-payer-catalog.sample.csv'
-  }
-  return `products/blueprint/previews/${path.basename(diskPath)}.preview`
+  return `products/blueprint/previews/${diskPath.replaceAll('/', '--')}.preview`
 }
 
 function readPrivateDeliverable(diskPath, record, { kind, badge, previewRecords }) {
@@ -155,7 +153,7 @@ const blueprintFiles = blueprintCatalog.delivery.files.map((diskPath) =>
     previewRecords: diskPath.endsWith('.csv') ? blueprintPreviewRecords : undefined,
   })
 )
-const blueprintTotalBytes = blueprintFiles.reduce((sum, f) => sum + f.bytes, 0)
+const blueprintTotalBytes = blueprintHashes.all.reduce((sum, f) => sum + f.bytes, 0)
 
 const starterFiles = [
   readDiskItem('public/downloads/agentic-income-starter-kit.md', {
@@ -264,15 +262,15 @@ const manifests = {
   blueprint: {
     slug: 'blueprint',
     previewMode: 'deliverable-files',
-    archiveName: 'agentic-income-operating-desk-v3',
-    totalFilesLabel: `${blueprintFiles.length} delivered files`,
-    totalSizeLabel: formatSize(blueprintTotalBytes),
-    licenseShort: 'Personal commercial license',
+    archiveName: `agentic-income-blueprint-${blueprintHashes.edition}.zip`,
+    totalFilesLabel: `${blueprintHashes.all.length} files`,
+    totalSizeLabel: `${(blueprintTotalBytes / 1024 / 1024).toFixed(1)} MB`,
+    licenseShort: 'Your own business and clients',
     plateSvg: '/images/products/plate-blueprint.svg',
     skipIf:
-      'Skip this if you want video lectures, a chat community, private consulting, or guaranteed earnings predictions. Every financial table inside is a labeled scenario with named assumptions.',
+      'Skip this if you want video lessons, coaching or a promise of income. Every sum inside uses numbers you can see and change.',
     buyIf:
-      'Pick this when you want the complete 7-file operating desk: git workspace and cadence, dated coding-tool comparison matrix, 12-row recurring-payer CSV, 4-stage offer ladder, and fail-closed Polar.sh checklist.',
+      'Pick this when you have a skill and a few hours a week, and want to choose what to sell with numbers before you build it.',
     files: blueprintFiles,
   },
   'abos-pack-bundle': {

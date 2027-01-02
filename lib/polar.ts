@@ -58,6 +58,9 @@ export type CatalogProduct = {
   id: string
   name: string
   price_cents: number
+  /** USD when left out. */
+  currency?: string
+  tax_included?: boolean
   interval: string | null
   status: string
   description: string
@@ -77,6 +80,11 @@ const PRODUCTS = catalog.products as readonly CatalogProduct[]
 
 export function findCatalogProduct(id: string): CatalogProduct | undefined {
   return PRODUCTS.find((product) => product.id === id)
+}
+
+/** The catalog price as buyers see it, without the billing period. */
+export function catalogPrice(product: Pick<CatalogProduct, 'price_cents' | 'currency'>): string {
+  return `${product.currency === 'EUR' ? '€' : '$'}${product.price_cents / 100}`
 }
 
 /** Every catalog product with a non-zero price — the SKUs the buy path covers. */
@@ -100,6 +108,8 @@ export function catalogRefusal(product: CatalogProduct): CheckoutRefusal | null 
 function polarProductId(catalogId: string): string | null {
   const envKey = PRODUCT_ID_ENV_KEYS[catalogId]
   if (!envKey) return null
+  // Another merchant sells this one, so a leftover Polar id must not open a second, stale checkout.
+  if (!findCatalogProduct(catalogId)?.delivery.type.startsWith('polar')) return null
   return process.env[envKey]?.trim() || null
 }
 

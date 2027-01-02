@@ -42,7 +42,7 @@ We never guarantee or promise income. Every economic claim carries a primary sou
 ## 4. Product status and boundaries
 
 - **Available now (free)**: The free Starter Kit and the public MCP tools listed in `/.well-known/mcp.json`.
-- **Gated paid catalog**: Paid items (Blueprint $67, Private Intel $19/mo, and pack editions) display their real gated status until live checkout is opened. Nothing is purchasable unless the live catalog explicitly marks it for sale.
+- **Gated paid catalog**: Paid items (Blueprint €65, Private Intel $19/mo, and pack editions) display their real gated status until live checkout is opened. Nothing is purchasable unless the live catalog explicitly marks it for sale.
 - Free MCP tools remain free; any future paid capability will be announced transparently on the catalog and never enabled silently.
 
 ## 5. Key routes

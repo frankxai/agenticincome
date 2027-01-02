@@ -1,0 +1,14 @@
+{
+  "slug": "site-generator-for-comparison-pages",
+  "title": "Which site generator should you use for a small comparison site?",
+  "question": "Which free site generator suits a one-person site of about 50 comparison pages?",
+  "reader": "someone running a small site of articles and tables alone, who can edit a template",
+  "testedOn": "2026-12-22",
+  "testedBy": "an AI agent working for FrankX, on a cloud computer",
+  "task": "Turn the same 50 Markdown pages, each with a table, into a finished site with an index. Install three times, build seven times from cold, then do it all again.",
+  "environment": "Ubuntu 24.04, Node 22.24.0, 4 virtual processors at 2.1 GHz, 16 GB memory. Astro 7.5.3, Eleventy 3.1.8, Hugo 0.172.2, Next.js 16.5.3.",
+  "notTested": [
+    "Bigger sites. Nothing here predicts 5,000 pages.",
+    "Images, search, several languages, or editing with a live preview.",
+    "Your computer. The middle build times moved by up to 9 percent between our two passes, and single runs varied by much more.",
+    "Hugo is timed on its own. The other three times include starting Node."

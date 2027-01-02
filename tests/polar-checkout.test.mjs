@@ -27,7 +27,8 @@ test('catalog contains all expected products', () => {
 test('blueprint catalog status is flipped to for sale', () => {
   const blueprint = catalog.products.find((p) => p.id === 'blueprint')
   assert.ok(blueprint)
-  assert.equal(blueprint.price_cents, 6700)
+  assert.equal(blueprint.price_cents, 6500)
+  assert.equal(blueprint.currency, 'EUR')
   assert.ok(blueprint.status.toLowerCase().startsWith('for sale'))
   assert.equal(catalogRefusal(blueprint), null)
 })

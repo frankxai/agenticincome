@@ -10,7 +10,8 @@ import { isAllowedMcpOrigin } from '@/lib/mcp-origin'
 import { fitCheck, AUTOMATION_POINTER } from '@/lib/fit-check'
 import { programSlug, type Program } from '@/lib/affiliate'
 import { withSource } from '@/lib/link-source'
-import { isCheckoutLive, type CatalogProduct } from '@/lib/polar'
+import { checkoutUrl, getOffer } from '@/lib/offers'
+import { catalogPrice, isCheckoutLive, type CatalogProduct } from '@/lib/polar'
 import catalog from '@/products/catalog.json'
 import { createReferenceIncomeGraph } from '@/lib/income-graph/reference'
 import {
@@ -65,8 +66,8 @@ const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: 
 
 function priceLabel(product: CatalogProduct): string {
   if (product.price_cents === 0) return 'Free'
-  const dollars = `$${(product.price_cents / 100).toFixed(0)}`
-  return product.interval ? `${dollars}/${product.interval}` : dollars
+  const price = catalogPrice(product)
+  return product.interval ? `${price}/${product.interval}` : price
 }
 
 function isRecurring(p: Program): boolean {
@@ -235,11 +236,12 @@ const handler = createMcpHandler(
       async () =>
         json({
           products: (catalog.products as CatalogProduct[]).map((product) => {
+            const offer = getOffer(product.id)
             const listing = {
               id: product.id,
               name: product.name,
               price: priceLabel(product),
-              purchasable: isCheckoutLive(product.id),
+              purchasable: isCheckoutLive(product.id) || Boolean(offer && checkoutUrl(offer)),
               catalogStatus: product.status,
               url: `${site.url}${product.delivery.path}`,
             }

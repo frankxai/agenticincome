@@ -54,7 +54,7 @@ const STEPS: {
     helper: 'You will not be charged. You can look inside any kit first.',
     options: [
       { id: '0', keycap: '1', label: 'Nothing for now', detail: 'The Starter Kit, Claims Guard, Vibe OS and the business packs are free.' },
-      { id: '67', keycap: '2', label: 'Up to $67', detail: 'The Blueprint: a scoring sheet, a page template and 12 partner records.' },
+      { id: '65', keycap: '2', label: 'Up to €65', detail: 'The Blueprint compares three ways to be paid on your numbers and prints a dated plan.' },
     ],
   },
 ]
@@ -98,11 +98,11 @@ function computeRecommendation(answers: Record<string, string>): Recommendation 
     matchedOfferSlug = 'abos-pack-bundle'
     matchedOfferTitle = 'Agentic Business OS packs'
     matchedReason = 'Gives your coding tool your plans, costs and design rules in files you own.'
-  } else if (upfrontBudgetUsd >= 67) {
+  } else if (upfrontBudgetUsd >= 65) {
     matchedOfferSlug = 'blueprint'
     matchedOfferTitle = 'Agentic Income Blueprint'
-    matchedOfferPrice = '$67'
-    matchedReason = 'Gives you the 7-file operating desk: comparison matrix, dated partner CSV, 4-stage offer ladder, Polar checklist, and 30-day kill criteria.'
+    matchedOfferPrice = '€65'
+    matchedReason = 'Compares three ways to be paid on your own numbers, then prints a plan with dates and a day to decide.'
   }
 
   const weekOneArtifact =

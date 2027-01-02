@@ -11,7 +11,7 @@ import { verifiedEconomicsPrograms, verifiedRangeLabel } from '@/lib/affiliate'
 import incomeModels from '@/data/income-models.json'
 import catalog from '@/products/catalog.json'
 import { checkoutUrl, getOffer } from '@/lib/offers'
-import { catalogRefusal, checkoutRelease, isCheckoutLive, type CatalogProduct } from '@/lib/polar'
+import { catalogPrice, catalogRefusal, checkoutRelease, isCheckoutLive, type CatalogProduct } from '@/lib/polar'
 import { PACK_MANIFESTS } from '@/lib/pack-manifests'
 import mcpManifest from '@/public/.well-known/mcp.json'
 import pkg from '@/package.json'
@@ -46,8 +46,8 @@ const WAITLIST_PRODUCT_IDS = new Set(['agent-team-pro', 'private-intel'])
 
 function priceLabel(p: Product): string {
   if (p.price_cents === 0) return 'Free'
-  const dollars = `$${(p.price_cents / 100).toFixed(0)}`
-  return p.interval ? `${dollars}/${p.interval}` : dollars
+  const price = catalogPrice(p)
+  return p.interval ? `${price}/${p.interval}` : price
 }
 
 type BuildStep = {

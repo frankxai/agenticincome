@@ -23,7 +23,7 @@ test('the free kit steps match the file a visitor downloads', () => {
 })
 
 test('the partner records match the published sample of the Blueprint file', () => {
-  const rows = read('products/blueprint/previews/recurring-payer-catalog.sample.csv').trim().split('\n').slice(1)
+  const rows = read('products/blueprint/previews/partners--partners.csv.preview').trim().split('\n').slice(1)
   assert.equal(rows.length, PARTNER_RECORDS.length)
   PARTNER_RECORDS.forEach((record, i) => {
     for (const value of Object.values(record)) assert.ok(rows[i].includes(value), `${value} is not in the sample file`)

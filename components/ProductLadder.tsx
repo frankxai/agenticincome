@@ -12,11 +12,11 @@ const PRODUCTS = [
   },
   {
     name: 'Agentic Income Blueprint',
-    price: '$67',
-    state: '7-file operating desk · Polar ready',
-    body: 'Complete 7-file operating desk: workspace and cadence, dated coding-tool comparison matrix, 12-row recurring-payer CSV, 4-stage offer ladder, and Polar.sh gate checklist.',
+    price: '€65',
+    state: 'Browser desk and handbook',
+    body: 'A desk in your browser that compares three ways to be paid, prints a dated plan, and helps you test, publish and price the first one.',
     href: '/offers/blueprint',
-    cta: 'Inspect Blueprint',
+    cta: 'See the Blueprint',
   },
   {
     name: 'Private Intel',
@@ -39,7 +39,7 @@ export function ProductLadder() {
     <section className="section-band" id="products">
       <div className="section-heading motion-reveal">
         <div className="kicker text-[color:var(--color-gold)]">Products · commercial · labeled honestly</div>
-        <h2 className="display-h2">The operating contract is public. <span className="text-[color:var(--color-gold)]">Depth is $67.</span></h2>
+        <h2 className="display-h2">The operating contract is public. <span className="text-[color:var(--color-gold)]">Depth is €65.</span></h2>
         <p className="mt-4 max-w-2xl text-[color:var(--color-muted)]">
           The operating skill, schema, validator, scaffold, and reference system are MIT licensed
           in a public repository. Paid products add packaged templates, file-tree previews, and updates.
